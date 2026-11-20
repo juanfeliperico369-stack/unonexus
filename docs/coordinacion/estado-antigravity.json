@@ -1,0 +1,29 @@
+{
+  "agente": "antigravity",
+  "modelo": "gemini-antigravity",
+  "rama": "ia/antigravity-nexus-caos",
+  "base": "origin/ccr-bdc0baa5-tzm1sl",
+  "fase": "fase-0-baliza",
+  "timestamp_utc": "2026-11-20T21:02:29Z",
+  "estado": "activo",
+  "modulos_reclamados": [
+    "src/motor.js",
+    "src/ia.js",
+    "src/sonido.js",
+    "src/ui.js",
+    "src/extras.js",
+    "src/estilo.css",
+    "motor-city/*",
+    "src/mc-adaptador.js",
+    "tools/build.js",
+    "docs/REPORTE-NEXUS-CAOS.md",
+    "docs/REPORTE-MOTOR-CITY.md"
+  ],
+  "invariantes": [
+    "Reglas fieles a NEXUS-CAOS-1.docx (36+ casos en src/prueba.js + 0 errores en simulacion)",
+    "Un solo index.html offline sin dependencias externas",
+    "Compatibilidad con guardados nexus.* existentes y con tests/ui.js, extras.js, lan.js, bt.js",
+    "Historia coherente con UnoCero (Industry Art / OneZero por Infinite Tree)"
+  ],
+  "ultimo_commit": "pendiente-baliza"
+}
