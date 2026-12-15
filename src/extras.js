@@ -59,7 +59,7 @@
     ['constancia', 'Constancia', 'Juega el Reto del día 3 días seguidos.', 'aire'],
     ['anotador', 'Anotador oficial', 'Anota una partida jugada con las cartas físicas.', 'agua']
   ];
-  const tengo = () => LS.get('logros', {});
+  const tengo = () => window.Seguro.importar('logros', LS.get('logros', {})) || {};
   const cola = [];
   function logro(id) {
     const t = tengo(); if (t[id]) return;
@@ -126,7 +126,7 @@
     return () => { x = (x + 0x6D2B79F5) | 0; let t = Math.imul(x ^ (x >>> 15), x | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   }
   function estado() {
-    const f = fecha(); let r = LS.get('reto', null);
+    const f = fecha(); let r = window.Seguro.importar('reto', LS.get('reto', null));
     if (!r || r.fecha !== f) r = { fecha: f, num: numero(f), hist: [], resultado: null, intentos: 0 };
     return r;
   }
@@ -149,12 +149,12 @@
     const orden = v.jug.map((j, i) => ({ i, p: j.fuera ? -99 + j.puntos : j.puntos })).sort((a, b) => b.p - a.p);
     r.resultado = { campeon: v.campeon === 0, puntos: yo.puntos, partidas: v.np, fuera: yo.fuera, puesto: orden.findIndex(o => o.i === 0) + 1, ganador: v.campeon >= 0 ? v.jug[v.campeon].nombre : null };
     LS.set('reto', r);
-    const R = LS.get('retoRacha', { ultima: null, dias: 0, mejor: 0 });
+    const R = window.Seguro.importar('retoRacha', LS.get('retoRacha', null)) || { ultima: null, dias: 0, mejor: 0 };
     if (R.ultima !== r.fecha) { R.dias = R.ultima === ayer() ? R.dias + 1 : 1; R.ultima = r.fecha; R.mejor = Math.max(R.mejor || 0, R.dias); LS.set('retoRacha', R); }
     logro('reto'); if (R.dias >= 3) logro('constancia');
   }
   function textoReto(r) {
-    const x = r.resultado, R = LS.get('retoRacha', { dias: 0 });
+    const x = r.resultado, R = window.Seguro.importar('retoRacha', LS.get('retoRacha', null)) || { dias: 0 };
     const linea = x.campeon ? '👑 Campeón en ' + x.partidas + ' partidas · ' + x.puntos + ' pts'
       : x.fuera ? '💀 Descalificado en la partida ' + x.partidas
       : (x.puesto === 2 ? '🥈' : x.puesto === 3 ? '🥉' : '✦') + ' ' + x.puesto + '.º lugar · ' + x.puntos + (Math.abs(x.puntos) === 1 ? ' pt' : ' pts') + ' · ganó ' + (x.ganador || 'nadie');
@@ -175,7 +175,7 @@
       '<div class="fila-btn"><button class="btn rj" data-a="retoCompartir">Compartir</button><button class="btn" data-a="retoCopiar">Copiar</button></div>';
   }
   U.VISTAS.reto = () => {
-    const r = estado(), R = LS.get('retoRacha', { dias: 0, mejor: 0, ultima: null });
+    const r = estado(), R = window.Seguro.importar('retoRacha', LS.get('retoRacha', null)) || { dias: 0, mejor: 0, ultima: null };
     const racha = R.ultima === r.fecha || R.ultima === ayer() ? R.dias : 0;
     const guard = LS.get('partida', null), enCurso = guard && guard.reto === r.fecha && !r.resultado;
     const fin = new Date(); fin.setHours(24, 0, 0, 0);
@@ -206,7 +206,8 @@
   // ======================================================================
   let NUEVO = { modo: 'clasico', castigo: 'cartas', nombres: ['Jugador 1', 'Jugador 2', 'Jugador 3', 'Jugador 4'] };
   let FORM = null; // partida que se está anotando
-  const leer = () => LS.get('anotador', null);
+  // Los puntos siempre se recalculan desde las partidas anotadas (nunca se confía en lo guardado)
+  const leer = () => { const T = window.Seguro.importar('anotador', LS.get('anotador', null)); return T ? recalcular(T) : null; };
   function recalcular(T) {
     T.jug.forEach(j => { j.puntos = 0; j.ganadas = 0; j.fuera = false; });
     T.terminado = false; T.campeon = -1; T.reparte = -1; T.inicia = -1;
@@ -282,7 +283,7 @@
     anMas: () => { NUEVO.nombres.push('Jugador ' + (NUEVO.nombres.length + 1)); U.pintar(); },
     anQuitar: b => { NUEVO.nombres.splice(+b.dataset.i, 1); U.pintar(); },
     anEmpezar: () => {
-      const nombres = NUEVO.nombres.map((n, i) => String(n || '').trim().slice(0, 16) || 'Jugador ' + (i + 1));
+      const nombres = NUEVO.nombres.map((n, i) => window.Seguro.nombre(n, 'Jugador ' + (i + 1)));
       LS.set('anotador', recalcular({ modo: NUEVO.modo, castigo: NUEVO.modo === 'clasico' ? NUEVO.castigo : 'cartas', jug: nombres.map(n => ({ nombre: n, puntos: 0, ganadas: 0, fuera: false })), hist: [] }));
       U.pintar();
     },

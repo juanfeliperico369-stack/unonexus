@@ -1,4 +1,8 @@
-dist/
-node_modules/
 *.jks
+*.key
 *.keystore
+*.p12
+*.pem
+dist/
+firma/
+node_modules/

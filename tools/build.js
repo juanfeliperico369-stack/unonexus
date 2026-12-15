@@ -7,12 +7,15 @@
 const fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '..'), src = f => path.join(R, 'src', f);
 const leer = f => fs.readFileSync(src(f), 'utf8');
-const VERSION = '2.0.0';
-const URL_WEB = 'https://juanfeliperico369-stack.github.io/unonexus/';
-const ORDEN = ['motor.js', 'ia.js', 'prueba.js', 'arte.js', 'sonido.js', 'qr.js', 'red.js', 'ui.js', 'extras.js'];
+const VERSION = '2.1.0';
+const URL_BASE = 'https://juanfeliperico369-stack.github.io/unonexus/';
+const URL_WEB = URL_BASE + (process.argv.includes('--variante=eclipse') ? 'eclipse/' : '');
+const ORDEN = ['motor.js', 'ia.js', 'prueba.js', 'seguridad.js', 'arte.js', 'sonido.js', 'qr.js', 'red.js', 'ui.js', 'extras.js'];
 const opt = k => { const a = process.argv.find(x => x.startsWith('--' + k + '=')); return a ? a.split('=').slice(1).join('=') : null; };
 const web = process.argv.includes('--web'), android = process.argv.includes('--android');
 const edicion = opt('edicion') === 'pago' ? 'pago' : 'normal';
+const variante = opt('variante') === 'eclipse' ? 'eclipse' : 'original';
+const ECL = variante === 'eclipse';
 const js = ORDEN.map(f => '/* ===== ' + f + ' ===== */\n' + leer(f)).join('\n');
 if (/<\/script/i.test(js)) throw new Error('El JS contiene </script>');
 const ICONO_DATA = '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Ccircle cx=\'50\' cy=\'50\' r=\'46\' fill=\'%23efe9d6\' stroke=\'%23000\' stroke-width=\'6\'/%3E%3Ccircle cx=\'62\' cy=\'38\' r=\'16\' fill=\'%23000\'/%3E%3Ccircle cx=\'38\' cy=\'60\' r=\'11\' fill=\'%23fff\' stroke=\'%23000\' stroke-width=\'4\'/%3E%3C/svg%3E">';
@@ -35,20 +38,29 @@ const HEAD_WEB = [
   '<meta name="twitter:image" content="' + URL_WEB + 'compartir.png">',
   '<script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){})});</script>'
 ].join('\n');
-let html = leer('plantilla.html').replace('/*@edicion*/', edicion)
+let html = leer('plantilla.html').replace('/*@edicion*/', edicion).replace('/*@variante*/', variante)
   .replace('<!--@icono-->', web ? '<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">' : ICONO_DATA)
   .replace('<!--@web-->', web ? HEAD_WEB : '')
   .replace('/*@fuentes*/', () => leer('fuentes.css')).replace('/*@css*/', () => leer('estilo.css')).replace('/*@js*/', () => js);
+// Seguridad: Content-Security-Policy con hash de cada <script> en línea (no se ejecuta ningún otro script)
+{
+  const crypto = require('crypto');
+  const hashes = [];
+  html.replace(/<script>([\s\S]*?)<\/script>/g, (m, c) => { hashes.push("'sha256-" + crypto.createHash('sha256').update(c, 'utf8').digest('base64') + "'"); return m; });
+  const csp = ["default-src 'none'", 'script-src ' + hashes.join(' '), "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:", "font-src 'self' data:",
+    "connect-src 'self'", "media-src 'self' blob:", "manifest-src 'self'", "worker-src 'self'", "base-uri 'none'", "form-action 'none'", "object-src 'none'"].join('; ');
+  html = html.replace('<!--@csp-->', '<meta http-equiv="Content-Security-Policy" content="' + csp + '">');
+}
 let salida = opt('salida');
 if (web) {
-  const D = salida || path.join(R, 'dist', 'web');
+  const D = salida || path.join(R, 'dist', ECL ? 'web-eclipse' : 'web');
   fs.mkdirSync(D, { recursive: true });
   fs.writeFileSync(path.join(D, 'index.html'), html);
   fs.writeFileSync(path.join(D, '.nojekyll'), '');
   const ICONOS = ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon-32.png', 'compartir.png'];
   ICONOS.forEach(f => fs.copyFileSync(path.join(R, 'web', f), path.join(D, f)));
   fs.writeFileSync(path.join(D, 'manifest.webmanifest'), JSON.stringify({
-    id: './', name: 'NEXUS CAOS', short_name: 'Nexus Caos', description: DESC, lang: 'es', dir: 'ltr',
+    id: './', name: ECL ? 'NEXUS CAOS ECLIPSE' : 'NEXUS CAOS', short_name: ECL ? 'Caos Eclipse' : 'Nexus Caos', description: DESC, lang: 'es', dir: 'ltr',
     start_url: './', scope: './', display: 'standalone', orientation: 'any',
     background_color: '#efe9d6', theme_color: '#164a64', categories: ['games', 'entertainment'],
     icons: [
@@ -57,7 +69,7 @@ if (web) {
       { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
     ]
   }, null, 2));
-  const CACHE = 'nexus-caos-v' + VERSION + '-' + edicion;
+  const CACHE = 'nexus-caos-' + (ECL ? 'eclipse-' : '') + 'v' + VERSION + '-' + edicion;
   fs.writeFileSync(path.join(D, 'sw.js'), fs.readFileSync(path.join(R, 'web', 'sw.plantilla.js'), 'utf8')
     .replace('@CACHE@', CACHE).replace('@ARCHIVOS@', JSON.stringify(['./', './index.html', './manifest.webmanifest'].concat(ICONOS.filter(f => f !== 'compartir.png').map(f => './' + f)))));
   console.log('dist web →', D, '·', (html.length / 1024).toFixed(0) + ' KB · caché', CACHE);

@@ -5,11 +5,17 @@
 set -euo pipefail
 R=$(cd "$(dirname "$0")/.." && pwd)
 BT=${ANDROID_BT:?Falta ANDROID_BT}; JAR=${ANDROID_JAR:?Falta ANDROID_JAR}; KS=${NEXUS_KS:?Falta NEXUS_KS}
-VERSION=2.0.0; CODE=6
+VERSION=2.1.0; CODE=7
+# Variante: original (com.infinitetree.nexuscaos) o eclipse (com.infinitetree.nexuscaos.eclipse): mismo juego, otra firma
+VARIANTE=${NEXUS_VARIANTE:-original}
+PKG=com.infinitetree.nexuscaos; ETIQUETA="Nexus Caos"; SUF=""
+if [ "$VARIANTE" = eclipse ]; then PKG=com.infinitetree.nexuscaos.eclipse; ETIQUETA="Caos Eclipse"; SUF="-Eclipse"; fi
+ALIAS=${NEXUS_KS_ALIAS:-nexuscaos}
 B=$R/dist/apk-build; rm -rf "$B"; mkdir -p "$B/gen/com/infinitetree/nexuscaos" "$B/classes" "$B/dex" "$B/assets"
-node "$R/tools/build.js" --android --salida="$B/assets/index.html"
+node "$R/tools/build.js" --android --variante="$VARIANTE" --salida="$B/assets/index.html"
+sed "s/android:label=\"Nexus Caos\"/android:label=\"$ETIQUETA\"/" "$R/android/AndroidManifest.xml" > "$B/AndroidManifest.xml"
 "$BT/aapt2" compile --dir "$R/android/res" -o "$B/res.zip"
-"$BT/aapt2" link -o "$B/base.apk" -I "$JAR" --manifest "$R/android/AndroidManifest.xml" --java "$B/gen" \
+"$BT/aapt2" link -o "$B/base.apk" -I "$JAR" --manifest "$B/AndroidManifest.xml" --rename-manifest-package "$PKG" --java "$B/gen" \
   --min-sdk-version 24 --target-sdk-version 35 --version-code $CODE --version-name $VERSION \
   -A "$B/assets" "$B/res.zip" --auto-add-overlay
 echo "package com.infinitetree.nexuscaos; final class BuildConfigNexus { static final String VERSION = \"$VERSION\"; }" > "$B/gen/com/infinitetree/nexuscaos/BuildConfigNexus.java"
@@ -18,6 +24,6 @@ javac --release 11 -encoding UTF-8 -nowarn -cp "$JAR" -d "$B/classes" $(find "$R
 cp "$B/base.apk" "$B/sin-alinear.apk"
 (cd "$B/dex" && zip -q -j "$B/sin-alinear.apk" classes.dex)
 "$BT/zipalign" -f 4 "$B/sin-alinear.apk" "$B/alineada.apk"
-"$BT/apksigner" sign --ks "$KS" --ks-pass env:NEXUS_KS_PASS --ks-key-alias nexuscaos --out "$R/dist/NexusCaos-$VERSION.apk" "$B/alineada.apk"
-"$BT/apksigner" verify --verbose "$R/dist/NexusCaos-$VERSION.apk" | head -4
-ls -la "$R/dist/NexusCaos-$VERSION.apk"
+"$BT/apksigner" sign --ks "$KS" --ks-pass env:NEXUS_KS_PASS --ks-key-alias "$ALIAS" --out "$R/dist/NexusCaos$SUF-$VERSION.apk" "$B/alineada.apk"
+"$BT/apksigner" verify --verbose "$R/dist/NexusCaos$SUF-$VERSION.apk" | head -4
+ls -la "$R/dist/NexusCaos$SUF-$VERSION.apk"

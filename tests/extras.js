@@ -94,11 +94,12 @@ async function jugar(p, max) {
   console.log('Lanzar en dos toques');
   await p.evaluate(() => { window.NexusUI.AJ.toqueRapido = false; window.NexusUI.ACC.rapida(); });
   let probado = false;
-  for (let k = 0; k < 60 && !probado; k++) {
+  for (let k = 0; k < 200 && !probado; k++) {
     const est = await p.evaluate(() => {
       const ok = document.querySelector('.mano .c.ok');
       if (ok) { const n = document.querySelectorAll('.mano .c').length; ok.click(); return { n, sel: !!document.querySelector('.mano .c.sel'), n1: document.querySelectorAll('.mano .c').length }; }
-      const r = document.querySelector('[data-a="robar"]') || document.querySelector('[data-a="pasar"]'); if (r) r.click();
+      const r = document.querySelector('[data-a="siguiente"]') || document.querySelector('[data-a="robar"]') || document.querySelector('[data-a="pasar"]'); if (r) r.click();
+      if (document.querySelector('[data-a="campeon"]')) window.NexusUI.ACC.rapida();
       return null;
     });
     if (est) {

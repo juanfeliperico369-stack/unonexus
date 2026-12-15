@@ -59,9 +59,9 @@ async function tocar(p) {
     if (!a && !c) await H.waitForTimeout(80);
   }
   ok(fin, 'Juego en red completo hasta el campeón');
-  const vh = await H.evaluate(() => { const v = window.NexusUI.vistaActual(); return { np: v.np, pts: v.jug.map(j => j.puntos).join(), mesa: JSON.stringify(v.mesa) }; });
+  const vh = await H.evaluate(() => { const v = window.NexusUI.vistaActual(); return { np: v.np, pts: v.jug.map(j => j.puntos).join(), mesa: JSON.stringify(v.mesa.map(m => [m.k, m.e || m.c, m.ids])) }; });
   await I.waitForTimeout(400);
-  const vi = await I.evaluate(() => { const v = window.NexusUI.vistaActual(); return { np: v.np, pts: v.jug.map(j => j.puntos).join(), mesa: JSON.stringify(v.mesa) }; });
+  const vi = await I.evaluate(() => { const v = window.NexusUI.vistaActual(); return { np: v.np, pts: v.jug.map(j => j.puntos).join(), mesa: JSON.stringify(v.mesa.map(m => [m.k, m.e || m.c, m.ids])) }; });
   ok(vh.np === vi.np && vh.pts === vi.pts && vh.mesa === vi.mesa, 'Anfitrión e invitado sincronizados (partida ' + vh.np + ', puntos ' + vh.pts + ')');
   if (OUT) await I.screenshot({ path: path.join(OUT, 'lan-invitado.png') });
   console.log('Desconexión');

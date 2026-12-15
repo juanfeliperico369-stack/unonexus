@@ -74,3 +74,11 @@ Formato: fecha · etapa · qué cambió · qué se probó · qué falta.
 - Reparto animado, volteo, pila realista, robos visibles, ritmo de bots, lanzar en dos toques, avance automático apagado.
 - Solitario y Combos con interfaz propia. Diseño sin contenido de revista.
 - Pruebas: reglas 36 casos + 300 juegos, UI, extras, LAN, Bluetooth simulado: OK.
+
+## 2026-12-15 · v2.1.0: seguridad, ediciones Original y Eclipse, publicación y documentos
+- Contenedor nuevo: la llave de firma anterior no estaba disponible → el creador eligió llave nueva (Original) y otra para Eclipse.
+- Seguridad: validación de toda entrada externa, CSP con hashes, Android endurecido, LICENSE, SECURITY.md y licencias de terceros.
+- Eclipse: la Caos como remate (simulación: gana la Caos 34 % vs 46 %, partidas 40 % más largas). Se descartó "Caos desde la 2.ª vuelta" (no cambiaba nada).
+- Biblia, propiedad intelectual (patentes no aplican a reglas: Decisión 486 art. 15), registro DNDA, plantillas de reclamo, mercado con simulación Monte Carlo y plan de lanzamiento, informe de relevo.
+- Cartas para Historias: documento de diseño, 50 cartas, 100 propósitos y prototipo con 5 modos (probado).
+- Pruebas: reglas 38 casos + 500 juegos, seguridad, interfaz, extras, LAN y Bluetooth simulado: OK.

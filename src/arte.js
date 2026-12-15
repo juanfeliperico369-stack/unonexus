@@ -142,11 +142,12 @@
   const usar = (id, vb, cls, titulo) => '<svg class="' + (cls || '') + '" viewBox="' + vb + '"' + (titulo ? ' role="img" aria-label="' + titulo + '"' : ' aria-hidden="true"') + '><use href="#' + id + '"/></svg>';
   const Arte = {
     COLOR, NOMBRE, instalar, frente, reversoSVG, logoSVG,
-    carta: (e, cls) => usar('nx-c-' + e, '0 0 140 200', 'carta-svg ' + (cls || ''), NOMBRE[e]),
-    reverso: (g, cls) => usar('nx-r-' + (g || 'baja'), '0 0 140 200', 'carta-svg ' + (cls || ''), 'Reverso'),
-    simbolo: (e, cls) => usar('nx-s-' + e, '0 0 100 100', 'sim ' + (cls || ''), NOMBRE[e]),
+    // Solo nombres permitidos llegan a los id del SVG (los datos de red nunca se insertan crudos)
+    carta: (e, cls) => { e = COLOR[e] ? e : 'caos'; return usar('nx-c-' + e, '0 0 140 200', 'carta-svg ' + (cls || ''), NOMBRE[e]); },
+    reverso: (g, cls) => usar('nx-r-' + (['baja', 'media', 'alta'].indexOf(g) >= 0 ? g : 'baja'), '0 0 140 200', 'carta-svg ' + (cls || ''), 'Reverso'),
+    simbolo: (e, cls) => { e = COLOR[e] ? e : 'caos'; return usar('nx-s-' + e, '0 0 100 100', 'sim ' + (cls || ''), NOMBRE[e]); },
     logo: cls => usar('nx-logo', '0 0 100 100', 'logo ' + (cls || ''), 'Logo Nexus Caos'),
-    alq: (e, cls) => usar('nx-a-' + e, '0 0 100 100', 'alq ' + (e === 'tao' ? 'tao ' : '') + (cls || ''), e === 'tao' ? 'Tao' : NOMBRE[e]),
+    alq: (e, cls) => (e = (COLOR[e] && e !== 'caos') || e === 'tao' ? e : 'tao', usar('nx-a-' + e, '0 0 100 100', 'alq ' + (e === 'tao' ? 'tao ' : '') + (cls || ''), e === 'tao' ? 'Tao' : NOMBRE[e])),
     alqs: () => '<div class="alqs" aria-hidden="true">' + ['fuego', 'agua', 'aire', 'tierra'].map(e => usar('nx-a-' + e, '0 0 100 100', 'alq')).join('') + usar('nx-a-tao', '0 0 100 100', 'alq tao') + '</div>'
   };
   raiz.Arte = Arte;

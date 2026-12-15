@@ -168,3 +168,17 @@ Ver `docs/SUGERENCIAS.md` (juego, reglas del libro físico, lanzamiento, anuncio
 - **Diseño**: se quitó el contenido de "revista" (edición, páginas, frases, notas); quedan sus estilos y colores. Barra superior con "volver" en cada pantalla. Cartas con brillo del color del elemento y viñeta.
 - IA Difícil con presupuesto según jugadores/modo (decisión máx. ≈ 70 ms en Combos con 6).
 - Pruebas: `simular` (36 casos), `ui`, `extras` (incluye los dos toques), `lan`, `bt`, `pwa`.
+
+## 18. v2.1.0 — Seguridad, dos ediciones y publicación (2026-12-15)
+- **Seguridad** (`src/seguridad.js`, ver `SECURITY.md`): todo lo externo (LAN/Bluetooth, QR, archivos importados y
+  datos guardados) se reconstruye con tipos y valores permitidos; mensajes de 256 KB como máximo; CSP con hash de los
+  scripts; Android endurecido (navegación restringida, sin acceso a archivos externos, sin copias de seguridad
+  automáticas, sin tráfico sin cifrar, sin permiso de almacenamiento). Prueba: `node tests/seguridad.js`.
+  Hallazgo corregido: un archivo importado con récords falsos podía colar HTML en la portada (la CSP ya lo bloqueaba).
+- **Ediciones**: `--variante=original|eclipse` en `tools/build.js` y `NEXUS_VARIANTE` en `tools/apk.sh`.
+  Eclipse = `cfg.caosRemate` (la Caos solo con 2 cartas o menos); aspecto más nocturno y sello "ECLIPSE".
+  Paquete, nombre, llave, web (`/eclipse/`) y caché propios.
+- **Repositorio**: `LICENSE` (todos los derechos reservados), `SECURITY.md`, `docs/LICENCIAS-TERCEROS.md` (fuentes:
+  TeX Gyre Heros Cn = Titulos, Inter = Cuerpo, Courier Prime = Maquina, Playfair Display = Revista).
+- **Documentos**: `docs/BIBLIA.md`, `docs/legal/*`, `docs/MERCADO-Y-LANZAMIENTO.md` (+ `tools/simular-mercado.js`), `docs/RELEVO.md`.
+- **Nueva idea**: `ideas/cartas-para-historias/` (diseño, 50 cartas, 100 propósitos y prototipo).

@@ -19,6 +19,10 @@ public class Puente {
 
     @JavascriptInterface
     public String exportar(String nombre, String contenido) throws Exception {
+        // Seguridad: nombre de archivo limpio (sin rutas) y tamaño acotado
+        nombre = nombre == null ? "" : nombre.replaceAll("[^A-Za-z0-9._-]", "");
+        if (!nombre.endsWith(".json") || nombre.length() > 80) nombre = "nexus-caos-datos.json";
+        if (contenido == null || contenido.length() > 4 * 1024 * 1024) throw new Exception("datos demasiado grandes");
         byte[] datos = contenido.getBytes(StandardCharsets.UTF_8);
         if (Build.VERSION.SDK_INT >= 29) {
             ContentValues v = new ContentValues();
@@ -38,10 +42,12 @@ public class Puente {
 
     @JavascriptInterface
     public void compartir(String texto) {
+        if (texto == null) return;
+        final String t = texto.length() > 2000 ? texto.substring(0, 2000) : texto;
         act.runOnUiThread(() -> {
             android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_SEND);
             i.setType("text/plain");
-            i.putExtra(android.content.Intent.EXTRA_TEXT, texto);
+            i.putExtra(android.content.Intent.EXTRA_TEXT, t);
             act.startActivity(android.content.Intent.createChooser(i, "Compartir resultado"));
         });
     }

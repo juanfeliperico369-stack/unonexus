@@ -31,6 +31,7 @@ import org.json.JSONObject;
  * Mensajes = una línea de JSON por mensaje. Eventos hacia JS: BTNativo.evento(tipo, id, dato).
  */
 public class PuenteBT {
+    static final int MAX_LINEA = 256 * 1024;
     static final UUID ID = UUID.fromString("6e657875-732d-6361-6f73-4e5843303031");
     final Activity act;
     final WebView web;
@@ -117,6 +118,7 @@ public class PuenteBT {
     }
 
     @JavascriptInterface public void enviar(String id, String texto) {
+        if (texto == null || texto.length() > MAX_LINEA) return;
         Conexion c = cons.get(id);
         if (c != null) c.enviar(texto);
     }
@@ -157,8 +159,14 @@ public class PuenteBT {
 
         @Override public void run() {
             try (BufferedReader r = new BufferedReader(new InputStreamReader(s.getInputStream(), StandardCharsets.UTF_8))) {
-                String l;
-                while ((l = r.readLine()) != null) evento("mensaje", id, l);
+                // Seguridad: mensajes de tamaño acotado (una línea de JSON); si alguien manda de más, se corta la conexión
+                StringBuilder sb = new StringBuilder();
+                int ch;
+                while ((ch = r.read()) != -1) {
+                    if (ch == '\n') { evento("mensaje", id, sb.toString()); sb.setLength(0); }
+                    else if (sb.length() >= MAX_LINEA) break;
+                    else sb.append((char) ch);
+                }
             } catch (IOException e) {
                 // conexión cerrada
             } finally {

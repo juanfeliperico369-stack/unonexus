@@ -2,7 +2,7 @@
  * Depende de: Motor, IA, Arte, Sonido, Pruebas, Red (opcional), QR (opcional). */
 (function () {
   'use strict';
-  const M = window.Motor, IA = window.IA, A = window.Arte, SND = window.Sonido;
+  const M = window.Motor, IA = window.IA, A = window.Arte, SND = window.Sonido, Seguro = window.Seguro;
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const LS = {
@@ -11,7 +11,7 @@
     del(k) { try { localStorage.removeItem('nexus.' + k); } catch (e) {} }
   };
   const AJ = Object.assign({ sonido: true, vibrar: true, velocidad: 'normal', reverso: 'baja', quieto: false, nombre: 'Tú', tutorial: false, auto: false, toqueRapido: false }, LS.get('ajustes', {}));
-  const ST = Object.assign({ partidas: 0, ganadas: 0, coronas: 0, caos: 0, soloG: 0, soloP: 0 }, LS.get('stats', {}));
+  const ST = Object.assign({ partidas: 0, ganadas: 0, coronas: 0, caos: 0, soloG: 0, soloP: 0 }, window.Seguro.importar('stats', LS.get('stats', {})) || {});
   const guardaAJ = () => { LS.set('ajustes', AJ); SND.activo = AJ.sonido; SND.vibrar = AJ.vibrar; document.body.classList.toggle('quieto', !!AJ.quieto); };
   const guardaST = () => LS.set('stats', ST);
   const CLAVES_DATOS = ['ajustes', 'stats', 'config', 'partida', 'historial', 'anotador', 'logros', 'reto', 'retoRacha'];
@@ -19,7 +19,7 @@
   const NIVEL = ['', 'Fácil', 'Normal', 'Difícil'];
   const DEMORA = { lenta: 1250, normal: 760, rapida: 380 };
   const ELEM = M.ELEM;
-  const VERSION = '2.0';
+  const VERSION = '2.1';
   // Ganchos para src/extras.js (reto del día, anotador, logros, personalidades)
   const HOOKS = {};
   const on = (e, f) => { (HOOKS[e] = HOOKS[e] || []).push(f); };
@@ -27,6 +27,8 @@
   const EXTRA = { inicio1: () => '', inicio2: () => '', frase: () => '', campeon: () => '' };
   // Edición ('normal' = con anuncios en tiendas, 'pago' = sin anuncios). La fija tools/build.js --edicion=.
   const EDICION = window.NEXUS_EDICION === 'pago' ? 'pago' : 'normal';
+  // Variante: 'original' (dirección del creador) o 'eclipse' (propuesta: la Caos es un remate). Mismo juego, otra firma.
+  const VARIANTE = window.NEXUS_VARIANTE === 'eclipse' ? 'eclipse' : 'original';
   // Gancho de anuncios: offline no hace nada. Un envoltorio nativo (Capacitor/AdMob) puede reemplazar entrePartidas.
   window.NexusAnuncios = window.NexusAnuncios || { edicion: EDICION, entrePartidas() {} };
   const TEXTO_SOLO = 'Tú contra el mazo. Se parte la baraja en dos mitades de 25 (24 sin Caos). Mitad 1: tu mazo auxiliar, de ahí sale la carta inicial y las que robas. Mitad 2: sacas tus 3 cartas y el resto es el mazo rival (22, o 21 sin Caos). El mazo rival sale primero: voltea su carta; si se sobrepone a la mesa la pone, si es repetida (o no se sobrepone) la aparta y sigues tú. Gana quien gaste primero sus 3 cartas: la carta ganadora siempre es la 4ª, 5ª o 6ª de la mesa, contando la inicial.';
@@ -83,7 +85,7 @@
       const v = Object.keys(M.VENCE[e]);
       return '<div style="--c:' + A.COLOR[e] + '">' + A.simbolo(e) + '<b>' + A.alq(e) + ' ' + NOM(e) + '</b><div>' +
         v.map(x => A.simbolo(x, 'mini-s')).join('') + '<br><span>' + v.map(x => M.VENCE[e][x] + ' ' + M.NOMBRE[x]).join(' · ') + '</span></div></div>';
-    }).join('') + '<div style="--c:#fff">' + A.simbolo('caos') + '<b>CAOS</b><div><span>Vence a todo. Victoria inmediata: +5. Final total, nada puede detenerlo.</span></div></div></div>';
+    }).join('') + '<div style="--c:#fff">' + A.simbolo('caos') + '<b>CAOS</b><div><span>Vence a todo. Victoria inmediata: +5. Final total, nada puede detenerlo.' + (VARIANTE === 'eclipse' ? ' Edición Eclipse: es un remate, solo se lanza cuando te quedan 2 cartas o menos.' : '') + '</span></div></div></div>';
   }
 
   // ======================================================================
@@ -92,7 +94,7 @@
   const VISTAS = {};
   VISTAS.inicio = () => {
     const hay = !!LS.get('partida', null);
-    return '<div class="pag portada"><div class="cuerpo"><div class="hero">' + A.logo() + '<h1>NEXUS<b>CAOS</b></h1>' + A.alqs() + '<p class="lema">SOLO UN VERDADERO GANADOR</p></div>' +
+    return '<div class="pag portada"><div class="cuerpo"><div class="hero">' + A.logo() + '<h1>NEXUS<b>CAOS</b></h1>' + (VARIANTE === 'eclipse' ? '<span class="sello">ECLIPSE</span>' : '') + A.alqs() + '<p class="lema">SOLO UN VERDADERO GANADOR</p></div>' +
       (hay ? '<button class="btn ms" data-a="continuar">Continuar partida</button>' : '') +
       '<button class="btn rj" data-a="rapida">Jugar ya <small>tú + 3 bots</small></button>' + EXTRA.inicio1() +
       '<button class="btn pt" data-a="nueva">Nueva partida <small>modos y jugadores</small></button>' +
@@ -180,12 +182,12 @@
     '<h3 class="tit">Tus datos</h3>' + historialHTML() +
     '<div class="fila-btn"><button class="btn" data-a="exportar">Exportar</button><button class="btn" data-a="importar">Importar</button></div><input type="file" id="archivo" accept=".json,application/json" class="oculto">' +
     '<button class="btn" data-a="borrar">Borrar datos guardados</button>' +
-    '<p class="maq" style="margin-top:12px">Edición ' + (EDICION === 'pago' ? 'completa' : 'normal') + ' · v' + VERSION + ' · OneZero por Infinite Tree</p></div></div>';
+    '<p class="maq" style="margin-top:12px">Edición ' + (EDICION === 'pago' ? 'completa' : 'normal') + ' · ' + (VARIANTE === 'eclipse' ? 'Eclipse' : 'Original') + ' v' + VERSION + ' · OneZero por Infinite Tree</p></div></div>';
 
   function historialHTML() {
-    const h = LS.get('historial', []);
+    const h = Seguro.importar('historial', LS.get('historial', [])) || [];
     if (!h.length) return '<p class="maq">Historial · aún no hay juegos terminados</p>';
-    return '<table class="res"><tr><th>Fecha</th><th>Modo</th><th>Campeón</th></tr>' + h.slice(0, 5).map(x => '<tr><td>' + esc(String(x.fecha).slice(0, 10)) + '</td><td>' + esc((M.MODOS[x.modo] || {}).n || x.modo) + '</td><td>' + esc(x.campeon || '—') + ' <small>(' + x.partidas + ' p.)</small></td></tr>').join('') + '</table><p class="maq">Historial · ' + h.length + ' juegos guardados</p>';
+    return '<table class="res"><tr><th>Fecha</th><th>Modo</th><th>Campeón</th></tr>' + h.slice(0, 5).map(x => '<tr><td>' + esc(String(x.fecha).slice(0, 10)) + '</td><td>' + esc((M.MODOS[x.modo] || {}).n || x.modo) + '</td><td>' + esc(x.campeon || '—') + ' <small>(' + (Number(x.partidas) | 0) + ' p.)</small></td></tr>').join('') + '</table><p class="maq">Historial · ' + h.length + ' juegos guardados</p>';
   }
 
   // ======================================================================
@@ -193,6 +195,7 @@
   // ======================================================================
   function iniciar(cfg, red, extra) {
     if (G) clearTimeout(G.timer);
+    if (VARIANTE === 'eclipse' && cfg.caosRemate == null) cfg = Object.assign({}, cfg, { caosRemate: true });
     const J = M.crearJuego(cfg);
     const locales = []; J.jug.forEach((j, i) => { if (j.tipo === 'humano') locales.push(i); });
     G = Object.assign({ J, locales, viendo: locales.length ? locales[0] : 0, cubierto: false, ultimo: null, sel: [], timer: 0, red: red || null, contado: 0, cfg, mapaRed: {}, ritualPend: true }, extra || {});
@@ -397,7 +400,8 @@
       const j = ev.jugada;
       if (j.k === 'caos') return n(ev.p) + ' LANZA <b>CAOS</b>: ¡FINAL TOTAL!';
       if (j.k === 'combo') return n(ev.p) + ': <b>' + nombreJugada(j) + '</b> VENCE A ' + nombreJugada(ev.sobre);
-      return n(ev.p) + ': <b>' + NOM(j.e) + '</b> ' + (j.verbo || '').toUpperCase() + ' ' + nombreJugada(ev.sobre);
+      const vb = ev.sobre && ev.sobre.k === 'carta' && M.VENCE[j.e] ? (M.VENCE[j.e][ev.sobre.e] || '') : ''; // verbo calculado aquí, nunca recibido
+      return n(ev.p) + ': <b>' + NOM(j.e) + '</b> ' + vb.toUpperCase() + ' ' + nombreJugada(ev.sobre);
     }
     if (ev.t === 'robar') return n(ev.p) + ' ESTÁ CERRADO Y ROBA ' + ev.n;
     if (ev.t === 'pasar') return (ev.robo ? n(ev.p) + ' CEDE EL TURNO' : n(ev.p) + ' PASA (CERRADO)') + (ev.limpia ? ' · MESA LIMPIA: SALE <b>' + NOM(ev.limpia) + '</b>' : '');
@@ -471,7 +475,7 @@
       if (unaSel) pista = '<b>' + NOM(unaSel.e) + '</b> ' + (unaSel.e === 'caos' ? '— ¡final total! +5' : (M.VENCE[unaSel.e][top.e] || '').toLowerCase() + ' ' + nombreJugada(top)) + ' · toca otra vez para lanzar';
       else if (MD.combos && G.sel.length && seleccionValida(v)) pista = 'Lanzar <b>' + esc(seleccionValida(v)) + '</b> · vence a ' + nombreJugada(top);
       else if (v.fase === 'robado') pista = hayJ ? '¡Te sirve! Debes jugar una carta resaltada.' : 'No te sirvió: pasa el turno.';
-      else if (hayJ) pista = (v.mano.some(c => c.e === 'caos') ? '¡Tienes CAOS! ' : '') + 'Para vencer a ' + nombreJugada(top) + ': ' + quienVence(top, v.modo).join(', ') + (MD.combos ? '. Toca 1 o 2 cartas y lanza.' : '.');
+      else if (hayJ) pista = (v.mano.some(c => c.e === 'caos') ? (v.caosRemate && !v.caosDespierta ? 'Tu CAOS es un remate: lánzala con 2 cartas o menos. ' : '¡Tienes CAOS! ') : '') + 'Para vencer a ' + nombreJugada(top) + ': ' + quienVence(top, v.modo).join(', ') + (MD.combos ? '. Toca 1 o 2 cartas y lanza.' : '.');
       else if (robos.length) pista = 'Estás cerrado: roba ' + (robos.length > 1 ? '1 o 2 cartas (más cartas, más opciones… y más castigo si pierdes).' : '1 carta.');
       else pista = 'Estás cerrado' + (v.mazo ? ' con el tope de cartas' : ' y el mazo está vacío') + ': pasa.';
     } else if (nt) pista = 'Turno de ' + esc(nt.nombre) + '…';
@@ -698,15 +702,19 @@
       if (R.rol === 'anfitrion') {
         if (o.t === 'hola' && SALA) {
           const s = SALA.asientos.find(x => x.par === id);
-          if (s) s.nombre = String(o.nombre || 'Invitado').slice(0, 16);
-          else if (SALA.asientos.length < M.MODOS[SALA.modo].max) SALA.asientos.push({ nombre: String(o.nombre || 'Invitado').slice(0, 16), tipo: 'red', par: id });
+          if (s) s.nombre = Seguro.nombre(o.nombre, 'Invitado');
+          else if (SALA.asientos.length < M.MODOS[SALA.modo].max) SALA.asientos.push({ nombre: Seguro.nombre(o.nombre, 'Invitado'), tipo: 'red', par: id });
           if (pantalla === 'lan') pintar();
         } else if (o.t === 'accion' && G && G.J) {
           const i = +Object.keys(G.mapaRed).find(k => G.mapaRed[k] === id);
-          if (i >= 0) { const r = hacer(o.a, i); if (!r.ok) R.enviarA(id, { t: 'error', e: r.error }); }
+          const a = Seguro.accion(o.a);
+          if (i >= 0 && a) { const r = hacer(a, i); if (!r.ok) R.enviarA(id, { t: 'error', e: r.error }); }
         }
       } else {
         if (o.t === 'vista') {
+          // Seguridad: la vista del anfitrión se reconstruye con tipos y valores permitidos antes de pintarla
+          const vv = Seguro.vista(o.v); if (!vv) return;
+          o = { t: 'vista', v: vv, ev: Seguro.evento(o.ev, vv.jug.length) };
           if (!G || G.J) { G = { J: null, vista: null, locales: [], viendo: 0, sel: [], ultimo: null, red: 'invitado' }; pantalla = 'mesa'; cerrarCapa(); }
           const antes = G.vista;
           if (antes && antes.np !== o.v.np) G.jugados = {};
@@ -733,8 +741,8 @@
             if (o.v.terminado) disparar('finJuego', datos);
           }
           if (o.v.terminado && o.v.fase === 'fin') { /* el campeón se ve desde el resumen */ }
-        } else if (o.t === 'error') { aviso(o.e); SND.error(); }
-        else if (o.t === 'sala' && SALA) { SALA.estado = o.texto; if (pantalla === 'lan') pintar(); }
+        } else if (o.t === 'error') { aviso(String(o.e || '').slice(0, 120)); SND.error(); }
+        else if (o.t === 'sala' && SALA) { SALA.estado = String(o.texto || '').slice(0, 120); if (pantalla === 'lan') pintar(); }
       }
     });
     R.on('error', (id, t) => { aviso(t || 'Error de conexión'); SND.error(); if (R.rol !== 'anfitrion' && SALA && !(G && G.vista)) { SALA.estado = t || 'Error de conexión'; if (pantalla === 'lan') pintar(); } });
@@ -764,7 +772,8 @@
     cerrar: () => cerrarCapa(),
     rapida: () => iniciar({ modo: 'clasico', jugadores: [{ nombre: AJ.nombre, tipo: 'humano' }, { nombre: 'Ígnea', tipo: 'bot', nivel: 2 }, { nombre: 'Marea', tipo: 'bot', nivel: 2 }, { nombre: 'Céfiro', tipo: 'bot', nivel: 2 }], dir: 0 }),
     continuar: () => {
-      const s = LS.get('partida', null); if (!s || !s.J) { aviso('No hay partida guardada'); return; }
+      const s = Seguro.partida(LS.get('partida', null));
+      if (!s) { LS.del('partida'); aviso('No hay una partida guardada válida'); pintar(); return; }
       G = { J: s.J, locales: s.locales || [0], viendo: s.viendo || 0, cubierto: false, ultimo: null, sel: [], timer: 0, red: null, contado: s.J.p.fase === 'fin' ? s.J.np : 0, cfg: s.cfg, reto: s.reto || null, jugados: {} };
       disparar('continuar', G);
       G.cubierto = G.locales.length > 1 && G.J.jug[G.J.p.turno].tipo === 'humano';
@@ -854,12 +863,18 @@
       const inp = $('#archivo'); if (!inp) return;
       inp.onchange = () => {
         const f = inp.files && inp.files[0]; if (!f) return;
+        if (f.size > Seguro.MAX_ARCHIVO) { aviso('Archivo demasiado grande'); SND.error(); return; }
         const r = new FileReader();
         r.onload = () => {
           try {
             const d = JSON.parse(r.result);
             if (!d || d.juego !== 'nexus-caos' || typeof d.datos !== 'object') throw new Error('no es un archivo de Nexus Caos');
-            CLAVES_DATOS.forEach(k => { if (d.datos[k] != null) LS.set(k, d.datos[k]); });
+            // Seguridad: cada dato importado se valida; lo que no cumple se ignora
+            CLAVES_DATOS.forEach(k => {
+              if (d.datos[k] == null) return;
+              const x = Seguro.importar(k, d.datos[k]);
+              if (x != null) LS.set(k, k === 'ajustes' ? Object.assign({}, AJ, x) : x);
+            });
             aviso('Datos importados'); setTimeout(() => location.reload(), 600);
           } catch (e) { aviso('Archivo inválido: ' + e.message); SND.error(); }
         };
@@ -949,6 +964,7 @@
   // ---------- arranque ----------
   function arrancar() {
     A.instalar();
+    if (VARIANTE === 'eclipse') document.body.classList.add('eclipse');
     guardaAJ();
     if (!$('#aviso')) { const a = document.createElement('div'); a.id = 'aviso'; a.setAttribute('role', 'status'); document.body.appendChild(a); }
     pintar();

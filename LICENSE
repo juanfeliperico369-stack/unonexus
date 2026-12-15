@@ -1,0 +1,22 @@
+NEXUS CAOS — LICENCIA DE USO
+Copyright (c) 2025-2026 OneZero · Infinite Tree. TODOS LOS DERECHOS RESERVADOS.
+
+Este repositorio contiene una obra protegida por derechos de autor: el juego de cartas
+"NEXUS CAOS" (reglamento, nombres, textos, diseño de cartas, símbolos, logotipo, reversos y caja)
+y su adaptación como videojuego (código fuente, arte vectorial, interfaz y documentación).
+
+Que el código sea visible en un repositorio público NO concede ninguna licencia de uso.
+Sin autorización previa y por escrito del titular queda prohibido:
+  - copiar, modificar, adaptar, traducir o crear obras derivadas del juego o del videojuego;
+  - distribuir, publicar, vender, alquilar o sublicenciar el juego, sus cartas, su arte o su código,
+    incluidas versiones en tiendas de aplicaciones, sitios web o productos físicos;
+  - usar el nombre "Nexus Caos", su logotipo o su identidad gráfica.
+
+Se permite únicamente: ver el código en GitHub y jugar la versión publicada por el titular
+(https://juanfeliperico369-stack.github.io/unonexus/) para uso personal y no comercial.
+
+Componentes de terceros incluidos (fuentes tipográficas) conservan sus propias licencias libres;
+ver docs/LICENCIAS-TERCEROS.md.
+
+Contacto del titular para permisos y reclamaciones: a través de las issues del repositorio
+https://github.com/juanfeliperico369-stack/unonexus (marcadas como "legal").

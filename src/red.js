@@ -20,6 +20,12 @@
   }
   async function abrir(c) {
     c = String(c || '').replace(/\s+/g, '');
+    if (c.length > 12000) throw new Error('código demasiado largo');
+    const o = await abrirCrudo(c);
+    if (!o || typeof o !== 'object' || typeof o.sdp !== 'string' || o.sdp.length > 20000 || typeof o.id !== 'string' || !/^p\d{1,4}$/.test(o.id)) throw new Error('código dañado');
+    return o;
+  }
+  async function abrirCrudo(c) {
     if (c.startsWith('NX1')) { const ds = new Blob([ub64(c.slice(3))]).stream().pipeThrough(new DecompressionStream('deflate-raw')); return JSON.parse(await new Response(ds).text()); }
     if (c.startsWith('NX0')) return JSON.parse(new TextDecoder().decode(ub64(c.slice(3))));
     throw new Error('no es un código de Nexus Caos');
@@ -51,7 +57,7 @@
     P.dc = dc;
     dc.onopen = () => { P.estado = 'conectado'; emitir('conectado', id); };
     dc.onclose = () => caer(id);
-    dc.onmessage = e => { let o; try { o = JSON.parse(e.data); } catch (er) { return; } if (o && o.t === 'chao') { caer(id); return; } emitir('mensaje', id, o); };
+    dc.onmessage = e => { const o = raiz.Seguro.mensaje(e.data); if (!o) return; if (o.t === 'chao') { caer(id); return; } emitir('mensaje', id, o); };
   }
   Red.anfitrion = () => { Red.salir(); Red.rol = 'anfitrion'; };
   // Anfitrión: crea una invitación (un código por invitado).
@@ -119,9 +125,9 @@
     evento(tipo, nid, dato) {
       const id = Red.rol === 'invitado' ? 'h' : nid;
       if (tipo === 'conectado') { Red.pares[id] = Object.assign(Red.pares[id] || {}, { bt: true, nid, estado: 'conectado' }); emitir('conectado', id); }
-      else if (tipo === 'mensaje') { let o; try { o = JSON.parse(dato); } catch (e) { return; } if (o && o.t === 'chao') { caer(id); return; } emitir('mensaje', id, o); }
+      else if (tipo === 'mensaje') { const o = raiz.Seguro.mensaje(dato); if (!o) return; if (o.t === 'chao') { caer(id); return; } emitir('mensaje', id, o); }
+      else if (tipo === 'error') emitir('error', id, String(dato || '').slice(0, 160));
       else if (tipo === 'desconectado') { const P = Red.pares[id]; if (P && P.estado === 'uniendo') { delete Red.pares[id]; emitir('error', id, 'No se pudo conectar por Bluetooth'); } else caer(id); }
-      else if (tipo === 'error') emitir('error', id, dato);
       else if (tipo === 'sala') emitir('btsala', id, dato);
     }
   };

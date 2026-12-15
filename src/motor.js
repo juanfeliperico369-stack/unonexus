@@ -61,7 +61,13 @@
     return i;
   }
   function cima(p) { return p.mesa[p.mesa.length - 1]; }
-  function tope(J) { return MODOS[J.modo].tope; }
+  function tope(J) { return J.cfg.topeMano || MODOS[J.modo].tope; }
+  // Edición Eclipse (opcional): la Caos es un REMATE: solo se lanza cuando te quedan 2 cartas o menos en la mano.
+  function caosPermitida(J) {
+    if (!J.cfg.caosRemate || J.modo === 'solitario') return true;
+    const j = J.jug[J.p.turno];
+    return !j || j.mano.length <= 2;
+  }
 
   // Convierte cartas elegidas en una jugada (o null si no es jugada posible en este modo).
   function formarJugada(J, cartas) {
@@ -94,6 +100,7 @@
     for (const c of mano) {
       if (visto[c.e]) continue; visto[c.e] = 1;
       const j = formarJugada(J, [c]);
+      if (j && j.k === 'caos' && !caosPermitida(J)) continue;
       if (j && vence(j, top)) r.push({ t: 'jugar', ids: [c.id] });
     }
     if (MODOS[J.modo].combos) {
@@ -137,7 +144,9 @@
         // de la mesa, se saca una carta nueva del mazo. Por defecto solo en Combos (sin ella nadie gana en Combos).
         mesaLimpia: cfg.mesaLimpia != null ? !!cfg.mesaLimpia : true, // si todos pasan y vuelve a quien puso la carta: sale carta nueva
         // Cartas Caos: el Clásico y el Solitario permiten elegir jugar con ellas o sin ellas; Familiar y Combos no las usan.
-        caos: (modo === 'solitario' || modo === 'clasico') ? cfg.caos !== false : M.caos
+        caos: (modo === 'solitario' || modo === 'clasico') ? cfg.caos !== false : M.caos,
+        caosRemate: !!cfg.caosRemate,                                   // Eclipse: Caos solo con 2 cartas o menos
+        topeMano: cfg.topeMano > 0 ? Math.max(3, Math.min(9, cfg.topeMano | 0)) : 0   // Eclipse: tope de cartas en mano (0 = sin tope)
       },
       rs: (cfg.semilla >>> 0) || ((Math.random() * 4294967296) >>> 0),
       jug, np: 0, inicia: -1, campeon: -1, terminado: false, p: null,
@@ -216,6 +225,7 @@
       if (cartas.some(c => !c)) return 'Esa carta no está en tu mano';
       const jg = formarJugada(J, cartas);
       if (!jg) return 'Esa combinación no existe';
+      if (jg.k === 'caos' && !caosPermitida(J)) return 'La Caos es un remate: lánzala cuando te queden 2 cartas o menos';
       if (!vence(jg, cima(p))) return 'No se sobrepone a la mesa';
       return '';
     }
@@ -320,7 +330,7 @@
     p.mesa = [top];
     return cartas.length;
   }
-  function avanzar(J) { const p = J.p; p.turno = siguiente(J, p.turno); p.fase = 'turno'; p.robo = 0; }
+  function avanzar(J) { const p = J.p; p.turno = siguiente(J, p.turno); p.fase = 'turno'; p.robo = 0; p.turnos = (p.turnos || 0) + 1; }
 
   // Castigo por cartas en mano al terminar (sin Caos). Ver tabla en docs/GUIA.md.
   function castigo(modo, n) {
@@ -388,7 +398,7 @@
   function vista(J, yo) {
     const p = J.p, R = p.rival;
     return {
-      modo: J.modo, np: J.np, dir: J.cfg.dir, castigoCaos: J.cfg.castigoCaos, mesaLimpia: J.cfg.mesaLimpia, yo,
+      modo: J.modo, np: J.np, dir: J.cfg.dir, caosRemate: !!J.cfg.caosRemate, topeMano: J.cfg.topeMano || 0, caosDespierta: caosPermitida(J), castigoCaos: J.cfg.castigoCaos, mesaLimpia: J.cfg.mesaLimpia, yo,
       jug: J.jug.map(j => ({ nombre: j.nombre, tipo: j.tipo, nivel: j.nivel, puntos: j.puntos, ganadas: j.ganadas, fuera: j.fuera, n: j.mano.length })),
       mano: (yo >= 0 && J.jug[yo]) ? J.jug[yo].mano.map(c => ({ id: c.id, e: c.e })) : [],
       mesa: p.mesa.slice(-8).map(m => JSON.parse(JSON.stringify(m))),

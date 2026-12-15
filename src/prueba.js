@@ -119,6 +119,11 @@
     // Clásico sin cartas Caos (opción del documento)
     J = M.crearJuego({ modo: 'clasico', jugadores: [{ tipo: 'bot' }, { tipo: 'bot' }], semilla: 5, caos: false });
     ok(J.cfg.caos === false && M.verificar(J).length === 0 && !J.p.mazo.concat(J.jug[0].mano, J.jug[1].mano).some(c => c.e === 'caos'), 'Clásico sin cartas Caos: mazo de 48');
+    // Edición Eclipse: la Caos es un remate (solo con 2 cartas o menos)
+    J = escenario('clasico', [['caos', 'agua', 'agua'], ['fuego']], 'aire', ['tierra'], { caosRemate: true });
+    ok(M.esValida(J, { t: 'jugar', ids: [0] }) !== '' && !M.acciones(J).some(a => a.t === 'jugar'), 'Eclipse: con 3 cartas la Caos no se puede lanzar');
+    J = escenario('clasico', [['caos', 'agua'], ['fuego']], 'aire', ['tierra'], { caosRemate: true });
+    ok(M.esValida(J, { t: 'jugar', ids: [0] }) === '', 'Eclipse: con 2 cartas la Caos sí se lanza');
     // Acción inválida no altera el estado
     J = escenario('clasico', [['agua', 'tierra', 'fuego'], ['fuego']], 'aire', ['tierra']);
     const antes = JSON.stringify(J);

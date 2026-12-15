@@ -15,6 +15,7 @@ import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebViewClient;
 
 /** NEXUS CAOS — contenedor Android: WebView con el juego (assets/index.html) + puentes nativos (Bluetooth y archivos). */
@@ -43,13 +44,32 @@ public class MainActivity extends Activity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setDatabaseEnabled(true);
-        s.setAllowFileAccess(true);
+        s.setAllowFileAccess(true);                    // solo para cargar el juego desde assets
+        s.setAllowFileAccessFromFileURLs(false);        // seguridad: el juego no puede leer otros archivos
+        s.setAllowUniversalAccessFromFileURLs(false);
+        s.setAllowContentAccess(false);
+        s.setGeolocationEnabled(false);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        if (Build.VERSION.SDK_INT >= 26) s.setSafeBrowsingEnabled(true);
+        s.setJavaScriptCanOpenWindowsAutomatically(false);
+        s.setSupportMultipleWindows(false);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setTextZoom(100);
         bt = new PuenteBT(this, web);
         web.addJavascriptInterface(bt, "AndroidBT");
         web.addJavascriptInterface(new Puente(this), "AndroidApp");
-        web.setWebViewClient(new WebViewClient());
+        // Seguridad: la WebView solo muestra el juego; cualquier otro enlace (p. ej. WhatsApp) se abre fuera, sin acceso a los puentes
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                Uri u = r.getUrl();
+                if ("file".equals(u.getScheme()) && u.getPath() != null && u.getPath().startsWith("/android_asset/")) return false;
+                if ("https".equals(u.getScheme()) || "whatsapp".equals(u.getScheme())) {
+                    try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception e) { }
+                }
+                return true;
+            }
+        });
         web.setWebChromeClient(new WebChromeClient() {
             @Override
             public void onPermissionRequest(final PermissionRequest r) {
