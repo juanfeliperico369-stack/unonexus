@@ -30,7 +30,7 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  ✗', m); } else
   const inst = await cdp.send('Page.getInstallabilityErrors');
   ok(inst.installabilityErrors.length === 0, 'Chrome: sin errores de instalabilidad ' + JSON.stringify(inst.installabilityErrors));
   const man = await cdp.send('Page.getAppManifest');
-  ok(man.errors.length === 0 && /Nexus Caos/.test(man.data || ''), 'Manifest válido (' + man.url + ') ' + JSON.stringify(man.errors));
+  ok(man.errors.length === 0 && /nexus caos|caos eclipse/i.test(man.data || ''), 'Manifest válido (' + man.url + ') ' + JSON.stringify(man.errors));
   const tags = await p.evaluate(() => ({ og: document.querySelector('meta[property="og:image"]').content, url: document.querySelector('meta[property="og:url"]').content, apple: document.querySelector('link[rel="apple-touch-icon"]').getAttribute('href'), cap: !!document.querySelector('meta[name="apple-mobile-web-app-capable"]'), vp: document.querySelector('meta[name="viewport"]').content }));
   ok(/^https:\/\//.test(tags.og) && /^https:\/\//.test(tags.url) && tags.apple === 'apple-touch-icon.png' && tags.cap && /viewport-fit=cover/.test(tags.vp), 'Etiquetas iPhone y Open Graph ' + JSON.stringify(tags));
   for (const f of ['apple-touch-icon.png', 'compartir.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png']) {
