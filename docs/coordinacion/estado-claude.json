@@ -1,0 +1,16 @@
+{
+  "id": "claude",
+  "proyecto": "NEXUS CAOS (unonexus)",
+  "fase": "Entrega v2.1.0",
+  "rama": "ccr-bdc0baa5-tzm1sl (integrada en main)",
+  "actualizado_utc": "2026-12-15T20:00:00Z",
+  "modulos": ["src/*", "android/*", "tools/*", "tests/*", "web/*", "docs/* (excepto docs/coordinacion de otras IA)", "ideas/cartas-para-historias/*"],
+  "contratos": [
+    "src/motor.js fiel al documento + decisiones del creador (docs/BIBLIA.md §4)",
+    "window.NexusUI conserva sus ganchos (on, disparar, VISTAS, ACC, EXTRA, LS, AJ, ST, vistaActual, iniciar, ir, capa, cerrarCapa, aviso, pintar, pintarMesaSegura, barra)",
+    "tools/build.js: --web, --android, --edicion=normal|pago, --variante=original|eclipse; un solo HTML offline con CSP por hash",
+    "Toda entrada externa pasa por src/seguridad.js"
+  ],
+  "ultimo_commit": "v2.1.0",
+  "nota": "main ya contiene todo el código (antes solo tenía el commit inicial)."
+}
