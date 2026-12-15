@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#164a64">
+<title>Cartas para Historias · prototipo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='18' y='10' width='64' height='80' rx='8' fill='%23efe9d6' stroke='%23000' stroke-width='6'/%3E%3Cpath d='M32 34h36M32 50h36M32 66h22' stroke='%23c42222' stroke-width='6'/%3E%3C/svg%3E">
+<style>
+:root{--papel:#efe9d6;--tinta:#1c1a17;--pet:#164a64;--rojo:#c42222;--mos:#c9a23a;--verde:#308936;--gris:#5d574c}
+*{box-sizing:border-box}html,body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.4 system-ui,Roboto,Arial,sans-serif}
+.pag{max-width:620px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 16px 28px}.centro{text-align:center}
+h1{font:800 clamp(2.6rem,13vw,4.6rem)/.86 Impact,"Arial Narrow",sans-serif;color:var(--pet);margin:6px 0}h1 b{display:block;color:var(--rojo)}
+h2{font:800 2.2rem/1 Impact,"Arial Narrow",sans-serif;margin:4px 0 10px;color:var(--pet)}.corona{color:var(--rojo)}
+.lema{font:italic 1.05rem Georgia,serif;color:var(--gris)}.nota{font:italic .95rem Georgia,serif;color:var(--gris)}
+.campo{display:block;margin:12px 0 4px;font:700 .72rem "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+.maq{font:700 .8rem "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;margin:14px 0 0}
+.chip{min-height:44px;padding:8px 14px;margin:4px 6px 4px 0;border:2px solid var(--tinta);background:var(--papel);font:700 .8rem "Courier New",monospace;text-transform:uppercase}.chip.on{background:var(--tinta);color:var(--papel)}
+.btn{display:block;width:100%;min-height:54px;margin:10px 0;border:2.5px solid var(--tinta);background:var(--papel);font:800 1.25rem Impact,"Arial Narrow",sans-serif;letter-spacing:.03em;box-shadow:5px 5px 0 var(--tinta)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--tinta)}.btn.rj{background:var(--rojo);color:#fff}.btn.ms{background:var(--mos)}.btn.ok{background:var(--verde);color:#fff}.btn:disabled{opacity:.45}
+.fila{display:flex;gap:6px;margin:6px 0}.fila input{flex:1;min-height:44px;border:2px solid var(--tinta);padding:8px;font:inherit;background:#fffdf6}.mini{min-width:44px;border:2px solid var(--tinta);background:var(--papel)}
+.papel{background:#fffdf6;border:2.5px dashed var(--tinta);padding:14px;font:italic 1.25rem Georgia,serif;transform:rotate(-1deg);margin:6px auto 10px;max-width:520px}.papel.peq{font-size:1rem}
+.cartas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}.cartas.peq .carta{width:96px;height:130px}.cartas.peq .emo{font-size:2.2rem}
+.carta{width:150px;height:205px;border-radius:12px;background:#3D3939;color:#fff;border:3px solid #000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;box-shadow:5px 6px 0 rgba(0,0,0,.25)}
+.carta.personaje{border-color:var(--rojo)}.carta.objeto{border-color:var(--mos)}.carta.lugar{border-color:#257CA2}
+.carta .emo{font-size:3.2rem}.carta b{font:800 1.05rem/1.05 Impact,"Arial Narrow",sans-serif;letter-spacing:.03em}.carta small{font:700 .6rem "Courier New",monospace;letter-spacing:.2em;opacity:.75}
+.num{align-self:center;font:800 1.6rem Impact,sans-serif;color:var(--rojo)}
+.reloj{--p:100%;width:150px;height:150px;margin:14px auto;border-radius:50%;display:grid;place-items:center;font:800 3.4rem Impact,sans-serif;background:conic-gradient(var(--pet) var(--p),#d8d0b8 0)}
+.reloj.urge{background:conic-gradient(var(--rojo) var(--p),#d8d0b8 0);color:var(--rojo)}
+.hilo{background:#000;color:#e8c96a;font:700 .8rem/1.5 "Courier New",monospace;padding:12px;text-align:left}.hilo i{opacity:.7}
+.marc{width:100%;border-collapse:collapse;margin:8px 0}.marc td{padding:6px;border-bottom:1.5px dashed var(--gris);text-align:left}.marc .pts{text-align:right;font:800 1.2rem Impact,sans-serif}.marc .yo td{background:rgba(201,162,58,.25)}.marc .fuera td{opacity:.45;text-decoration:line-through}
+.creditos{text-align:center;font:700 .7rem "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;margin-top:18px}.creditos b{color:var(--rojo)}
+</style>
+</head>
+<body><div id="app"></div><script src="contenido.js"></script><script src="app.js"></script></body>
+</html>
