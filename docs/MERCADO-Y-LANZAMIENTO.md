@@ -86,8 +86,8 @@ la difusión y del producto físico que de los anuncios.
 
 ## 7. Revisión del 19‑dic‑2026 (Claude, relevo)
 **Lo que cambió desde la 2.1.0:**
-- Ya hay versiones descargables y verificables en GitHub Releases, con su SHA‑256 y su firma. Antes no había
-  ninguna. Sin eso no se puede anunciar nada.
+- Ya hay versiones descargables y verificables en la página `/descargas/`, con su SHA‑256 y su firma. Antes no
+  había ninguna. Sin eso no se puede anunciar nada.
 - La CI prueba cada cambio y firma con secretos. El riesgo de perder otra vez las llaves queda cerrado si el
   titular las sube como secretos.
 
