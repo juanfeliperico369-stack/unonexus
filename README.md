@@ -4,12 +4,13 @@ de 2 a 12 jugadores, con modo LAN y Bluetooth. Un juego de **OneZero** por **Inf
 
 | Edición | Jugar en la web | Android |
 |---|---|---|
-| **Original** | https://juanfeliperico369-stack.github.io/unonexus/ | [APK 2.2.0](https://juanfeliperico369-stack.github.io/unonexus/descargas/) |
-| **Eclipse** (la Caos como remate) | https://juanfeliperico369-stack.github.io/unonexus/eclipse/ | [APK 2.2.0](https://juanfeliperico369-stack.github.io/unonexus/descargas/) |
+| **Original** | https://juanfeliperico369-stack.github.io/unonexus/ (2.3.0) | [APK 2.2.0 oficial · 2.3.0 de prueba](https://juanfeliperico369-stack.github.io/unonexus/descargas/) |
+| **Eclipse** (la Caos como remate) | https://juanfeliperico369-stack.github.io/unonexus/eclipse/ (2.3.0) | [APK 2.2.0 oficial · 2.3.0 de prueba](https://juanfeliperico369-stack.github.io/unonexus/descargas/) |
 
 iPhone: abre el enlace en Safari → Compartir → "Añadir a pantalla de inicio".
 
 - Qué es el juego: [`docs/BIBLIA.md`](docs/BIBLIA.md) · Cómo está hecho: [`docs/GUIA.md`](docs/GUIA.md) · Relevo: [`docs/RELEVO.md`](docs/RELEVO.md)
+- Privacidad: https://juanfeliperico369-stack.github.io/unonexus/privacidad.html (no se recoge ningún dato)
 - Seguridad: [`SECURITY.md`](SECURITY.md) · Licencia: [`LICENSE`](LICENSE) (todos los derechos reservados)
 - Mercado y lanzamiento: [`docs/MERCADO-Y-LANZAMIENTO.md`](docs/MERCADO-Y-LANZAMIENTO.md) · Propiedad intelectual: [`docs/legal/`](docs/legal/)
 - **Descargas** (APK, web, HTML de un archivo, sumas y firmas): https://juanfeliperico369-stack.github.io/unonexus/descargas/

@@ -1,10 +1,27 @@
-# NEXUS CAOS — Informe de relevo (2026-12-19)
+# NEXUS CAOS — Informe de relevo (2026-12-19, tarde · 2.3.0)
 > Para quien continúe el proyecto (persona o IA). Lee esto, luego `docs/BIBLIA.md` (qué es el juego),
 > `docs/GUIA.md` (cómo está hecho) y `docs/BITACORA.md` (qué pasó y cuándo). Las IA trabajan en relevo como una
 > sola: al terminar, deja tu entrada en la bitácora, actualiza este archivo y tu buzón en `docs/coordinacion/buzon/`.
 
+## Lo último (19‑dic, tarde · sesión `claude/dreamy-cerf-09jrrj`)
+- **2.3.0 «Liga»** en el código. Trae la Liga de amigos, que es una temporada con la tabla de los juegos completos
+  de la app, la LAN, el Bluetooth y el Anotador de cartas físicas. También trae la política de privacidad
+  (`web/privacidad.html` → `/privacidad.html`), Dependabot para las acciones y la validación de la liga en
+  `src/seguridad.js`. Notas en `docs/versiones/v2.3.0.md`.
+- **La web 2.3.0 está publicada** en la raíz, en `/eclipse/` y en `/privacidad.html`. `/descargas/` trae la web
+  2.3.0 (.zip y un archivo) y las **APK de prueba**.
+- **APK de prueba:** las llaves del titular **no estaban** en el contenedor, y ninguna IA debe crear llaves
+  oficiales. Por eso `tools/apk.sh` tiene ahora `NEXUS_PRUEBA=1`, que usa otro paquete (`….prueba`), otro nombre
+  («(prueba)») y una llave temporal que no se guardó.
+  - Huella de la llave temporal: `ea1e30ec451dcbc02b65ce638cd002fa3b5c219add92e89f93f3d36b93722ce8`.
+  - Se instalan al lado de la oficial y nunca la reemplazan.
+  - **Las APK oficiales siguen siendo las de la 2.2.0.** La 2.3.0 oficial sale sola por la CI cuando el titular
+    suba los secretos y cree la etiqueta `v2.3.0`.
+- HILVANA: su prompt quedó actualizado (§ 0). Los repositorios vacíos `UnoCero` y `expreso` **no se tocaron**; el
+  autor decide si uno es para HILVANA.
+
 ## Estado actual
-- **Versión 2.2.0** en dos ediciones del mismo código:
+- **Versión 2.3.0** en el código y en la web. Las APK oficiales firmadas son de la 2.2.0. Dos ediciones del mismo código:
 
   | Edición | Web | Android | Qué es |
   |---|---|---|---|
@@ -93,4 +110,6 @@ node tests/pwa.js <url>                         # verificación de la web public
    - la política de privacidad;
    - la decisión sobre el público infantil (Familias).
 6. Decidir con el creador si alguna regla de Eclipse pasa a la Original.
+6b. Lo siguiente en código, por impacto (detalle en `MERCADO-Y-LANZAMIENTO.md` § 8): inglés y portugués, AAB
+    para Play, temporadas oficiales mensuales y la repetición del «momento Caos» para compartir.
 7. HILVANA: abrir su sesión con el prompt y pedirle al autor un repositorio propio.

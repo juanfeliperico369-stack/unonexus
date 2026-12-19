@@ -5,11 +5,14 @@
 set -euo pipefail
 R=$(cd "$(dirname "$0")/.." && pwd)
 BT=${ANDROID_BT:?Falta ANDROID_BT}; JAR=${ANDROID_JAR:?Falta ANDROID_JAR}; KS=${NEXUS_KS:?Falta NEXUS_KS}
-VERSION=2.2.0; CODE=8
+VERSION=2.3.0; CODE=9
 # Variante: original (com.infinitetree.nexuscaos) o eclipse (com.infinitetree.nexuscaos.eclipse): mismo juego, otra firma
 VARIANTE=${NEXUS_VARIANTE:-original}
 PKG=com.infinitetree.nexuscaos; ETIQUETA="Nexus Caos"; SUF=""
 if [ "$VARIANTE" = eclipse ]; then PKG=com.infinitetree.nexuscaos.eclipse; ETIQUETA="Caos Eclipse"; SUF="-Eclipse"; fi
+# NEXUS_PRUEBA=1: APK de prueba firmada con una llave temporal (cuando las llaves del titular no están a mano).
+# Otro paquete (.prueba) y otro nombre: se instala al lado de la oficial y nunca la reemplaza ni choca con su firma.
+if [ "${NEXUS_PRUEBA:-0}" = 1 ]; then PKG=$PKG.prueba; ETIQUETA="$ETIQUETA (prueba)"; SUF="$SUF-prueba"; fi
 ALIAS=${NEXUS_KS_ALIAS:-nexuscaos}
 B=$R/dist/apk-build; rm -rf "$B"; mkdir -p "$B/gen/com/infinitetree/nexuscaos" "$B/classes" "$B/dex" "$B/assets"
 node "$R/tools/build.js" --android --variante="$VARIANTE" --salida="$B/assets/index.html"

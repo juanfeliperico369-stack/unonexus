@@ -115,3 +115,25 @@ Formato: fecha · etapa · qué cambió · qué se probó · qué falta.
   - reglas: 38 casos y 400 juegos;
   - seguridad, interfaz (con las ventanas fijas), LAN, Bluetooth simulado y extras;
   - las 2 APK verificadas con apksigner v2 y v3.
+
+## 2026-12-19 (tarde) · v2.3.0 «Liga» (Claude, relevo en `claude/dreamy-cerf-09jrrj`)
+- El autor volvió a mandar el pedido de la sección. La 2.2.0 ya cubría casi todo (dos ediciones, biblia, legal,
+  mercado, relevo, HILVANA). Se retomó lo que faltaba.
+- **Liga de amigos** (`src/extras.js`): temporada con nombre y tabla (5/3/2/1/0). Suman los juegos completos de
+  la app, la LAN, el Bluetooth y el Anotador. Se puede compartir, quitar el último juego y cerrar la temporada,
+  que deja su podio guardado. El Solitario y el Reto no cuentan.
+- **Seguridad:**
+  - `Seguro.importar('liga'|'ligaPasadas')` con esquema exacto (nombres de 24 como máximo, modos permitidos,
+    descalificados que estén en los puestos);
+  - las nuevas claves se exportan, se importan y se borran con las demás;
+  - Dependabot vigila las acciones de la CI.
+- **Privacidad:** `web/privacidad.html` (CSP sin scripts), copiada por `build.js --web`, y un resumen en Ajustes.
+- **APK:** `NEXUS_PRUEBA=1` en `tools/apk.sh`, porque las llaves oficiales no estaban en el contenedor. Se
+  construyeron las APK de prueba Original y Eclipse 2.3.0 (otro paquete, llave temporal sin guardar, apksigner v2
+  y v3 OK).
+- **Portada:** Anotador, Liga y Logros en una fila que cabe en 360 px.
+- **Documentos:** biblia 2.3, legal (obra de software 2.3.0 y APK de prueba), mercado § 8 (qué cambiar y cómo
+  competir), relevo, notas `v2.3.0.md` y el prompt de HILVANA (§ 0).
+- **Pruebas:** `npm test` completo en verde (reglas, seguridad, interfaz, LAN, Bluetooth simulado y extras). La
+  prueba de extras ahora cubre la liga: un juego anotado suma, la tabla, la pantalla a 360 px y una importación
+  maliciosa saneada.

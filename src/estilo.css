@@ -48,7 +48,7 @@ h3.tit::before{content:"✦ ";font-style:normal;color:var(--mostaza)}
 .btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--tinta)}
 .btn.rj{background:var(--rojo);color:#fff}.btn.pt{background:var(--petroleo);color:var(--papel)}.btn.ms{background:var(--mostaza)}.btn.ng{background:#000;color:var(--papel)}
 .btn:disabled{opacity:.45;box-shadow:none}
-.fila-btn{display:flex;gap:10px}.fila-btn .btn{flex:1}
+.fila-btn{display:flex;gap:10px}.fila-btn .btn{flex:1;min-width:0}.fila-btn.tres .btn{padding-left:6px;padding-right:6px;font-size:1.05rem;justify-content:center;gap:4px;overflow:hidden}
 .chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;margin:4px 6px 4px 0;border:2px solid var(--tinta);background:var(--papel);font:700 .8rem var(--fm);letter-spacing:.08em;text-transform:uppercase}
 .chip.on{background:var(--tinta);color:var(--papel)}
 .chip .sim{width:20px;height:20px}

@@ -30,13 +30,13 @@ personales solo en el formulario oficial (no en archivos públicos).*
 - **Adjuntos**: imágenes de los bocetos originales y capturas de las cartas digitales (frentes, reversos y logo).
 
 ## Obra 3 — Soporte lógico (software)
-- **Título**: NEXUS CAOS — Videojuego (web y Android), versión 2.1.0
+- **Título**: NEXUS CAOS — Videojuego (web y Android), versión 2.3.0
 - **Fecha de creación**: noviembre de 2026 a diciembre de 2026
 - **Lenguajes**: JavaScript, HTML, CSS y Java (Android)
 - **Descripción**: *Videojuego de cartas basado en el juego "Nexus Caos". Motor de reglas con los modos Clásico,
   Familiar, Combos y Solitario; inteligencia artificial de tres niveles (incluida una búsqueda Monte Carlo);
   multijugador local sin internet por Wi-Fi (WebRTC con señalización por código QR) y Bluetooth; reto diario con
-  semilla por fecha; anotador para partidas físicas; logros; arte vectorial propio; aplicación web instalable y
+  semilla por fecha; anotador para partidas físicas; liga de temporada entre amigos; logros; arte vectorial propio; aplicación web instalable y
   aplicación Android. Ediciones "Original" y "Eclipse".*
 - **Adjuntos**: código fuente (puedes subir un .zip del repositorio en la versión registrada) y un manual
   (`docs/BIBLIA.md` + `docs/GUIA.md`).
