@@ -1,5 +1,5 @@
 # NEXUS CAOS — Biblia del proyecto
-**"Solo un verdadero ganador"** · Un juego de **OneZero** por **Infinite Tree** · Versión del documento: 2.1 (2026-12-15)
+**"Solo un verdadero ganador"** · Un juego de **OneZero** por **Infinite Tree** · Versión del documento: 2.2 (2026-12-19)
 
 > Fuente única de verdad del juego (físico y videojuego). Si algo aquí contradice al código, manda este documento
 > y el código se corrige. Las decisiones del creador están marcadas con ✔.
@@ -15,6 +15,7 @@
 | Duración | Partidas de 1 a 3 minutos; un juego completo (hasta 10 puntos) de 10 a 25 minutos |
 | Formatos | Cartas físicas (gamas baja, media y alta) · Web/PWA · Android (APK) · PC (navegador) |
 | Creación | 20 al 23 de agosto de 2025 (juego físico) · noviembre–diciembre de 2026 (videojuego) |
+| Versión del videojuego | 2.2.0 (19‑dic‑2026) · APK y web en GitHub Releases · notas en `docs/versiones/` |
 | Créditos | Un juego de OneZero por Infinite Tree |
 | Referencias | Piedra, papel o tijera; UNO; los 4 elementos clásicos; el Tao |
 
@@ -135,6 +136,8 @@ Una prueba descartada: que la Caos solo se pudiera lanzar desde la 2.ª vuelta n
 ## 7. Técnica
 Ver `docs/GUIA.md` (mapa de archivos, construcción y pruebas) y `SECURITY.md`. Un solo HTML (~400 KB), sin
 dependencias. Android sin Gradle (aapt2 + d8 + apksigner). PWA en GitHub Pages con service worker por versión.
+Desde la 2.2.0: pruebas automáticas en GitHub (`.github/workflows/pruebas.yml`) y publicación firmada con secretos
+(`publicar-apk.yml`); las ventanas de fin de partida y de campeón son fijas (Escape y atrás no las cierran).
 
 ## 8. Negocio
 Ver `docs/MERCADO-Y-LANZAMIENTO.md`. Edición normal gratuita (anuncios entre partidas en tiendas), edición de pago
@@ -143,6 +146,10 @@ sin anuncios (3 USD), donaciones, cartas físicas. Lanzamiento escalonado: web �
 ## 9. Propiedad intelectual
 Ver `docs/legal/`. Derechos de autor (reglamento, arte, software), marca "Nexus Caos" y, si conviene, diseño
 industrial de cartas y caja. Las reglas de un juego no son patentables en la Comunidad Andina.
+
+## 9b. Juego hermano en incubación
+**HILVANA** (nombre provisional) · Cartas para Historias: `ideas/cartas-para-historias/` (diseño, prototipo y el
+prompt de su propia sesión, `PROMPT-SESION-HILVANA.md`). Comparte autor, estilo de trabajo y reglas de la casa.
 
 ## 10. Glosario
 **Partida**: una ronda hasta que alguien se queda sin cartas. **Juego**: partidas hasta 10 puntos o hasta que queda uno.

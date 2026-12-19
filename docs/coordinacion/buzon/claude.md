@@ -3,3 +3,8 @@
   ediciones Original y Eclipse (`--variante`), Biblia, documentos legales, mercado, relevo (`docs/RELEVO.md`) y prototipo
   `ideas/cartas-para-historias/`. Web: raíz = Original, `/eclipse/`, `/historias/` en gh-pages. Etiquetas v2.0.0 y v2.1.0.
   Llaves de firma nuevas: en poder del titular (huellas en docs/RELEVO.md).
+- 2026-12-19 · Toma de mando (sesión `claude/optimistic-cerf-jtnb9w`): v2.2.0.
+  - Revisados los hallazgos de Antigravity: 2 confirmados y arreglados, 1 endurecido y 1 descartado con medición.
+  - Los PR #2 y #3 son documentales; sus puntos se atendieron.
+  - La Release `v2.2.0` es la primera que existe de verdad. Hay llaves nuevas (huellas en `docs/RELEVO.md`) y CI.
+  - HILVANA (Cartas para Historias) tiene su prompt de sesión.

@@ -52,8 +52,16 @@
   }
   // Difícil: Monte Carlo con "determinización": reparte al azar las cartas que no ve (manos rivales + mazo)
   // respetando cuántas tiene cada uno, juega el resto de la partida con la heurística Normal y mide su puntaje.
+  // Copia profunda de datos simples (equivale a JSON.parse(JSON.stringify(o)), unas 3 veces más rápida).
+  function clonar(o) {
+    if (o === null || typeof o !== 'object') return typeof o === 'number' && !isFinite(o) ? null : o;
+    if (Array.isArray(o)) { const a = new Array(o.length); for (let k = 0; k < o.length; k++) { const v = o[k]; a[k] = v === undefined || typeof v === 'function' ? null : clonar(v); } return a; }
+    const r = {};
+    for (const k in o) { const v = o[k]; if (v !== undefined && typeof v !== 'function') r[k] = clonar(v); }
+    return r;
+  }
   function simulada(J, i, r) {
-    const K = JSON.parse(JSON.stringify(J));
+    const K = clonar(J);
     K.rs = (r() * 4294967296) >>> 0;
     const ocultas = [];
     K.jug.forEach((j, k) => { if (k !== i) ocultas.push(...j.mano); });
@@ -86,9 +94,9 @@
     iter = Math.max(6, Math.round(iter * Math.min(1, 4 / act) * (M.MODOS[J.modo].combos ? 0.5 : 1)));
     const tope = M.MODOS[J.modo].combos ? 90 : 160;
     for (let it = 0; it < iter; it++) {
-      const base = JSON.stringify(simulada(J, i, r)), sem = (r() * 4294967296) >>> 0;
+      const base = simulada(J, i, r), sem = (r() * 4294967296) >>> 0;
       for (let c = 0; c < cands.length; c++) {
-        const K = JSON.parse(base), rr = prng(sem);
+        const K = clonar(base), rr = prng(sem);
         M.aplicar(K, cands[c]);
         let pasos = 0;
         while (K.p.fase !== 'fin' && pasos++ < tope) { const a = elegir(K, rr); if (!a || !M.aplicar(K, a).ok) break; }

@@ -1,5 +1,5 @@
 # Cartas para Historias — documento de diseño (idea original de OneZero)
-*Nombre de trabajo. Propuestas de nombre final: "Hilo", "Cuentacartas", "Relato Rápido", "Nexo de Historias".*
+*Nombre provisional: **HILVANA** (de «hilvanar» una historia; 19‑dic‑2026). Otras propuestas: "Hilo", "Cuentacartas", "Relato Rápido", "Nexo de Historias". Prompt para su sesión: [`PROMPT-SESION-HILVANA.md`](PROMPT-SESION-HILVANA.md).*
 
 ## 1. Concepto
 Un juego de cartas para contar historias rápidas y **verosímiles**. Cada jugador recibe cartas de **personajes,

@@ -61,7 +61,13 @@ async function jugarTurnos(p, max) {
   const r1 = await jugarTurnos(p, 1500);
   ok(r1 === 'campeon', 'Juego clásico completo hasta el campeón (' + r1 + ')');
   if (r1 === 'campeon') {
+    // Ventana obligatoria: Escape y el botón atrás de Android no la cierran (la mesa quedaría trabada)
+    await p.keyboard.press('Escape');
+    const atras = await p.evaluate(() => window.NexusAtras());
+    ok(await p.isVisible('#capa [data-a="campeon"]') && atras === true, 'Escape y atrás no cierran el fin de partida');
     await p.click('[data-a="campeon"]');
+    await p.keyboard.press('Escape');
+    ok(await p.isVisible('.corona'), 'Escape no cierra la pantalla de campeón');
     ok(await p.isVisible('.corona'), 'Pantalla de campeón');
     if (OUT) await p.screenshot({ path: path.join(OUT, 'ui-campeon.png') });
     await p.click('#capa [data-a="salir"]');

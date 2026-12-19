@@ -63,7 +63,9 @@ Guía paso a paso y textos listos: `REGISTRO-DERECHOS-DE-AUTOR.md`.
   prueba de autoría y de fecha.
 - **Documento original** fechado del 20 al 23 de agosto de 2025.
 - **Aviso de copyright** y licencia de "todos los derechos reservados" en el repositorio (`LICENSE`).
-- **APK firmadas** con llaves privadas en poder del titular.
+- **APK firmadas** con llaves privadas en poder del titular. Desde la 2.2.0 cada versión publicada en GitHub
+  Releases trae `SHA256SUMS.txt` y `FIRMAS.txt`: la huella del certificado prueba qué APK son auténticas.
+- **Etiquetas de Git** (`v2.2.0`…): fijan la fecha y el contenido exacto de cada versión.
 
 ## 6. Lista de acción
 1. [ ] Acuerdo escrito entre coautores (titularidad y administración).
@@ -71,3 +73,7 @@ Guía paso a paso y textos listos: `REGISTRO-DERECHOS-DE-AUTOR.md`.
 3. [ ] Buscar antecedentes y radicar la marca en la SIC (clases 9, 28 y 41).
 4. [ ] Decidir si vale la pena el diseño industrial de los reversos y la caja (antes de imprimir y mostrar masivamente).
 5. [ ] Guardar en lugar seguro: el documento original, los certificados, las llaves de firma y una copia del repositorio.
+6. [ ] Subir las llaves de firma como secretos del repositorio (ver `.github/workflows/publicar-apk.yml`): así no se
+   pierden con un contenedor y cada versión se firma igual.
+7. [ ] HILVANA (Cartas para Historias): cuando tenga nombre final, registrar en la DNDA el reglamento y el texto de
+   las 50 cartas y los 100 propósitos (obra literaria) y buscar antecedentes de la marca.
