@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EENhXxEE+I5Bix3mh/pAtW8n8Xbz36/veDh7ILjgdbE=' 'sha256-39Id8rAZwNrbcoSr/GPwRvqVobY0iNIMGver00M/b1k=' 'sha256-FQB2Sq4j6Axb4IjjDFaM2RNf2+tVh9J7mxkaER8WS0g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EENhXxEE+I5Bix3mh/pAtW8n8Xbz36/veDh7ILjgdbE=' 'sha256-39Id8rAZwNrbcoSr/GPwRvqVobY0iNIMGver00M/b1k=' 'sha256-d6Cg1i3IkxPzP30BUmQeCU7hsALKT8OjmCA3NHNdPUc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#164a64">
@@ -87,7 +87,7 @@ h3.tit::before{content:"✦ ";font-style:normal;color:var(--mostaza)}
 .btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--tinta)}
 .btn.rj{background:var(--rojo);color:#fff}.btn.pt{background:var(--petroleo);color:var(--papel)}.btn.ms{background:var(--mostaza)}.btn.ng{background:#000;color:var(--papel)}
 .btn:disabled{opacity:.45;box-shadow:none}
-.fila-btn{display:flex;gap:10px}.fila-btn .btn{flex:1}
+.fila-btn{display:flex;gap:10px}.fila-btn .btn{flex:1;min-width:0}.fila-btn.tres .btn{padding-left:6px;padding-right:6px;font-size:1.05rem;justify-content:center;gap:4px;overflow:hidden}
 .chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;margin:4px 6px 4px 0;border:2px solid var(--tinta);background:var(--papel);font:700 .8rem var(--fm);letter-spacing:.08em;text-transform:uppercase}
 .chip.on{background:var(--tinta);color:var(--papel)}
 .chip .sim{width:20px;height:20px}
@@ -1147,8 +1147,8 @@ button:focus:not(:focus-visible){outline:none}
   // Caracteres de control e invisibles (escritos como escapes para no meter caracteres raros en el código)
   const INVISIBLES = new RegExp('[\\u0000-\\u001f\\u007f-\\u009f\\u200b-\\u200f\\u2028-\\u202e\\u2060-\\u206f\\ufeff]', 'g');
   // Nombres: texto plano, sin caracteres de control ni invisibles, máximo 16
-  function nombre(t, d) {
-    const s = String(t == null ? '' : t).replace(INVISIBLES, '').trim().slice(0, 16);
+  function nombre(t, d, max) {
+    const s = String(t == null ? '' : t).replace(INVISIBLES, '').trim().slice(0, max === 24 ? 24 : 16);
     return s || d || 'Jugador';
   }
   function jugada(m) {
@@ -1280,6 +1280,19 @@ button:focus:not(:focus-visible){outline:none}
       return { fecha: x.fecha.slice(0, 10), num: ent(x.num, 1, 99999), intentos: ent(x.intentos, 0, 999), hist: (Array.isArray(x.hist) ? x.hist : []).slice(0, 200).filter(e => EMOJIS.indexOf(e) >= 0),
         resultado: obj(r) ? { campeon: !!r.campeon, puntos: rango(r.puntos, -999, 999, 0), partidas: ent(r.partidas, 0, 99999), fuera: !!r.fuera, puesto: ent(r.puesto, 1, 12), ganador: r.ganador == null ? null : nombre(r.ganador) } : null };
     }
+    if (k === 'liga') {
+      if (!obj(x) || !Array.isArray(x.juegos)) return null;
+      return { nombre: nombre(x.nombre, 'Liga de amigos', 24), inicio: (fechaOk(x.inicio) || '2026-01-01').slice(0, 10),
+        juegos: x.juegos.slice(-200).filter(obj).map(g => {
+          const p = (Array.isArray(g.puestos) ? g.puestos : []).slice(0, 12).map(n => nombre(n));
+          return { fecha: fechaOk(g.fecha) || '2026-01-01', modo: ['clasico', 'familiar', 'combos'].indexOf(g.modo) >= 0 ? g.modo : 'clasico',
+            origen: ['app', 'red', 'anotador'].indexOf(g.origen) >= 0 ? g.origen : 'app', puestos: p,
+            fuera: (Array.isArray(g.fuera) ? g.fuera : []).slice(0, 12).map(n => nombre(n)).filter(n => p.indexOf(n) >= 0) };
+        }).filter(g => g.puestos.length >= 2) };
+    }
+    if (k === 'ligaPasadas') return Array.isArray(x) ? x.slice(0, 20).filter(obj).map(t => ({ nombre: nombre(t.nombre, 'Liga', 24),
+      inicio: (fechaOk(t.inicio) || '2026-01-01').slice(0, 10), fin: (fechaOk(t.fin) || '2026-01-01').slice(0, 10),
+      podio: (Array.isArray(t.podio) ? t.podio : []).slice(0, 3).map(n => nombre(n)) })) : null;
     if (k === 'retoRacha') { if (!obj(x)) return null; return { ultima: x.ultima ? (fechaOk(x.ultima) || null) : null, dias: ent(x.dias, 0, 99999), mejor: ent(x.mejor, 0, 99999) }; }
     if (k === 'config') {
       if (!obj(x)) return null;
@@ -1800,12 +1813,12 @@ button:focus:not(:focus-visible){outline:none}
   const ST = Object.assign({ partidas: 0, ganadas: 0, coronas: 0, caos: 0, soloG: 0, soloP: 0 }, window.Seguro.importar('stats', LS.get('stats', {})) || {});
   const guardaAJ = () => { LS.set('ajustes', AJ); SND.activo = AJ.sonido; SND.vibrar = AJ.vibrar; document.body.classList.toggle('quieto', !!AJ.quieto); };
   const guardaST = () => LS.set('stats', ST);
-  const CLAVES_DATOS = ['ajustes', 'stats', 'config', 'partida', 'historial', 'anotador', 'logros', 'reto', 'retoRacha'];
+  const CLAVES_DATOS = ['ajustes', 'stats', 'config', 'partida', 'historial', 'anotador', 'logros', 'reto', 'retoRacha', 'liga', 'ligaPasadas'];
   const NOM = e => (M.NOMBRE[e] || '').toUpperCase();
   const NIVEL = ['', 'Fácil', 'Normal', 'Difícil'];
   const DEMORA = { lenta: 1250, normal: 760, rapida: 380 };
   const ELEM = M.ELEM;
-  const VERSION = '2.2';
+  const VERSION = '2.3';
   // Ganchos para src/extras.js (reto del día, anotador, logros, personalidades)
   const HOOKS = {};
   const on = (e, f) => { (HOOKS[e] = HOOKS[e] || []).push(f); };
@@ -1972,6 +1985,7 @@ button:focus:not(:focus-visible){outline:none}
     '<h3 class="tit">Tus datos</h3>' + historialHTML() +
     '<div class="fila-btn"><button class="btn" data-a="exportar">Exportar</button><button class="btn" data-a="importar">Importar</button></div><input type="file" id="archivo" accept=".json,application/json" class="oculto">' +
     '<button class="btn" data-a="borrar">Borrar datos guardados</button>' +
+    '<p class="nota">Privacidad: tus datos se quedan en este dispositivo. El juego no tiene cuentas, publicidad ni analítica, y no envía nada a ningún servidor. Política completa: juanfeliperico369-stack.github.io/unonexus/privacidad.html</p>' +
     '<p class="maq" style="margin-top:12px">Edición ' + (EDICION === 'pago' ? 'completa' : 'normal') + ' · ' + (VARIANTE === 'eclipse' ? 'Eclipse' : 'Original') + ' v' + VERSION + ' · OneZero por Infinite Tree</p></div></div>';
 
   function historialHTML() {
@@ -3073,6 +3087,7 @@ button:focus:not(:focus-visible){outline:none}
       T.hist.push({ tipo: FORM.caos ? 'caos' : (FORM.g < 0 ? 'cierre' : 'normal'), g: FORM.g, n, caos });
       recalcular(T); LS.set('anotador', T);
       U.cerrarCapa(); logro('anotador');
+      if (T.terminado) registrarLiga(T.jug, T.campeon, T.modo, 'anotador');
       if (T.terminado) { U.SND.corona(); U.aviso('¡' + (T.campeon >= 0 ? T.jug[T.campeon].nombre : 'Nadie') + ' es el rey de reyes!'); } else U.aviso('Partida anotada');
       U.pintar();
     },
@@ -3081,6 +3096,88 @@ button:focus:not(:focus-visible){outline:none}
     anOtros: () => { const T = leer(); if (T) NUEVO = { modo: T.modo, castigo: T.castigo, nombres: T.jug.map(j => j.nombre) }; LS.del('anotador'); U.pintar(); }
   });
   document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.c === 'anNombre') NUEVO.nombres[+t.dataset.i] = t.value.slice(0, 16); });
+
+
+  // ======================================================================
+  // LIGA DE AMIGOS (v2.3): tabla de temporada con los juegos completos de la app y del Anotador.
+  // Puntos de liga por juego: campeón 5, 2.º 3, 3.º 2, los demás que terminan 1, descalificado 0.
+  // La tabla siempre se recalcula desde los juegos guardados (nunca se confía en totales guardados).
+  // ======================================================================
+  const PTS_LIGA = [5, 3, 2];
+  const leerLiga = () => window.Seguro.importar('liga', LS.get('liga', null));
+  // Ordena un juego terminado: campeón primero, luego por puntos, los descalificados al final
+  function puestos(jug, campeon) {
+    return jug.map((j, i) => ({ i, nombre: j.nombre, fuera: !!j.fuera, p: i === campeon ? 1e6 : (j.fuera ? -1e6 : 0) + j.puntos }))
+      .sort((a, b) => b.p - a.p);
+  }
+  function registrarLiga(jug, campeon, modo, origen) {
+    const L = leerLiga(); if (!L) return;
+    const o = puestos(jug, campeon);
+    L.juegos.push({ fecha: new Date().toISOString(), modo, origen, puestos: o.map(x => x.nombre), fuera: o.filter(x => x.fuera).map(x => x.nombre) });
+    if (L.juegos.length > 200) L.juegos = L.juegos.slice(-200);
+    LS.set('liga', L);
+    U.aviso('Sumado a la liga «' + L.nombre + '»');
+  }
+  function tablaLiga(L) {
+    const T = {};
+    L.juegos.forEach(g => g.puestos.forEach((n, k) => {
+      const t = T[n] || (T[n] = { nombre: n, pts: 0, juegos: 0, coronas: 0, podios: 0 });
+      const fuera = g.fuera.indexOf(n) >= 0;
+      t.juegos++; t.pts += fuera ? 0 : (PTS_LIGA[k] || 1);
+      if (k === 0 && !fuera) t.coronas++;
+      if (k < 3 && !fuera) t.podios++;
+    }));
+    return Object.keys(T).map(k => T[k]).sort((a, b) => b.pts - a.pts || b.coronas - a.coronas || a.juegos - b.juegos || a.nombre.localeCompare(b.nombre));
+  }
+  function textoLiga(L) {
+    const t = tablaLiga(L), med = ['🥇', '🥈', '🥉'];
+    return 'NEXUS CAOS · Liga «' + L.nombre + '» ✦ ' + L.juegos.length + ' juego' + (L.juegos.length === 1 ? '' : 's') + '\n' +
+      t.slice(0, 8).map((x, k) => (med[k] || (k + 1) + '.') + ' ' + x.nombre + ' · ' + x.pts + ' pts · 👑' + x.coronas).join('\n') + '\n' + U.URL_JUEGO;
+  }
+  let NUEVA_LIGA = 'Liga de amigos';
+  U.VISTAS.liga = () => {
+    const L = leerLiga();
+    let h = '<div class="pag">' + U.barra('Liga', L ? L.juegos.length + ' juegos' : 'temporada') + '<div class="cuerpo">';
+    if (!L) {
+      h += '<p class="lead">Una temporada entre amigos: cada juego completo (de 10 puntos) suma a la tabla, en la app o anotado con las cartas físicas.</p>' +
+        '<p class="maq">Campeón 5 · 2.º 3 · 3.º 2 · los demás 1 · descalificado 0</p>' +
+        '<span class="campo">Nombre de la liga</span><div class="asiento" style="grid-template-columns:1fr"><input data-c="ligaNombre" value="' + esc(NUEVA_LIGA) + '" maxlength="24" aria-label="Nombre de la liga"></div>' +
+        '<button class="btn rj" data-a="ligaEmpezar">Empezar temporada</button>';
+      const P = window.Seguro.importar('ligaPasadas', LS.get('ligaPasadas', null)) || [];
+      if (P.length) h += '<h3 class="tit">Temporadas pasadas</h3><table class="res">' + P.slice(0, 10).map(x => '<tr><td>' + esc(x.nombre) + ' <small>' + esc(x.inicio) + ' → ' + esc(x.fin) + '</small></td><td>' + x.podio.map(esc).join(' · ') + '</td></tr>').join('') + '</table>';
+    } else {
+      const t = tablaLiga(L);
+      h += '<div class="pelicula">«' + esc(L.nombre) + '» · desde ' + esc(L.inicio) + '</div>';
+      if (!t.length) h += '<p class="lead">Todavía no hay juegos. Termina un juego completo (Clásico, Familiar o Combos) o anótalo con el Anotador.</p>';
+      else h += '<table class="res"><tr><th>#</th><th>Jugador</th><th>👑</th><th>J</th><th style="text-align:right">Pts</th></tr>' +
+        t.map((x, k) => '<tr class="' + (k === 0 ? 'gana' : '') + '"><td>' + (k + 1) + '</td><td>' + esc(x.nombre) + '</td><td>' + x.coronas + '</td><td>' + x.juegos + '</td><td class="tot">' + x.pts + '</td></tr>').join('') + '</table>';
+      if (L.juegos.length) h += '<h3 class="tit">Últimos juegos</h3><table class="res">' + L.juegos.slice().reverse().slice(0, 6).map(g =>
+        '<tr><td>' + esc(String(g.fecha).slice(0, 10)) + '</td><td>' + esc((M.MODOS[g.modo] || {}).n || g.modo) + (g.origen === 'anotador' ? ' <small>cartas</small>' : '') + '</td><td>👑 ' + esc(g.puestos[0] || '—') + '</td></tr>').join('') + '</table>' +
+        '<div class="fila-btn"><button class="btn rj" data-a="ligaCompartir">Compartir tabla</button><button class="btn" data-a="ligaCopiar">Copiar</button></div>' +
+        '<button class="btn" data-a="ligaDeshacer">Quitar el último juego</button>';
+      h += '<button class="btn" data-a="ligaCerrar">Cerrar temporada</button>';
+    }
+    return h + '</div></div>';
+  };
+  Object.assign(U.ACC, {
+    liga: () => U.ir('liga'),
+    ligaEmpezar: () => { LS.set('liga', { nombre: window.Seguro.nombre(NUEVA_LIGA, 'Liga de amigos', 24), inicio: fecha(), juegos: [] }); U.pintar(); },
+    ligaCompartir: () => { const L = leerLiga(); if (L) compartir(textoLiga(L)); },
+    ligaCopiar: () => { const L = leerLiga(); if (L) copiar(textoLiga(L)); },
+    ligaDeshacer: () => { const L = leerLiga(); if (!L || !L.juegos.length || !confirm('¿Quitar de la liga el último juego?')) return; L.juegos.pop(); LS.set('liga', L); U.pintar(); },
+    ligaCerrar: () => {
+      const L = leerLiga(); if (!L || !confirm('¿Cerrar la temporada «' + L.nombre + '»? La tabla final queda en Temporadas pasadas.')) return;
+      const P = window.Seguro.importar('ligaPasadas', LS.get('ligaPasadas', null)) || [];
+      P.unshift({ nombre: L.nombre, inicio: L.inicio, fin: fecha(), podio: tablaLiga(L).slice(0, 3).map(x => x.nombre) });
+      LS.set('ligaPasadas', P.slice(0, 20)); LS.del('liga'); NUEVA_LIGA = L.nombre; U.pintar();
+    }
+  });
+  document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.c === 'ligaNombre') NUEVA_LIGA = t.value.slice(0, 24); });
+  // Juegos completos de la app (no cuentan el Solitario ni el Reto del día, que tiene su propia tabla)
+  U.on('finJuego', d => {
+    const v = d.v; if (!v || v.modo === 'solitario' || (d.G && d.G.reto)) return;
+    registrarLiga(v.jug, v.campeon, v.modo, d.red ? 'red' : 'app');
+  });
 
   // ======================================================================
   // INICIO: botones nuevos
@@ -3091,9 +3188,10 @@ button:focus:not(:focus-visible){outline:none}
   };
   U.EXTRA.inicio2 = () => {
     const n = Object.keys(tengo()).length;
-    return '<div class="fila-btn"><button class="btn" data-a="anotador">Anotador</button><button class="btn" data-a="logros">Logros ' + n + '/' + LOGROS.length + '</button></div>';
+    const L = leerLiga();
+    return '<div class="fila-btn tres"><button class="btn" data-a="anotador">Anotador</button><button class="btn" data-a="liga">Liga' + (L ? ' <small>' + L.juegos.length + '</small>' : '') + '</button><button class="btn" data-a="logros">Logros ' + n + '/' + LOGROS.length + '</button></div>';
   };
-  window.NexusExtras = { LOGROS, logro, textoReto, estadoReto: estado, numeroReto: numero, semillaReto: semilla, recalcular };
+  window.NexusExtras = { LOGROS, logro, textoReto, estadoReto: estado, numeroReto: numero, semillaReto: semilla, recalcular, tablaLiga, textoLiga, puestos };
 })();
 </script>
 </body>
