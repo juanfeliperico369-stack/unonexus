@@ -99,7 +99,10 @@ Formato: fecha · etapa · qué cambió · qué se probó · qué falta.
 - Publicación:
   - CI de pruebas y CI de publicación firmada con secretos;
   - `tools/paquete.sh` arma la entrega y el sitio;
-  - **llaves nuevas** (el titular lo eligió) y la Release `v2.2.0` con las APK, la web, las sumas y las firmas.
+  - **llaves nuevas** (el titular lo eligió) y la página `/descargas/` en gh-pages con las APK, la web, las sumas
+    y las firmas.
+  - Crear la Release y subir la etiqueta están bloqueados para las sesiones de IA (403 y el proxy); quedan para el
+    titular (pasos en el relevo).
 - HILVANA es el nombre provisional de Cartas para Historias, con el prompt de su sesión. Los 5 modos del
   prototipo se jugaron de principio a fin en Chromium a 360 px, sin errores.
 - Documentos:

@@ -25,7 +25,7 @@ No abras una issue pública con detalles explotables. Usa **GitHub → Security 
 - **Llaves de firma**: nunca en el repositorio (`.gitignore` bloquea `*.jks`, `*.p12`, `*.keystore`). Desde la 2.2.0
   la firma se hace en GitHub Actions con secretos (`.github/workflows/publicar-apk.yml`), en un entorno
   `publicacion` que el titular puede proteger con aprobación manual. La llave se borra del ejecutor al terminar.
-- **Autenticidad**: cada versión en *Releases* trae `SHA256SUMS.txt` y `FIRMAS.txt`. Una APK auténtica tiene estas huellas:
+- **Autenticidad**: cada versión (en `/descargas/` de la web y en *Releases*) trae `SHA256SUMS.txt` y `FIRMAS.txt`. Una APK auténtica tiene estas huellas:
   - Original: `9900c067107a9d592312a534b0bcc14427ef4ff3a9c4bb35adf1204a2c0e3ed8`
   - Eclipse: `127cb57379da5b8e5ddd5e17edda20f452135f6ecf0f4c01ef0ac8edc83fcc5d`
 - **CI**: acciones fijadas por SHA, permisos mínimos (`contents: read` salvo al publicar), sin credenciales

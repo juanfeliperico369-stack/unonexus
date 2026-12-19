@@ -11,10 +11,14 @@
   | **Original** | https://juanfeliperico369-stack.github.io/unonexus/ | `com.infinitetree.nexuscaos` | La del creador |
   | **Eclipse** | https://juanfeliperico369-stack.github.io/unonexus/eclipse/ | `com.infinitetree.nexuscaos.eclipse` | Propuesta: la Caos solo remata, con 2 cartas o menos |
 
-- **Descargas:** GitHub → *Releases* → `v2.2.0`. Trae las 2 APK, la web en .zip de cada edición, los HTML de un
+- **Descargas:** https://juanfeliperico369-stack.github.io/unonexus/descargas/ (en `gh-pages/descargas/`). Trae las 2 APK, la web en .zip de cada edición, los HTML de un
   solo archivo, `SHA256SUMS.txt`, `FIRMAS.txt` y `NOTAS.md`.
-  - **Antes de la 2.2.0 no existía ninguna Release.** El README las anunciaba, pero no estaban; lo señalaron los
-    PR #2 y #3 del 17‑dic.
+  - **Todavía no hay etiqueta ni Release en GitHub.** Las sesiones de IA en la nube no pueden crear Releases (la
+    API responde 403) ni subir etiquetas (el proxy corta la conexión). Por eso la 2.1.0 tampoco tuvo una. El PR #2
+    y el #3 del 17‑dic lo señalaron.
+  - **El titular lo hace en 1 minuto:** GitHub → *Releases* → *Draft a new release* → etiqueta `v2.2.0` sobre
+    `main` → arrastra los archivos de `/descargas/` → *Publish*.
+  - Cuando suba las llaves como secretos, crear la etiqueta basta: la CI firma y publica sola.
 - **Juego hermano en incubación: HILVANA** (nombre provisional), Cartas para Historias.
   - Está en `ideas/cartas-para-historias/` y se juega en https://juanfeliperico369-stack.github.io/unonexus/historias/
   - El prompt para su propia sesión es `ideas/cartas-para-historias/PROMPT-SESION-HILVANA.md`.
