@@ -1,6 +1,6 @@
 # Publica una versión: al subir una etiqueta vX.Y.Z construye las APK Original y Eclipse firmadas con las llaves
 # del titular (guardadas como secretos del repositorio, nunca en el código), la web en .zip y las sumas SHA-256,
-# y crea la versión (Release) en GitHub. Si faltan los secretos, se detiene sin publicar nada.
+# y crea la versión (Release) en GitHub. Si faltan los secretos, avisa y no publica nada (sin marcar error).
 #
 # Secretos (Settings → Secrets and variables → Actions → New repository secret):
 #   NEXUS_KS_ORIGINAL_B64  = base64 del archivo nexus-caos-original.p12   (base64 -w0 nexus-caos-original.p12)
@@ -26,17 +26,23 @@ jobs:
         with:
           persist-credentials: false
       - name: Comprobar que están los secretos
+        id: llaves
         env:
           A: ${{ secrets.NEXUS_KS_ORIGINAL_B64 }}
           B: ${{ secrets.NEXUS_KS_ECLIPSE_B64 }}
         run: |
-          if [ -z "$A" ] || [ -z "$B" ]; then echo "::error::Faltan los secretos de firma (ver el encabezado de este archivo)"; exit 1; fi
+          if [ -z "$A" ] || [ -z "$B" ]; then
+            echo "::warning::Faltan los secretos de firma (ver el encabezado de este archivo): no se publica nada."
+            echo "hay=no" >> "$GITHUB_OUTPUT"
+          else echo "hay=si" >> "$GITHUB_OUTPUT"; fi
       - name: Pruebas antes de publicar
+        if: steps.llaves.outputs.hay == 'si'
         run: |
           npm install --no-save --no-audit --no-fund playwright@1.63.0
           npx playwright install --with-deps chromium
           npm test
       - name: Herramientas de Android (sin Gradle)
+        if: steps.llaves.outputs.hay == 'si'
         run: |
           mkdir -p "$RUNNER_TEMP/sdk" && cd "$RUNNER_TEMP/sdk"
           curl -sSLO https://dl.google.com/android/repository/build-tools_r35.0.1_linux.zip
@@ -45,6 +51,7 @@ jobs:
           echo "ANDROID_BT=$RUNNER_TEMP/sdk/android-15" >> "$GITHUB_ENV"
           echo "ANDROID_JAR=$RUNNER_TEMP/sdk/android-35/android.jar" >> "$GITHUB_ENV"
       - name: APK Original y Eclipse firmadas
+        if: steps.llaves.outputs.hay == 'si'
         env:
           KO: ${{ secrets.NEXUS_KS_ORIGINAL_B64 }}
           PO: ${{ secrets.NEXUS_KS_ORIGINAL_PASS }}
@@ -58,10 +65,11 @@ jobs:
           NEXUS_KS="$RUNNER_TEMP/e.p12" NEXUS_KS_PASS="$PE" NEXUS_VARIANTE=eclipse bash tools/apk.sh
           rm -f "$RUNNER_TEMP/o.p12" "$RUNNER_TEMP/e.p12"
       - name: Web en .zip y sumas SHA-256
+        if: steps.llaves.outputs.hay == 'si'
         run: bash tools/paquete.sh
       - name: Crear la versión en GitHub
-        if: startsWith(github.ref, 'refs/tags/')
+        if: steps.llaves.outputs.hay == 'si' && startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" dist/entrega/* --title "Nexus Caos $TAG" --notes-file dist/entrega/NOTAS.md --verify-tag
+        run: gh release create "$TAG" dist/entrega/* --title "Nexus Caos $TAG" --notes-file dist/entrega/NOTAS.md --verify-tag || gh release upload "$TAG" dist/entrega/* --clobber
