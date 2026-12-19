@@ -1,0 +1,24 @@
+# Pide a GitHub Pages que vuelva a construir el sitio desde la rama gh-pages.
+# Por qué: los envíos a gh-pages hechos desde las sesiones de IA no disparan la construcción de Pages (el sitio se
+# quedó en la 2.1.0 del 15-dic aunque gh-pages ya tenía la 2.2.0 y la 2.3.0). Corre al unir algo a main o a mano
+# (Actions → «Reconstruir Pages» → Run workflow). No usa acciones de terceros ni secretos: solo el token del flujo.
+name: Reconstruir Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reconstruir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+    steps:
+      - name: Pedir la construcción de gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh api -X POST "repos/$REPO/pages/builds" --jq '.status' || echo "::warning::No se pudo pedir la construcción (¿Pages publica desde gh-pages?)."

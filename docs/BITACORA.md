@@ -137,3 +137,6 @@ Formato: fecha · etapa · qué cambió · qué se probó · qué falta.
 - **Pruebas:** `npm test` completo en verde (reglas, seguridad, interfaz, LAN, Bluetooth simulado y extras). La
   prueba de extras ahora cubre la liga: un juego anotado suma, la tabla, la pantalla a 360 px y una importación
   maliciosa saneada.
+- **Hallazgo:** GitHub Pages no se reconstruía desde el 15‑dic. La web en vivo seguía en la 2.1.0 y
+  `/descargas/` daba 404. Se agregó `.github/workflows/pages.yml`, que pide la construcción (`POST pages/builds`)
+  al unir a `main` o a mano.

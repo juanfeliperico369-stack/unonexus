@@ -17,6 +17,11 @@
   - Se instalan al lado de la oficial y nunca la reemplazan.
   - **Las APK oficiales siguen siendo las de la 2.2.0.** La 2.3.0 oficial sale sola por la CI cuando el titular
     suba los secretos y cree la etiqueta `v2.3.0`.
+- **Pages estaba detenido:** la web en línea seguía en la 2.1.0 del 15‑dic, porque los envíos a `gh-pages` desde
+  las sesiones no disparan la construcción. Por eso `/descargas/` daba 404, aunque la rama ya lo tenía desde la
+  2.2.0. Ahora `.github/workflows/pages.yml` pide la construcción en cada unión a `main` y también se puede correr a
+  mano (Actions → «Reconstruir Pages»). **Después de publicar en `gh-pages`, comprueba la web en vivo**:
+  `curl -s https://juanfeliperico369-stack.github.io/unonexus/sw.js | grep CACHE` debe decir la versión nueva.
 - HILVANA: su prompt quedó actualizado (§ 0). Los repositorios vacíos `UnoCero` y `expreso` **no se tocaron**; el
   autor decide si uno es para HILVANA.
 
