@@ -7,7 +7,7 @@
 const fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '..'), src = f => path.join(R, 'src', f);
 const leer = f => fs.readFileSync(src(f), 'utf8');
-const VERSION = '2.2.0';
+const VERSION = '2.3.0';
 const URL_BASE = 'https://juanfeliperico369-stack.github.io/unonexus/';
 const URL_WEB = URL_BASE + (process.argv.includes('--variante=eclipse') ? 'eclipse/' : '');
 const ORDEN = ['motor.js', 'ia.js', 'prueba.js', 'seguridad.js', 'arte.js', 'sonido.js', 'qr.js', 'red.js', 'ui.js', 'extras.js'];
@@ -59,6 +59,7 @@ if (web) {
   fs.writeFileSync(path.join(D, '.nojekyll'), '');
   const ICONOS = ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon-32.png', 'compartir.png'];
   ICONOS.forEach(f => fs.copyFileSync(path.join(R, 'web', f), path.join(D, f)));
+  fs.copyFileSync(path.join(R, 'web', 'privacidad.html'), path.join(D, 'privacidad.html')); // política de privacidad (Play Store)
   fs.writeFileSync(path.join(D, 'manifest.webmanifest'), JSON.stringify({
     id: './', name: ECL ? 'NEXUS CAOS ECLIPSE' : 'NEXUS CAOS', short_name: ECL ? 'Caos Eclipse' : 'Nexus Caos', description: DESC, lang: 'es', dir: 'ltr',
     start_url: './', scope: './', display: 'standalone', orientation: 'any',

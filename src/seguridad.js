@@ -15,8 +15,8 @@
   // Caracteres de control e invisibles (escritos como escapes para no meter caracteres raros en el código)
   const INVISIBLES = new RegExp('[\\u0000-\\u001f\\u007f-\\u009f\\u200b-\\u200f\\u2028-\\u202e\\u2060-\\u206f\\ufeff]', 'g');
   // Nombres: texto plano, sin caracteres de control ni invisibles, máximo 16
-  function nombre(t, d) {
-    const s = String(t == null ? '' : t).replace(INVISIBLES, '').trim().slice(0, 16);
+  function nombre(t, d, max) {
+    const s = String(t == null ? '' : t).replace(INVISIBLES, '').trim().slice(0, max === 24 ? 24 : 16);
     return s || d || 'Jugador';
   }
   function jugada(m) {
@@ -148,6 +148,19 @@
       return { fecha: x.fecha.slice(0, 10), num: ent(x.num, 1, 99999), intentos: ent(x.intentos, 0, 999), hist: (Array.isArray(x.hist) ? x.hist : []).slice(0, 200).filter(e => EMOJIS.indexOf(e) >= 0),
         resultado: obj(r) ? { campeon: !!r.campeon, puntos: rango(r.puntos, -999, 999, 0), partidas: ent(r.partidas, 0, 99999), fuera: !!r.fuera, puesto: ent(r.puesto, 1, 12), ganador: r.ganador == null ? null : nombre(r.ganador) } : null };
     }
+    if (k === 'liga') {
+      if (!obj(x) || !Array.isArray(x.juegos)) return null;
+      return { nombre: nombre(x.nombre, 'Liga de amigos', 24), inicio: (fechaOk(x.inicio) || '2026-01-01').slice(0, 10),
+        juegos: x.juegos.slice(-200).filter(obj).map(g => {
+          const p = (Array.isArray(g.puestos) ? g.puestos : []).slice(0, 12).map(n => nombre(n));
+          return { fecha: fechaOk(g.fecha) || '2026-01-01', modo: ['clasico', 'familiar', 'combos'].indexOf(g.modo) >= 0 ? g.modo : 'clasico',
+            origen: ['app', 'red', 'anotador'].indexOf(g.origen) >= 0 ? g.origen : 'app', puestos: p,
+            fuera: (Array.isArray(g.fuera) ? g.fuera : []).slice(0, 12).map(n => nombre(n)).filter(n => p.indexOf(n) >= 0) };
+        }).filter(g => g.puestos.length >= 2) };
+    }
+    if (k === 'ligaPasadas') return Array.isArray(x) ? x.slice(0, 20).filter(obj).map(t => ({ nombre: nombre(t.nombre, 'Liga', 24),
+      inicio: (fechaOk(t.inicio) || '2026-01-01').slice(0, 10), fin: (fechaOk(t.fin) || '2026-01-01').slice(0, 10),
+      podio: (Array.isArray(t.podio) ? t.podio : []).slice(0, 3).map(n => nombre(n)) })) : null;
     if (k === 'retoRacha') { if (!obj(x)) return null; return { ultima: x.ultima ? (fechaOk(x.ultima) || null) : null, dias: ent(x.dias, 0, 99999), mejor: ent(x.mejor, 0, 99999) }; }
     if (k === 'config') {
       if (!obj(x)) return null;

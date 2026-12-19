@@ -14,12 +14,12 @@
   const ST = Object.assign({ partidas: 0, ganadas: 0, coronas: 0, caos: 0, soloG: 0, soloP: 0 }, window.Seguro.importar('stats', LS.get('stats', {})) || {});
   const guardaAJ = () => { LS.set('ajustes', AJ); SND.activo = AJ.sonido; SND.vibrar = AJ.vibrar; document.body.classList.toggle('quieto', !!AJ.quieto); };
   const guardaST = () => LS.set('stats', ST);
-  const CLAVES_DATOS = ['ajustes', 'stats', 'config', 'partida', 'historial', 'anotador', 'logros', 'reto', 'retoRacha'];
+  const CLAVES_DATOS = ['ajustes', 'stats', 'config', 'partida', 'historial', 'anotador', 'logros', 'reto', 'retoRacha', 'liga', 'ligaPasadas'];
   const NOM = e => (M.NOMBRE[e] || '').toUpperCase();
   const NIVEL = ['', 'Fácil', 'Normal', 'Difícil'];
   const DEMORA = { lenta: 1250, normal: 760, rapida: 380 };
   const ELEM = M.ELEM;
-  const VERSION = '2.2';
+  const VERSION = '2.3';
   // Ganchos para src/extras.js (reto del día, anotador, logros, personalidades)
   const HOOKS = {};
   const on = (e, f) => { (HOOKS[e] = HOOKS[e] || []).push(f); };
@@ -186,6 +186,7 @@
     '<h3 class="tit">Tus datos</h3>' + historialHTML() +
     '<div class="fila-btn"><button class="btn" data-a="exportar">Exportar</button><button class="btn" data-a="importar">Importar</button></div><input type="file" id="archivo" accept=".json,application/json" class="oculto">' +
     '<button class="btn" data-a="borrar">Borrar datos guardados</button>' +
+    '<p class="nota">Privacidad: tus datos se quedan en este dispositivo. El juego no tiene cuentas, publicidad ni analítica, y no envía nada a ningún servidor. Política completa: juanfeliperico369-stack.github.io/unonexus/privacidad.html</p>' +
     '<p class="maq" style="margin-top:12px">Edición ' + (EDICION === 'pago' ? 'completa' : 'normal') + ' · ' + (VARIANTE === 'eclipse' ? 'Eclipse' : 'Original') + ' v' + VERSION + ' · OneZero por Infinite Tree</p></div></div>';
 
   function historialHTML() {

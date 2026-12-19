@@ -298,6 +298,7 @@
       T.hist.push({ tipo: FORM.caos ? 'caos' : (FORM.g < 0 ? 'cierre' : 'normal'), g: FORM.g, n, caos });
       recalcular(T); LS.set('anotador', T);
       U.cerrarCapa(); logro('anotador');
+      if (T.terminado) registrarLiga(T.jug, T.campeon, T.modo, 'anotador');
       if (T.terminado) { U.SND.corona(); U.aviso('¡' + (T.campeon >= 0 ? T.jug[T.campeon].nombre : 'Nadie') + ' es el rey de reyes!'); } else U.aviso('Partida anotada');
       U.pintar();
     },
@@ -306,6 +307,88 @@
     anOtros: () => { const T = leer(); if (T) NUEVO = { modo: T.modo, castigo: T.castigo, nombres: T.jug.map(j => j.nombre) }; LS.del('anotador'); U.pintar(); }
   });
   document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.c === 'anNombre') NUEVO.nombres[+t.dataset.i] = t.value.slice(0, 16); });
+
+
+  // ======================================================================
+  // LIGA DE AMIGOS (v2.3): tabla de temporada con los juegos completos de la app y del Anotador.
+  // Puntos de liga por juego: campeón 5, 2.º 3, 3.º 2, los demás que terminan 1, descalificado 0.
+  // La tabla siempre se recalcula desde los juegos guardados (nunca se confía en totales guardados).
+  // ======================================================================
+  const PTS_LIGA = [5, 3, 2];
+  const leerLiga = () => window.Seguro.importar('liga', LS.get('liga', null));
+  // Ordena un juego terminado: campeón primero, luego por puntos, los descalificados al final
+  function puestos(jug, campeon) {
+    return jug.map((j, i) => ({ i, nombre: j.nombre, fuera: !!j.fuera, p: i === campeon ? 1e6 : (j.fuera ? -1e6 : 0) + j.puntos }))
+      .sort((a, b) => b.p - a.p);
+  }
+  function registrarLiga(jug, campeon, modo, origen) {
+    const L = leerLiga(); if (!L) return;
+    const o = puestos(jug, campeon);
+    L.juegos.push({ fecha: new Date().toISOString(), modo, origen, puestos: o.map(x => x.nombre), fuera: o.filter(x => x.fuera).map(x => x.nombre) });
+    if (L.juegos.length > 200) L.juegos = L.juegos.slice(-200);
+    LS.set('liga', L);
+    U.aviso('Sumado a la liga «' + L.nombre + '»');
+  }
+  function tablaLiga(L) {
+    const T = {};
+    L.juegos.forEach(g => g.puestos.forEach((n, k) => {
+      const t = T[n] || (T[n] = { nombre: n, pts: 0, juegos: 0, coronas: 0, podios: 0 });
+      const fuera = g.fuera.indexOf(n) >= 0;
+      t.juegos++; t.pts += fuera ? 0 : (PTS_LIGA[k] || 1);
+      if (k === 0 && !fuera) t.coronas++;
+      if (k < 3 && !fuera) t.podios++;
+    }));
+    return Object.keys(T).map(k => T[k]).sort((a, b) => b.pts - a.pts || b.coronas - a.coronas || a.juegos - b.juegos || a.nombre.localeCompare(b.nombre));
+  }
+  function textoLiga(L) {
+    const t = tablaLiga(L), med = ['🥇', '🥈', '🥉'];
+    return 'NEXUS CAOS · Liga «' + L.nombre + '» ✦ ' + L.juegos.length + ' juego' + (L.juegos.length === 1 ? '' : 's') + '\n' +
+      t.slice(0, 8).map((x, k) => (med[k] || (k + 1) + '.') + ' ' + x.nombre + ' · ' + x.pts + ' pts · 👑' + x.coronas).join('\n') + '\n' + U.URL_JUEGO;
+  }
+  let NUEVA_LIGA = 'Liga de amigos';
+  U.VISTAS.liga = () => {
+    const L = leerLiga();
+    let h = '<div class="pag">' + U.barra('Liga', L ? L.juegos.length + ' juegos' : 'temporada') + '<div class="cuerpo">';
+    if (!L) {
+      h += '<p class="lead">Una temporada entre amigos: cada juego completo (de 10 puntos) suma a la tabla, en la app o anotado con las cartas físicas.</p>' +
+        '<p class="maq">Campeón 5 · 2.º 3 · 3.º 2 · los demás 1 · descalificado 0</p>' +
+        '<span class="campo">Nombre de la liga</span><div class="asiento" style="grid-template-columns:1fr"><input data-c="ligaNombre" value="' + esc(NUEVA_LIGA) + '" maxlength="24" aria-label="Nombre de la liga"></div>' +
+        '<button class="btn rj" data-a="ligaEmpezar">Empezar temporada</button>';
+      const P = window.Seguro.importar('ligaPasadas', LS.get('ligaPasadas', null)) || [];
+      if (P.length) h += '<h3 class="tit">Temporadas pasadas</h3><table class="res">' + P.slice(0, 10).map(x => '<tr><td>' + esc(x.nombre) + ' <small>' + esc(x.inicio) + ' → ' + esc(x.fin) + '</small></td><td>' + x.podio.map(esc).join(' · ') + '</td></tr>').join('') + '</table>';
+    } else {
+      const t = tablaLiga(L);
+      h += '<div class="pelicula">«' + esc(L.nombre) + '» · desde ' + esc(L.inicio) + '</div>';
+      if (!t.length) h += '<p class="lead">Todavía no hay juegos. Termina un juego completo (Clásico, Familiar o Combos) o anótalo con el Anotador.</p>';
+      else h += '<table class="res"><tr><th>#</th><th>Jugador</th><th>👑</th><th>J</th><th style="text-align:right">Pts</th></tr>' +
+        t.map((x, k) => '<tr class="' + (k === 0 ? 'gana' : '') + '"><td>' + (k + 1) + '</td><td>' + esc(x.nombre) + '</td><td>' + x.coronas + '</td><td>' + x.juegos + '</td><td class="tot">' + x.pts + '</td></tr>').join('') + '</table>';
+      if (L.juegos.length) h += '<h3 class="tit">Últimos juegos</h3><table class="res">' + L.juegos.slice().reverse().slice(0, 6).map(g =>
+        '<tr><td>' + esc(String(g.fecha).slice(0, 10)) + '</td><td>' + esc((M.MODOS[g.modo] || {}).n || g.modo) + (g.origen === 'anotador' ? ' <small>cartas</small>' : '') + '</td><td>👑 ' + esc(g.puestos[0] || '—') + '</td></tr>').join('') + '</table>' +
+        '<div class="fila-btn"><button class="btn rj" data-a="ligaCompartir">Compartir tabla</button><button class="btn" data-a="ligaCopiar">Copiar</button></div>' +
+        '<button class="btn" data-a="ligaDeshacer">Quitar el último juego</button>';
+      h += '<button class="btn" data-a="ligaCerrar">Cerrar temporada</button>';
+    }
+    return h + '</div></div>';
+  };
+  Object.assign(U.ACC, {
+    liga: () => U.ir('liga'),
+    ligaEmpezar: () => { LS.set('liga', { nombre: window.Seguro.nombre(NUEVA_LIGA, 'Liga de amigos', 24), inicio: fecha(), juegos: [] }); U.pintar(); },
+    ligaCompartir: () => { const L = leerLiga(); if (L) compartir(textoLiga(L)); },
+    ligaCopiar: () => { const L = leerLiga(); if (L) copiar(textoLiga(L)); },
+    ligaDeshacer: () => { const L = leerLiga(); if (!L || !L.juegos.length || !confirm('¿Quitar de la liga el último juego?')) return; L.juegos.pop(); LS.set('liga', L); U.pintar(); },
+    ligaCerrar: () => {
+      const L = leerLiga(); if (!L || !confirm('¿Cerrar la temporada «' + L.nombre + '»? La tabla final queda en Temporadas pasadas.')) return;
+      const P = window.Seguro.importar('ligaPasadas', LS.get('ligaPasadas', null)) || [];
+      P.unshift({ nombre: L.nombre, inicio: L.inicio, fin: fecha(), podio: tablaLiga(L).slice(0, 3).map(x => x.nombre) });
+      LS.set('ligaPasadas', P.slice(0, 20)); LS.del('liga'); NUEVA_LIGA = L.nombre; U.pintar();
+    }
+  });
+  document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.c === 'ligaNombre') NUEVA_LIGA = t.value.slice(0, 24); });
+  // Juegos completos de la app (no cuentan el Solitario ni el Reto del día, que tiene su propia tabla)
+  U.on('finJuego', d => {
+    const v = d.v; if (!v || v.modo === 'solitario' || (d.G && d.G.reto)) return;
+    registrarLiga(v.jug, v.campeon, v.modo, d.red ? 'red' : 'app');
+  });
 
   // ======================================================================
   // INICIO: botones nuevos
@@ -316,7 +399,8 @@
   };
   U.EXTRA.inicio2 = () => {
     const n = Object.keys(tengo()).length;
-    return '<div class="fila-btn"><button class="btn" data-a="anotador">Anotador</button><button class="btn" data-a="logros">Logros ' + n + '/' + LOGROS.length + '</button></div>';
+    const L = leerLiga();
+    return '<div class="fila-btn tres"><button class="btn" data-a="anotador">Anotador</button><button class="btn" data-a="liga">Liga' + (L ? ' <small>' + L.juegos.length + '</small>' : '') + '</button><button class="btn" data-a="logros">Logros ' + n + '/' + LOGROS.length + '</button></div>';
   };
-  window.NexusExtras = { LOGROS, logro, textoReto, estadoReto: estado, numeroReto: numero, semillaReto: semilla, recalcular };
+  window.NexusExtras = { LOGROS, logro, textoReto, estadoReto: estado, numeroReto: numero, semillaReto: semilla, recalcular, tablaLiga, textoLiga, puestos };
 })();

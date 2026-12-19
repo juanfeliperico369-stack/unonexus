@@ -66,6 +66,9 @@ Guía paso a paso y textos listos: `REGISTRO-DERECHOS-DE-AUTOR.md`.
 - **APK firmadas** con llaves privadas en poder del titular. Desde la 2.2.0 cada versión publicada en GitHub
   Releases trae `SHA256SUMS.txt` y `FIRMAS.txt`: la huella del certificado prueba qué APK son auténticas.
 - **Etiquetas de Git** (`v2.2.0`…): fijan la fecha y el contenido exacto de cada versión.
+- **APK de prueba** (desde la 2.3.0): si una sesión no tiene las llaves del titular, firma con una llave temporal
+  y otro paquete (`….prueba`). Así ninguna APK que no sea del titular puede hacerse pasar por la oficial ni
+  reemplazarla.
 
 ## 6. Lista de acción
 1. [ ] Acuerdo escrito entre coautores (titularidad y administración).

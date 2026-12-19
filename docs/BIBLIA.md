@@ -1,5 +1,5 @@
 # NEXUS CAOS — Biblia del proyecto
-**"Solo un verdadero ganador"** · Un juego de **OneZero** por **Infinite Tree** · Versión del documento: 2.2 (2026-12-19)
+**"Solo un verdadero ganador"** · Un juego de **OneZero** por **Infinite Tree** · Versión del documento: 2.3 (2026-12-19)
 
 > Fuente única de verdad del juego (físico y videojuego). Si algo aquí contradice al código, manda este documento
 > y el código se corrige. Las decisiones del creador están marcadas con ✔.
@@ -15,7 +15,7 @@
 | Duración | Partidas de 1 a 3 minutos; un juego completo (hasta 10 puntos) de 10 a 25 minutos |
 | Formatos | Cartas físicas (gamas baja, media y alta) · Web/PWA · Android (APK) · PC (navegador) |
 | Creación | 20 al 23 de agosto de 2025 (juego físico) · noviembre–diciembre de 2026 (videojuego) |
-| Versión del videojuego | 2.2.0 (19‑dic‑2026) · APK y web en `/descargas/` de la web · notas en `docs/versiones/` |
+| Versión del videojuego | 2.3.0 «Liga» (19‑dic‑2026) · APK y web en `/descargas/` de la web · notas en `docs/versiones/` |
 | Créditos | Un juego de OneZero por Infinite Tree |
 | Referencias | Piedra, papel o tijera; UNO; los 4 elementos clásicos; el Tao |
 
@@ -116,7 +116,7 @@ La Caos sigue siendo el gran momento, pero exige jugar la partida: menos "ganar 
 Una prueba descartada: que la Caos solo se pudiera lanzar desde la 2.ª vuelta no cambió nada (gana el 47 %).
 
 ## 6. Videojuego
-- **Pantallas**: Inicio · Jugar ya (tú + 3 bots) · Reto del día · Nueva partida · Multijugador · Anotador · Logros · Reglas · Ajustes.
+- **Pantallas**: Inicio · Jugar ya (tú + 3 bots) · Reto del día · Nueva partida · Multijugador · Anotador · Liga · Logros · Reglas · Ajustes.
 - **Mesa**: rivales arriba (cartas, puntos, racha, "¡ÚLTIMA!"), mazo y pila realista (últimas 5 jugadas), cartel de
   lo que pasó, pista de qué vence, tu mano (ordenada, en dos filas si es grande) y acciones.
 - **Realismo**: el que reparte da carta por carta, se voltea la primera carta, los robos viajan, los bots piensan
@@ -126,6 +126,10 @@ Una prueba descartada: que la Caos solo se pudiera lanzar desde la 2.ª vuelta n
 - **Bots con personalidad**: cada uno con su elemento y frases (Ígnea, Marea, Céfiro, Raíz…).
 - **Reto del día**: las mismas barajas para todos (semilla = fecha), resultado con cuadritos para WhatsApp y racha de días.
 - **Anotador** para las cartas físicas: calcula puntos, descalificados, campeón, quién reparte y quién inicia.
+- **Liga de amigos** (desde la 2.3.0): una temporada con nombre. Cada juego completo suma a la tabla, en la app,
+  por LAN o Bluetooth, o anotado con las cartas físicas. Puntos de liga: campeón 5, 2.º 3, 3.º 2, los demás 1 y el
+  descalificado 0. La tabla se comparte por WhatsApp. Al cerrar la temporada, su podio queda guardado. El Solitario
+  y el Reto del día no cuentan.
 - **Logros** (16), **historial** de juegos, **exportar e importar** datos.
 - **Multijugador sin internet**: Wi-Fi/LAN por WebRTC con código o QR; Bluetooth (APK) entre celulares emparejados;
   pasar el celular en un mismo dispositivo.
@@ -138,6 +142,8 @@ Ver `docs/GUIA.md` (mapa de archivos, construcción y pruebas) y `SECURITY.md`. 
 dependencias. Android sin Gradle (aapt2 + d8 + apksigner). PWA en GitHub Pages con service worker por versión.
 Desde la 2.2.0: pruebas automáticas en GitHub (`.github/workflows/pruebas.yml`) y publicación firmada con secretos
 (`publicar-apk.yml`); las ventanas de fin de partida y de campeón son fijas (Escape y atrás no las cierran).
+Desde la 2.3.0: la política de privacidad en `privacidad.html` (la exige Google Play), Dependabot para las
+acciones de la CI y la APK de prueba (`NEXUS_PRUEBA=1`), con otro paquete, que nunca reemplaza a la oficial.
 
 ## 8. Negocio
 Ver `docs/MERCADO-Y-LANZAMIENTO.md`. Edición normal gratuita (anuncios entre partidas en tiendas), edición de pago
