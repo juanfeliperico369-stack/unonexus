@@ -82,3 +82,33 @@ Formato: fecha · etapa · qué cambió · qué se probó · qué falta.
 - Biblia, propiedad intelectual (patentes no aplican a reglas: Decisión 486 art. 15), registro DNDA, plantillas de reclamo, mercado con simulación Monte Carlo y plan de lanzamiento, informe de relevo.
 - Cartas para Historias: documento de diseño, 50 cartas, 100 propósitos y prototipo con 5 modos (probado).
 - Pruebas: reglas 38 casos + 500 juegos, seguridad, interfaz, extras, LAN y Bluetooth simulado: OK.
+
+## 2026-12-19 · v2.2.0 «Relevo firme» (Claude, toma el mando de la sección)
+- Diagnóstico: el código estaba en la 2.1.0 y las pruebas en verde, pero **GitHub no tenía etiquetas ni Releases**,
+  aunque el README las anunciaba. Había 2 PR documentales abiertos (Eón y el estado del portafolio) y hallazgos
+  sin revisar de Antigravity.
+- Arreglado:
+  - las ventanas de fin de partida y de campeón ya no se cierran con Escape ni con el botón atrás de Android, que
+    dejaba la mesa trabada; hay una prueba nueva para eso;
+  - `salir()` limpia los temporizadores y las animaciones;
+  - la carta inicial es robusta.
+- Mejoras:
+  - el foco se ve con el teclado y se respeta «menos movimiento»;
+  - las ventanas tienen `role=dialog`;
+  - la IA difícil copia sin JSON, con resultados idénticos (comprobado con la simulación).
+- Publicación:
+  - CI de pruebas y CI de publicación firmada con secretos;
+  - `tools/paquete.sh` arma la entrega y el sitio;
+  - **llaves nuevas** (el titular lo eligió) y la Release `v2.2.0` con las APK, la web, las sumas y las firmas.
+- HILVANA es el nombre provisional de Cartas para Historias, con el prompt de su sesión. Los 5 modos del
+  prototipo se jugaron de principio a fin en Chromium a 360 px, sin errores.
+- Documentos:
+  - la biblia 2.2;
+  - SECURITY, con las huellas y los ajustes que debe activar el titular;
+  - propiedad intelectual, con la evidencia de autoría por etiquetas y huellas;
+  - mercado, con el plan de 90 días;
+  - el relevo, reescrito.
+- Pruebas, todo OK:
+  - reglas: 38 casos y 400 juegos;
+  - seguridad, interfaz (con las ventanas fijas), LAN, Bluetooth simulado y extras;
+  - las 2 APK verificadas con apksigner v2 y v3.

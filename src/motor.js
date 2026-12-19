@@ -159,9 +159,13 @@
 
   // La partida "siempre se da iniciado por una carta sacada del mazo". Caos no puede abrir:
   // vuelve al mazo en posición al azar (nunca arriba) y se saca otra.
+  // La carta inicial nunca es una Caos: si sale, vuelve al mazo en un lugar al azar y se voltea otra.
+  // Si el mazo no tiene cartas elementales (imposible con el mazo del juego) no se queda en un bucle.
   function voltearInicial(J, mazo) {
-    let c = mazo.pop(), g = 0;
-    while (c.e === 'caos' && g++ < 50) { mazo.splice(Math.floor(rnd(J) * mazo.length), 0, c); c = mazo.pop(); }
+    if (!mazo.length) throw new Error('Mazo vacío al voltear la carta inicial');
+    const hayElemental = mazo.some(x => x.e !== 'caos');
+    let c = mazo.pop();
+    while (hayElemental && c.e === 'caos') { mazo.splice(Math.floor(rnd(J) * (mazo.length + 1)), 0, c); c = mazo.pop(); }
     return { k: 'carta', e: c.e, ids: [c.id], por: -1 };
   }
 

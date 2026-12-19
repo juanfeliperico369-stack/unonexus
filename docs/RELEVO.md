@@ -1,44 +1,92 @@
-# NEXUS CAOS — Informe de relevo (2026-12-15)
+# NEXUS CAOS — Informe de relevo (2026-12-19)
 > Para quien continúe el proyecto (persona o IA). Lee esto, luego `docs/BIBLIA.md` (qué es el juego),
-> `docs/GUIA.md` (cómo está hecho) y `docs/BITACORA.md` (qué pasó y cuándo).
+> `docs/GUIA.md` (cómo está hecho) y `docs/BITACORA.md` (qué pasó y cuándo). Las IA trabajan en relevo como una
+> sola: al terminar, deja tu entrada en la bitácora, actualiza este archivo y tu buzón en `docs/coordinacion/buzon/`.
 
 ## Estado actual
-- **Versión 2.1.0** en dos ediciones del mismo código:
-  - **Original** (la del creador): https://juanfeliperico369-stack.github.io/unonexus/ · Android `com.infinitetree.nexuscaos`.
-  - **Eclipse** (propuesta: la Caos solo como remate, con 2 cartas o menos): https://juanfeliperico369-stack.github.io/unonexus/eclipse/ · Android `com.infinitetree.nexuscaos.eclipse`.
-- **Prototipo de nuevo juego** "Cartas para Historias": `ideas/cartas-para-historias/` · https://juanfeliperico369-stack.github.io/unonexus/historias/
-- Repositorio público `juanfeliperico369-stack/unonexus`: `main` (código), `gh-pages` (web publicada), etiquetas
-  `v2.0.0` y `v2.1.0` y versiones (*releases*) con las APK.
+- **Versión 2.2.0** en dos ediciones del mismo código:
+
+  | Edición | Web | Android | Qué es |
+  |---|---|---|---|
+  | **Original** | https://juanfeliperico369-stack.github.io/unonexus/ | `com.infinitetree.nexuscaos` | La del creador |
+  | **Eclipse** | https://juanfeliperico369-stack.github.io/unonexus/eclipse/ | `com.infinitetree.nexuscaos.eclipse` | Propuesta: la Caos solo remata, con 2 cartas o menos |
+
+- **Descargas:** GitHub → *Releases* → `v2.2.0`. Trae las 2 APK, la web en .zip de cada edición, los HTML de un
+  solo archivo, `SHA256SUMS.txt`, `FIRMAS.txt` y `NOTAS.md`.
+  - **Antes de la 2.2.0 no existía ninguna Release.** El README las anunciaba, pero no estaban; lo señalaron los
+    PR #2 y #3 del 17‑dic.
+- **Juego hermano en incubación: HILVANA** (nombre provisional), Cartas para Historias.
+  - Está en `ideas/cartas-para-historias/` y se juega en https://juanfeliperico369-stack.github.io/unonexus/historias/
+  - El prompt para su propia sesión es `ideas/cartas-para-historias/PROMPT-SESION-HILVANA.md`.
+- **Ramas:**
+  - `main`: el código;
+  - `gh-pages`: la web publicada;
+  - `claude/optimistic-cerf-jtnb9w`: la sesión del 19‑dic, unida a `main` por PR.
+  - Los PR #2 (Eón) y #3 son solo documentales; sus puntos se atendieron aquí y el titular decide si los cierra.
+  - La rama `ia/antigravity-nexus-caos` trae solo el protocolo de coordinación. Sus hallazgos se revisaron:
+
+    | Hallazgo | Resultado |
+    |---|---|
+    | Escape cierra ventanas obligatorias | Confirmado y arreglado |
+    | `salir()` no limpia temporizadores | Confirmado y arreglado |
+    | La carta inicial Caos | Arreglado; solo era posible con un mazo imposible |
+    | La IA Monte Carlo es lenta | No lo era: 0,5 ms por decisión. Se cambió la copia, con resultados idénticos |
 
 ## Llaves de firma (CRÍTICO)
-- No están en el repositorio. El titular tiene: `nexus-caos-original.p12` + `clave-original.txt` y
-  `nexus-caos-eclipse.p12` + `clave-eclipse.txt` (alias `nexuscaos`, PKCS12, RSA 4096, 30 años).
-- Huellas SHA-256 de los certificados (para verificar APK auténticas):
-  - Original: `7cd5b89aae4c39909a0001943d3cffd0249afbf6db75aec3cd1c8293a7572fc5`
-  - Eclipse: `b394377b35847b1c87b28bc0e47bace8962c00e0ae23d6b43d25fd69102183d3`
-- La llave anterior (v1.2–v2.0, `nexus-caos.jks`) se perdió con un contenedor; desde la 2.0.0 reconstruida y la 2.1.0
-  se usa la llave Original nueva. Quien tenga instalada una APK con la llave vieja debe desinstalarla una vez.
+- **Desde la 2.2.0 hay llaves nuevas**, porque el titular lo eligió el 19‑dic. Las de la 2.1.0 no estaban en el
+  contenedor.
+  - No están en el repositorio. El titular recibió en privado `nexus-caos-original.p12` + `clave-original.txt` y
+    `nexus-caos-eclipse.p12` + `clave-eclipse.txt`.
+  - Son PKCS12, alias `nexuscaos`, RSA 4096, válidas por 30 años.
+- **Huellas SHA‑256 de los certificados vigentes:**
+  - Original: `9900c067107a9d592312a534b0bcc14427ef4ff3a9c4bb35adf1204a2c0e3ed8`
+  - Eclipse: `127cb57379da5b8e5ddd5e17edda20f452135f6ecf0f4c01ef0ac8edc83fcc5d`
+- **Huellas anteriores** (2.1.0, ya no se usan): Original `7cd5b89a…7572fc5` · Eclipse `b394377b…2183d3d3`.
+  - Quien tenga una APK anterior: exporta tus datos, desinstala una vez, instala la 2.2.0 e importa.
+- **Para que no se pierdan otra vez:** el titular sube las llaves como secretos del repositorio (los nombres están en
+  `.github/workflows/publicar-apk.yml`). Desde entonces, la siguiente versión se publica sola al crear la etiqueta
+  `vX.Y.Z`. **Ninguna IA debe generar llaves nuevas** sin que el titular lo pida.
 
 ## Cómo construir y publicar
 ```bash
-node tools/build.js                            # index.html (archivo único)
-node tools/build.js --web                      # dist/web (Original)  → raíz de gh-pages
-node tools/build.js --web --variante=eclipse   # dist/web-eclipse     → gh-pages/eclipse/
+npm test                                        # reglas, seguridad, interfaz, LAN, Bluetooth simulado y extras
+node tools/build.js                             # index.html (archivo único, Original)
+node tools/build.js --web [--variante=eclipse]  # dist/web · dist/web-eclipse
 ANDROID_BT=… ANDROID_JAR=… NEXUS_KS=llave.p12 NEXUS_KS_PASS=… NEXUS_VARIANTE=original|eclipse bash tools/apk.sh
-npm test                                       # reglas, seguridad, interfaz, LAN, Bluetooth simulado y extras
-node tests/pwa.js <url>                        # verificación de la web publicada
+bash tools/paquete.sh                           # dist/entrega (todo para Releases) y dist/pages (el sitio de gh-pages)
+node tests/pwa.js <url>                         # verificación de la web publicada
 ```
-Herramientas de Android: `build-tools_r35.0.1_linux.zip` y `platform-35_r02.zip` desde dl.google.com (sin Gradle).
+- **Herramientas de Android:** `build-tools_r35.0.1_linux.zip` y `platform-35_r02.zip` desde dl.google.com, sin Gradle.
+  - `ANDROID_BT=<carpeta>/android-15`
+  - `ANDROID_JAR=<carpeta>/android-35/android.jar`
+- **CI:**
+  - `.github/workflows/pruebas.yml` corre en cada push y PR;
+  - `publicar-apk.yml` corre con cada etiqueta (necesita los secretos).
+  - Al 19‑dic no se pudo comprobar una ejecución desde la sesión, porque la API de Actions no es accesible desde aquí.
+    El titular la ve en la pestaña *Actions*.
 
 ## Decisiones del creador que no se deben cambiar sin preguntarle
-La suerte es el enganche; reglas del documento; robar 1 o 2 aunque tengas 3; jugar es obligatorio si una carta sirve;
-carta nueva si todos pasan; rebarajar la mesa cuando se acaba el mazo; la Caos se lanza en cualquier turno (en
-Original); créditos "Un juego de OneZero por Infinite Tree"; sin contenido de "revista" (solo sus estilos y colores);
-datos personales del documento nunca en el repositorio.
+- La suerte es el enganche; se siguen las reglas del documento.
+- **Robo y turno:**
+  - robar 1 o 2 aunque tengas 3;
+  - jugar es obligatorio si una carta sirve;
+  - carta nueva si todos pasan;
+  - se rebaraja la mesa cuando se acaba el mazo.
+- La Caos se lanza en cualquier turno (en la Original).
+- Los créditos dicen «Un juego de OneZero por Infinite Tree».
+- Sin contenido de «revista»: solo sus estilos y colores.
+- Los datos personales del documento nunca van al repositorio.
 
 ## Pendiente (prioridad)
-1. Probar en celulares reales: APK, Bluetooth, cámara/QR, LAN en distintas redes.
-2. Registros de propiedad intelectual (DNDA y SIC): ver `docs/legal/`.
-3. Play Store: AAB con Capacitor y Gradle, política de privacidad y decisión sobre el público infantil (Familias).
-4. Decidir con el creador si alguna regla de Eclipse pasa a la Original.
-5. Cartas para Historias: elegir nombre, probar con grupos y decidir si se vuelve un proyecto propio (repositorio aparte).
+1. **Titular:** subir las llaves como secretos y activar los ajustes de seguridad de GitHub (lista en `SECURITY.md`).
+2. Probar en celulares reales: APK, Bluetooth, cámara y QR, y LAN en distintas redes. Anota el dispositivo, la
+   versión, los pasos y el resultado.
+3. La prueba en mesa: 5 grupos con las cartas impresas en casa, sin explicación del creador (ver
+   `MERCADO-Y-LANZAMIENTO.md` § 7).
+4. Los registros de propiedad intelectual (DNDA y SIC): ver `docs/legal/`.
+5. Play Store:
+   - AAB con Capacitor y Gradle, firmado con la llave Original 2.2.0;
+   - la política de privacidad;
+   - la decisión sobre el público infantil (Familias).
+6. Decidir con el creador si alguna regla de Eclipse pasa a la Original.
+7. HILVANA: abrir su sesión con el prompt y pedirle al autor un repositorio propio.

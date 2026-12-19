@@ -19,7 +19,7 @@
   const NIVEL = ['', 'Fácil', 'Normal', 'Difícil'];
   const DEMORA = { lenta: 1250, normal: 760, rapida: 380 };
   const ELEM = M.ELEM;
-  const VERSION = '2.1';
+  const VERSION = '2.2';
   // Ganchos para src/extras.js (reto del día, anotador, logros, personalidades)
   const HOOKS = {};
   const on = (e, f) => { (HOOKS[e] = HOOKS[e] || []).push(f); };
@@ -46,15 +46,19 @@
     a.textContent = t; a.classList.add('on');
     clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('on'), 2200);
   }
-  function capa(html, cls) {
+  // fija = ventana obligatoria (fin de partida, campeón): Escape y el botón atrás no la cierran.
+  function capa(html, cls, fija) {
     cerrarCapa();
     const d = document.createElement('div');
     d.className = 'capa'; d.id = 'capa';
+    if (fija) d.dataset.fija = '1';
+    d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
     d.innerHTML = '<div class="hoja ' + (cls || '') + '">' + html + '</div>';
     document.body.appendChild(d);
     return d;
   }
   function cerrarCapa() { const c = $('#capa'); if (c) c.remove(); if (window.QRScan) window.QRScan.parar(); }
+  function capaFija() { const c = $('#capa'); return !!(c && c.dataset.fija); }
   function franja(izq, der) { return '<div class="franja"><span>' + izq + '</span><span class="der">' + der + '</span></div>'; }
   // Barra superior de cada pantalla: volver + título (sin adornos de revista)
   function barra(titulo, extra) {
@@ -555,7 +559,7 @@
     else if (manda) h += '<button class="btn rj" data-a="siguiente" id="btnSig">Siguiente partida</button>' + (AJ.auto ? '<button class="btn" data-a="pausaAuto" id="btnPausa">Pausar</button>' : '');
     else h += '<p class="nota">Esperando al anfitrión…</p>';
     h += '<button class="btn" data-a="salir">Salir</button></div>';
-    capa(h);
+    capa(h, '', true);
     // Partida rápida: avanza sola tras una cuenta regresiva (se puede pausar)
     if (manda && !v.terminado && AJ.auto) {
       let t = 6;
@@ -580,7 +584,7 @@
     h += EXTRA.campeon(v);
     if (G.J) h += '<button class="btn rj" data-a="revancha">Revancha</button>';
     h += '<button class="btn" data-a="salir">Inicio</button></div>';
-    capa(h);
+    capa(h, '', true);
   }
   function menuMesa() {
     const v = vistaActual();
@@ -593,7 +597,8 @@
       '<button class="btn rj" data-a="salir">' + (G && G.red ? 'Salir de la sala' : 'Guardar y salir') + '</button></div>');
   }
   function salir() {
-    if (G) clearTimeout(G.timer);
+    if (G) { clearTimeout(G.timer); clearTimeout(G.auto); clearTimeout(G.tGlobo); G.np0 = -1; }
+    document.querySelectorAll('.vuelo, .flash').forEach(n => n.remove());
     if (G && G.red && window.Red) window.Red.salir();
     if (G && G.J && G.J.terminado) LS.del('partida');
     G = null; ir('inicio');
@@ -958,7 +963,7 @@
     else if (c === 'minombre') { AJ.nombre = t.value.slice(0, 16) || 'Tú'; if (NP.asientos[0] && NP.asientos[0].tipo === 'humano') NP.asientos[0].nombre = AJ.nombre; guardaAJ(); LS.set('config', NP); }
     else if (c === 'sonido' || c === 'vibrar' || c === 'quieto' || c === 'auto' || c === 'toqueRapido') { AJ[c] = t.checked; guardaAJ(); }
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarCapa(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !capaFija()) cerrarCapa(); });
   window.addEventListener('pagehide', guardar);
 
   // ---------- arranque ----------
@@ -971,7 +976,7 @@
   }
   // Botón "atrás" de Android (lo llama la app nativa): true = manejado.
   window.NexusAtras = () => {
-    if ($('#capa')) { cerrarCapa(); return true; }
+    if ($('#capa')) { if (!capaFija()) cerrarCapa(); return true; }
     if (pantalla === 'mesa') { menuMesa(); return true; }
     if (pantalla !== 'inicio') { ACC[pantalla === 'lan' ? 'lanSalir' : 'inicio'](); return true; }
     return false;

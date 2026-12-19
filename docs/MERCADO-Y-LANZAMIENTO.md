@@ -83,3 +83,34 @@ compartidos y ventas. Si algún día se agregan analíticas, que sean opcionales
 Lanzar primero donde **el grupo** juega (web + WhatsApp + cartas físicas), medir con amigos y creadores, y llegar a
 Steam con un tráiler que muestre el momento Caos. El juego tiene identidad propia; su crecimiento depende más de
 la difusión y del producto físico que de los anuncios.
+
+## 7. Revisión del 19‑dic‑2026 (Claude, relevo)
+**Lo que cambió desde la 2.1.0:**
+- Ya hay versiones descargables y verificables en GitHub Releases, con su SHA‑256 y su firma. Antes no había
+  ninguna. Sin eso no se puede anunciar nada.
+- La CI prueba cada cambio y firma con secretos. El riesgo de perder otra vez las llaves queda cerrado si el
+  titular las sube como secretos.
+
+**Los próximos 90 días, en orden** (todo es barato o gratis):
+1. **Semana 1 · Prueba en mesa:**
+   - 5 grupos de 3 a 6 personas, con el celular y con las cartas impresas en casa;
+   - métrica: 4 de 5 terminan una partida sin ayuda (lo pidió la sección del 17‑dic).
+2. **Semanas 2 a 4 · Lanzamiento silencioso:**
+   - itch.io gratis (web y APK) y un grupo de WhatsApp de jugadores;
+   - el «Reto del día» compartible es el motor de boca a boca.
+3. **Mes 2 · Google Play:**
+   - cuenta de 25 USD, AAB con la misma llave, política de privacidad («no recogemos datos»);
+   - decidir si se declara para niños, porque cambia los anuncios.
+4. **Mes 2 · Contenido corto:**
+   - 3 videos verticales por semana: «la Caos me salvó», «rey de reyes con 12», la Eclipse contra la Original;
+   - el gancho es la frase «piedra, papel o tijera a nivel elemental y cósmico».
+5. **Mes 3 · Producto físico:**
+   - preventa de 50 a 100 cajas de gama baja con un QR que abre la web;
+   - solo se imprime si la preventa cubre el mínimo del impresor.
+6. **Mes 3 · Familia de juegos:**
+   - HILVANA (Cartas para Historias) se lanza como el juego hermano;
+   - venta cruzada en la caja, la web y las redes;
+   - un público, el de docentes y familias, que también lleva a Nexus Caos.
+
+**Lo que no hacer todavía:** el multijugador en línea (servidor y costos), Steam (100 USD) e iOS nativo (99 USD al
+año). Se hacen cuando el reto diario tenga uso constante.
