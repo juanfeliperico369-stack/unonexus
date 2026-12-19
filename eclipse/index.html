@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EENhXxEE+I5Bix3mh/pAtW8n8Xbz36/veDh7ILjgdbE=' 'sha256-WcBiYXsit/EGS0GSEVPj2WMmWAEPJCHXQreyLBBO1AM=' 'sha256-lcUFRmJFdogWvW2nHCaiHT94S4ila7KWQNOoFsEdc1c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EENhXxEE+I5Bix3mh/pAtW8n8Xbz36/veDh7ILjgdbE=' 'sha256-WcBiYXsit/EGS0GSEVPj2WMmWAEPJCHXQreyLBBO1AM=' 'sha256-FQB2Sq4j6Axb4IjjDFaM2RNf2+tVh9J7mxkaER8WS0g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#164a64">
@@ -298,6 +298,10 @@ video.cam{width:100%;max-height:50vh;background:#000;border:2px solid #000}
 .sello{display:inline-block;margin:6px 0 0;background:#000;color:var(--mostaza2);border:2px solid var(--mostaza);font:700 .8rem var(--fm);letter-spacing:.5em;padding:5px 8px 5px 14px}
 body.eclipse{--petroleo:#0f2433;--rojo:#b8322a}
 body.eclipse .mesa{background:radial-gradient(rgba(232,201,106,.05) 1px,transparent 1.6px) 0 0/13px 13px,radial-gradient(120% 80% at 50% 45%,#1b1f2a 0%,#0b0d13 60%,#000 100%)}
+/* 2.2: foco visible con teclado (accesibilidad); el toque no lo muestra */
+:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
+button:focus:not(:focus-visible){outline:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -466,9 +470,13 @@ body.eclipse .mesa{background:radial-gradient(rgba(232,201,106,.05) 1px,transpar
 
   // La partida "siempre se da iniciado por una carta sacada del mazo". Caos no puede abrir:
   // vuelve al mazo en posición al azar (nunca arriba) y se saca otra.
+  // La carta inicial nunca es una Caos: si sale, vuelve al mazo en un lugar al azar y se voltea otra.
+  // Si el mazo no tiene cartas elementales (imposible con el mazo del juego) no se queda en un bucle.
   function voltearInicial(J, mazo) {
-    let c = mazo.pop(), g = 0;
-    while (c.e === 'caos' && g++ < 50) { mazo.splice(Math.floor(rnd(J) * mazo.length), 0, c); c = mazo.pop(); }
+    if (!mazo.length) throw new Error('Mazo vacío al voltear la carta inicial');
+    const hayElemental = mazo.some(x => x.e !== 'caos');
+    let c = mazo.pop();
+    while (hayElemental && c.e === 'caos') { mazo.splice(Math.floor(rnd(J) * (mazo.length + 1)), 0, c); c = mazo.pop(); }
     return { k: 'carta', e: c.e, ids: [c.id], por: -1 };
   }
 
@@ -811,8 +819,16 @@ body.eclipse .mesa{background:radial-gradient(rgba(232,201,106,.05) 1px,transpar
   }
   // Difícil: Monte Carlo con "determinización": reparte al azar las cartas que no ve (manos rivales + mazo)
   // respetando cuántas tiene cada uno, juega el resto de la partida con la heurística Normal y mide su puntaje.
+  // Copia profunda de datos simples (equivale a JSON.parse(JSON.stringify(o)), unas 3 veces más rápida).
+  function clonar(o) {
+    if (o === null || typeof o !== 'object') return typeof o === 'number' && !isFinite(o) ? null : o;
+    if (Array.isArray(o)) { const a = new Array(o.length); for (let k = 0; k < o.length; k++) { const v = o[k]; a[k] = v === undefined || typeof v === 'function' ? null : clonar(v); } return a; }
+    const r = {};
+    for (const k in o) { const v = o[k]; if (v !== undefined && typeof v !== 'function') r[k] = clonar(v); }
+    return r;
+  }
   function simulada(J, i, r) {
-    const K = JSON.parse(JSON.stringify(J));
+    const K = clonar(J);
     K.rs = (r() * 4294967296) >>> 0;
     const ocultas = [];
     K.jug.forEach((j, k) => { if (k !== i) ocultas.push(...j.mano); });
@@ -845,9 +861,9 @@ body.eclipse .mesa{background:radial-gradient(rgba(232,201,106,.05) 1px,transpar
     iter = Math.max(6, Math.round(iter * Math.min(1, 4 / act) * (M.MODOS[J.modo].combos ? 0.5 : 1)));
     const tope = M.MODOS[J.modo].combos ? 90 : 160;
     for (let it = 0; it < iter; it++) {
-      const base = JSON.stringify(simulada(J, i, r)), sem = (r() * 4294967296) >>> 0;
+      const base = simulada(J, i, r), sem = (r() * 4294967296) >>> 0;
       for (let c = 0; c < cands.length; c++) {
-        const K = JSON.parse(base), rr = prng(sem);
+        const K = clonar(base), rr = prng(sem);
         M.aplicar(K, cands[c]);
         let pasos = 0;
         while (K.p.fase !== 'fin' && pasos++ < tope) { const a = elegir(K, rr); if (!a || !M.aplicar(K, a).ok) break; }
@@ -1789,7 +1805,7 @@ body.eclipse .mesa{background:radial-gradient(rgba(232,201,106,.05) 1px,transpar
   const NIVEL = ['', 'Fácil', 'Normal', 'Difícil'];
   const DEMORA = { lenta: 1250, normal: 760, rapida: 380 };
   const ELEM = M.ELEM;
-  const VERSION = '2.1';
+  const VERSION = '2.2';
   // Ganchos para src/extras.js (reto del día, anotador, logros, personalidades)
   const HOOKS = {};
   const on = (e, f) => { (HOOKS[e] = HOOKS[e] || []).push(f); };
@@ -1816,15 +1832,19 @@ body.eclipse .mesa{background:radial-gradient(rgba(232,201,106,.05) 1px,transpar
     a.textContent = t; a.classList.add('on');
     clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('on'), 2200);
   }
-  function capa(html, cls) {
+  // fija = ventana obligatoria (fin de partida, campeón): Escape y el botón atrás no la cierran.
+  function capa(html, cls, fija) {
     cerrarCapa();
     const d = document.createElement('div');
     d.className = 'capa'; d.id = 'capa';
+    if (fija) d.dataset.fija = '1';
+    d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
     d.innerHTML = '<div class="hoja ' + (cls || '') + '">' + html + '</div>';
     document.body.appendChild(d);
     return d;
   }
   function cerrarCapa() { const c = $('#capa'); if (c) c.remove(); if (window.QRScan) window.QRScan.parar(); }
+  function capaFija() { const c = $('#capa'); return !!(c && c.dataset.fija); }
   function franja(izq, der) { return '<div class="franja"><span>' + izq + '</span><span class="der">' + der + '</span></div>'; }
   // Barra superior de cada pantalla: volver + título (sin adornos de revista)
   function barra(titulo, extra) {
@@ -2325,7 +2345,7 @@ body.eclipse .mesa{background:radial-gradient(rgba(232,201,106,.05) 1px,transpar
     else if (manda) h += '<button class="btn rj" data-a="siguiente" id="btnSig">Siguiente partida</button>' + (AJ.auto ? '<button class="btn" data-a="pausaAuto" id="btnPausa">Pausar</button>' : '');
     else h += '<p class="nota">Esperando al anfitrión…</p>';
     h += '<button class="btn" data-a="salir">Salir</button></div>';
-    capa(h);
+    capa(h, '', true);
     // Partida rápida: avanza sola tras una cuenta regresiva (se puede pausar)
     if (manda && !v.terminado && AJ.auto) {
       let t = 6;
@@ -2350,7 +2370,7 @@ body.eclipse .mesa{background:radial-gradient(rgba(232,201,106,.05) 1px,transpar
     h += EXTRA.campeon(v);
     if (G.J) h += '<button class="btn rj" data-a="revancha">Revancha</button>';
     h += '<button class="btn" data-a="salir">Inicio</button></div>';
-    capa(h);
+    capa(h, '', true);
   }
   function menuMesa() {
     const v = vistaActual();
@@ -2363,7 +2383,8 @@ body.eclipse .mesa{background:radial-gradient(rgba(232,201,106,.05) 1px,transpar
       '<button class="btn rj" data-a="salir">' + (G && G.red ? 'Salir de la sala' : 'Guardar y salir') + '</button></div>');
   }
   function salir() {
-    if (G) clearTimeout(G.timer);
+    if (G) { clearTimeout(G.timer); clearTimeout(G.auto); clearTimeout(G.tGlobo); G.np0 = -1; }
+    document.querySelectorAll('.vuelo, .flash').forEach(n => n.remove());
     if (G && G.red && window.Red) window.Red.salir();
     if (G && G.J && G.J.terminado) LS.del('partida');
     G = null; ir('inicio');
@@ -2728,7 +2749,7 @@ body.eclipse .mesa{background:radial-gradient(rgba(232,201,106,.05) 1px,transpar
     else if (c === 'minombre') { AJ.nombre = t.value.slice(0, 16) || 'Tú'; if (NP.asientos[0] && NP.asientos[0].tipo === 'humano') NP.asientos[0].nombre = AJ.nombre; guardaAJ(); LS.set('config', NP); }
     else if (c === 'sonido' || c === 'vibrar' || c === 'quieto' || c === 'auto' || c === 'toqueRapido') { AJ[c] = t.checked; guardaAJ(); }
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarCapa(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !capaFija()) cerrarCapa(); });
   window.addEventListener('pagehide', guardar);
 
   // ---------- arranque ----------
@@ -2741,7 +2762,7 @@ body.eclipse .mesa{background:radial-gradient(rgba(232,201,106,.05) 1px,transpar
   }
   // Botón "atrás" de Android (lo llama la app nativa): true = manejado.
   window.NexusAtras = () => {
-    if ($('#capa')) { cerrarCapa(); return true; }
+    if ($('#capa')) { if (!capaFija()) cerrarCapa(); return true; }
     if (pantalla === 'mesa') { menuMesa(); return true; }
     if (pantalla !== 'inicio') { ACC[pantalla === 'lan' ? 'lanSalir' : 'inicio'](); return true; }
     return false;

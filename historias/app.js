@@ -1,4 +1,4 @@
-/* Cartas para Historias — prototipo jugable (pasar el celular). Un juego de OneZero por Infinite Tree.
+/* HILVANA (nombre provisional) · Cartas para Historias — prototipo jugable (pasar el celular). Un juego de OneZero por Infinite Tree.
  * Modos: Clásico (3 cartas), En orden (usar las 3 en el orden sacado), Cadena (una historia entre todos),
  * Rápido (cadena con 10 o 5 s) y Clasificatoria (cadena con 3 vidas: el último en pie gana). */
 (function () {
@@ -29,7 +29,7 @@
   // ---------- pantallas ----------
   function inicio() {
     const M = MODOS[CFG.modo];
-    app().innerHTML = '<div class="pag"><h1>CARTAS PARA<b>HISTORIAS</b></h1><p class="lema">Inventa rápido. Que tenga lógica.</p>' +
+    app().innerHTML = '<div class="pag"><h1>HILVANA<b>CARTAS PARA HISTORIAS</b></h1><p class="lema">Inventa rápido. Que tenga lógica. <small>(nombre provisional)</small></p>' +
       '<span class="campo">Modo</span><div>' + Object.keys(MODOS).map(k => '<button class="chip' + (CFG.modo === k ? ' on' : '') + '" data-a="modo" data-v="' + k + '">' + MODOS[k].n + '</button>').join('') + '</div>' +
       '<p class="nota">' + M.d + '</p>' +
       '<span class="campo">Tiempo por turno</span><div>' + (CFG.modo === 'rapido' ? [10, 5] : [20, 30, 45, 60, 75, 90]).map(t => '<button class="chip' + (CFG.tiempo === t ? ' on' : '') + '" data-a="tiempo" data-v="' + t + '">' + t + ' s</button>').join('') + '</div>' +
