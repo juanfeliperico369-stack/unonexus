@@ -1,4 +1,5 @@
-# NEXUS CAOS — Informe de relevo (2026-12-19)
+# NEXUS CAOS — Informe de relevo (2026-12-20)
+> **Primero:** `docs/REGLAS-DE-TRABAJO.md` (las reglas del autor, del 20‑dic) y `docs/PLAN-FASES.md` (los estados).
 > Para quien continúe el proyecto (persona o IA). Lee esto, luego `docs/BIBLIA.md` (qué es el juego),
 > `docs/GUIA.md` (cómo está hecho) y `docs/BITACORA.md` (qué pasó y cuándo). Las IA trabajan en relevo como una
 > sola: al terminar, deja tu entrada en la bitácora, actualiza este archivo y tu buzón en `docs/coordinacion/buzon/`.
@@ -19,7 +20,11 @@
   - **El titular lo hace en 1 minuto:** GitHub → *Releases* → *Draft a new release* → etiqueta `v2.2.0` sobre
     `main` → arrastra los archivos de `/descargas/` → *Publish*.
   - Cuando suba las llaves como secretos, crear la etiqueta basta: la CI firma y publica sola.
-- **Juego hermano en incubación: HILVANA** (nombre provisional), Cartas para Historias.
+- **Web 2.2.0:** está subida a `gh-pages`, pero el 20‑dic GitHub Pages seguía mostrando la 2.1.0 y `/descargas/` daba
+  404. Los pushes de la sesión no disparan el despliegue. 👤 El titular entra a Settings → Pages y toca *Save*, o hace
+  cualquier commit propio en `gh-pages`.
+- **Juego hermano: HILVANA** (nombre provisional), Cartas para Historias. **Desde el 20‑dic vive en el repositorio
+  `Trivia-H`**; la carpeta de aquí queda como origen.
   - Está en `ideas/cartas-para-historias/` y se juega en https://juanfeliperico369-stack.github.io/unonexus/historias/
   - El prompt para su propia sesión es `ideas/cartas-para-historias/PROMPT-SESION-HILVANA.md`.
 - **Ramas:**
@@ -93,4 +98,4 @@ node tests/pwa.js <url>                         # verificación de la web public
    - la política de privacidad;
    - la decisión sobre el público infantil (Familias).
 6. Decidir con el creador si alguna regla de Eclipse pasa a la Original.
-7. HILVANA: abrir su sesión con el prompt y pedirle al autor un repositorio propio.
+7. HILVANA: sigue en `Trivia-H` (`docs/PLAN-FASES.md`, F1).

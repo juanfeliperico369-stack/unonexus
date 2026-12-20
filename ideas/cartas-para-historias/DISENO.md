@@ -1,4 +1,5 @@
 # Cartas para Historias — documento de diseño (idea original de OneZero)
+> **Se movió a https://github.com/juanfeliperico369-stack/Trivia-H (20‑dic‑2026).** Esta carpeta queda como origen.
 *Nombre provisional: **HILVANA** (de «hilvanar» una historia; 19‑dic‑2026). Otras propuestas: "Hilo", "Cuentacartas", "Relato Rápido", "Nexo de Historias". Prompt para su sesión: [`PROMPT-SESION-HILVANA.md`](PROMPT-SESION-HILVANA.md).*
 
 ## 1. Concepto
