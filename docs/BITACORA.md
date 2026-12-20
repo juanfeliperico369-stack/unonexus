@@ -115,3 +115,10 @@ Formato: fecha · etapa · qué cambió · qué se probó · qué falta.
   - reglas: 38 casos y 400 juegos;
   - seguridad, interfaz (con las ventanas fijas), LAN, Bluetooth simulado y extras;
   - las 2 APK verificadas con apksigner v2 y v3.
+
+## 2026-12-20 · Estabilizar
+- Las reglas de trabajo del autor y el plan por fases con estados.
+- HILVANA se movió a `Trivia-H` (F0 completa).
+- Skills compartidas con las instrucciones por IA.
+- CLAUDE.md, AGENTS.md y GEMINI.md.
+- Pendiente del titular: el despliegue de Pages, la Release `v2.2.0` y los secretos.

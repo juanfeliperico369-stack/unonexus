@@ -1,0 +1,38 @@
+# NEXUS CAOS · Plan por fases (flexible)
+Estados: ✅ Completado · 🔄 En proceso · ⏳ No completado · 💡 Idea · 👤 Le toca al titular. Las reglas de trabajo
+están en `docs/REGLAS-DE-TRABAJO.md`.
+
+## F1 · Estabilizar (20‑dic‑2026)
+
+| Pedido | Estado |
+|---|---|
+| 2.2.0: ventanas fijas, `salir()` limpio, carta inicial robusta, accesibilidad, IA sin JSON | ✅ |
+| CI de pruebas y CI de publicación firmada con secretos | ✅ (escritas; falta verlas correr en *Actions*) |
+| APK 2.2.0 Original y Eclipse con llaves nuevas, más las sumas y las firmas | ✅ (en `gh-pages/descargas/`) |
+| Web 2.2.0 en GitHub Pages | 🔄 Subida a `gh-pages`, pero GitHub no la desplegó. 👤 Settings → Pages → *Save*, o un commit tuyo en `gh-pages` |
+| Etiqueta y Release `v2.2.0` | 👤 Las sesiones de IA no pueden crearlas (pasos en `RELEVO.md`) |
+| Llaves como secretos y ajustes de seguridad de GitHub | 👤 (`SECURITY.md`) |
+| HILVANA movido a su repositorio (Trivia-H) | ✅ |
+| Skills compartidas e instrucciones por IA (`docs/SKILLS.md`) | ✅ |
+
+## F2 · Profesional y propio (siguiente)
+
+| Pedido | Estado |
+|---|---|
+| Arte original de cartas más rico: ilustración vectorial propia por elemento y animaciones de la Caos; el documento del autor es inspiración, no copia | ⏳ |
+| Música corta original por elemento (sintetizada, sin archivos) | ⏳ |
+| Liga entre amigos (temporada con tabla) | 💡 |
+| Inglés y portugués | 💡 |
+| Prueba con el autor en celulares reales: APK, Bluetooth, QR y LAN | 👤 |
+
+## F3 · Producto
+
+| Pedido | Estado |
+|---|---|
+| AAB para Play Store (Capacitor y Gradle) con la llave Original | ⏳ |
+| Prueba en mesa con cartas impresas y la preventa de la caja | 👤 |
+| Registros DNDA y SIC | 👤 |
+
+## Al final (cuando todo esté por quedar completo)
+- La auditoría y la prueba completa de documentos, HTML, APK y enlaces.
+- Después, la publicación, que es un punto aparte.
