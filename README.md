@@ -15,4 +15,4 @@ iPhone: abre el enlace en Safari → Compartir → "Añadir a pantalla de inicio
 - Mercado y lanzamiento: [`docs/MERCADO-Y-LANZAMIENTO.md`](docs/MERCADO-Y-LANZAMIENTO.md) · Propiedad intelectual: [`docs/legal/`](docs/legal/)
 - **Descargas** (APK, web, HTML de un archivo, sumas y firmas): https://juanfeliperico369-stack.github.io/unonexus/descargas/
 - Comprueba tu APK: cada versión trae `SHA256SUMS.txt` y `FIRMAS.txt`; las huellas auténticas están en [`SECURITY.md`](SECURITY.md).
-- Juego hermano: **HILVANA** (nombre provisional) · [Cartas para Historias](ideas/cartas-para-historias/DISENO.md) · [prototipo](https://juanfeliperico369-stack.github.io/unonexus/historias/) · [prompt de su sesión](ideas/cartas-para-historias/PROMPT-SESION-HILVANA.md)
+- Juego hermano: **HILVANA** (nombre provisional), repositorio [Trivia-H](https://github.com/juanfeliperico369-stack/Trivia-H) · [Cartas para Historias](ideas/cartas-para-historias/DISENO.md) · [prototipo](https://juanfeliperico369-stack.github.io/unonexus/historias/) · [prompt de su sesión](ideas/cartas-para-historias/PROMPT-SESION-HILVANA.md)
