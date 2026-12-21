@@ -162,3 +162,4 @@ Formato: fecha · etapa · qué cambió · qué se probó · qué falta.
 - Arreglado: deshacer en el Anotador saca de la liga el juego que se deshizo. ✅
 - Relevo en un solo estado, con los pasos para publicar. README, SECURITY y el plan al día. ✅
 - PR #10 (Dependabot): en verde; el control de permisos de la sesión no dejó unirlo. 👤
+- 2026-12-21 · Estabilizar (Claude, `dreamy-cerf`): el estado del relevo queda en la 2.5.0 (sin las tablas viejas de la 2.4); `main` se comprobó (sintaxis, construcción y 50 juegos). ✅ Desde el reparto del titular, esta sesión pasa a HILVANA (Trivia-H).

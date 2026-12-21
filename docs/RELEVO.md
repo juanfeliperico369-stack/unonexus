@@ -13,18 +13,16 @@
   - Se actualizan encima de la 2.2.0.
   - Las de prueba (`.prueba`) ya no hacen falta.
 - **El reparto (titular, 21‑dic):** esta sesión lleva Nexus Caos y la otra sesión, HILVANA (Trivia-H).
-- En lo de abajo, donde dice 2.4.0 o 2.4.1, la versión vigente es la 2.5.0.
 
-## Estado actual (21‑dic‑2026 · 2.4.0 «Elementos»)
+## Estado actual (21‑dic‑2026 · 2.5.0 «Cartas vivas»)
 
 | Qué | Estado |
 |---|---|
-| Código en `main` | 2.4.0: Liga de amigos (2.3.0), música por elemento (2.4.0), privacidad, Dependabot |
-| Web en línea | 2.4.1, comprobada en vivo: raíz (Original), `/eclipse/`, `/privacidad.html`, `/historias/` |
-| Descargas (`/descargas/`) | Web 2.4.1 (.zip y un archivo), **APK de prueba 2.4.1**, y las **APK oficiales 2.2.0** con sus sumas y firmas |
-| APK oficiales 2.4.1 | 👤 El titular sube las llaves como secretos y crea la etiqueta `v2.4.1`: la CI firma y publica sola |
+| Código en `main` | 2.5.0: arte vivo de las cartas (2.5.0), música por elemento (2.4.0), Liga de amigos (2.3.0), privacidad, Dependabot |
+| Web en línea | 2.5.0, comprobada en vivo: raíz (Original), `/eclipse/`, `/privacidad.html` y `/historias/` |
+| Descargas (`/descargas/`) | **APK oficiales 2.5.0** (Original y Eclipse, llaves del titular), la web en .zip y en un archivo, `SHA256SUMS.txt` y `FIRMAS.txt` |
 | Release en GitHub | 👤 Las sesiones de IA no pueden crearla (la API responde 403 y el proxy corta las etiquetas) |
-| HILVANA | Vive en el repositorio `Trivia-H` (1.0.0); aquí queda su origen en `ideas/cartas-para-historias/` |
+| HILVANA | Vive en `Trivia-H` y la lleva la otra sesión (reparto del titular, 21‑dic) |
 | Skills | Propias en `.claude/skills/` y `.agents/skills/`; kit para cualquier IA en `docs/SKILLS.md`, `docs/SKILLS-IA.md` y `skills-externas.json` |
 
 **Ediciones** (el mismo código, otra firma y otro paquete):
@@ -34,10 +32,9 @@
 | **Original** | https://juanfeliperico369-stack.github.io/unonexus/ | `com.infinitetree.nexuscaos` | La del creador |
 | **Eclipse** | https://juanfeliperico369-stack.github.io/unonexus/eclipse/ | `com.infinitetree.nexuscaos.eclipse` | Propuesta: la Caos solo remata, con 2 cartas o menos |
 
-**APK de prueba** (`NEXUS_PRUEBA=1` en `tools/apk.sh`): las llaves del titular no están en los contenedores y
-ninguna IA crea llaves oficiales. Por eso se usa otro paquete (`….prueba`), el nombre «(prueba)» y una llave
-temporal (huella `ea1e30ec451dcbc02b65ce638cd002fa3b5c219add92e89f93f3d36b93722ce8`). Se instalan al lado de la
-oficial y nunca la reemplazan.
+**APK de prueba** (`NEXUS_PRUEBA=1` en `tools/apk.sh`): solo para cuando una sesión no tenga las llaves del titular.
+Usa otro paquete (`….prueba`), el nombre «(prueba)» y una llave temporal; nunca reemplaza a la oficial. Desde la
+2.5.0 no hace falta, porque las oficiales ya salen firmadas.
 
 **GitHub Pages:** los envíos a `gh-pages` desde las sesiones no disparan la construcción. Por eso
 `.github/workflows/pages.yml` la pide en cada unión a `main`, y también se puede correr a mano (Actions →
@@ -47,15 +44,15 @@ oficial y nunca la reemplazan.
 **Cómo se publica una versión** (lo que hizo esta sesión, en orden):
 1. Sube la versión en `tools/build.js`, `tools/apk.sh` (y su `CODE`) y `package.json`.
 2. `node tools/build.js && node tests/simular.js 50 1`.
-3. Las APK de prueba y `bash tools/paquete.sh`.
+3. Las APK (oficiales con las llaves del titular; de prueba solo si no están) y `bash tools/paquete.sh`.
 4. En `gh-pages`: la raíz y `/eclipse/` desde `dist/pages/`, más los archivos nuevos en `/descargas/`. Las APK
-   oficiales 2.2.0 se conservan.
+   anteriores se reemplazan por las nuevas, con sus sumas y firmas.
 5. Un PR a `main`; con la CI en verde, se une. Eso reconstruye Pages.
 
 **Ramas y PR abiertos:**
 - `main` es el código y `gh-pages` la web. Las sesiones trabajan en `claude/…` y se unen por PR.
 - 👤 El **#10** (Dependabot, `actions/checkout` 7.0.1) tiene las pruebas en verde; únelo.
-- El **#8** («Kit de skills») ya está integrado en `main` por la 2.4.1: ciérralo.
+- El **#8** («Kit de skills») ya está integrado en `main` desde la 2.4.1: ciérralo.
 - Los **#2** y **#3** son solo documentales; sus puntos se atendieron.
 - Los hallazgos de Antigravity (`ia/antigravity-nexus-caos`) se revisaron y se arreglaron en la 2.2.0. El detalle
   está en la bitácora.
