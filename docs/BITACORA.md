@@ -146,3 +146,4 @@ Formato: fecha · etapa · qué cambió · qué se probó · qué falta.
 - **Hallazgo:** GitHub Pages no se reconstruía desde el 15‑dic. La web en vivo seguía en la 2.1.0 y
   `/descargas/` daba 404. Se agregó `.github/workflows/pages.yml`, que pide la construcción (`POST pages/builds`)
   al unir a `main` o a mano.
+- **2026-12-21:** HILVANA 1.0.0 está en Trivia-H; `/historias/` de esta web ahora sirve esa versión.
