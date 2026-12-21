@@ -25,7 +25,7 @@ están en `docs/REGLAS-DE-TRABAJO.md`.
 | Música corta original por elemento (sintetizada, sin archivos) | ✅ 2.4.0 |
 | Liga entre amigos (temporada con tabla, también con el Anotador) | ✅ 2.3.0 |
 | Política de privacidad (`/privacidad.html`) y Dependabot | ✅ 2.3.0 |
-| APK oficiales 2.4.0 (las de prueba `.prueba` ya están en `/descargas/`) | 👤 Secretos + etiqueta `v2.4.0` |
+| APK oficiales 2.4.1 (las de prueba `.prueba` ya están en `/descargas/`) | 👤 Secretos + etiqueta `v2.4.1` |
 | Inglés y portugués | 💡 |
 | Prueba con el autor en celulares reales: APK, Bluetooth, QR y LAN | 👤 |
 

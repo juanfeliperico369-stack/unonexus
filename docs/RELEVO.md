@@ -9,9 +9,9 @@
 | Qué | Estado |
 |---|---|
 | Código en `main` | 2.4.0: Liga de amigos (2.3.0), música por elemento (2.4.0), privacidad, Dependabot |
-| Web en línea | 2.4.0, comprobada en vivo: raíz (Original), `/eclipse/`, `/privacidad.html`, `/historias/` |
-| Descargas (`/descargas/`) | Web 2.4.0 (.zip y un archivo), **APK de prueba 2.4.0**, y las **APK oficiales 2.2.0** con sus sumas y firmas |
-| APK oficiales 2.4.0 | 👤 El titular sube las llaves como secretos y crea la etiqueta `v2.4.0`: la CI firma y publica sola |
+| Web en línea | 2.4.1, comprobada en vivo: raíz (Original), `/eclipse/`, `/privacidad.html`, `/historias/` |
+| Descargas (`/descargas/`) | Web 2.4.1 (.zip y un archivo), **APK de prueba 2.4.1**, y las **APK oficiales 2.2.0** con sus sumas y firmas |
+| APK oficiales 2.4.1 | 👤 El titular sube las llaves como secretos y crea la etiqueta `v2.4.1`: la CI firma y publica sola |
 | Release en GitHub | 👤 Las sesiones de IA no pueden crearla (la API responde 403 y el proxy corta las etiquetas) |
 | HILVANA | Vive en el repositorio `Trivia-H` (1.0.0); aquí queda su origen en `ideas/cartas-para-historias/` |
 | Skills | Propias en `.claude/skills/` y `.agents/skills/`; kit para cualquier IA en `docs/SKILLS.md`, `docs/SKILLS-IA.md` y `skills-externas.json` |
