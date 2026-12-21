@@ -13,3 +13,10 @@
   - Se apaga en **Ajustes → Música**; el sonido general la apaga también.
 - Las APK de prueba 2.4.0 (paquete `.prueba`) están en `/descargas/`. Las oficiales salen por la CI con la etiqueta
   `v2.4.0`, cuando estén los secretos.
+# Nexus Caos 2.4.1 · Estable (21‑dic‑2026)
+- **Arreglado:** en el Anotador, «Deshacer la última» sobre la partida que cerró el juego ahora también saca ese
+  juego de la Liga. Antes, al volver a anotarlo, se contaba dos veces.
+- **Skills:** se integró el kit para cualquier IA (`docs/SKILLS-IA.md`, `skills-externas.json`, la skill
+  `coordinacion-multi-ia` y los plugins de `.claude/settings.json`).
+- **Relevo:** queda un solo estado claro en `docs/RELEVO.md`, con los pasos para publicar una versión.
+- El juego es el mismo de la 2.4.0 en todo lo demás.

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EENhXxEE+I5Bix3mh/pAtW8n8Xbz36/veDh7ILjgdbE=' 'sha256-39Id8rAZwNrbcoSr/GPwRvqVobY0iNIMGver00M/b1k=' 'sha256-8jsWyP1YW5oJzYB9ZN11aW03Fuq2ED7QZhpmROQOZxk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EENhXxEE+I5Bix3mh/pAtW8n8Xbz36/veDh7ILjgdbE=' 'sha256-39Id8rAZwNrbcoSr/GPwRvqVobY0iNIMGver00M/b1k=' 'sha256-ftCeH/09QjAxjUG1Q2UrkDyDRTS50OEyv08TraJZYVs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#164a64">
@@ -3158,7 +3158,12 @@ button:focus:not(:focus-visible){outline:none}
       if (T.terminado) { U.SND.corona(); U.aviso('¡' + (T.campeon >= 0 ? T.jug[T.campeon].nombre : 'Nadie') + ' es el rey de reyes!'); } else U.aviso('Partida anotada');
       U.pintar();
     },
-    anDeshacer: () => { const T = leer(); if (!T || !T.hist.length) return; T.hist.pop(); LS.set('anotador', recalcular(T)); U.pintar(); },
+    anDeshacer: () => {
+      const T = leer(); if (!T || !T.hist.length) return;
+      // Si la partida deshecha había cerrado el juego, el juego sale también de la liga (no se cuenta dos veces)
+      if (T.terminado) { const L = leerLiga(), g = L && L.juegos[L.juegos.length - 1]; if (g && g.origen === 'anotador') { L.juegos.pop(); LS.set('liga', L); } }
+      T.hist.pop(); LS.set('anotador', recalcular(T)); U.pintar();
+    },
     anReiniciar: () => { const T = leer(); if (!T || !confirm('¿Empezar un juego nuevo con los mismos jugadores?')) return; T.hist = []; LS.set('anotador', recalcular(T)); U.pintar(); },
     anOtros: () => { const T = leer(); if (T) NUEVO = { modo: T.modo, castigo: T.castigo, nombres: T.jug.map(j => j.nombre) }; LS.del('anotador'); U.pintar(); }
   });
