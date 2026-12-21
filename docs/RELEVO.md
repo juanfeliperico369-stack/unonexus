@@ -1,8 +1,15 @@
-# NEXUS CAOS — Informe de relevo (2026-12-21 · 2.3.0 «Liga»)
+# NEXUS CAOS — Informe de relevo (2026-12-21 · 2.5.0 «Cartas vivas»)
 > **Primero:** `docs/REGLAS-DE-TRABAJO.md` (las reglas del autor, del 20‑dic) y `docs/PLAN-FASES.md` (los estados).
 > Para quien continúe el proyecto (persona o IA). Lee esto, luego `docs/BIBLIA.md` (qué es el juego),
 > `docs/GUIA.md` (cómo está hecho) y `docs/BITACORA.md` (qué pasó y cuándo). Las IA trabajan en relevo como una
 > sola: al terminar, deja tu entrada en la bitácora, actualiza este archivo y tu buzón en `docs/coordinacion/buzon/`.
+
+## Lo último (21‑dic, noche · sesión `claude/optimistic-cerf-jtnb9w`, encargada de Nexus Caos)
+- **2.5.0 «Cartas vivas»:** el arte más rico (una textura por elemento, el aura y las marcas de a quién vence) y la
+  animación nueva de la Caos. Notas en `docs/versiones/v2.5.0.md`.
+- **APK oficiales 2.5.0** firmadas con las llaves de la 2.2.0 (las del titular; huellas en `SECURITY.md`). Esta
+  sesión todavía las tenía. Se actualizan encima de la 2.2.0. Las de prueba (`.prueba`) ya no hacen falta.
+- **El reparto (titular, 21‑dic):** esta sesión lleva Nexus Caos y la otra sesión, HILVANA (Trivia-H).
 
 ## Lo último (19‑dic, tarde · sesión `claude/dreamy-cerf-09jrrj`)
 - **2.3.0 «Liga»** en el código. Trae la Liga de amigos, que es una temporada con la tabla de los juegos completos

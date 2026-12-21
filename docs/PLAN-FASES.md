@@ -19,11 +19,11 @@ están en `docs/REGLAS-DE-TRABAJO.md`.
 
 | Pedido | Estado |
 |---|---|
-| Arte original de cartas más rico: ilustración vectorial propia por elemento y animaciones de la Caos; el documento del autor es inspiración, no copia | ⏳ |
+| Arte original de cartas más rico: una textura por elemento, el aura y las marcas de a quién vence; la animación nueva de la Caos (vórtice) | ✅ 2.5.0 |
 | Música corta original por elemento (sintetizada, sin archivos) | ✅ 2.4.0 |
 | Liga entre amigos (temporada con tabla, también con el Anotador) | ✅ 2.3.0 |
 | Política de privacidad (`/privacidad.html`) y Dependabot | ✅ 2.3.0 |
-| APK oficiales 2.4.0 (las de prueba `.prueba` ya están en `/descargas/`) | 👤 Secretos + etiqueta `v2.4.0` |
+| APK oficiales: la 2.5.0 está firmada con las llaves de la 2.2.0 (las del titular) y está en `/descargas/` | ✅ 2.5.0 (la Release, 👤) |
 | Inglés y portugués | 💡 |
 | Prueba con el autor en celulares reales: APK, Bluetooth, QR y LAN | 👤 |
 

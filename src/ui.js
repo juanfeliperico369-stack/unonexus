@@ -19,7 +19,7 @@
   const NIVEL = ['', 'Fácil', 'Normal', 'Difícil'];
   const DEMORA = { lenta: 1250, normal: 760, rapida: 380 };
   const ELEM = M.ELEM;
-  const VERSION = '2.4';
+  const VERSION = '2.5';
   // Ganchos para src/extras.js (reto del día, anotador, logros, personalidades)
   const HOOKS = {};
   const on = (e, f) => { (HOOKS[e] = HOOKS[e] || []).push(f); };
@@ -342,7 +342,11 @@
       if (ev.jugada.k === 'caos') {
         SND.caos();
         if (!AJ.quieto) {
-          const f = document.createElement('div'); f.className = 'flash caos'; f.innerHTML = '<div class="grande">¡CAOS!</div>';
+          // 2.5: el agujero negro y el blanco orbitan y se tragan las cartas de los 4 elementos (arte propio)
+          const f = document.createElement('div'); f.className = 'flash caos'; f.setAttribute('aria-hidden', 'true');
+          const cols = ['#C42222', '#257CA2', '#308936', '#A7B7BB'];
+          let part = ''; for (let k = 0; k < 16; k++) { const a = k / 16 * 6.283, d = 150 + (k % 3) * 40; part += '<i style="--x:' + Math.round(Math.cos(a) * d) + 'px;--y:' + Math.round(Math.sin(a) * d) + 'px;--c:' + cols[k % 4] + ';--d:' + (k % 5) * 0.05 + 's"></i>'; }
+          f.innerHTML = '<div class="vortice"><b class="anillo"></b><b class="anillo a2"></b><span class="orbita"><b class="hn"></b><b class="hb"></b></span>' + part + '</div><div class="grande">¡CAOS!</div>';
           document.body.appendChild(f); setTimeout(() => f.remove(), 1700);
         }
       } else SND.carta(elemsJugada(ev.jugada)[0]);
