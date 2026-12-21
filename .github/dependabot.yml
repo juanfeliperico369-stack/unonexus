@@ -1,0 +1,9 @@
+# Mantiene al día (y fijadas por hash) las acciones de los flujos de CI. El juego no tiene dependencias de npm en
+# producción: es un solo HTML sin librerías.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3

@@ -114,3 +114,26 @@ la difusión y del producto físico que de los anuncios.
 
 **Lo que no hacer todavía:** el multijugador en línea (servidor y costos), Steam (100 USD) e iOS nativo (99 USD al
 año). Se hacen cuando el reto diario tenga uso constante.
+
+## 8. Revisión del 19‑dic‑2026, tarde (Claude, relevo · 2.3.0 «Liga»)
+**Lo que se movió del plan:**
+- **«Torneos entre amigos»** (§ 2, punto 3) ya está: es la **Liga**. Es la pieza que faltaba para la retención en
+  grupo. El Reto del día trae a cada jugador una vez al día. La Liga trae **al grupo** cada semana, y además une
+  la app con las **cartas físicas**, porque el Anotador suma a la misma tabla.
+- **La política de privacidad** del paso 3 de los 90 días ya existe: `/privacidad.html` en la web. Dice «no
+  recogemos datos», como pide la ficha de Google Play.
+
+**Lo que conviene cambiar o mejorar después, por impacto:**
+1. **Inglés y portugués**, antes de itch.io y Steam. Los textos están en `ui.js` y `extras.js`; hace falta
+   juntarlos en una tabla de idioma.
+2. **El AAB para Play.** Capacitor y Gradle con la llave Original. Es la única pieza técnica que falta para la
+   tienda.
+3. **Temporadas oficiales mensuales.** Un elemento destacado cada mes, con un logro de temporada y la semilla del
+   Reto. Se hace sin servidor.
+4. **El momento Caos como clip.** Una repetición de 5 s, lista para compartir, al ganar con una Caos. Es el video
+   corto que vende el juego.
+5. **Un arte de gama media** con un ilustrador, sin perder el diseño original.
+
+**Cómo competirá:** el juego no le gana a las marcas grandes en presupuesto. Le gana en tres cosas: funciona sin
+internet ni cuentas, aguanta de 2 a 12 jugadores y se juega igual con el celular que con las cartas físicas (el
+Anotador y la Liga). El mensaje del lanzamiento es «tu grupo, tu liga, sin internet».
