@@ -151,3 +151,8 @@ Formato: fecha · etapa · qué cambió · qué se probó · qué falta.
 ## 2026-12-21 · v2.4.0 «Elementos» (Claude, `claude/dreamy-cerf-09jrrj`)
 - Música original por elemento, sintetizada, que sigue a la mesa y suma la percusión en «¡ÚLTIMA!». ✅ Comprobado: sintaxis, construcción, 50 juegos y una partida en Chromium (cambian los 5 temas, 0 errores).
 - APK de prueba 2.4.0 y web publicadas. ✅
+
+## 2026-12-21 · v2.5.0 «Cartas vivas» (Claude, `claude/optimistic-cerf-jtnb9w`)
+- El arte: una textura por elemento, el aura y las marcas de a quién vence en cada carta. La Caos: vórtice con los dos agujeros en órbita. ✅
+- APK **oficiales** 2.5.0, firmadas con las llaves 2.2.0 del titular. ✅
+- Comprobado: la construcción, 50 juegos, la interfaz y la captura de las cartas y la Caos. ✅

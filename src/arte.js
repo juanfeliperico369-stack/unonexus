@@ -61,9 +61,42 @@
       (tinte ? '<rect x="3" y="3" width="134" height="194" rx="10" fill="url(#nx-t-' + tinte + ')"/>' : '') +
       '<rect x="7" y="7" width="126" height="186" rx="8" fill="none" stroke="' + borde + '" stroke-width="1.2" opacity=".7"/>';
   }
+  // 2.5 · Arte más rico (original, sobre el diseño del documento): textura propia por elemento, aura detrás del
+  // símbolo y las marcas de a quién vence cada carta. Posiciones fijas (pseudoazar con semilla): siempre igual.
+  const VENCE_A = { fuego: ['aire', 'agua', 'tierra'], tierra: ['agua', 'fuego'], agua: ['fuego', 'tierra'], aire: ['tierra', 'fuego'], caos: ['fuego', 'agua', 'tierra', 'aire'] };
+  function azar(n) { let x = n * 9301 + 49297; return () => ((x = (x * 9301 + 49297) % 233280) / 233280); }
+  function textura(e) {
+    const c = COLOR[e], r = azar(e.length * 7 + e.charCodeAt(0));
+    let t = '';
+    if (e === 'fuego') {
+      for (let k = 0; k < 22; k++) { const x = 12 + r() * 116, y = 14 + r() * 172, z = .7 + r() * 1.8; t += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + z.toFixed(1) + '" fill="' + c + '"/>'; }
+      for (let k = 0; k < 5; k++) { const x = 18 + k * 26; t += '<path d="M' + x + ' 196 C' + (x - 8) + ' 170 ' + (x + 8) + ' 150 ' + x + ' 124 S' + (x - 6) + ' 92 ' + (x + 2) + ' 70" fill="none" stroke="' + c + '" stroke-width="1.1"/>'; }
+    } else if (e === 'agua') {
+      for (let k = 1; k <= 7; k++) t += '<ellipse cx="70" cy="204" rx="' + (k * 19) + '" ry="' + (k * 8) + '" fill="none" stroke="' + c + '" stroke-width="1.1"/>';
+      for (let k = 0; k < 16; k++) { const x = 14 + r() * 112, y = 12 + r() * 90; t += '<path d="M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'l-2 7" stroke="' + c + '" stroke-width="1.2" stroke-linecap="round"/>'; }
+    } else if (e === 'tierra') {
+      for (let k = 0; k < 13; k++) { const y = 14 + k * 14, a = 3 + r() * 5; t += '<path d="M6 ' + y + ' Q35 ' + (y - a) + ' 70 ' + y + ' T134 ' + (y + a / 2) + '" fill="none" stroke="' + c + '" stroke-width="1"/>'; }
+      for (let k = 0; k < 10; k++) { const x = 14 + r() * 112, y = 16 + r() * 170; t += '<path d="M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'l3 -2 3 2 -1 3 -4 0z" fill="' + c + '"/>'; }
+    } else if (e === 'aire') {
+      for (let k = 0; k < 9; k++) { const y = 18 + k * 21, x = 8 + r() * 30, L = 50 + r() * 50; t += '<path d="M' + x.toFixed(1) + ' ' + y + ' H' + (x + L).toFixed(1) + ' c8 0 10 -9 3 -10" fill="none" stroke="' + c + '" stroke-width="1.1" stroke-linecap="round"/>'; }
+    } else {
+      let d = '';
+      for (let brazo = 0; brazo < 2; brazo++) for (let k = 0; k <= 60; k++) { const a = brazo * Math.PI + k * .16, rr = 4 + k * 1.45; d += (k ? ' L' : ' M') + (70 + rr * Math.cos(a)).toFixed(1) + ' ' + (98 + rr * Math.sin(a) * 1.3).toFixed(1); }
+      t += '<path d="' + d + '" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="2 3"/>';
+      for (let k = 0; k < 26; k++) { const x = 10 + r() * 120, y = 10 + r() * 180; t += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (.5 + r() * 1.1).toFixed(1) + '" fill="#fff"/>'; }
+    }
+    return '<g clip-path="url(#nx-clip)" opacity="' + (e === 'caos' ? '.42' : '.32') + '">' + t + '</g>';
+  }
+  function aura(e, cx, cy) {
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="44" fill="url(#nx-aura-' + e + ')"/>';
+  }
+  function marcasVence(e) {
+    const v = VENCE_A[e], paso = 17, x0 = 70 - (v.length - 1) * paso / 2;
+    return '<g aria-hidden="true">' + v.map((x, k) => '<g transform="translate(' + (x0 + k * paso - 6.5) + ' 158) scale(.13)"><g fill="none" stroke="' + COLOR[x] + '" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">' + ALQ[x] + '</g></g>').join('') + '</g>';
+  }
   function frente(e) {
     const c = COLOR[e];
-    let s = marco('#3D3939', c, e);
+    let s = marco('#3D3939', c, e) + textura(e) + aura(e, 70, e === 'caos' ? 94 : 92);
     if (e === 'caos') {
       s += '<g opacity=".55" fill="#fff">' + [[20, 30], [112, 22], [30, 170], [116, 160], [70, 24], [24, 100], [118, 96], [64, 178]].map(p => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="1.3"/>').join('') + '</g>';
       s += '<g transform="translate(22 46) scale(.96)">' + grupo('caos_s', '#fff', 3.2) + hoyos() + '</g>';
@@ -76,7 +109,7 @@
       s += '<g transform="translate(30 52) scale(.8)">' + grupo(e + '_s', c, 4.5) + '</g>';
     }
     s += '<text x="70" y="152" text-anchor="middle" font-family="Titulos,Impact,Arial Narrow,sans-serif" font-size="15" letter-spacing="3" fill="' + c + '" stroke="#000" stroke-width=".6" paint-order="stroke">' + NOMBRE[e] + '</text>';
-    return s;
+    return s + marcasVence(e);
   }
   function reversoSVG(g) {
     let s;
@@ -125,6 +158,7 @@
     let defs = ['fuego', 'agua', 'tierra', 'aire', 'caos'].map(e => '<radialGradient id="nx-t-' + e + '" cx="50%" cy="42%" r="68%">' +
       '<stop offset="0" stop-color="' + COLOR[e] + '" stop-opacity="' + (e === 'caos' ? '.16' : '.24') + '"/><stop offset=".55" stop-color="' + COLOR[e] + '" stop-opacity=".05"/>' +
       '<stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient>').join('');
+    defs += ['fuego', 'agua', 'tierra', 'aire', 'caos'].map(e => '<radialGradient id="nx-aura-' + e + '"><stop offset=".55" stop-color="#3D3939" stop-opacity=".85"/><stop offset=".72" stop-color="' + COLOR[e] + '" stop-opacity="' + (e === 'caos' ? '.18' : '.28') + '"/><stop offset="1" stop-color="' + COLOR[e] + '" stop-opacity="0"/></radialGradient>').join('');
     defs += '<clipPath id="nx-clip"><rect x="7" y="7" width="126" height="186" rx="8"/></clipPath><clipPath id="nx-clip-logo"><circle cx="50" cy="50" r="42"/></clipPath>';
     ['fuego', 'agua', 'tierra', 'aire'].forEach(e => { defs += '<symbol id="nx-a-' + e + '" viewBox="0 0 100 100"><g fill="none" stroke="' + COLOR[e] + '" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">' + ALQ[e] + '</g></symbol>'; });
     defs += '<symbol id="nx-a-tao" viewBox="0 0 100 100">' + TAO + '</symbol>';
