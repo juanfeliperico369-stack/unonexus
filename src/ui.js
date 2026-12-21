@@ -10,16 +10,16 @@
     set(k, v) { try { localStorage.setItem('nexus.' + k, JSON.stringify(v)); } catch (e) {} },
     del(k) { try { localStorage.removeItem('nexus.' + k); } catch (e) {} }
   };
-  const AJ = Object.assign({ sonido: true, vibrar: true, velocidad: 'normal', reverso: 'baja', quieto: false, nombre: 'Tú', tutorial: false, auto: false, toqueRapido: false }, LS.get('ajustes', {}));
+  const AJ = Object.assign({ sonido: true, musica: true, vibrar: true, velocidad: 'normal', reverso: 'baja', quieto: false, nombre: 'Tú', tutorial: false, auto: false, toqueRapido: false }, LS.get('ajustes', {}));
   const ST = Object.assign({ partidas: 0, ganadas: 0, coronas: 0, caos: 0, soloG: 0, soloP: 0 }, window.Seguro.importar('stats', LS.get('stats', {})) || {});
-  const guardaAJ = () => { LS.set('ajustes', AJ); SND.activo = AJ.sonido; SND.vibrar = AJ.vibrar; document.body.classList.toggle('quieto', !!AJ.quieto); };
+  const guardaAJ = () => { LS.set('ajustes', AJ); SND.activo = AJ.sonido; SND.musica.activa = AJ.musica !== false; SND.vibrar = AJ.vibrar; document.body.classList.toggle('quieto', !!AJ.quieto); };
   const guardaST = () => LS.set('stats', ST);
   const CLAVES_DATOS = ['ajustes', 'stats', 'config', 'partida', 'historial', 'anotador', 'logros', 'reto', 'retoRacha', 'liga', 'ligaPasadas'];
   const NOM = e => (M.NOMBRE[e] || '').toUpperCase();
   const NIVEL = ['', 'Fácil', 'Normal', 'Difícil'];
   const DEMORA = { lenta: 1250, normal: 760, rapida: 380 };
   const ELEM = M.ELEM;
-  const VERSION = '2.3';
+  const VERSION = '2.4';
   // Ganchos para src/extras.js (reto del día, anotador, logros, personalidades)
   const HOOKS = {};
   const on = (e, f) => { (HOOKS[e] = HOOKS[e] || []).push(f); };
@@ -174,6 +174,7 @@
   VISTAS.ajustes = () => '<div class="pag">' + barra('Ajustes') + '<div class="cuerpo">' +
     '<span class="campo">Tu nombre</span><div class="asiento" style="grid-template-columns:1fr"><input data-c="minombre" value="' + esc(AJ.nombre) + '" maxlength="16"></div>' +
     '<label class="tg">Sonido<input type="checkbox" data-c="sonido"' + (AJ.sonido ? ' checked' : '') + '></label>' +
+    '<label class="tg">Música<input type="checkbox" data-c="musica"' + (AJ.musica !== false ? ' checked' : '') + '></label>' +
     '<label class="tg">Vibración<input type="checkbox" data-c="vibrar"' + (AJ.vibrar ? ' checked' : '') + '></label>' +
     '<label class="tg">Reducir animaciones<input type="checkbox" data-c="quieto"' + (AJ.quieto ? ' checked' : '') + '></label>' +
     '<label class="tg">Siguiente partida automática<input type="checkbox" data-c="auto"' + (AJ.auto ? ' checked' : '') + '></label>' +
@@ -962,7 +963,7 @@
     else if (c === 'mesaLimpia') { NP.mesaLimpia = t.checked; LS.set('config', NP); }
     else if (c === 'caos') { NP.caos = t.checked; LS.set('config', NP); pintar(); }
     else if (c === 'minombre') { AJ.nombre = t.value.slice(0, 16) || 'Tú'; if (NP.asientos[0] && NP.asientos[0].tipo === 'humano') NP.asientos[0].nombre = AJ.nombre; guardaAJ(); LS.set('config', NP); }
-    else if (c === 'sonido' || c === 'vibrar' || c === 'quieto' || c === 'auto' || c === 'toqueRapido') { AJ[c] = t.checked; guardaAJ(); }
+    else if (c === 'sonido' || c === 'musica' || c === 'vibrar' || c === 'quieto' || c === 'auto' || c === 'toqueRapido') { AJ[c] = t.checked; guardaAJ(); }
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !capaFija()) cerrarCapa(); });
   window.addEventListener('pagehide', guardar);

@@ -25,6 +25,11 @@
   `curl -s https://juanfeliperico369-stack.github.io/unonexus/sw.js | grep CACHE` debe decir la versión nueva.
 - HILVANA: su prompt quedó actualizado (§ 0). Ya vive en su repositorio, `Trivia-H`.
 
+## 21‑dic · 2.4.0 «Elementos»
+- Música original por elemento en `src/sonido.js` (`Sonido.musica`), conectada en `src/extras.js`. Ajuste `musica`
+  (validado en `seguridad.js`). Web publicada y APK de prueba 2.4.0 en `/descargas/`.
+- **Siguiente (F2):** arte de cartas más rico (pide un esfuerzo alto) e inglés y portugués.
+
 ## Estado actual
 - **Versión 2.3.0** en el código y en la web. Las APK oficiales firmadas son de la 2.2.0. Dos ediciones del mismo código:
 

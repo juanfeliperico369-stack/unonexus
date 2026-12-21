@@ -15,7 +15,7 @@
 | Duración | Partidas de 1 a 3 minutos; un juego completo (hasta 10 puntos) de 10 a 25 minutos |
 | Formatos | Cartas físicas (gamas baja, media y alta) · Web/PWA · Android (APK) · PC (navegador) |
 | Creación | 20 al 23 de agosto de 2025 (juego físico) · noviembre–diciembre de 2026 (videojuego) |
-| Versión del videojuego | 2.3.0 «Liga» (19‑dic‑2026) · APK y web en `/descargas/` de la web · notas en `docs/versiones/` |
+| Versión del videojuego | 2.4.0 «Elementos» (21‑dic‑2026) · APK y web en `/descargas/` de la web · notas en `docs/versiones/` |
 | Créditos | Un juego de OneZero por Infinite Tree |
 | Referencias | Piedra, papel o tijera; UNO; los 4 elementos clásicos; el Tao |
 
@@ -135,7 +135,9 @@ Una prueba descartada: que la Caos solo se pudiera lanzar desde la 2.ª vuelta n
   pasar el celular en un mismo dispositivo.
 - **Estética**: estilos y colores de la revista "Evolución Musical" (crema `#efe9d6`, petróleo `#164a64`, rojo,
   mostaza, tiras de película, máquina de escribir) sin su contenido ✔; símbolos alquímicos 🜂🜄🜁🜃 y ☯ dibujados en SVG.
-- **Sonido**: sintetizado (sin archivos) y vibración.
+- **Sonido**: sintetizado (sin archivos) y vibración. **Música** (desde la 2.4.0): un tema original por elemento
+  que sigue a la carta de la mesa (Fuego pentatónica rápida, Agua dórica con eco, Tierra eólica grave, Aire lidia
+  aguda, Caos por tonos enteros); con «¡ÚLTIMA!» entra la percusión. Se apaga en Ajustes.
 
 ## 7. Técnica
 Ver `docs/GUIA.md` (mapa de archivos, construcción y pruebas) y `SECURITY.md`. Un solo HTML (~400 KB), sin

@@ -147,3 +147,7 @@ Formato: fecha · etapa · qué cambió · qué se probó · qué falta.
   `/descargas/` daba 404. Se agregó `.github/workflows/pages.yml`, que pide la construcción (`POST pages/builds`)
   al unir a `main` o a mano.
 - **2026-12-21:** HILVANA 1.0.0 está en Trivia-H; `/historias/` de esta web ahora sirve esa versión.
+
+## 2026-12-21 · v2.4.0 «Elementos» (Claude, `claude/dreamy-cerf-09jrrj`)
+- Música original por elemento, sintetizada, que sigue a la mesa y suma la percusión en «¡ÚLTIMA!». ✅ Comprobado: sintaxis, construcción, 50 juegos y una partida en Chromium (cambian los 5 temas, 0 errores).
+- APK de prueba 2.4.0 y web publicadas. ✅

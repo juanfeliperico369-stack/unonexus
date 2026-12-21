@@ -94,7 +94,7 @@
   function ajustes(a) {
     if (!obj(a)) return null;
     const b = {};
-    ['sonido', 'vibrar', 'quieto', 'tutorial', 'auto', 'toqueRapido'].forEach(k => { if (typeof a[k] === 'boolean') b[k] = a[k]; });
+    ['sonido', 'musica', 'vibrar', 'quieto', 'tutorial', 'auto', 'toqueRapido'].forEach(k => { if (typeof a[k] === 'boolean') b[k] = a[k]; });
     if (['lenta', 'normal', 'rapida'].indexOf(a.velocidad) >= 0) b.velocidad = a.velocidad;
     if (['baja', 'media', 'alta'].indexOf(a.reverso) >= 0) b.reverso = a.reverso;
     if (a.nombre != null) b.nombre = nombre(a.nombre, 'Tú');

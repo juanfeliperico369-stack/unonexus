@@ -391,6 +391,26 @@
   });
 
   // ======================================================================
+  // MÚSICA (v2.4): el tema sigue a la carta de la mesa; «¡ÚLTIMA!» enciende la percusión
+  // ======================================================================
+  const MU = U.SND.musica;
+  if (MU) {
+    MU.activa = U.AJ.musica !== false;
+    MU.cuando = () => U.pantalla === 'mesa' && !!U.G;
+    const temaDe = v => {
+      const m = v && v.mesa && v.mesa[v.mesa.length - 1]; if (!m) return MU.tema || 'fuego';
+      if (m.k === 'caos') return 'caos';
+      if (m.k === 'combo') { const C = M.COMBOS[m.c]; return C ? C.e[0] : MU.tema; }
+      return ELEM.indexOf(m.e) >= 0 ? m.e : MU.tema;
+    };
+    const ajustar = v => { if (!v) return; MU.tema = temaDe(v); MU.intensidad = v.fase !== 'fin' && v.jug.some(j => !j.fuera && j.n === 1) ? 1 : 0; MU.iniciar(); };
+    U.on('evento', (ev, v) => ajustar(v));
+    U.on('continuar', () => ajustar(U.vistaActual()));
+    U.on('finPartida', () => { MU.intensidad = 0; });
+    document.addEventListener('click', () => { if (U.pantalla === 'mesa' && U.G && !MU.tema) ajustar(U.vistaActual()); }, true);
+  }
+
+  // ======================================================================
   // INICIO: botones nuevos
   // ======================================================================
   U.EXTRA.inicio1 = () => {
