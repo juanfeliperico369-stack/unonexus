@@ -7,7 +7,7 @@
 const fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '..'), src = f => path.join(R, 'src', f);
 const leer = f => fs.readFileSync(src(f), 'utf8');
-const VERSION = '2.4.0';
+const VERSION = '2.4.1';
 const URL_BASE = 'https://juanfeliperico369-stack.github.io/unonexus/';
 const URL_WEB = URL_BASE + (process.argv.includes('--variante=eclipse') ? 'eclipse/' : '');
 const ORDEN = ['motor.js', 'ia.js', 'prueba.js', 'seguridad.js', 'arte.js', 'sonido.js', 'qr.js', 'red.js', 'ui.js', 'extras.js'];

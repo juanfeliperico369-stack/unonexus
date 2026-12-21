@@ -29,7 +29,7 @@ No abras una issue pública con detalles explotables. Usa **GitHub → Security 
   - Original: `9900c067107a9d592312a534b0bcc14427ef4ff3a9c4bb35adf1204a2c0e3ed8`
   - Eclipse: `127cb57379da5b8e5ddd5e17edda20f452135f6ecf0f4c01ef0ac8edc83fcc5d`
   - **APK de prueba** (desde la 2.3.0, `NEXUS_PRUEBA=1`): llave temporal, paquete `….prueba` y nombre «(prueba)».
-    Huella de la 2.3.0: `ea1e30ec451dcbc02b65ce638cd002fa3b5c219add92e89f93f3d36b93722ce8`. **No es oficial**: no
+    Huella (la misma desde la 2.3.0): `ea1e30ec451dcbc02b65ce638cd002fa3b5c219add92e89f93f3d36b93722ce8`. **No es oficial**: no
     puede reemplazar a la oficial y no se debe publicar en tiendas.
 - **Privacidad**: el juego no recoge datos (política en `/privacidad.html`); la liga, el anotador y todo lo demás
   se guardan solo en el dispositivo y se validan al importarlos.

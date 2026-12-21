@@ -1,9 +1,9 @@
 {
   "id": "claude",
   "proyecto": "NEXUS CAOS (unonexus)",
-  "fase": "Entrega v2.3.0 «Liga»",
+  "fase": "Estable 2.4.x «Elementos»",
   "rama": "claude/dreamy-cerf-09jrrj (a main por PR)",
-  "actualizado_utc": "2026-12-19T15:30:00Z",
+  "actualizado_utc": "2026-12-21T12:00:00Z",
   "modulos": [
     "src/*",
     "android/*",
@@ -20,6 +20,6 @@
     "tools/build.js: --web, --android, --edicion=normal|pago, --variante=original|eclipse; un solo HTML offline con CSP por hash",
     "Toda entrada externa pasa por src/seguridad.js"
   ],
-  "ultimo_commit": "v2.3.0",
-  "nota": "Liga de amigos y privacidad. Web 2.3.0 publicada; APK de prueba (.prueba). Las oficiales 2.3.0 salen por la CI cuando el titular suba los secretos y la etiqueta."
+  "ultimo_commit": "v2.4.1",
+  "nota": "Estabilizado: relevo en un solo estado, kit de skills del PR #8 integrado. Web 2.4.0 en vivo; APK de prueba 2.4.0. Oficiales: secretos + etiqueta (titular)."
 }

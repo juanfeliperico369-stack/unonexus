@@ -302,7 +302,12 @@
       if (T.terminado) { U.SND.corona(); U.aviso('¡' + (T.campeon >= 0 ? T.jug[T.campeon].nombre : 'Nadie') + ' es el rey de reyes!'); } else U.aviso('Partida anotada');
       U.pintar();
     },
-    anDeshacer: () => { const T = leer(); if (!T || !T.hist.length) return; T.hist.pop(); LS.set('anotador', recalcular(T)); U.pintar(); },
+    anDeshacer: () => {
+      const T = leer(); if (!T || !T.hist.length) return;
+      // Si la partida deshecha había cerrado el juego, el juego sale también de la liga (no se cuenta dos veces)
+      if (T.terminado) { const L = leerLiga(), g = L && L.juegos[L.juegos.length - 1]; if (g && g.origen === 'anotador') { L.juegos.pop(); LS.set('liga', L); } }
+      T.hist.pop(); LS.set('anotador', recalcular(T)); U.pintar();
+    },
     anReiniciar: () => { const T = leer(); if (!T || !confirm('¿Empezar un juego nuevo con los mismos jugadores?')) return; T.hist = []; LS.set('anotador', recalcular(T)); U.pintar(); },
     anOtros: () => { const T = leer(); if (T) NUEVO = { modo: T.modo, castigo: T.castigo, nombres: T.jug.map(j => j.nombre) }; LS.del('anotador'); U.pintar(); }
   });

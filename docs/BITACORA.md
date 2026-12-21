@@ -151,3 +151,10 @@ Formato: fecha · etapa · qué cambió · qué se probó · qué falta.
 ## 2026-12-21 · v2.4.0 «Elementos» (Claude, `claude/dreamy-cerf-09jrrj`)
 - Música original por elemento, sintetizada, que sigue a la mesa y suma la percusión en «¡ÚLTIMA!». ✅ Comprobado: sintaxis, construcción, 50 juegos y una partida en Chromium (cambian los 5 temas, 0 errores).
 - APK de prueba 2.4.0 y web publicadas. ✅
+
+## 2026-12-21 · v2.4.1 estable (Claude)
+- Pedido: «Continúa y estabiliza el proyecto». ✅
+- Integrado el kit de skills del PR #8 (antes con la CI en rojo, ahora sobre la 2.4.0). ✅
+- Arreglado: deshacer en el Anotador saca de la liga el juego que se deshizo. ✅
+- Relevo en un solo estado, con los pasos para publicar. README, SECURITY y el plan al día. ✅
+- PR #10 (Dependabot): en verde; el control de permisos de la sesión no dejó unirlo. 👤
