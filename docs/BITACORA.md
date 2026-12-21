@@ -122,3 +122,4 @@ Formato: fecha · etapa · qué cambió · qué se probó · qué falta.
 - Skills compartidas con las instrucciones por IA.
 - CLAUDE.md, AGENTS.md y GEMINI.md.
 - Pendiente del titular: el despliegue de Pages, la Release `v2.2.0` y los secretos.
+- **2026-12-21:** HILVANA 1.0.0 está en Trivia-H; `/historias/` de esta web ahora sirve esa versión.
