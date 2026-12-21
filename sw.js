@@ -1,6 +1,6 @@
 /* NEXUS CAOS — service worker: guarda el juego en caché para abrir sin internet.
  * El nombre de caché es propio del juego y de la versión; al cambiar de versión se borran las anteriores. */
-const CACHE = 'nexus-caos-v2.4.1-normal';
+const CACHE = 'nexus-caos-v2.5.0-normal';
 const ARCHIVOS = ["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./apple-touch-icon.png","./favicon-32.png"];
 // Familia de caché: 'nexus-caos-v…' (Original) o 'nexus-caos-eclipse-v…' (Eclipse). Cada edición solo borra las suyas.
 const FAMILIA = CACHE.replace(/v\d[\s\S]*$/, 'v');
