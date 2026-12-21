@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WcBiYXsit/EGS0GSEVPj2WMmWAEPJCHXQreyLBBO1AM=' 'sha256-d6Cg1i3IkxPzP30BUmQeCU7hsALKT8OjmCA3NHNdPUc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-39Id8rAZwNrbcoSr/GPwRvqVobY0iNIMGver00M/b1k=' 'sha256-8jsWyP1YW5oJzYB9ZN11aW03Fuq2ED7QZhpmROQOZxk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#164a64">
@@ -292,7 +292,7 @@ button:focus:not(:focus-visible){outline:none}
 <body>
 <div id="app"></div>
 <noscript>Activa JavaScript para jugar NEXUS CAOS.</noscript>
-<script>window.NEXUS_EDICION = "normal"; window.NEXUS_VARIANTE = "eclipse";</script>
+<script>window.NEXUS_EDICION = "normal"; window.NEXUS_VARIANTE = "original";</script>
 <script>/* ===== motor.js ===== */
 /* NEXUS CAOS — Motor de reglas (sin interfaz, sin DOM).
  * Fuente de verdad de las reglas del documento "NEXUS CAOS" (ver docs/GUIA.md §Reglas).
@@ -1211,7 +1211,7 @@ button:focus:not(:focus-visible){outline:none}
   function ajustes(a) {
     if (!obj(a)) return null;
     const b = {};
-    ['sonido', 'vibrar', 'quieto', 'tutorial', 'auto', 'toqueRapido'].forEach(k => { if (typeof a[k] === 'boolean') b[k] = a[k]; });
+    ['sonido', 'musica', 'vibrar', 'quieto', 'tutorial', 'auto', 'toqueRapido'].forEach(k => { if (typeof a[k] === 'boolean') b[k] = a[k]; });
     if (['lenta', 'normal', 'rapida'].indexOf(a.velocidad) >= 0) b.velocidad = a.velocidad;
     if (['baja', 'media', 'alta'].indexOf(a.reverso) >= 0) b.reverso = a.reverso;
     if (a.nombre != null) b.nombre = nombre(a.nombre, 'Tú');
@@ -1497,6 +1497,72 @@ button:focus:not(:focus-visible){outline:none}
     perder() { [392, 330, 262].forEach((f, k) => tono(f, 0.25, 'triangle', 0.07, k * 0.12)); },
     corona() { [523, 659, 784, 1046, 784, 1046, 1318].forEach((f, k) => tono(f, 0.26, 'square', 0.05, k * 0.11)); vib([80, 50, 80, 50, 200]); }
   });
+
+  // ======================================================================
+  // MÚSICA (v2.4): un tema corto y original por elemento, sintetizado al vuelo (sin archivos).
+  // El tema sigue a la carta de la mesa y cambia al empezar el compás; con «¡ÚLTIMA!» entra la percusión.
+  // Escalas: Fuego pentatónica menor y rápida; Agua dórica con eco; Tierra eólica grave y lenta;
+  // Aire lidia y aguda; Caos por tonos enteros, lenta y desafinada.
+  // ======================================================================
+  const _ = null;
+  const TEMAS = {
+    fuego: { bpm: 128, raiz: 220, esc: [0, 3, 5, 7, 10], ob: 'sawtooth', om: 'square', fc: 1100, eco: 0.12,
+      bajo: [0, _, 0, _, 0, _, 7, _, 5, _, 5, _, 3, _, 7, _], mel: [4, _, 3, 2, _, 3, _, 0, 2, _, 3, 4, _, 5, 4, _] },
+    agua: { bpm: 92, raiz: 293.66, esc: [0, 2, 3, 5, 7, 9, 10], ob: 'sine', om: 'sine', fc: 1600, eco: 0.38,
+      bajo: [0, _, _, _, 7, _, _, _, 3, _, _, _, 5, _, _, _], mel: [0, 2, 4, 6, 7, 6, 4, 2, 1, 3, 5, 7, 8, 7, 5, 3] },
+    tierra: { bpm: 80, raiz: 164.81, esc: [0, 2, 3, 5, 7, 8, 10], ob: 'triangle', om: 'triangle', fc: 700, eco: 0.1,
+      bajo: [0, _, _, 0, _, _, 0, _, 5, _, _, 5, _, _, 7, _], mel: [_, _, 4, _, 3, _, 2, _, _, _, 0, _, 2, _, _, _] },
+    aire: { bpm: 112, raiz: 392, esc: [0, 2, 4, 6, 7, 9, 11], ob: 'sine', om: 'sine', fc: 2600, eco: 0.28,
+      bajo: [0, _, _, _, _, _, 4, _, 7, _, _, _, _, _, 4, _], mel: [7, 4, 2, 4, 9, 7, 4, 2, 8, 6, 3, 6, 9, 8, 6, 4] },
+    caos: { bpm: 70, raiz: 130.81, esc: [0, 2, 4, 6, 8, 10], ob: 'sawtooth', om: 'sine', fc: 500, eco: 0.45,
+      bajo: [0, _, _, _, _, _, _, _, 6, _, _, _, _, _, _, _], mel: [_, 5, _, _, 9, _, 2, _, _, 11, _, 7, _, _, 4, _] }
+  };
+  const MU = { activa: true, tema: null, intensidad: 0, cuando: () => false, TEMAS };
+  let reloj = 0, sig = 0, paso = 0, actual = null, bus = null, eco = null, envio = null;
+  const hz = (t, grado, oct) => { const e = t.esc, n = e.length, o = Math.floor(grado / n); return t.raiz * Math.pow(2, (e[((grado % n) + n) % n] + 12 * (o + (oct || 0))) / 12); };
+  function cadena(c) {
+    if (bus && bus.context === c) return;
+    bus = c.createGain(); bus.gain.value = 0.0001;
+    eco = c.createDelay(1); const fb = c.createGain(); fb.gain.value = 0.32; envio = c.createGain(); envio.gain.value = 0.2;
+    bus.connect(c.destination); envio.connect(eco); eco.connect(fb); fb.connect(eco); eco.connect(c.destination);
+  }
+  function voz(c, f, t, dur, tipo, vol, fc) {
+    const o = c.createOscillator(), g = c.createGain(), fl = c.createBiquadFilter();
+    o.type = tipo; o.frequency.setValueAtTime(f, t); fl.type = 'lowpass'; fl.frequency.value = fc;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(fl); fl.connect(g); g.connect(bus); g.connect(envio); o.start(t); o.stop(t + dur + 0.05);
+    if (actual === TEMAS.caos) { const o2 = c.createOscillator(); o2.type = tipo; o2.frequency.setValueAtTime(f * 1.013, t); o2.connect(fl); o2.start(t); o2.stop(t + dur + 0.05); }
+  }
+  function programar(c, t) {
+    const T = actual, p = paso % 16, compas = Math.floor(paso / 16) % 4, sem = 60 / T.bpm / 4;
+    const b = T.bajo[p]; if (b != null) voz(c, T.raiz / 2 * Math.pow(2, b / 12), t, sem * 3.2, T.ob, 0.11, T.fc * 0.6);
+    let m = T.mel[p];
+    if (m != null && !(compas === 3 && p >= 12)) {
+      if (compas === 1) m += 1; else if (compas === 2) m -= 1;
+      voz(c, hz(T, m, 0), t, sem * (T.bpm < 90 ? 3 : 1.8), T.om, 0.06, T.fc * 2);
+    }
+    if (MU.intensidad > 0) {
+      if (p % 4 === 0) { const o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.12);
+        g.gain.setValueAtTime(0.18, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14); o.connect(g); g.connect(bus); o.start(t); o.stop(t + 0.16); }
+      if (p % 4 === 2 && ruido) { const n = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); n.buffer = ruido; f.type = 'highpass'; f.frequency.value = 7000;
+        g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05); n.connect(f); f.connect(g); g.connect(bus); n.start(t); n.stop(t + 0.06); }
+    }
+  }
+  function tic() {
+    const quiere = MU.activa && S.activo && MU.tema && TEMAS[MU.tema] && !(raiz.document && raiz.document.hidden) && MU.cuando();
+    const c = quiere ? ac() : ctx;
+    if (!c) return;
+    if (!quiere) { if (bus && bus.gain.value > 0.001) { bus.gain.cancelScheduledValues(c.currentTime); bus.gain.setTargetAtTime(0.0001, c.currentTime, 0.15); } actual = null; return; }
+    cadena(c);
+    if (!actual) { actual = TEMAS[MU.tema]; paso = 0; sig = c.currentTime + 0.08; bus.gain.cancelScheduledValues(c.currentTime); bus.gain.setTargetAtTime(0.9, c.currentTime, 0.4); envio.gain.value = actual.eco; }
+    if (sig < c.currentTime) sig = c.currentTime + 0.02;
+    while (sig < c.currentTime + 0.15) {
+      if (paso % 16 === 0 && TEMAS[MU.tema] !== actual) { actual = TEMAS[MU.tema]; paso = 0; envio.gain.setTargetAtTime(actual.eco, sig, 0.2); }
+      programar(c, sig); sig += 60 / actual.bpm / 4; paso = (paso + 1) % 64;
+    }
+  }
+  MU.iniciar = () => { if (!reloj) reloj = setInterval(tic, 45); };
+  S.musica = MU;
   raiz.Sonido = S;
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -1794,16 +1860,16 @@ button:focus:not(:focus-visible){outline:none}
     set(k, v) { try { localStorage.setItem('nexus.' + k, JSON.stringify(v)); } catch (e) {} },
     del(k) { try { localStorage.removeItem('nexus.' + k); } catch (e) {} }
   };
-  const AJ = Object.assign({ sonido: true, vibrar: true, velocidad: 'normal', reverso: 'baja', quieto: false, nombre: 'Tú', tutorial: false, auto: false, toqueRapido: false }, LS.get('ajustes', {}));
+  const AJ = Object.assign({ sonido: true, musica: true, vibrar: true, velocidad: 'normal', reverso: 'baja', quieto: false, nombre: 'Tú', tutorial: false, auto: false, toqueRapido: false }, LS.get('ajustes', {}));
   const ST = Object.assign({ partidas: 0, ganadas: 0, coronas: 0, caos: 0, soloG: 0, soloP: 0 }, window.Seguro.importar('stats', LS.get('stats', {})) || {});
-  const guardaAJ = () => { LS.set('ajustes', AJ); SND.activo = AJ.sonido; SND.vibrar = AJ.vibrar; document.body.classList.toggle('quieto', !!AJ.quieto); };
+  const guardaAJ = () => { LS.set('ajustes', AJ); SND.activo = AJ.sonido; SND.musica.activa = AJ.musica !== false; SND.vibrar = AJ.vibrar; document.body.classList.toggle('quieto', !!AJ.quieto); };
   const guardaST = () => LS.set('stats', ST);
   const CLAVES_DATOS = ['ajustes', 'stats', 'config', 'partida', 'historial', 'anotador', 'logros', 'reto', 'retoRacha', 'liga', 'ligaPasadas'];
   const NOM = e => (M.NOMBRE[e] || '').toUpperCase();
   const NIVEL = ['', 'Fácil', 'Normal', 'Difícil'];
   const DEMORA = { lenta: 1250, normal: 760, rapida: 380 };
   const ELEM = M.ELEM;
-  const VERSION = '2.3';
+  const VERSION = '2.4';
   // Ganchos para src/extras.js (reto del día, anotador, logros, personalidades)
   const HOOKS = {};
   const on = (e, f) => { (HOOKS[e] = HOOKS[e] || []).push(f); };
@@ -1958,6 +2024,7 @@ button:focus:not(:focus-visible){outline:none}
   VISTAS.ajustes = () => '<div class="pag">' + barra('Ajustes') + '<div class="cuerpo">' +
     '<span class="campo">Tu nombre</span><div class="asiento" style="grid-template-columns:1fr"><input data-c="minombre" value="' + esc(AJ.nombre) + '" maxlength="16"></div>' +
     '<label class="tg">Sonido<input type="checkbox" data-c="sonido"' + (AJ.sonido ? ' checked' : '') + '></label>' +
+    '<label class="tg">Música<input type="checkbox" data-c="musica"' + (AJ.musica !== false ? ' checked' : '') + '></label>' +
     '<label class="tg">Vibración<input type="checkbox" data-c="vibrar"' + (AJ.vibrar ? ' checked' : '') + '></label>' +
     '<label class="tg">Reducir animaciones<input type="checkbox" data-c="quieto"' + (AJ.quieto ? ' checked' : '') + '></label>' +
     '<label class="tg">Siguiente partida automática<input type="checkbox" data-c="auto"' + (AJ.auto ? ' checked' : '') + '></label>' +
@@ -2746,7 +2813,7 @@ button:focus:not(:focus-visible){outline:none}
     else if (c === 'mesaLimpia') { NP.mesaLimpia = t.checked; LS.set('config', NP); }
     else if (c === 'caos') { NP.caos = t.checked; LS.set('config', NP); pintar(); }
     else if (c === 'minombre') { AJ.nombre = t.value.slice(0, 16) || 'Tú'; if (NP.asientos[0] && NP.asientos[0].tipo === 'humano') NP.asientos[0].nombre = AJ.nombre; guardaAJ(); LS.set('config', NP); }
-    else if (c === 'sonido' || c === 'vibrar' || c === 'quieto' || c === 'auto' || c === 'toqueRapido') { AJ[c] = t.checked; guardaAJ(); }
+    else if (c === 'sonido' || c === 'musica' || c === 'vibrar' || c === 'quieto' || c === 'auto' || c === 'toqueRapido') { AJ[c] = t.checked; guardaAJ(); }
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !capaFija()) cerrarCapa(); });
   window.addEventListener('pagehide', guardar);
@@ -3163,6 +3230,26 @@ button:focus:not(:focus-visible){outline:none}
     const v = d.v; if (!v || v.modo === 'solitario' || (d.G && d.G.reto)) return;
     registrarLiga(v.jug, v.campeon, v.modo, d.red ? 'red' : 'app');
   });
+
+  // ======================================================================
+  // MÚSICA (v2.4): el tema sigue a la carta de la mesa; «¡ÚLTIMA!» enciende la percusión
+  // ======================================================================
+  const MU = U.SND.musica;
+  if (MU) {
+    MU.activa = U.AJ.musica !== false;
+    MU.cuando = () => U.pantalla === 'mesa' && !!U.G;
+    const temaDe = v => {
+      const m = v && v.mesa && v.mesa[v.mesa.length - 1]; if (!m) return MU.tema || 'fuego';
+      if (m.k === 'caos') return 'caos';
+      if (m.k === 'combo') { const C = M.COMBOS[m.c]; return C ? C.e[0] : MU.tema; }
+      return ELEM.indexOf(m.e) >= 0 ? m.e : MU.tema;
+    };
+    const ajustar = v => { if (!v) return; MU.tema = temaDe(v); MU.intensidad = v.fase !== 'fin' && v.jug.some(j => !j.fuera && j.n === 1) ? 1 : 0; MU.iniciar(); };
+    U.on('evento', (ev, v) => ajustar(v));
+    U.on('continuar', () => ajustar(U.vistaActual()));
+    U.on('finPartida', () => { MU.intensidad = 0; });
+    document.addEventListener('click', () => { if (U.pantalla === 'mesa' && U.G && !MU.tema) ajustar(U.vistaActual()); }, true);
+  }
 
   // ======================================================================
   // INICIO: botones nuevos

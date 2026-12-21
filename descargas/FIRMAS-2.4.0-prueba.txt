@@ -1,6 +1,6 @@
-== NexusCaos-Eclipse-prueba-2.3.0.apk
+== NexusCaos-Eclipse-prueba-2.4.0.apk
 Signer #1 certificate DN: CN=Nexus Caos PRUEBA (no oficial), O=Infinite Tree, C=CO
 Signer #1 certificate SHA-256 digest: ea1e30ec451dcbc02b65ce638cd002fa3b5c219add92e89f93f3d36b93722ce8
-== NexusCaos-prueba-2.3.0.apk
+== NexusCaos-prueba-2.4.0.apk
 Signer #1 certificate DN: CN=Nexus Caos PRUEBA (no oficial), O=Infinite Tree, C=CO
 Signer #1 certificate SHA-256 digest: ea1e30ec451dcbc02b65ce638cd002fa3b5c219add92e89f93f3d36b93722ce8
