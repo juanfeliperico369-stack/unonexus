@@ -1,38 +1,412 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xqc+7L/q3ATHFP22KCkajMVS1PKmnxk5QW41SAGDhss=' 'sha256-Sgf0N+YdysXIrGRMM3vGFQ+x8QUuCHvJtJkb8b5cawo='; style-src 'sha256-fxRUQpLCSUMoQOVsrzzyxAsIv+b3CH86yDmsJxu6jbQ='; img-src 'self' data:; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#164a64">
-<title>HILVANA · Cartas para Historias (prototipo)</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='18' y='10' width='64' height='80' rx='8' fill='%23efe9d6' stroke='%23000' stroke-width='6'/%3E%3Cpath d='M32 34h36M32 50h36M32 66h22' stroke='%23c42222' stroke-width='6'/%3E%3C/svg%3E">
-<style>
-:root{--papel:#efe9d6;--tinta:#1c1a17;--pet:#164a64;--rojo:#c42222;--mos:#c9a23a;--verde:#308936;--gris:#5d574c}
-*{box-sizing:border-box}html,body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.4 system-ui,Roboto,Arial,sans-serif}
-.pag{max-width:620px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 16px 28px}.centro{text-align:center}
-h1{font:800 clamp(2.6rem,13vw,4.6rem)/.86 Impact,"Arial Narrow",sans-serif;color:var(--pet);margin:6px 0}h1 b{display:block;color:var(--rojo)}
-h2{font:800 2.2rem/1 Impact,"Arial Narrow",sans-serif;margin:4px 0 10px;color:var(--pet)}.corona{color:var(--rojo)}
-.lema{font:italic 1.05rem Georgia,serif;color:var(--gris)}.nota{font:italic .95rem Georgia,serif;color:var(--gris)}
-.campo{display:block;margin:12px 0 4px;font:700 .72rem "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
-.maq{font:700 .8rem "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;margin:14px 0 0}
-.chip{min-height:44px;padding:8px 14px;margin:4px 6px 4px 0;border:2px solid var(--tinta);background:var(--papel);font:700 .8rem "Courier New",monospace;text-transform:uppercase}.chip.on{background:var(--tinta);color:var(--papel)}
-.btn{display:block;width:100%;min-height:54px;margin:10px 0;border:2.5px solid var(--tinta);background:var(--papel);font:800 1.25rem Impact,"Arial Narrow",sans-serif;letter-spacing:.03em;box-shadow:5px 5px 0 var(--tinta)}
-.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--tinta)}.btn.rj{background:var(--rojo);color:#fff}.btn.ms{background:var(--mos)}.btn.ok{background:var(--verde);color:#fff}.btn:disabled{opacity:.45}
-.fila{display:flex;gap:6px;margin:6px 0}.fila input{flex:1;min-height:44px;border:2px solid var(--tinta);padding:8px;font:inherit;background:#fffdf6}.mini{min-width:44px;border:2px solid var(--tinta);background:var(--papel)}
-.papel{background:#fffdf6;border:2.5px dashed var(--tinta);padding:14px;font:italic 1.25rem Georgia,serif;transform:rotate(-1deg);margin:6px auto 10px;max-width:520px}.papel.peq{font-size:1rem}
-.cartas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}.cartas.peq .carta{width:96px;height:130px}.cartas.peq .emo{font-size:2.2rem}
-.carta{width:150px;height:205px;border-radius:12px;background:#3D3939;color:#fff;border:3px solid #000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;box-shadow:5px 6px 0 rgba(0,0,0,.25)}
-.carta.personaje{border-color:var(--rojo)}.carta.objeto{border-color:var(--mos)}.carta.lugar{border-color:#257CA2}
-.carta .emo{font-size:3.2rem}.carta b{font:800 1.05rem/1.05 Impact,"Arial Narrow",sans-serif;letter-spacing:.03em}.carta small{font:700 .6rem "Courier New",monospace;letter-spacing:.2em;opacity:.75}
-.num{align-self:center;font:800 1.6rem Impact,sans-serif;color:var(--rojo)}
-.reloj{--p:100%;width:150px;height:150px;margin:14px auto;border-radius:50%;display:grid;place-items:center;font:800 3.4rem Impact,sans-serif;background:conic-gradient(var(--pet) var(--p),#d8d0b8 0)}
-.reloj.urge{background:conic-gradient(var(--rojo) var(--p),#d8d0b8 0);color:var(--rojo)}
-.hilo{background:#000;color:#e8c96a;font:700 .8rem/1.5 "Courier New",monospace;padding:12px;text-align:left}.hilo i{opacity:.7}
-.marc{width:100%;border-collapse:collapse;margin:8px 0}.marc td{padding:6px;border-bottom:1.5px dashed var(--gris);text-align:left}.marc .pts{text-align:right;font:800 1.2rem Impact,sans-serif}.marc .yo td{background:rgba(201,162,58,.25)}.marc .fuera td{opacity:.45;text-decoration:line-through}
-.creditos{text-align:center;font:700 .7rem "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;margin-top:18px}.creditos b{color:var(--rojo)}
+<meta name="theme-color" content="#1f2a4a">
+<meta name="description" content="HILVANA: cartas para contar historias rápidas y verosímiles contra el reloj. De 2 a 10 jugadores, sin internet.">
+<title>HILVANA · Cartas para Historias</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231f2a4a%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2213%22%20width%3D%2226%22%20height%3D%2236%22%20rx%3D%224%22%20fill%3D%22%23fffcf4%22%20transform%3D%22rotate(-8%2023%2031)%22%2F%3E%3Crect%20x%3D%2227%22%20y%3D%2212%22%20width%3D%2226%22%20height%3D%2236%22%20rx%3D%224%22%20fill%3D%22%23f4eee1%22%20stroke%3D%22%231f2a4a%22%20stroke-width%3D%222%22%20transform%3D%22rotate(7%2040%2030)%22%2F%3E%3Cpath%20d%3D%22M14%2050c8-14%2014%206%2022-8s10-6%2016-16%22%20fill%3D%22none%22%20stroke%3D%22%23e0483d%22%20stroke-width%3D%223.5%22%20stroke-dasharray%3D%225%204%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M48%2018l7-6%22%20stroke%3D%22%23fffcf4%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<style>/* HILVANA · identidad propia: lino, tinta índigo e hilo rojo; la puntada (línea discontinua) es el motivo. */
+:root{--lino:#f4eee1;--lino2:#e9e0cc;--tinta:#1f2a4a;--hilo:#b8322a;--ocre:#c98f1f;--musgo:#3f6e4a;--mar:#2f6f8f;--gris:#62605a;--blanco:#fffcf4}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--lino);color:var(--tinta);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background-image:radial-gradient(rgba(31,42,74,.05) 1px,transparent 1px);background-size:6px 6px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--hilo);outline-offset:3px}
+.pag{max-width:640px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+.centro{text-align:center}
+.marca{display:flex;align-items:center;gap:12px;margin:8px 0 2px}
+.marca svg{width:64px;height:64px;flex:none}
+h1{font:900 clamp(2.4rem,12vw,3.8rem)/.9 Georgia,"Times New Roman",serif;letter-spacing:.04em;margin:0}
+h1 small{display:block;font:700 .78rem/1.3 ui-monospace,"Courier New",monospace;letter-spacing:.22em;color:var(--hilo);margin-top:6px}
+h2{font:900 2rem/1.05 Georgia,serif;margin:6px 0 10px}
+.lema{font:italic 1.05rem/1.4 Georgia,serif;color:var(--gris);margin:8px 0}
+.nota{font:.95rem/1.45 system-ui,sans-serif;color:var(--gris)}
+.campo{display:block;margin:16px 0 6px;font:700 .72rem ui-monospace,"Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--gris)}
+.puntada{border:0;border-top:2px dashed var(--hilo);margin:16px 0;opacity:.6}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:44px;padding:8px 14px;border:2px solid var(--tinta);border-radius:22px;background:var(--blanco);font:700 .82rem system-ui,sans-serif}
+.chip.on{background:var(--tinta);color:var(--lino)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;margin:10px 0;padding:10px 16px;border:2.5px solid var(--tinta);border-radius:14px;background:var(--blanco);font:800 1.12rem system-ui,sans-serif;box-shadow:0 4px 0 var(--tinta);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tinta)}
+.btn.hilo{background:var(--hilo);color:#fff}.btn.ocre{background:var(--ocre);color:#fff}.btn.musgo{background:var(--musgo);color:#fff}
+.btn.sec{min-height:46px;font-size:.98rem;box-shadow:none;border-style:dashed}
+.btn:disabled{opacity:.45}
+.fila{display:flex;gap:6px;margin:6px 0}
+input[type=text]{flex:1;width:100%;min-height:46px;border:2px solid var(--tinta);border-radius:10px;padding:8px 12px;font:inherit;background:var(--blanco);color:var(--tinta)}
+.mini{min-width:46px;border:2px solid var(--tinta);border-radius:10px;background:var(--blanco);font-weight:800}
+.papel{position:relative;background:var(--blanco);border:2px dashed var(--tinta);border-radius:4px;padding:14px 16px;font:italic 1.2rem/1.35 Georgia,serif;transform:rotate(-.8deg);margin:8px auto 12px;max-width:540px;box-shadow:3px 4px 0 rgba(31,42,74,.12)}
+.papel.peq{font-size:1rem}
+.papel .ctx{display:block;margin-top:8px;font:700 .86rem/1.35 system-ui,sans-serif;font-style:normal;color:var(--hilo)}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.barra .chip{min-height:40px;padding:6px 12px}
+/* cartas */
+.cartas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.carta{--c:var(--hilo);position:relative;width:148px;height:206px;border-radius:14px;background:var(--blanco);border:2.5px solid var(--tinta);box-shadow:0 6px 0 var(--tinta);display:flex;flex-direction:column;align-items:center;overflow:hidden;animation:entra .35s ease-out backwards}
+.carta::after{content:"";position:absolute;inset:6px;border:2px dashed var(--c);border-radius:9px;pointer-events:none;opacity:.7}
+.carta.objeto{--c:var(--ocre)}.carta.lugar{--c:var(--mar)}
+.carta .tipo{width:100%;background:var(--c);color:#fff;font:800 .62rem ui-monospace,monospace;letter-spacing:.24em;padding:7px 0 6px;text-align:center}
+.carta .ilu{width:96px;height:96px;margin:12px 0 6px;border-radius:50%;background:var(--lino);display:grid;place-items:center}
+.carta svg{width:74px;height:74px;fill:none;stroke:var(--tinta);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.carta svg .r{fill:var(--tinta);stroke:none}
+.carta b{padding:0 12px;font:900 1.02rem/1.12 Georgia,serif;text-align:center}
+.cartas.peq .carta{width:100px;height:140px;box-shadow:0 4px 0 var(--tinta)}
+.cartas.peq .ilu{width:62px;height:62px;margin:7px 0 3px}.cartas.peq svg{width:48px;height:48px}.cartas.peq b{font-size:.78rem}.cartas.peq .tipo{font-size:.5rem;padding:4px 0}
+.num{position:absolute;top:30px;left:12px;width:26px;height:26px;border-radius:50%;background:var(--tinta);color:var(--lino);font:900 .9rem/26px Georgia,serif;text-align:center;z-index:1}
+@keyframes entra{from{transform:translateY(18px) rotate(-4deg);opacity:0}}
+.cartas .carta:nth-child(2){animation-delay:.08s}.cartas .carta:nth-child(3){animation-delay:.16s}
+/* reloj */
+.reloj{--p:100%;width:156px;height:156px;margin:14px auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--tinta) var(--p),var(--lino2) 0);position:relative}
+.reloj span{width:124px;height:124px;border-radius:50%;background:var(--lino);display:grid;place-items:center;font:900 3.4rem Georgia,serif}
+.reloj.urge{background:conic-gradient(var(--hilo) var(--p),var(--lino2) 0)}.reloj.urge span{color:var(--hilo);animation:late .5s ease-in-out infinite alternate}
+@keyframes late{to{transform:scale(1.06)}}
+/* hilo de la historia */
+.hilo{display:flex;flex-wrap:wrap;align-items:center;gap:4px;justify-content:center;background:var(--tinta);color:var(--lino);border-radius:12px;padding:12px;font:600 .84rem/1.3 system-ui,sans-serif;text-align:left}
+.hilo .n{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.08);border-radius:8px;padding:3px 7px}
+.hilo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.hilo svg .r{fill:currentColor;stroke:none}
+.hilo i{opacity:.7;font-style:normal}.hilo .s{color:var(--ocre)}
+.historias{text-align:left}.historias li{margin:6px 0}
+/* marcador */
+.marc{width:100%;border-collapse:collapse;margin:8px 0}
+.marc td{padding:7px 6px;border-bottom:1.5px dashed rgba(31,42,74,.3);text-align:left}
+.marc .pts{text-align:right;font:900 1.2rem Georgia,serif}
+.marc .yo td{background:rgba(201,143,31,.18)}.marc .fuera td{opacity:.45;text-decoration:line-through}
+.vidas{color:var(--hilo);letter-spacing:2px}
+.pasos{counter-reset:p;list-style:none;padding:0;text-align:left}
+.pasos li{counter-increment:p;position:relative;padding:4px 0 10px 44px}
+.pasos li::before{content:counter(p);position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;background:var(--hilo);color:#fff;font:900 1rem/32px Georgia,serif;text-align:center}
+.aviso{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,140%);background:var(--tinta);color:var(--lino);padding:10px 16px;border-radius:12px;font-weight:700;transition:transform .25s,visibility .25s;z-index:5;max-width:90vw;visibility:hidden}
+.aviso.on{transform:translate(-50%,0);visibility:visible}
+.creditos{text-align:center;font:700 .68rem ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;margin-top:20px;color:var(--gris)}.creditos b{color:var(--hilo)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.campo.cero{margin:0}
 </style>
 </head>
-<body><div id="app"></div><script src="contenido.js"></script><script src="app.js"></script></body>
+<body><main id="app"></main><div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+<script>/* HILVANA · ilustraciones propias de las 50 cartas (trazo de línea, viewBox 0 0 64 64, sin rellenos ajenos).
+ * Cada dibujo es original: formas simples con el trazo «de hilo» del juego. Se pintan con currentColor. */
+window.HILVANA_ICONOS = (function () {
+  const c = (x, y, r) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '"/>';
+  const p = d => '<path d="' + d + '"/>';
+  const ojo = (x, y) => '<circle class="r" cx="' + x + '" cy="' + y + '" r="1.6"/>';
+  return {
+    // ---------- personajes ----------
+    'Perro bailarín': p('M20 30c0-8 6-13 13-13s12 5 12 12-5 11-12 11-13-3-13-10z') + p('M21 24l-6-6 1 11M44 24l6-6-1 11') + ojo(28, 28) + ojo(38, 28) + p('M30 35q3 3 6 0') + p('M26 40l-6 12M40 40l8 10M20 52h-4M48 50l4 2') + p('M12 12l3 3M52 10l-2 4M8 22h4'),
+    'Abuela detective': c(32, 26, 10) + c(32, 15, 4) + p('M24 50c0-10 4-14 8-14s8 4 8 14') + c(28, 27, 3) + c(36, 27, 3) + p('M31 27h2') + c(48, 44, 6) + p('M52 48l6 6') + p('M28 32q4 2 8 0'),
+    'Robot que llora': '<rect x="20" y="16" width="24" height="20" rx="3"/>' + p('M32 10v6M29 10h6') + ojo(27, 25) + ojo(37, 25) + p('M27 29v4M27 36v2') + p('M28 32h0') + '<rect x="22" y="38" width="20" height="14" rx="2"/>' + p('M22 42h-6v6M42 42h6v6M28 52v6M36 52v6') + p('M29 33q3-2 6 0'),
+    'Mago jubilado': p('M20 26l12-18 12 18z') + p('M18 26h28') + c(32, 33, 7) + p('M25 38q7 12 14 0') + p('M26 52v-10M38 52v-10') + p('M44 30l2 22M42 52h8') + p('M30 16l1 1M35 20l1 1'),
+    'Astronauta perdida': c(32, 24, 12) + '<rect x="24" y="19" width="16" height="10" rx="5"/>' + p('M22 36h20v16H22zM22 40l-7 6M42 40l7-4M27 52v6M37 52v6') + p('M48 12l1 3 3 1-3 1-1 3-1-3-3-1 3-1zM12 16h4M14 14v4') + p('M50 30q4 4 0 8'),
+    'Loro que miente': p('M26 54c-6-8-6-24 4-30 8-5 16 0 16 8 0 6-4 9-8 9') + p('M38 41c6 2 8 8 6 13') + p('M44 26q8 1 8 7-5-1-8-3') + ojo(38, 28) + p('M26 54l-4 6M30 54l2 6') + p('M14 14q4-4 8 0t8 0') + p('M20 22h6'),
+    'Chef sin olfato': p('M22 22c-4 0-6-4-4-7 2-3 5-2 6-1 1-4 5-6 8-6s7 2 8 6c1-1 4-2 6 1s0 7-4 7z') + p('M23 22v6h18v-6') + c(32, 37, 8) + ojo(29, 35) + ojo(35, 35) + p('M31 39h2M28 42q4 2 8 0') + p('M24 52c0-4 3-6 8-6s8 2 8 6') + p('M44 34l6-3M44 38h6'),
+    'Fantasma tímido': p('M20 52V28c0-8 5-14 12-14s12 6 12 14v24l-4-4-4 4-4-4-4 4-4-4z') + ojo(28, 28) + ojo(36, 28) + p('M29 35q3-2 6 0') + p('M22 38q-6-2-4 4M42 38q6-2 4 4') + p('M48 14l3-3M52 20h4'),
+    'Príncipe sin reino': p('M24 18l2-8 3 5 3-6 3 6 3-5 2 8z') + c(32, 26, 7) + p('M22 54l4-18h12l4 18') + p('M26 36l6 8 6-8') + p('M12 54h40') + p('M14 46l4 8M50 46l-4 8'),
+    'Espía torpe': p('M18 22h28M22 22l3-8h14l3 8') + c(32, 28, 6) + '<rect x="24" y="26" width="7" height="4" rx="1"/><rect x="33" y="26" width="7" height="4" rx="1"/>' + p('M22 54l4-18h12l4 18M26 36l6 4 6-4') + p('M46 50l6 4M50 46l4 2') + p('M14 52q2-3 5 0'),
+    'Vampiro vegetariano': p('M18 24l14-10 14 10-4 2H22z') + c(32, 30, 7) + p('M29 34v2M35 34v2') + ojo(29, 29) + ojo(35, 29) + p('M14 54l10-18h16l10 18') + p('M32 38v8') + p('M48 30c2-6 8-6 8 0s-4 8-4 8-4-2-4-8zM52 24l1-4'),
+    'Policía dormilón': p('M20 22h24l-2-7H22z') + p('M20 22q12 4 24 0') + c(32, 31, 8) + p('M27 30q2 2 4 0M33 30q2 2 4 0M30 35h4') + p('M22 54l3-14h14l3 14') + p('M30 44h4l-2 3z') + p('M46 14h6l-6 6h6M50 6h4l-4 4h4'),
+    'Dragón miedoso': p('M14 44c0-12 8-20 18-20s16 6 16 14') + p('M48 38c4 0 8 2 8 6s-4 6-8 4') + p('M24 26l-2-8 6 4M36 24l2-8 3 8') + ojo(40, 34) + p('M14 44q8 10 22 8l6 6') + p('M22 44l-2 8M32 48l-1 8') + p('M50 30q2-4 6-2'),
+    'Profesora pirata': p('M18 22q14-10 28 0l-4 4H22z') + p('M28 16l4-2 4 2') + c(32, 31, 7) + p('M33 28l6 4-5 1z') + ojo(29, 30) + p('M22 54l3-14h14l3 14') + p('M46 26v24M46 26h8M46 32h6') + p('M12 44h6v8h-6z'),
+    'Superhéroe sin poderes': c(32, 18, 6) + p('M22 24h20l-2 14h-16z') + p('M28 24l4 6 4-6') + p('M24 38l-2 16M40 38l2 16') + p('M22 26l-8 10M42 26l8-4') + p('M24 26q-14 10-8 26M40 26q14 10 8 26'),
+    'Gato millonario': p('M20 30l-2-12 8 6M44 30l2-12-8 6') + c(32, 34, 12) + ojo(27, 32) + ojo(37, 32) + p('M30 38l2 2 2-2M20 38l-6-1M20 41l-6 2M44 38l6-1M44 41l6 2') + p('M24 14h16v8H24zM22 22h20') + c(50, 52, 5) + p('M50 49v6M48 51h4'),
+    'Granjero inventor': p('M16 24q16-6 32 0M22 24l2-8h16l2 8') + c(32, 31, 7) + p('M22 54l3-16h14l3 16M28 38v16M36 38v16') + c(50, 36, 5) + p('M50 31v-4M55 36h4M50 41v4M45 36h-4') + p('M10 54h12'),
+    // ---------- objetos ----------
+    'Llave oxidada': c(20, 32, 9) + c(20, 32, 3) + p('M29 32h26M47 32v7M53 32v5') + p('M36 28l1-2M42 36l1 2M24 22l1-2'),
+    'Radio que habla sola': '<rect x="12" y="24" width="40" height="28" rx="4"/>' + p('M18 24l22-12') + c(24, 38, 6) + p('M36 32h10M36 38h10M36 44h10') + p('M54 12q4 4 0 8M50 14q2 2 0 4'),
+    'Mapa incompleto': p('M10 16l14-4 14 4 14-4v34l-14 4-14-4-14 4z') + p('M24 12v34M38 16v34') + p('M14 30q6-6 12 0t10 4') + p('M44 26l4 4M48 26l-4 4') + p('M52 40l-6 4 3 4'),
+    'Reloj de arena roto': p('M20 10h24M20 54h24M22 10c0 12 10 14 10 22s-10 10-10 22M42 10c0 12-10 14-10 22s10 10 10 22') + p('M27 48h10') + p('M44 26l6-4M46 32l6 2M40 20l4-6'),
+    'Caja que no se abre': p('M12 24l20-10 20 10v22l-20 10-20-10z') + p('M12 24l20 10 20-10M32 34v22') + '<rect x="28" y="40" width="8" height="8" rx="1"/>' + p('M30 40v-3a2 2 0 0 1 4 0v3') + p('M52 12l4-4M56 18h4'),
+    'Violín encantado': p('M26 22c-4 2-4 8 0 10-6 2-6 12 0 16 4 3 8 3 12 0 6-4 6-14 0-16 4-2 4-8 0-10-4-2-8-2-12 0z') + p('M32 22V6M29 8h6') + p('M30 34l4 0M30 40h4') + p('M8 46l40-30') + p('M48 50l2-4 4-1-4-1-2-4-1 4-4 1 4 1z'),
+    'Calcetín perdido': p('M24 10h14v24l10 8c4 3 2 10-4 10-3 0-6-2-8-4L26 40c-2-2-2-4-2-6z') + p('M24 16h14M24 22h14') + p('M48 18l2-6M52 22h4M50 26l4 2') + p('M30 46q2 2 4 1'),
+    'Cámara del futuro': '<rect x="10" y="20" width="44" height="28" rx="5"/>' + c(32, 34, 9) + c(32, 34, 4) + p('M18 20l4-6h12l4 6') + p('M46 26h4') + p('M52 12l4-4M56 16h4M50 8l2-4'),
+    'Carta sin remitente': '<rect x="10" y="18" width="44" height="30" rx="2"/>' + p('M10 18l22 16 22-16') + p('M10 48l16-14M54 48L38 34') + p('M28 8q4-4 8 0t8 0') + p('M32 54h0M24 56l2-2M40 56l-2-2'),
+    'Espejo que miente': '<ellipse cx="32" cy="26" rx="14" ry="18"/>' + p('M32 44v10M24 58h16') + p('M26 18l6 6M28 30l8-8') + ojo(28, 26) + ojo(36, 26) + p('M28 32q4-3 8 0'),
+    'Pastel gigante': p('M12 52h40M14 52V36h36v16M18 36V26h28v10') + p('M14 42q6 4 12 0t12 0t12 0M18 30q7 3 14 0t14 0') + p('M28 26v-6M36 26v-6') + p('M28 16q0-3 0-4M36 16q0-3 0-4'),
+    'Celular sin batería': '<rect x="20" y="8" width="24" height="48" rx="4"/>' + p('M28 12h8') + '<rect x="26" y="26" width="12" height="16" rx="1"/>' + p('M30 24h4') + p('M29 38h6') + p('M48 20l6-6M14 44l-6 6'),
+    'Sombrero mágico': p('M10 46q22 8 44 0') + p('M18 46V22c0-4 28-4 28 0v24') + p('M18 34q14 4 28 0') + p('M32 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1z') + p('M20 10l1 2M46 8l-1 3M52 16h3'),
+    'Brújula al revés': c(32, 32, 20) + c(32, 32, 2) + p('M32 34l-5 12 5-4 5 4zM32 30l5-12-5 4-5-4z') + p('M32 6v4M32 54v4M6 32h4M54 32h4') + p('M30 50h4'),
+    'Planeta de juguete': c(32, 32, 13) + '<ellipse cx="32" cy="32" rx="26" ry="7" transform="rotate(-18 32 32)"/>' + p('M26 26q4-2 6 2M34 38q4 0 6-4') + p('M50 10l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'),
+    'Linterna eterna': p('M24 14h16l-2 10H26z') + '<rect x="26" y="24" width="12" height="28" rx="2"/>' + p('M30 30h4') + p('M14 6l8 6M32 2v8M50 6l-8 6') + p('M10 14l10 2M54 14l-10 2'),
+    'Huevo dorado': p('M32 8c-10 0-18 16-18 28 0 11 8 18 18 18s18-7 18-18C50 24 42 8 32 8z') + p('M22 34q10 6 20 0') + p('M26 22l2 2M38 18l1 2') + p('M52 12l2-4M56 18h4M54 24l3 1'),
+    // ---------- lugares ----------
+    'Casa en la montaña': p('M4 54l18-28 10 14 8-10 20 24z') + p('M30 36h12v-6l-6-5-6 5z') + p('M35 36v-4h2v4') + p('M44 14q4-4 8 0M10 12h8'),
+    'Tren nocturno': '<rect x="8" y="22" width="40" height="22" rx="3"/>' + p('M48 30h6v14h-6') + p('M14 28h8v6h-8zM28 28h8v6h-8z') + c(16, 48, 4) + c(40, 48, 4) + p('M4 54h56') + p('M50 10a6 6 0 1 0 6 8 5 5 0 0 1-6-8z'),
+    'Isla desierta': p('M8 48q24-12 48 0') + p('M4 56q8-4 14 0t14 0t14 0t14 0') + p('M30 42c0-10 2-18 6-24') + p('M36 18c-6-4-14-2-16 2 6-1 10 0 16-2zM36 18c4-6 12-6 16-2-6 0-10 0-16 2zM36 18c2 6 0 12-4 14') + c(50, 10, 4),
+    'Castillo en ruinas': p('M10 54V24h6v4h4v-4h6v8M38 54V30l4 2v-6h6v4h4v-4h4v30') + p('M26 32h12v22H26z') + p('M30 54v-8a2 2 0 0 1 4 0v8') + p('M4 54h56') + p('M20 18l4-6M14 14l2-4'),
+    'Tienda de barrio': '<rect x="10" y="26" width="44" height="28"/>' + p('M8 26l4-12h40l4 12') + p('M8 26q6 6 12 0t12 0t12 0t12 0') + '<rect x="16" y="34" width="12" height="20"/><rect x="34" y="34" width="14" height="10"/>' + p('M26 44h0'),
+    'Volcán dormido': p('M4 56l20-30h16l20 30z') + p('M24 26q8 6 16 0') + p('M28 18q2-4 4 0t4 0M30 10q2-4 4 0') + p('M24 40l4 4 4-4 4 4') + p('M48 12h4l-4 4h4'),
+    'Colegio abandonado': p('M10 54V28l22-14 22 14v26') + '<rect x="28" y="40" width="8" height="14"/>' + p('M16 32h8v6h-8zM40 32h8v6h-8z') + p('M32 14V6h8v4h-8') + p('M16 32l8 6M48 32l-8 6') + p('M6 54h52'),
+    'Nave espacial': p('M32 4c8 8 10 20 8 34H24c-2-14 0-26 8-34z') + c(32, 22, 4) + p('M24 32l-8 10v6l8-6M40 32l8 10v6l-8-6') + p('M28 42l-2 10M32 42v14M36 42l2 10') + p('M10 12h2M54 20h2M50 8h2'),
+    'Fondo del mar': p('M4 12q7-4 14 0t14 0t14 0t14 0') + p('M18 50c-4-8 4-14 0-22M24 54c-4-10 6-14 2-24') + p('M36 34c6-6 14-6 18 0-4 6-12 6-18 0zM36 34l-6-4v8z') + ojo(48, 33) + c(44, 20, 2) + c(48, 14, 1.5) + p('M4 56h56'),
+    'Circo ambulante': p('M8 52l6-26 18-16 18 16 6 26z') + p('M32 10v42M14 26q9 6 18 0t18 0') + p('M26 52v-10q6-6 12 0v10') + p('M32 10V4l6 2-6 2'),
+    'Hospital a medianoche': '<rect x="10" y="20" width="44" height="34"/>' + p('M28 30h8M32 26v8') + p('M16 40h6v6h-6zM42 40h6v6h-6zM28 44h8v10h-8z') + p('M46 6a6 6 0 1 0 6 8 5 5 0 0 1-6-8z'),
+    'Bosque que susurra': p('M14 54V40M14 40l-8 0 8-14 8 14z') + p('M32 54V36M32 36h-10l10-22 10 22z') + p('M50 54V42M50 42h-8l8-14 8 14z') + p('M4 54h56') + p('M40 10q4-2 6 0M46 6q4-2 8 0'),
+    'Bus intermunicipal': '<rect x="6" y="18" width="52" height="28" rx="5"/>' + p('M6 30h52M12 22h8v8M24 22h8v8M36 22h8v8M48 22h6v8') + c(16, 48, 4) + c(46, 48, 4) + p('M2 54h60') + p('M10 38h4'),
+    'Estadio vacío': '<ellipse cx="32" cy="38" rx="26" ry="12"/>' + '<ellipse cx="32" cy="38" rx="16" ry="6"/>' + p('M6 38V26M58 38V26M6 26q26-14 52 0') + p('M14 10v12M50 10v12M12 10h4M48 10h4'),
+    'Biblioteca secreta': p('M8 54h48M10 54V14h44v40') + p('M14 20v12M18 20v12M22 22v10M28 20v12M34 18v14M40 20v12M46 22v10') + p('M14 38v12M20 38v12M26 40v10M38 38v12M44 38v12') + p('M30 38l4 0v12h-4z') + c(32, 44, 1),
+    'Azotea de la ciudad': p('M4 54V34h10v20M14 54V26h12v28M26 54V36h10v18M36 54V20h14v34M50 54V30h10v24') + p('M2 54h60') + p('M40 26h6M40 32h6M18 32h4M18 38h4') + p('M24 12q4-4 8 0M44 8a5 5 0 1 0 5 7 4 4 0 0 1-5-7z')
+  };
+})();
+
+;
+/* Cartas para Historias — contenido: 50 cartas (personajes, objetos, lugares) y 100 papelitos de propósito. */
+window.HISTORIAS = {
+  cartas: [
+    // 17 personajes
+    ['personaje', '🐕', 'Perro bailarín'], ['personaje', '👵', 'Abuela detective'], ['personaje', '🤖', 'Robot que llora'], ['personaje', '🧙', 'Mago jubilado'],
+    ['personaje', '👩‍🚀', 'Astronauta perdida'], ['personaje', '🦜', 'Loro que miente'], ['personaje', '🧑‍🍳', 'Chef sin olfato'], ['personaje', '👻', 'Fantasma tímido'],
+    ['personaje', '🤴', 'Príncipe sin reino'], ['personaje', '🕵️', 'Espía torpe'], ['personaje', '🧛', 'Vampiro vegetariano'], ['personaje', '👮', 'Policía dormilón'],
+    ['personaje', '🐉', 'Dragón miedoso'], ['personaje', '🧑‍🏫', 'Profesora pirata'], ['personaje', '🦸', 'Superhéroe sin poderes'], ['personaje', '🐈', 'Gato millonario'], ['personaje', '🧑‍🌾', 'Granjero inventor'],
+    // 17 objetos
+    ['objeto', '🗝️', 'Llave oxidada'], ['objeto', '📻', 'Radio que habla sola'], ['objeto', '🗺️', 'Mapa incompleto'], ['objeto', '⌛', 'Reloj de arena roto'],
+    ['objeto', '📦', 'Caja que no se abre'], ['objeto', '🎻', 'Violín encantado'], ['objeto', '🧦', 'Calcetín perdido'], ['objeto', '📸', 'Cámara del futuro'],
+    ['objeto', '💌', 'Carta sin remitente'], ['objeto', '🪞', 'Espejo que miente'], ['objeto', '🍰', 'Pastel gigante'], ['objeto', '📱', 'Celular sin batería'],
+    ['objeto', '🎩', 'Sombrero mágico'], ['objeto', '🧭', 'Brújula al revés'], ['objeto', '🪐', 'Planeta de juguete'], ['objeto', '🔦', 'Linterna eterna'], ['objeto', '🥚', 'Huevo dorado'],
+    // 16 lugares
+    ['lugar', '🏔️', 'Casa en la montaña'], ['lugar', '🚂', 'Tren nocturno'], ['lugar', '🏝️', 'Isla desierta'], ['lugar', '🏰', 'Castillo en ruinas'],
+    ['lugar', '🏪', 'Tienda de barrio'], ['lugar', '🌋', 'Volcán dormido'], ['lugar', '🏫', 'Colegio abandonado'], ['lugar', '🛸', 'Nave espacial'],
+    ['lugar', '🌊', 'Fondo del mar'], ['lugar', '🎪', 'Circo ambulante'], ['lugar', '🏥', 'Hospital a medianoche'], ['lugar', '🌳', 'Bosque que susurra'],
+    ['lugar', '🚌', 'Bus intermunicipal'], ['lugar', '🏟️', 'Estadio vacío'], ['lugar', '📚', 'Biblioteca secreta'], ['lugar', '🌆', 'Azotea de la ciudad']
+  ],
+  propositos: [
+    'Un misterio: alguien perdió algo muy importante', 'Una historia de amor imposible', 'Un cuento para que un niño se duerma', 'Una noticia de última hora',
+    'Una leyenda de tu pueblo', 'Un comercial de televisión', 'La peor primera cita', 'Una historia de terror (sin sangre)', 'Una carta de disculpa',
+    'El origen de un superhéroe', 'Un robo perfecto que salió mal', 'Una receta de cocina muy extraña', 'Un día normal que se volvió épico', 'Una venganza muy educada',
+    'Un viaje en el tiempo', 'Un juicio en un tribunal', 'Una fábula con moraleja', 'Una entrevista de trabajo', 'La final de un campeonato',
+    'Una boda que nadie olvidará', 'Un invento que cambió el mundo', 'Una mentira que creció demasiado', 'El último día en la Tierra', 'Un rescate heroico',
+    'Una competencia de talentos', 'Un sueño que se hizo realidad', 'Una pesadilla divertida', 'Un concurso de cocina', 'Una mudanza caótica',
+    'Una aventura en vacaciones', 'Un secreto de familia', 'Una profecía antigua', 'Un malentendido gigante', 'Una carrera contra el reloj',
+    'Una historia que empieza por el final', 'Un documental de animales', 'Una canción triste contada como historia', 'Un cuento de navidad', 'Una broma que salió mal',
+    'El primer día en un trabajo nuevo', 'Una amistad inesperada', 'Una ciudad sin electricidad', 'Un detective resuelve un caso', 'Un experimento científico fallido',
+    'Una fiesta sorpresa', 'Un tesoro escondido', 'Una tormenta que lo cambia todo', 'Un examen imposible', 'Una visita de extraterrestres',
+    'Un partido de fútbol en el barrio', 'Una herencia muy rara', 'Un viaje en bus que nunca termina', 'Una historia contada por un objeto', 'Un rey que lo perdió todo',
+    'Una competencia entre hermanos', 'Una historia de miedo para la fogata', 'Un mensaje en una botella', 'Una puerta que no debía abrirse', 'Un reencuentro después de 20 años',
+    'Un día al revés', 'Una apuesta absurda', 'Un poder que nadie quería', 'Una huida por los tejados', 'Un viaje al centro de la Tierra',
+    'Una entrevista a un villano', 'Un diario encontrado en el ático', 'Una tienda que vende recuerdos', 'Una ciudad flotante', 'Un examen de manejo desastroso',
+    'Una historia sin la letra "a" (o casi)', 'Un club secreto', 'El cumpleaños número cien', 'Una mascota que lo arruina todo', 'Un hechizo mal pronunciado',
+    'Una caravana por el desierto', 'Un ascensor atascado', 'La noche antes de un gran viaje', 'Una carta que llegó 50 años tarde', 'Un festival de música',
+    'Una isla que aparece y desaparece', 'Una persecución en cámara lenta', 'Un premio inmerecido', 'Una venta de garaje mágica', 'Un pacto entre enemigos',
+    'Una inundación en la cocina', 'Un día sin internet', 'Un robot aprende a sentir', 'La verdad sobre el ratón Pérez', 'Un viaje a la Luna en bicicleta',
+    'Una telenovela en 1 minuto', 'Un cuento de hadas moderno', 'Un apagón en el estadio', 'La primera vez que llovió', 'Un tren que viaja al pasado',
+    'Un pueblo donde nadie miente', 'Un mapa que dibuja el futuro', 'Un concurso de mentiras', 'Una despedida feliz', 'La historia que nadie se atrevía a contar', 'Un héroe que llega tarde a todo'
+  ]
+};
+
+;
+/* HILVANA (nombre provisional) · Cartas para Historias. Un juego de OneZero por Infinite Tree.
+ * Se juega pasando el celular. Modos: Clásico, En orden, Cadena, Rápido y Clasificatoria.
+ * Sin internet y sin datos personales: la configuración se guarda solo en este dispositivo. */
+(function () {
+  'use strict';
+  const VERSION = '1.0.0';
+  const H = window.HISTORIAS, ICO = window.HILVANA_ICONOS || {};
+  const $ = s => document.querySelector(s), app = () => $('#app');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const limpiar = (s, n) => String(s || '').replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim().slice(0, n || 16);
+  const MODOS = {
+    clasico: { n: 'Clásico', d: 'Recibes un personaje, un objeto y un lugar. Cuenta una historia completa con los tres.', t: 60, tiempos: [30, 45, 60, 75, 90] },
+    orden: { n: 'En orden', d: 'Como el clásico, pero las cartas se usan en el orden en que salieron. Más difícil, más puntos.', t: 75, tiempos: [45, 60, 75, 90] },
+    cadena: { n: 'Cadena', d: 'Una sola historia entre todos: sacas una carta y continúas lo que se viene contando.', t: 20, cadena: true, tiempos: [15, 20, 30, 45] },
+    rapido: { n: 'Rápido', d: 'La cadena a toda velocidad. Si no alcanzas a decir algo con tu carta, pierdes un punto.', t: 10, cadena: true, tiempos: [5, 10] },
+    clasificatoria: { n: 'Clasificatoria', d: 'La cadena con 3 vidas. Si no logras seguir la historia, pierdes una; sin vidas quedas fuera. El último en pie gana.', t: 20, cadena: true, vidas: 3, tiempos: [10, 15, 20, 30] }
+  };
+  const CONTEXTOS = { azar: 'Propósito al azar', grupo: 'El grupo lo escribe', ambos: 'Los dos' };
+  const CLAVE = 'hilvana.v1';
+  let CFG = { modo: 'clasico', tiempo: 60, meta: 10, contexto: 'azar', jugadores: ['Jugador 1', 'Jugador 2', 'Jugador 3'] };
+  try { // configuración guardada (validada)
+    const g = JSON.parse(localStorage.getItem(CLAVE) || 'null');
+    if (g && MODOS[g.modo]) {
+      CFG.modo = g.modo; CFG.tiempo = MODOS[g.modo].tiempos.indexOf(+g.tiempo) >= 0 ? +g.tiempo : MODOS[g.modo].t;
+      CFG.meta = [5, 10, 15].indexOf(+g.meta) >= 0 ? +g.meta : 10; CFG.contexto = CONTEXTOS[g.contexto] ? g.contexto : 'azar';
+      if (Array.isArray(g.jugadores) && g.jugadores.length >= 2) CFG.jugadores = g.jugadores.slice(0, 10).map(n => limpiar(n) || 'Jugador');
+    }
+  } catch (e) {}
+  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(CFG)); } catch (e) {} };
+  let S = null, reloj = 0, ctx = null, salirPend = false;
+  const barajar = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function sacar(tipo) {
+    if (!S.mazo.length) S.mazo = barajar(H.cartas.slice());
+    if (!tipo) return S.mazo.pop();
+    let i = S.mazo.findIndex(c => c[0] === tipo);
+    if (i < 0) { S.mazo = barajar(H.cartas.slice()); i = S.mazo.findIndex(c => c[0] === tipo); }
+    return S.mazo.splice(i, 1)[0];
+  }
+  const proposito = () => { if (!S.props.length) S.props = barajar(H.propositos.slice()); return S.props.pop(); };
+  function pitido(f, d) { try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0.09, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + d); o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + d); } catch (e) {} }
+  const vibrar = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+  function aviso(t) { const a = $('#aviso'); if (!a) return; a.textContent = t; a.classList.add('on'); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('on'), 2400); }
+  const svg = c => '<svg viewBox="0 0 64 64" aria-hidden="true">' + (ICO[c[2]] || '<text x="32" y="44" font-size="34" text-anchor="middle">' + c[1] + '</text>') + '</svg>';
+  const TIPO = { personaje: 'Personaje', objeto: 'Objeto', lugar: 'Lugar' };
+  const carta = (c, n) => '<div class="carta ' + c[0] + '" role="img" aria-label="' + TIPO[c[0]] + ': ' + esc(c[2]) + '">' + (n ? '<span class="num">' + n + '</span>' : '') + '<span class="tipo">' + TIPO[c[0]].toUpperCase() + '</span><span class="ilu">' + svg(c) + '</span><b>' + esc(c[2]) + '</b></div>';
+  const nodo = c => '<span class="n">' + svg(c) + esc(c[2]) + '</span>';
+  const LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="34" height="46" rx="5" fill="#fffcf4" stroke="#1f2a4a" stroke-width="3" transform="rotate(-8 23 33)"/><rect x="22" y="8" width="34" height="46" rx="5" fill="#fffcf4" stroke="#1f2a4a" stroke-width="3" transform="rotate(7 39 31)"/><path d="M14 46c8-14 14 6 22-8s12-4 18-18" fill="none" stroke="#b8322a" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/><path d="M50 12l8-6" stroke="#1f2a4a" stroke-width="3" stroke-linecap="round"/><circle cx="51" cy="11" r="1.6" fill="#1f2a4a"/></svg>';
+  const activos = () => S.jug.filter(j => !j.fuera);
+  const papel = () => '<div class="papel">' + esc(S.prop) + (S.ctx ? '<span class="ctx">Contexto del grupo: ' + esc(S.ctx) + '</span>' : '') + '</div>';
+  // ---------- pantallas ----------
+  function inicio() {
+    clearInterval(reloj); salirPend = false;
+    const M = MODOS[CFG.modo];
+    app().innerHTML = '<div class="pag"><div class="marca">' + LOGO + '<h1>HILVANA<small>Cartas para historias</small></h1></div>' +
+      '<p class="lema">Inventa rápido. Que tenga lógica.</p><hr class="puntada">' +
+      '<span class="campo">Modo</span><div class="chips">' + Object.keys(MODOS).map(k => '<button class="chip' + (CFG.modo === k ? ' on' : '') + '" data-a="modo" data-v="' + k + '" aria-pressed="' + (CFG.modo === k) + '">' + MODOS[k].n + '</button>').join('') + '</div>' +
+      '<p class="nota">' + M.d + '</p>' +
+      '<span class="campo">De qué trata la historia</span><div class="chips">' + Object.keys(CONTEXTOS).map(k => '<button class="chip' + (CFG.contexto === k ? ' on' : '') + '" data-a="contexto" data-v="' + k + '" aria-pressed="' + (CFG.contexto === k) + '">' + CONTEXTOS[k] + '</button>').join('') + '</div>' +
+      '<span class="campo">Tiempo por turno</span><div class="chips">' + M.tiempos.map(t => '<button class="chip' + (CFG.tiempo === t ? ' on' : '') + '" data-a="tiempo" data-v="' + t + '" aria-pressed="' + (CFG.tiempo === t) + '">' + t + ' s</button>').join('') + '</div>' +
+      (M.vidas ? '' : '<span class="campo">Gana quien llegue a</span><div class="chips">' + [5, 10, 15].map(m => '<button class="chip' + (CFG.meta === m ? ' on' : '') + '" data-a="meta" data-v="' + m + '" aria-pressed="' + (CFG.meta === m) + '">' + m + ' puntos</button>').join('') + '</div>') +
+      '<span class="campo">Jugadores (' + CFG.jugadores.length + ' de 2 a 10)</span>' +
+      CFG.jugadores.map((n, i) => '<div class="fila"><input type="text" data-i="' + i + '" value="' + esc(n) + '" maxlength="16" aria-label="Nombre del jugador ' + (i + 1) + '" autocomplete="off"><button class="mini" data-a="quitar" data-i="' + i + '" aria-label="Quitar"' + (CFG.jugadores.length <= 2 ? ' disabled' : '') + '>✕</button></div>').join('') +
+      '<button class="btn sec" data-a="mas"' + (CFG.jugadores.length >= 10 ? ' disabled' : '') + '>+ Agregar jugador</button>' +
+      '<button class="btn hilo" data-a="empezar">Empezar</button><button class="btn sec" data-a="como">Cómo se juega</button>' +
+      '<p class="creditos">Un juego de <b>OneZero</b> por <b>Infinite Tree</b> · v' + VERSION + '</p></div>';
+  }
+  function como() {
+    app().innerHTML = '<div class="pag"><h2>Cómo se juega</h2><ol class="pasos">' +
+      '<li><b>El propósito.</b> Un papelito dice de qué trata la historia: un misterio, un comercial, una leyenda… El grupo también puede poner su propio contexto.</li>' +
+      '<li><b>Tus cartas.</b> Te salen personajes, objetos y lugares. Mira las tuyas sin que los demás vean.</li>' +
+      '<li><b>¡A contar!</b> Corre el reloj. Tu historia debe usar tus cartas y tener lógica con el propósito y con lo que ya se contó.</li>' +
+      '<li><b>El grupo decide.</b> ¿Fue verosímil y usó las cartas? Sí suma, a medias suma poco, no resta. Si alguien se equivocó al votar, se deshace.</li></ol>' +
+      '<p class="nota"><b>Regla de oro:</b> si no tiene lógica con el propósito o con lo que ya se contó, no vale. Nada de ideas al azar solo por completar.</p>' +
+      '<div class="cartas peq">' + [H.cartas[0], H.cartas[17], H.cartas[34]].map(c => carta(c)).join('') + '</div>' +
+      '<button class="btn hilo" data-a="inicio">Entendido</button></div>';
+  }
+  function empezar() {
+    guardar();
+    const M = MODOS[CFG.modo];
+    S = { modo: CFG.modo, M, t: CFG.tiempo, meta: CFG.meta, mazo: barajar(H.cartas.slice()), props: barajar(H.propositos.slice()), turno: 0, hilo: [], historias: [], prev: null, ctx: '', prop: '',
+      jug: CFG.jugadores.map(n => ({ nombre: limpiar(n) || 'Jugador', pts: 0, vidas: M.vidas || 0, fuera: false })) };
+    S.prop = proposito();
+    if (CFG.contexto === 'azar') return cubierta();
+    pedirContexto();
+  }
+  function pedirContexto() {
+    app().innerHTML = '<div class="pag centro"><h2>El contexto del grupo</h2><p class="lema">Pónganse de acuerdo: ¿dónde, cuándo o con qué tono pasa la historia?</p>' +
+      '<input type="text" id="ctx" maxlength="90" placeholder="Ej.: en un pueblo de Antioquia, en Navidad" aria-label="Contexto del grupo" autocomplete="off">' +
+      (CFG.contexto === 'ambos' ? '<p class="campo">Y el propósito al azar</p>' + '<div class="papel">' + esc(S.prop) + '</div>' : '') +
+      '<button class="btn hilo" data-a="ctxListo">Listo</button><button class="btn sec" data-a="inicio">Volver</button></div>';
+    const i = $('#ctx'); if (i) i.focus();
+  }
+  function ctxListo() {
+    const v = limpiar(($('#ctx') || {}).value, 90);
+    if (!v) { aviso('Escriban un contexto corto'); return; }
+    S.ctx = v;
+    if (CFG.contexto === 'grupo') S.prop = 'Una historia libre que respete el contexto del grupo';
+    cubierta();
+  }
+  // Pasa el celular al siguiente
+  function cubierta() {
+    clearInterval(reloj); salirPend = false;
+    const j = S.jug[S.turno];
+    app().innerHTML = '<div class="pag centro"><div class="barra"><span class="campo cero">' + MODOS[S.modo].n + (S.M.vidas ? '' : ' · meta ' + S.meta) + '</span><button class="chip" data-a="salir" id="bSalir">Salir</button></div>' + marcador() +
+      '<p class="campo">De qué trata la historia</p>' + papel() +
+      (S.M.cadena && S.hilo.length ? '<p class="campo">La historia va así</p><div class="hilo">' + S.hilo.map(x => nodo(x.c)).join('<span class="s">┄</span>') + '</div>' : '') +
+      '<p class="campo">Pasa el celular a</p><h2>' + esc(j.nombre) + '</h2>' +
+      '<button class="btn ocre" data-a="ver">' + (S.M.cadena ? 'Sacar mi carta' : 'Ver mis cartas') + '</button>' +
+      (S.M.cadena && S.hilo.length ? '' : (CFG.contexto === 'grupo' ? '' : '<button class="btn sec" data-a="nuevoProp">Cambiar propósito</button>')) +
+      (S.prev ? '<button class="btn sec" data-a="deshacer">Deshacer el último voto</button>' : '') + '</div>';
+  }
+  function ver() {
+    const j = S.jug[S.turno];
+    S.mias = S.M.cadena ? [sacar()] : barajar([sacar('personaje'), sacar('objeto'), sacar('lugar')]);
+    pitido(520, 0.08);
+    app().innerHTML = '<div class="pag centro"><p class="campo">Cartas de ' + esc(j.nombre) + '</p><div class="cartas">' +
+      S.mias.map((c, i) => carta(c, S.modo === 'orden' ? i + 1 : 0)).join('') + '</div>' +
+      '<p class="nota">' + (S.M.cadena ? (S.hilo.length ? 'Continúa la historia con tu carta. Que tenga lógica con lo que ya se contó y con el propósito.' : 'Empieza la historia con tu carta y el propósito.') : S.modo === 'orden' ? 'Usa las 3 cartas en este orden: 1, 2 y 3.' : 'Usa las 3 cartas en una historia verosímil.') + '</p>' +
+      papel() + '<button class="btn hilo" data-a="contar">¡A contar! · ' + S.t + ' s</button></div>';
+  }
+  function contar() {
+    let quedan = S.t;
+    const pinta = () => { const r = $('#reloj'); if (!r) return; r.querySelector('span').textContent = quedan; r.style.setProperty('--p', (quedan / S.t * 100) + '%'); r.classList.toggle('urge', quedan <= 3); };
+    app().innerHTML = '<div class="pag centro"><div class="cartas peq">' + S.mias.map((c, i) => carta(c, S.modo === 'orden' ? i + 1 : 0)).join('') + '</div>' +
+      '<div id="reloj" class="reloj" role="timer" aria-live="off"><span>' + quedan + '</span></div><p class="sr" aria-live="assertive" id="sr"></p>' +
+      papel() + '<button class="btn musgo" data-a="termine">Terminé</button></div>';
+    pinta(); pitido(660, 0.12);
+    reloj = setInterval(() => {
+      quedan--; pinta();
+      if (quedan === 3) { const s = $('#sr'); if (s) s.textContent = 'Quedan 3 segundos'; }
+      if (quedan <= 3 && quedan > 0) { pitido(880, 0.08); vibrar(40); }
+      if (quedan <= 0) { clearInterval(reloj); pitido(300, 0.45); vibrar([200, 80, 200]); votar(true); }
+    }, 1000);
+  }
+  // El grupo juzga: ¿tuvo lógica y usó sus cartas?
+  function votar(agotado) {
+    clearInterval(reloj);
+    const j = S.jug[S.turno];
+    app().innerHTML = '<div class="pag centro"><h2>' + (agotado ? '¡Tiempo!' : esc(j.nombre) + ' terminó') + '</h2>' +
+      '<p class="lema">El grupo decide: ¿la historia fue verosímil y usó ' + (S.M.cadena ? 'su carta' : 'sus cartas') + '?</p>' +
+      '<div class="cartas peq">' + S.mias.map(c => carta(c)).join('') + '</div>' +
+      '<button class="btn musgo" data-a="voto" data-v="si">Sí, ¡bien hilada! · +' + puntosSi() + '</button>' +
+      (S.M.cadena ? '' : '<button class="btn ocre" data-a="voto" data-v="medio">A medias · +1</button>') +
+      '<button class="btn hilo" data-a="voto" data-v="no">' + (agotado ? 'No alcanzó a decir nada' : 'No, sin lógica') + ' · ' + (S.M.vidas ? '−1 vida' : '−1') + '</button></div>';
+  }
+  const puntosSi = () => S.M.cadena ? 1 : (S.modo === 'orden' ? 3 : 2);
+  function voto(v) {
+    const j = S.jug[S.turno];
+    S.prev = JSON.stringify({ jug: S.jug, turno: S.turno, hilo: S.hilo, historias: S.historias, prop: S.prop, mias: S.mias });
+    if (v === 'si') j.pts += puntosSi();
+    else if (v === 'medio') j.pts += 1;
+    else { j.pts -= 1; if (S.M.vidas) { j.vidas--; if (j.vidas <= 0) { j.fuera = true; aviso(j.nombre + ' queda fuera'); } } }
+    if (S.M.cadena) { if (v === 'si') S.hilo.push({ c: S.mias[0], j: j.nombre }); }
+    else S.historias.push({ j: j.nombre, prop: S.prop, cartas: S.mias.map(c => c[2]), v });
+    const vivos = activos();
+    if (S.M.vidas ? vivos.length <= 1 : S.jug.some(x => x.pts >= S.meta)) return final();
+    do { S.turno = (S.turno + 1) % S.jug.length; } while (S.jug[S.turno].fuera);
+    if (!S.M.cadena && CFG.contexto !== 'grupo') S.prop = proposito();
+    cubierta();
+  }
+  function deshacer() {
+    if (!S || !S.prev) return;
+    const p = JSON.parse(S.prev);
+    Object.assign(S, p); S.prev = null;
+    aviso('Voto deshecho: vuelve a votar');
+    votar(false);
+  }
+  function textoHistoria() {
+    const cab = 'HILVANA · ' + MODOS[S.modo].n + '\n' + S.prop + (S.ctx ? '\nContexto: ' + S.ctx : '') + '\n\n';
+    if (S.M.cadena) return cab + S.hilo.map(x => '· ' + x.c[2] + ' (' + x.j + ')').join('\n');
+    return cab + S.historias.filter(h => h.v !== 'no').map(h => '· ' + h.j + ': ' + h.cartas.join(', ') + ' — ' + h.prop).join('\n');
+  }
+  function final() {
+    clearInterval(reloj);
+    const orden = S.jug.slice().sort((a, b) => (a.fuera - b.fuera) || (b.pts - a.pts));
+    pitido(523, 0.15); setTimeout(() => pitido(659, 0.15), 140); setTimeout(() => pitido(784, 0.3), 280); vibrar([60, 40, 60]);
+    const buenas = S.historias.filter(h => h.v !== 'no');
+    app().innerHTML = '<div class="pag centro"><p class="campo">' + (S.M.vidas ? 'El último en pie' : 'Primero en llegar a ' + S.meta) + '</p><h1>' + esc(orden[0].nombre) + '</h1>' +
+      '<p class="lema">¡La mejor hilada de la noche!</p>' + marcador(true) +
+      (S.hilo.length ? '<p class="campo">La historia completa</p><div class="hilo">' + S.hilo.map(x => nodo(x.c)).join('<span class="s">┄</span>') + '</div>' : '') +
+      (buenas.length ? '<p class="campo">Las historias que valieron</p><ul class="historias">' + buenas.slice(-8).map(h => '<li><b>' + esc(h.j) + '</b>: ' + h.cartas.map(esc).join(', ') + '</li>').join('') + '</ul>' : '') +
+      '<button class="btn ocre" data-a="compartir">Compartir la historia</button>' +
+      '<button class="btn hilo" data-a="empezar">Otra partida</button><button class="btn sec" data-a="inicio">Inicio</button></div>';
+  }
+  async function compartir() {
+    const t = textoHistoria();
+    try { if (navigator.share) { await navigator.share({ title: 'HILVANA', text: t }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(t); aviso('Historia copiada'); } catch (e) { aviso('No se pudo copiar'); }
+  }
+  function marcador(fin) {
+    return '<table class="marc">' + S.jug.map((j, i) => '<tr class="' + (!fin && i === S.turno ? 'yo' : '') + (j.fuera ? ' fuera' : '') + '"><td>' + esc(j.nombre) + '</td><td class="vidas">' + (S.M.vidas ? '●'.repeat(Math.max(0, j.vidas)) + (j.fuera ? ' fuera' : '') : '') + '</td><td class="pts">' + j.pts + '</td></tr>').join('') + '</table>';
+  }
+  // ---------- eventos ----------
+  const ACC = {
+    modo: b => { CFG.modo = b.dataset.v; CFG.tiempo = MODOS[CFG.modo].t; guardar(); inicio(); },
+    contexto: b => { CFG.contexto = b.dataset.v; guardar(); inicio(); },
+    tiempo: b => { CFG.tiempo = +b.dataset.v; guardar(); inicio(); },
+    meta: b => { CFG.meta = +b.dataset.v; guardar(); inicio(); },
+    mas: () => { if (CFG.jugadores.length < 10) CFG.jugadores.push('Jugador ' + (CFG.jugadores.length + 1)); guardar(); inicio(); },
+    quitar: b => { if (CFG.jugadores.length > 2) CFG.jugadores.splice(+b.dataset.i, 1); guardar(); inicio(); },
+    empezar, como, inicio, ver, contar, ctxListo, deshacer, compartir,
+    termine: () => votar(false), voto: b => voto(b.dataset.v),
+    nuevoProp: () => { S.prop = proposito(); cubierta(); },
+    salir: b => { if (!salirPend) { salirPend = true; b.textContent = '¿Seguro? Toca otra vez'; return; } S = null; inicio(); }
+  };
+  document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled && ACC[b.dataset.a]) ACC[b.dataset.a](b); });
+  document.addEventListener('input', e => { const t = e.target; if (t.tagName === 'INPUT' && t.dataset.i != null) { CFG.jugadores[+t.dataset.i] = limpiar(t.value); guardar(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'ctx') ctxListo(); });
+  window.Historias = { ACC, MODOS, get S() { return S; }, VERSION };
+  inicio();
+})();
+</script><script>if("serviceWorker"in navigator&&location.protocol==="https:")addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){})});</script></body>
 </html>
