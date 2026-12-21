@@ -25,3 +25,5 @@
   `node ../motorcity/motor.mjs skills --integrar --agente <claude-code|codex|antigravity|gemini-cli|cursor>`.
 - **Al cambiar una skill:** edita `.claude/skills/` y copia a `.agents/skills/` con
   `cp -r .claude/skills/. .agents/skills/`.
+
+**Kit completo para cualquier IA** (las externas, sus licencias y el comando de cada una): `docs/SKILLS-IA.md` y `skills-externas.json`.

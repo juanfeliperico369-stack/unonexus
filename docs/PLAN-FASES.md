@@ -9,11 +9,13 @@ están en `docs/REGLAS-DE-TRABAJO.md`.
 | 2.2.0: ventanas fijas, `salir()` limpio, carta inicial robusta, accesibilidad, IA sin JSON | ✅ |
 | CI de pruebas y CI de publicación firmada con secretos | ✅ (escritas; falta verlas correr en *Actions*) |
 | APK 2.2.0 Original y Eclipse con llaves nuevas, más las sumas y las firmas | ✅ (en `gh-pages/descargas/`) |
-| Web en GitHub Pages (2.3.0 en `gh-pages`) | 🔄 GitHub no la despliega desde el 15‑dic. `.github/workflows/pages.yml` la pide al unir a `main`; si sigue igual, 👤 Settings → Pages → *Save* |
+| Web en GitHub Pages | ✅ 2.4.0 en vivo; `.github/workflows/pages.yml` la reconstruye al unir a `main` |
 | Etiqueta y Release `v2.2.0` | 👤 Las sesiones de IA no pueden crearlas (pasos en `RELEVO.md`) |
 | Llaves como secretos y ajustes de seguridad de GitHub | 👤 (`SECURITY.md`) |
 | HILVANA movido a su repositorio (Trivia-H) | ✅ |
-| Skills compartidas e instrucciones por IA (`docs/SKILLS.md`) | ✅ |
+| Skills compartidas e instrucciones por IA (`docs/SKILLS.md`, `docs/SKILLS-IA.md`, `skills-externas.json`) | ✅ (PR #8 integrado en la 2.4.1) |
+| 2.4.1 · Estabilizar: relevo en un solo estado, deshacer en el Anotador que también saca el juego de la liga | ✅ |
+| PR #10 de Dependabot (`actions/checkout` 7.0.1), en verde | 👤 Unirlo |
 
 ## F2 · Profesional y propio (siguiente)
 
