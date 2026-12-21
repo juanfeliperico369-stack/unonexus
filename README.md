@@ -4,8 +4,8 @@ de 2 a 12 jugadores, con modo LAN y Bluetooth. Un juego de **OneZero** por **Inf
 
 | Edición | Jugar en la web | Android |
 |---|---|---|
-| **Original** | https://juanfeliperico369-stack.github.io/unonexus/ (2.3.0) | [APK 2.2.0 oficial · 2.3.0 de prueba](https://juanfeliperico369-stack.github.io/unonexus/descargas/) |
-| **Eclipse** (la Caos como remate) | https://juanfeliperico369-stack.github.io/unonexus/eclipse/ (2.3.0) | [APK 2.2.0 oficial · 2.3.0 de prueba](https://juanfeliperico369-stack.github.io/unonexus/descargas/) |
+| **Original** | https://juanfeliperico369-stack.github.io/unonexus/ (2.4.1) | [APK 2.2.0 oficial · 2.4.1 de prueba](https://juanfeliperico369-stack.github.io/unonexus/descargas/) |
+| **Eclipse** (la Caos como remate) | https://juanfeliperico369-stack.github.io/unonexus/eclipse/ (2.4.1) | [APK 2.2.0 oficial · 2.4.1 de prueba](https://juanfeliperico369-stack.github.io/unonexus/descargas/) |
 
 iPhone: abre el enlace en Safari → Compartir → "Añadir a pantalla de inicio".
 

@@ -5,74 +5,60 @@
 > sola: al terminar, deja tu entrada en la bitácora, actualiza este archivo y tu buzón en `docs/coordinacion/buzon/`.
 
 ## Lo último (21‑dic, noche · sesión `claude/optimistic-cerf-jtnb9w`, encargada de Nexus Caos)
-- **2.5.0 «Cartas vivas»:** el arte más rico (una textura por elemento, el aura y las marcas de a quién vence) y la
-  animación nueva de la Caos. Notas en `docs/versiones/v2.5.0.md`.
-- **APK oficiales 2.5.0** firmadas con las llaves de la 2.2.0 (las del titular; huellas en `SECURITY.md`). Esta
-  sesión todavía las tenía. Se actualizan encima de la 2.2.0. Las de prueba (`.prueba`) ya no hacen falta.
+- **2.5.0 «Cartas vivas»** (incluye la 2.4.1 de la otra sesión):
+  - el arte más rico: una textura por elemento, el aura y las marcas de a quién vence;
+  - la animación nueva de la Caos;
+  - notas en `docs/versiones/v2.5.0.md`.
+- **APK oficiales 2.5.0** firmadas con las llaves de la 2.2.0, las del titular (huellas en `SECURITY.md`).
+  - Se actualizan encima de la 2.2.0.
+  - Las de prueba (`.prueba`) ya no hacen falta.
 - **El reparto (titular, 21‑dic):** esta sesión lleva Nexus Caos y la otra sesión, HILVANA (Trivia-H).
+- En lo de abajo, donde dice 2.4.0 o 2.4.1, la versión vigente es la 2.5.0.
 
-## Lo último (19‑dic, tarde · sesión `claude/dreamy-cerf-09jrrj`)
-- **2.3.0 «Liga»** en el código. Trae la Liga de amigos, que es una temporada con la tabla de los juegos completos
-  de la app, la LAN, el Bluetooth y el Anotador de cartas físicas. También trae la política de privacidad
-  (`web/privacidad.html` → `/privacidad.html`), Dependabot para las acciones y la validación de la liga en
-  `src/seguridad.js`. Notas en `docs/versiones/v2.3.0.md`.
-- **La web 2.3.0 está publicada** en la raíz, en `/eclipse/` y en `/privacidad.html`. `/descargas/` trae la web
-  2.3.0 (.zip y un archivo) y las **APK de prueba**.
-- **APK de prueba:** las llaves del titular **no estaban** en el contenedor, y ninguna IA debe crear llaves
-  oficiales. Por eso `tools/apk.sh` tiene ahora `NEXUS_PRUEBA=1`, que usa otro paquete (`….prueba`), otro nombre
-  («(prueba)») y una llave temporal que no se guardó.
-  - Huella de la llave temporal: `ea1e30ec451dcbc02b65ce638cd002fa3b5c219add92e89f93f3d36b93722ce8`.
-  - Se instalan al lado de la oficial y nunca la reemplazan.
-  - **Las APK oficiales siguen siendo las de la 2.2.0.** La 2.3.0 oficial sale sola por la CI cuando el titular
-    suba los secretos y cree la etiqueta `v2.3.0`.
-- **Pages estaba detenido:** la web en línea seguía en la 2.1.0 del 15‑dic, porque los envíos a `gh-pages` desde
-  las sesiones no disparan la construcción. Por eso `/descargas/` daba 404, aunque la rama ya lo tenía desde la
-  2.2.0. Ahora `.github/workflows/pages.yml` pide la construcción en cada unión a `main` y también se puede correr a
-  mano (Actions → «Reconstruir Pages»). **Después de publicar en `gh-pages`, comprueba la web en vivo**:
-  `curl -s https://juanfeliperico369-stack.github.io/unonexus/sw.js | grep CACHE` debe decir la versión nueva.
-- HILVANA: su prompt quedó actualizado (§ 0). Ya vive en su repositorio, `Trivia-H`.
+## Estado actual (21‑dic‑2026 · 2.4.0 «Elementos»)
 
-## 21‑dic · 2.4.0 «Elementos»
-- Música original por elemento en `src/sonido.js` (`Sonido.musica`), conectada en `src/extras.js`. Ajuste `musica`
-  (validado en `seguridad.js`). Web publicada y APK de prueba 2.4.0 en `/descargas/`.
-- **Siguiente (F2):** arte de cartas más rico (pide un esfuerzo alto) e inglés y portugués.
+| Qué | Estado |
+|---|---|
+| Código en `main` | 2.4.0: Liga de amigos (2.3.0), música por elemento (2.4.0), privacidad, Dependabot |
+| Web en línea | 2.4.1, comprobada en vivo: raíz (Original), `/eclipse/`, `/privacidad.html`, `/historias/` |
+| Descargas (`/descargas/`) | Web 2.4.1 (.zip y un archivo), **APK de prueba 2.4.1**, y las **APK oficiales 2.2.0** con sus sumas y firmas |
+| APK oficiales 2.4.1 | 👤 El titular sube las llaves como secretos y crea la etiqueta `v2.4.1`: la CI firma y publica sola |
+| Release en GitHub | 👤 Las sesiones de IA no pueden crearla (la API responde 403 y el proxy corta las etiquetas) |
+| HILVANA | Vive en el repositorio `Trivia-H` (1.0.0); aquí queda su origen en `ideas/cartas-para-historias/` |
+| Skills | Propias en `.claude/skills/` y `.agents/skills/`; kit para cualquier IA en `docs/SKILLS.md`, `docs/SKILLS-IA.md` y `skills-externas.json` |
 
-## Estado actual
-- **Versión 2.3.0** en el código y en la web. Las APK oficiales firmadas son de la 2.2.0. Dos ediciones del mismo código:
+**Ediciones** (el mismo código, otra firma y otro paquete):
 
-  | Edición | Web | Android | Qué es |
-  |---|---|---|---|
-  | **Original** | https://juanfeliperico369-stack.github.io/unonexus/ | `com.infinitetree.nexuscaos` | La del creador |
-  | **Eclipse** | https://juanfeliperico369-stack.github.io/unonexus/eclipse/ | `com.infinitetree.nexuscaos.eclipse` | Propuesta: la Caos solo remata, con 2 cartas o menos |
+| Edición | Web | Android | Qué es |
+|---|---|---|---|
+| **Original** | https://juanfeliperico369-stack.github.io/unonexus/ | `com.infinitetree.nexuscaos` | La del creador |
+| **Eclipse** | https://juanfeliperico369-stack.github.io/unonexus/eclipse/ | `com.infinitetree.nexuscaos.eclipse` | Propuesta: la Caos solo remata, con 2 cartas o menos |
 
-- **Descargas:** https://juanfeliperico369-stack.github.io/unonexus/descargas/ (en `gh-pages/descargas/`). Trae las 2 APK, la web en .zip de cada edición, los HTML de un
-  solo archivo, `SHA256SUMS.txt`, `FIRMAS.txt` y `NOTAS.md`.
-  - **Todavía no hay etiqueta ni Release en GitHub.** Las sesiones de IA en la nube no pueden crear Releases (la
-    API responde 403) ni subir etiquetas (el proxy corta la conexión). Por eso la 2.1.0 tampoco tuvo una. El PR #2
-    y el #3 del 17‑dic lo señalaron.
-  - **El titular lo hace en 1 minuto:** GitHub → *Releases* → *Draft a new release* → etiqueta `v2.2.0` sobre
-    `main` → arrastra los archivos de `/descargas/` → *Publish*.
-  - Cuando suba las llaves como secretos, crear la etiqueta basta: la CI firma y publica sola.
-- **Web 2.2.0:** está subida a `gh-pages`, pero el 20‑dic GitHub Pages seguía mostrando la 2.1.0 y `/descargas/` daba
-  404. Los pushes de la sesión no disparan el despliegue. 👤 El titular entra a Settings → Pages y toca *Save*, o hace
-  cualquier commit propio en `gh-pages`.
-- **Juego hermano: HILVANA** (nombre provisional), Cartas para Historias. **Desde el 20‑dic vive en el repositorio
-  `Trivia-H`**; la carpeta de aquí queda como origen.
-  - Está en `ideas/cartas-para-historias/` y se juega en https://juanfeliperico369-stack.github.io/unonexus/historias/
-  - El prompt para su propia sesión es `ideas/cartas-para-historias/PROMPT-SESION-HILVANA.md`.
-- **Ramas:**
-  - `main`: el código;
-  - `gh-pages`: la web publicada;
-  - `claude/optimistic-cerf-jtnb9w`: la sesión del 19‑dic, unida a `main` por PR.
-  - Los PR #2 (Eón) y #3 son solo documentales; sus puntos se atendieron aquí y el titular decide si los cierra.
-  - La rama `ia/antigravity-nexus-caos` trae solo el protocolo de coordinación. Sus hallazgos se revisaron:
+**APK de prueba** (`NEXUS_PRUEBA=1` en `tools/apk.sh`): las llaves del titular no están en los contenedores y
+ninguna IA crea llaves oficiales. Por eso se usa otro paquete (`….prueba`), el nombre «(prueba)» y una llave
+temporal (huella `ea1e30ec451dcbc02b65ce638cd002fa3b5c219add92e89f93f3d36b93722ce8`). Se instalan al lado de la
+oficial y nunca la reemplazan.
 
-    | Hallazgo | Resultado |
-    |---|---|
-    | Escape cierra ventanas obligatorias | Confirmado y arreglado |
-    | `salir()` no limpia temporizadores | Confirmado y arreglado |
-    | La carta inicial Caos | Arreglado; solo era posible con un mazo imposible |
-    | La IA Monte Carlo es lenta | No lo era: 0,5 ms por decisión. Se cambió la copia, con resultados idénticos |
+**GitHub Pages:** los envíos a `gh-pages` desde las sesiones no disparan la construcción. Por eso
+`.github/workflows/pages.yml` la pide en cada unión a `main`, y también se puede correr a mano (Actions →
+«Reconstruir Pages»). **Después de publicar, comprueba en vivo:**
+`curl -s https://juanfeliperico369-stack.github.io/unonexus/sw.js | grep CACHE` debe decir la versión nueva.
+
+**Cómo se publica una versión** (lo que hizo esta sesión, en orden):
+1. Sube la versión en `tools/build.js`, `tools/apk.sh` (y su `CODE`) y `package.json`.
+2. `node tools/build.js && node tests/simular.js 50 1`.
+3. Las APK de prueba y `bash tools/paquete.sh`.
+4. En `gh-pages`: la raíz y `/eclipse/` desde `dist/pages/`, más los archivos nuevos en `/descargas/`. Las APK
+   oficiales 2.2.0 se conservan.
+5. Un PR a `main`; con la CI en verde, se une. Eso reconstruye Pages.
+
+**Ramas y PR abiertos:**
+- `main` es el código y `gh-pages` la web. Las sesiones trabajan en `claude/…` y se unen por PR.
+- 👤 El **#10** (Dependabot, `actions/checkout` 7.0.1) tiene las pruebas en verde; únelo.
+- El **#8** («Kit de skills») ya está integrado en `main` por la 2.4.1: ciérralo.
+- Los **#2** y **#3** son solo documentales; sus puntos se atendieron.
+- Los hallazgos de Antigravity (`ia/antigravity-nexus-caos`) se revisaron y se arreglaron en la 2.2.0. El detalle
+  está en la bitácora.
 
 ## Llaves de firma (CRÍTICO)
 - **Desde la 2.2.0 hay llaves nuevas**, porque el titular lo eligió el 19‑dic. Las de la 2.1.0 no estaban en el
@@ -127,10 +113,10 @@ node tests/pwa.js <url>                         # verificación de la web public
    `MERCADO-Y-LANZAMIENTO.md` § 7).
 4. Los registros de propiedad intelectual (DNDA y SIC): ver `docs/legal/`.
 5. Play Store:
-   - AAB con Capacitor y Gradle, firmado con la llave Original 2.2.0;
-   - la política de privacidad;
+   - AAB con Capacitor y Gradle, firmado con la llave Original;
+   - la política de privacidad ✅ (`/privacidad.html`);
    - la decisión sobre el público infantil (Familias).
 6. Decidir con el creador si alguna regla de Eclipse pasa a la Original.
-6b. Lo siguiente en código, por impacto (detalle en `MERCADO-Y-LANZAMIENTO.md` § 8): inglés y portugués, AAB
+6b. Lo siguiente en código, por impacto: el arte de cartas más rico (F2), (detalle en `MERCADO-Y-LANZAMIENTO.md` § 8): inglés y portugués, AAB
     para Play, temporadas oficiales mensuales y la repetición del «momento Caos» para compartir.
 7. HILVANA: sigue en `Trivia-H` (`docs/PLAN-FASES.md`, F1).

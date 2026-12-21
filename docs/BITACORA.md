@@ -156,3 +156,9 @@ Formato: fecha · etapa · qué cambió · qué se probó · qué falta.
 - El arte: una textura por elemento, el aura y las marcas de a quién vence en cada carta. La Caos: vórtice con los dos agujeros en órbita. ✅
 - APK **oficiales** 2.5.0, firmadas con las llaves 2.2.0 del titular. ✅
 - Comprobado: la construcción, 50 juegos, la interfaz y la captura de las cartas y la Caos. ✅
+## 2026-12-21 · v2.4.1 estable (Claude)
+- Pedido: «Continúa y estabiliza el proyecto». ✅
+- Integrado el kit de skills del PR #8 (antes con la CI en rojo, ahora sobre la 2.4.0). ✅
+- Arreglado: deshacer en el Anotador saca de la liga el juego que se deshizo. ✅
+- Relevo en un solo estado, con los pasos para publicar. README, SECURITY y el plan al día. ✅
+- PR #10 (Dependabot): en verde; el control de permisos de la sesión no dejó unirlo. 👤
