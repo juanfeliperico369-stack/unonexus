@@ -19,7 +19,7 @@
   const NIVEL = ['', 'Fácil', 'Normal', 'Difícil'];
   const DEMORA = { lenta: 1250, normal: 760, rapida: 380 };
   const ELEM = M.ELEM;
-  const VERSION = '2.5';
+  const VERSION = '2.6';
   // Ganchos para src/extras.js (reto del día, anotador, logros, personalidades)
   const HOOKS = {};
   const on = (e, f) => { (HOOKS[e] = HOOKS[e] || []).push(f); };
@@ -105,7 +105,7 @@
       '<button class="btn ng" data-a="lan">Multijugador <small>Wi-Fi · Bluetooth</small></button>' +
       EXTRA.inicio2() + '<div class="fila-btn"><button class="btn" data-a="reglas">Reglas</button><button class="btn" data-a="ajustes">Ajustes</button></div>' +
       '<p class="maq record">★ ' + ST.ganadas + ' partidas · ♛ ' + ST.coronas + ' coronas · ☯ ' + ST.caos + ' caos</p>' +
-      '<p class="creditos">Un juego de <b>OneZero</b> por <b>Infinite Tree</b></p></div></div>';
+      '<p class="creditos">Un juego de <b>OneZero</b> por <b>Infinite Tree</b></p>' + '<div class="idiomas" role="group" aria-label="Idioma">' + [['es', 'ES', 'Español'], ['en', 'EN', 'English'], ['pt', 'PT', 'Português']].map(([v, c, n]) => '<button class="chip' + ((AJ.idioma || 'es') === v ? ' on' : '') + '" data-a="idioma" data-v="' + v + '" lang="' + v + '" aria-label="' + n + '" data-no-tr>' + c + '</button>').join('') + '</div>' + '</div></div>';
   };
   VISTAS.nueva = () => {
     const MD = M.MODOS[NP.modo];
@@ -173,6 +173,7 @@
 
   VISTAS.ajustes = () => '<div class="pag">' + barra('Ajustes') + '<div class="cuerpo">' +
     '<span class="campo">Tu nombre</span><div class="asiento" style="grid-template-columns:1fr"><input data-c="minombre" value="' + esc(AJ.nombre) + '" maxlength="16"></div>' +
+    '<span class="campo">Idioma</span><div>' + [['es', 'Español'], ['en', 'English'], ['pt', 'Português']].map(([v, n]) => '<button class="chip' + ((AJ.idioma || 'es') === v ? ' on' : '') + '" data-a="idioma" data-v="' + v + '" lang="' + v + '" data-no-tr>' + n + '</button>').join('') + '</div>' +
     '<label class="tg">Sonido<input type="checkbox" data-c="sonido"' + (AJ.sonido ? ' checked' : '') + '></label>' +
     '<label class="tg">Música<input type="checkbox" data-c="musica"' + (AJ.musica !== false ? ' checked' : '') + '></label>' +
     '<label class="tg">Vibración<input type="checkbox" data-c="vibrar"' + (AJ.vibrar ? ' checked' : '') + '></label>' +
@@ -856,6 +857,7 @@
       if (G.red) iniciar(cfg, 'anfitrion', { mapaRed: G.mapaRed, asientoLocal: 0 }); else iniciar(cfg);
     },
     salir: () => salir(),
+    idioma: b => { AJ.idioma = b.dataset.v; guardaAJ(); if (window.I18N) I18N.poner(AJ.idioma); pintar(); },
     vel: b => { AJ.velocidad = b.dataset.v; guardaAJ(); if (pantalla === 'ajustes') pintar(); else menuMesa(); },
     reverso: b => { AJ.reverso = b.dataset.v; guardaAJ(); pintar(); },
     autoprueba: () => autoprueba(),
@@ -975,6 +977,10 @@
   // ---------- arranque ----------
   function arrancar() {
     A.instalar();
+    // 2.6: idioma (es, en, pt). También por la dirección: ?lang=en
+    const qi = (location.search.match(/[?&](?:lang|idioma)=(es|en|pt)\b/) || [])[1];
+    if (qi) { AJ.idioma = qi; LS.set('ajustes', AJ); }
+    if (window.I18N) I18N.poner(AJ.idioma || 'es');
     if (VARIANTE === 'eclipse') document.body.classList.add('eclipse');
     guardaAJ();
     if (!$('#aviso')) { const a = document.createElement('div'); a.id = 'aviso'; a.setAttribute('role', 'status'); document.body.appendChild(a); }
