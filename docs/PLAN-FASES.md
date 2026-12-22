@@ -26,7 +26,7 @@ están en `docs/REGLAS-DE-TRABAJO.md`.
 | Liga entre amigos (temporada con tabla, también con el Anotador) | ✅ 2.3.0 |
 | Política de privacidad (`/privacidad.html`) y Dependabot | ✅ 2.3.0 |
 | APK oficiales: la 2.5.0 está firmada con las llaves de la 2.2.0 (las del titular) y está en `/descargas/` | ✅ 2.5.0 (la Release, 👤) |
-| Inglés y portugués | 💡 |
+| Inglés y portugués (portada y Ajustes, `?lang=`) | ✅ 2.6.0 |
 | Prueba con el autor en celulares reales: APK, Bluetooth, QR y LAN | 👤 |
 
 ## F3 · Producto

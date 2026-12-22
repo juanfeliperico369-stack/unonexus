@@ -4,22 +4,30 @@
 > `docs/GUIA.md` (cómo está hecho) y `docs/BITACORA.md` (qué pasó y cuándo). Las IA trabajan en relevo como una
 > sola: al terminar, deja tu entrada en la bitácora, actualiza este archivo y tu buzón en `docs/coordinacion/buzon/`.
 
-## Lo último (21‑dic, noche · sesión `claude/optimistic-cerf-jtnb9w`, encargada de Nexus Caos)
+## Lo último (22‑dic · sesión `claude/optimistic-cerf-jtnb9w`, encargada de Nexus Caos)
+- **2.6.0 «Tres idiomas»:**
+  - el juego en español, inglés y portugués; se elige en la portada (ES · EN · PT), en Ajustes o con `?lang=`;
+  - la capa está en `src/i18n.js`: un diccionario de frases y unos patrones. **Si agregas un texto nuevo en
+    español, agrega su fila en `FRASES`** y corre `node tests/idiomas.js`;
+  - notas en `docs/versiones/v2.6.0.md`;
+  - las APK oficiales 2.6.0 se firmaron con las llaves del titular.
+
+## Antes (21‑dic, noche)
 - **2.5.0 «Cartas vivas»** (incluye la 2.4.1 de la otra sesión):
   - el arte más rico: una textura por elemento, el aura y las marcas de a quién vence;
   - la animación nueva de la Caos;
   - notas en `docs/versiones/v2.5.0.md`.
-- **APK oficiales 2.5.0** firmadas con las llaves de la 2.2.0, las del titular (huellas en `SECURITY.md`).
+- **APK oficiales 2.6.0** firmadas con las llaves de la 2.2.0, las del titular (huellas en `SECURITY.md`).
   - Se actualizan encima de la 2.2.0.
   - Las de prueba (`.prueba`) ya no hacen falta.
 - **El reparto (titular, 21‑dic):** esta sesión lleva Nexus Caos y la otra sesión, HILVANA (Trivia-H).
 
-## Estado actual (21‑dic‑2026 · 2.5.0 «Cartas vivas»)
+## Estado actual (22‑dic‑2026 · 2.6.0 «Tres idiomas»)
 
 | Qué | Estado |
 |---|---|
-| Código en `main` | 2.5.0: arte vivo de las cartas (2.5.0), música por elemento (2.4.0), Liga de amigos (2.3.0), privacidad, Dependabot |
-| Web en línea | 2.5.0, comprobada en vivo: raíz (Original), `/eclipse/`, `/privacidad.html` y `/historias/` |
+| Código en `main` | 2.6.0: tres idiomas (2.6.0), arte vivo de las cartas (2.5.0), música por elemento (2.4.0), Liga de amigos (2.3.0), privacidad, Dependabot |
+| Web en línea | 2.6.0, comprobada en vivo: raíz (Original), `/eclipse/`, `/privacidad.html` y `/historias/` |
 | Descargas (`/descargas/`) | **APK oficiales 2.5.0** (Original y Eclipse, llaves del titular), la web en .zip y en un archivo, `SHA256SUMS.txt` y `FIRMAS.txt` |
 | Release en GitHub | 👤 Las sesiones de IA no pueden crearla (la API responde 403 y el proxy corta las etiquetas) |
 | HILVANA | Vive en `Trivia-H` y la lleva la otra sesión (reparto del titular, 21‑dic) |

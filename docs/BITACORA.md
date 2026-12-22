@@ -164,3 +164,8 @@ Formato: fecha · etapa · qué cambió · qué se probó · qué falta.
 - PR #10 (Dependabot): en verde; el control de permisos de la sesión no dejó unirlo. 👤
 - 2026-12-21 · Estabilizar (Claude, `dreamy-cerf`): el estado del relevo queda en la 2.5.0 (sin las tablas viejas de la 2.4); `main` se comprobó (sintaxis, construcción y 50 juegos). ✅ Desde el reparto del titular, esta sesión pasa a HILVANA (Trivia-H).
 - 2026-12-22 · Integrada la skill `industry-art` (rama `claude/eager-cerf-k4d4w0`). ✅ Inglés y portugués: pide un esfuerzo alto (unos 1.500 textos en `ui.js` y `extras.js`); queda ⏳ para la sesión que lleva Nexus Caos.
+
+## 2026-12-22 · v2.6.0 «Tres idiomas» (Claude, `claude/optimistic-cerf-jtnb9w`)
+- Inglés y portugués con `src/i18n.js` (diccionario y patrones), el selector en la portada y en Ajustes, y `?lang=`. ✅
+- La fuente de los títulos con las letras del portugués. ✅
+- Prueba nueva `tests/idiomas.js` (en `npm test`). APK oficiales 2.6.0. ✅

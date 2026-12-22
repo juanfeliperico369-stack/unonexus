@@ -31,6 +31,7 @@ Estética: la de la revista "EVOLUCIÓN MUSICAL" (PDF del usuario) + diseño de 
 | `src/red.js` | LAN: WebRTC DataChannel sin servidor + códigos comprimidos + QR. |
 | `src/qr.js` | Generador de QR propio (sin librerías). |
 | `src/ui.js` | Pantallas, mesa, controlador de turnos, guardado. |
+| `src/i18n.js` | Idiomas (2.6): traduce lo que se ve (es → en, pt) con un diccionario (`FRASES`) y patrones. Texto nuevo en español = fila nueva en `FRASES`; prueba: `tests/idiomas.js`. |
 | `src/estilo.css` | Estilos. `src/fuentes.css`: fuentes embebidas (base64, no abrir): Titulos y Cuerpo (del juego de referencia), **Maquina** = Courier Prime y **Revista** = Playfair Display itálica (ambas OFL-1.1, Fontsource). Embebidas para que celulares con fuente del sistema personalizada no cambien el diseño. |
 | `src/plantilla.html` | Esqueleto HTML donde `build.js` inyecta CSS y JS. |
 | `tools/build.js` | Construye `index.html`. |

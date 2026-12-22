@@ -161,11 +161,13 @@
     return 'NEXUS CAOS · Reto #' + r.num + ' ✦\n' + linea + '\n' + r.hist.join('') + (R.dias > 1 ? '\nRacha: ' + R.dias + ' días 🔥' : '') + '\n' + U.URL_JUEGO;
   }
   function compartir(t) {
+    if (window.I18N) t = I18N.t(t);
     if (window.AndroidApp && window.AndroidApp.compartir) { try { window.AndroidApp.compartir(t); return; } catch (e) {} }
     if (navigator.share) { navigator.share({ title: 'Nexus Caos', text: t }).catch(() => {}); return; }
     window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener');
   }
   function copiar(t) {
+    if (window.I18N) t = I18N.t(t);
     const ok = () => U.aviso('Resultado copiado');
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, () => U.aviso('No se pudo copiar'));
     else { const x = document.createElement('textarea'); x.value = t; document.body.appendChild(x); x.select(); try { document.execCommand('copy'); ok(); } catch (e) {} x.remove(); }
