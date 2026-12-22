@@ -27,3 +27,5 @@
   `cp -r .claude/skills/. .agents/skills/`.
 
 **Kit completo para cualquier IA** (las externas, sus licencias y el comando de cada una): `docs/SKILLS-IA.md` y `skills-externas.json`.
+
+**Skills de proyectos hermanos** (para retomarlos desde cualquier IA): `industry-art` (UnoCero, Industry Art).
