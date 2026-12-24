@@ -169,3 +169,4 @@ Formato: fecha · etapa · qué cambió · qué se probó · qué falta.
 - Inglés y portugués con `src/i18n.js` (diccionario y patrones), el selector en la portada y en Ajustes, y `?lang=`. ✅
 - La fuente de los títulos con las letras del portugués. ✅
 - Prueba nueva `tests/idiomas.js` (en `npm test`). APK oficiales 2.6.0. ✅
+- 2026-12-24 · Reporte del estado, valoración y plan de lanzamiento a 24 meses (`docs/REPORTE-ESTADO.md`, `tools/simular-lanzamiento.js`). ✅

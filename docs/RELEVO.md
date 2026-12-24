@@ -20,6 +20,7 @@
 - **APK oficiales 2.6.0** firmadas con las llaves de la 2.2.0, las del titular (huellas en `SECURITY.md`).
   - Se actualizan encima de la 2.2.0.
   - Las de prueba (`.prueba`) ya no hacen falta.
+- **Reporte completo del estado, el valor y el lanzamiento (24‑dic): `docs/REPORTE-ESTADO.md`** (simulación: `node tools/simular-lanzamiento.js`).
 - **El reparto (titular, 21‑dic):** esta sesión lleva Nexus Caos y la otra sesión, HILVANA (Trivia-H).
 
 ## Estado actual (22‑dic‑2026 · 2.6.0 «Tres idiomas»)
