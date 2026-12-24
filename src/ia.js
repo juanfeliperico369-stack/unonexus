@@ -6,24 +6,30 @@
 
   // Cartas desconocidas para el jugador i (nivel 3 cuenta las vistas en mesa y las propias).
   function desconocidas(J, i, nivel) {
-    const pool = { fuego: 12, tierra: 12, agua: 12, aire: 12, caos: J.cfg.caos ? 2 : 0 };
+    const pool = { caos: J.cfg.caos ? 2 : 0 }, els = M.elementos(J.modo);
+    els.forEach(e => { pool[e] = M.POR_ELEMENTO; });
     if (nivel >= 3) {
       const resta = e => { if (pool[e] > 0) pool[e]--; };
       J.p.mesa.forEach(m => {
         if (m.k === 'carta') resta(m.e);
         else if (m.k === 'caos') resta('caos');
         else if (m.k === 'combo') M.COMBOS[m.c].e.forEach(resta);
+        else if (m.k === 'fusion') m.es.forEach(resta);
       });
       J.jug[i].mano.forEach(c => resta(c.e));
       if (J.p.rival) J.p.rival.apartadas.forEach(c => resta(c.e));
     }
-    pool.total = pool.fuego + pool.tierra + pool.agua + pool.aire + pool.caos || 1;
+    pool.total = els.reduce((s, e) => s + pool[e], pool.caos) || 1;
     return pool;
   }
   // Probabilidad de que UNA carta desconocida venza a la jugada (aprox. combos por pares).
   function probVence(J, jg, pool, h) {
     const f = e => pool[e] / pool.total;
     let q = f('caos');
+    if (M.MODOS[J.modo].ataque) { // cuanto más grande la fusión, más difícil de cubrir
+      const es = jg.k === 'fusion' ? jg.es : [jg.e];
+      return Math.min(0.99, es.reduce((s, t) => s * M.TODOS.reduce((a, x) => a + (M.VENCE[x][t] ? f(x) : 0), 0) * (es.length > 1 ? 1.1 : 1), 1));
+    }
     if (jg.k === 'carta') {
       for (const a of M.ELEM) if (M.VENCE[a][jg.e]) q += f(a);
       if (M.MODOS[J.modo].combos) for (const c in M.COMBOS) if (M.COMBOS[c].vence.indexOf(jg.e) >= 0) q += f(M.COMBOS[c].e[0]) * f(M.COMBOS[c].e[1]) * h;
@@ -47,6 +53,10 @@
     // Conservar Fuego (vence a los otros 3) y conservar variedad para no quedar cerrado.
     const quedan = yo.mano.filter(c => a.ids.indexOf(c.id) < 0);
     const tipos = new Set(quedan.map(c => c.e)).size;
+    if (M.MODOS[J.modo].ataque) {
+      const golpe = jg.k === 'fusion' ? (jg.es.length === 3 ? 1.6 : 1) * (1 + amenaza * 0.6) + (jg.es.indexOf('rayo') >= 0 ? 0.4 : 0) + (jg.es.indexOf('hielo') >= 0 ? 0.4 : 0) + (jg.es.indexOf('madera') >= 0 ? 0.9 : 0) : 0;
+      return bloqueo * 1.5 + cartas.length * 1.4 + golpe + tipos * 0.25 + (quedan.some(c => c.e === 'metal') ? 0.5 : 0);
+    }
     const flex = quedan.reduce((s, c) => s + (c.e === 'fuego' ? 1.3 : c.e === 'caos' ? 3 : 1), 0);
     return bloqueo * (2 + amenaza * 1.5) + (cartas.length - 1) * 1.6 + flex * 0.15 + tipos * 0.2;
   }

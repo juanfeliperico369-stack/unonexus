@@ -5,14 +5,31 @@
 (function (raiz) {
   'use strict';
   const ELEM = ['fuego', 'tierra', 'agua', 'aire'];
-  const NOMBRE = { fuego: 'Fuego', tierra: 'Tierra', agua: 'Agua', aire: 'Aire', caos: 'Caos' };
+  // Expansión «Combos Ataque» (3.0): los otros elementos del todo. Con los cuatro primeros suman ocho, como los trigramas del Bagua.
+  const NUEVOS = ['rayo', 'metal', 'madera', 'hielo'], TODOS = ELEM.concat(NUEVOS);
+  const POR_ELEMENTO = 25; // 3.0: 25 cartas por elemento (100) + 2 Caos. La expansión suma otras 100.
+  const NOMBRE = { fuego: 'Fuego', tierra: 'Tierra', agua: 'Agua', aire: 'Aire', caos: 'Caos', rayo: 'Rayo', metal: 'Metal', madera: 'Madera', hielo: 'Hielo' };
   // REGLAS DE ORDEN (documento): atacante -> { defensor: verbo }. Mismo elemento NO vence.
+  // Los cuatro primeros conservan sus reglas; los nuevos solo aparecen en Combos Ataque. Incluye completo el ciclo de
+  // control del Wu Xing: madera→tierra→agua→fuego→metal→madera.
   const VENCE = {
-    fuego: { aire: 'Arde', agua: 'Evapora', tierra: 'Incendia' },
-    tierra: { agua: 'Absorbe', fuego: 'Apaga' },
-    agua: { fuego: 'Apaga', tierra: 'Debilita' },
-    aire: { tierra: 'Seca', fuego: 'Apaga' }
+    fuego: { aire: 'Arde', agua: 'Evapora', tierra: 'Incendia', metal: 'Funde', madera: 'Quema', hielo: 'Derrite' },
+    tierra: { agua: 'Absorbe', fuego: 'Apaga', rayo: 'Aterriza' },
+    agua: { fuego: 'Apaga', tierra: 'Debilita', metal: 'Oxida' },
+    aire: { tierra: 'Seca', fuego: 'Apaga', madera: 'Derriba' },
+    rayo: { agua: 'Electriza', aire: 'Ioniza', metal: 'Magnetiza', hielo: 'Astilla' },
+    metal: { madera: 'Tala', hielo: 'Quiebra', aire: 'Corta', rayo: 'Conduce' },
+    madera: { tierra: 'Arraiga', agua: 'Bebe', rayo: 'Aísla' },
+    hielo: { agua: 'Congela', madera: 'Marchita', aire: 'Enfría' }
   };
+  // FUSIONES de Combos Ataque: cualquier par de elementos distintos es un combo; tres distintos, un súper combo.
+  const PARES = { 'aire+fuego': 'Oxígeno maligno', 'agua+tierra': 'Lodo', 'fuego+tierra': 'Fogata máxima', 'agua+fuego': 'Evaporación masiva', 'aire+tierra': 'Vendaval', 'agua+aire': 'Tormenta',
+    'fuego+rayo': 'Plasma', 'fuego+metal': 'Forja', 'fuego+madera': 'Incendio', 'fuego+hielo': 'Choque térmico', 'rayo+tierra': 'Fulgurita', 'metal+tierra': 'Veta', 'madera+tierra': 'Bosque', 'hielo+tierra': 'Permafrost',
+    'agua+rayo': 'Descarga', 'agua+metal': 'Óxido', 'agua+madera': 'Manglar', 'agua+hielo': 'Iceberg', 'aire+rayo': 'Aurora', 'aire+metal': 'Campanada', 'aire+madera': 'Polen', 'aire+hielo': 'Ventisca',
+    'metal+rayo': 'Electroimán', 'madera+rayo': 'Astilla', 'hielo+rayo': 'Granizo', 'madera+metal': 'Hacha', 'hielo+metal': 'Filo helado', 'hielo+madera': 'Invierno' };
+  const TRIOS = { 'agua+fuego+tierra': 'Génesis', 'agua+aire+rayo': 'Supercelda', 'fuego+metal+rayo': 'Reactor', 'agua+madera+tierra': 'Selva', 'agua+aire+hielo': 'Era de hielo', 'aire+fuego+madera': 'Mar de fuego', 'fuego+metal+tierra': 'Volcán de hierro', 'hielo+metal+rayo': 'Superconductor' };
+  const claveDe = es => es.slice().sort().join('+');
+  const nombreFusion = es => es.length === 3 ? (TRIOS[claveDe(es)] || 'Súper combo') : (PARES[claveDe(es)] || 'Combo');
   // MODO COMBOS (documento, tabla literal). "vence" mezcla ids de combo y elementos sueltos.
   const COMBOS = {
     oxigeno: { n: 'Oxígeno maligno', e: ['aire', 'fuego'], vence: ['lodo', 'aire', 'tormenta'] },
@@ -29,8 +46,10 @@
   // desc: descalifica en -5 · piso: marcador no baja de 0
   const MODOS = {
     clasico: { n: 'Clásico', min: 2, max: 12, mano: 3, tope: Infinity, caos: true, combos: false, desc: true, piso: false },
+    sincaos: { n: 'Sin Caos', min: 2, max: 12, mano: 3, tope: Infinity, caos: false, combos: false, desc: true, piso: false },
     familiar: { n: 'Familiar y niños', min: 2, max: 12, mano: 3, tope: Infinity, caos: false, combos: false, desc: false, piso: true },
     combos: { n: 'Combos', min: 2, max: 6, mano: 6, tope: 9, caos: false, combos: true, desc: true, piso: false },
+    ataque: { n: 'Combos Ataque', min: 2, max: 6, mano: 8, tope: 12, caos: false, combos: true, ataque: true, desc: true, piso: false },
     solitario: { n: 'Solitario', min: 1, max: 1, mano: 3, tope: Infinity, caos: true, combos: false, desc: false, piso: false }
   };
   const META = 10, DESCALIFICA = -5;
@@ -46,12 +65,14 @@
     for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd(J) * (i + 1)); const x = a[i]; a[i] = a[j]; a[j] = x; }
     return a;
   }
-  function crearMazo(conCaos) {
+  const elementos = modo => (MODOS[modo] || {}).ataque ? TODOS : ELEM;
+  function crearMazo(conCaos, modo) {
     const m = []; let id = 0;
-    for (const e of ELEM) for (let i = 0; i < 12; i++) m.push({ id: id++, e });
-    if (conCaos) { m.push({ id: 48, e: 'caos' }); m.push({ id: 49, e: 'caos' }); }
+    for (const e of elementos(modo)) for (let i = 0; i < POR_ELEMENTO; i++) m.push({ id: id++, e });
+    if (conCaos) { m.push({ id: id++, e: 'caos' }); m.push({ id: id++, e: 'caos' }); }
     return m;
   }
+  const totalMazo = (conCaos, modo) => elementos(modo).length * POR_ELEMENTO + (conCaos ? 2 : 0);
 
   // ---------- utilidades ----------
   function activos(J) { const r = []; J.jug.forEach((j, i) => { if (!j.fuera) r.push(i); }); return r; }
@@ -73,6 +94,12 @@
   function formarJugada(J, cartas) {
     if (!cartas || !cartas.length || cartas.some(c => !c)) return null;
     if (cartas.length === 1) return cartas[0].e === 'caos' ? { k: 'caos' } : { k: 'carta', e: cartas[0].e };
+    if (MODOS[J.modo].ataque) { // 2 o 3 elementos distintos se funden
+      const es = cartas.map(c => c.e);
+      if (cartas.length > 3 || new Set(es).size !== es.length || es.indexOf('caos') >= 0) return null;
+      if (J.p.helado === J.p.turno) return null; // congelado: este turno solo cartas sueltas
+      return { k: 'fusion', es };
+    }
     if (cartas.length === 2 && MODOS[J.modo].combos) {
       const a = cartas[0].e, b = cartas[1].e;
       if (a === b || a === 'caos' || b === 'caos') return null;
@@ -85,6 +112,10 @@
   function vence(j, top) {
     if (!j || !top) return false;
     if (j.k === 'caos') return true; // Caos vence a todo: victoria inmediata
+    if (j.k === 'fusion' || top.k === 'fusion') { // cada elemento de la mesa debe caer ante alguno de los tuyos, con igual o mayor número de cartas
+      const mios = j.k === 'fusion' ? j.es : j.k === 'carta' ? [j.e] : [], suyos = top.k === 'fusion' ? top.es : top.k === 'carta' ? [top.e] : null;
+      return !!suyos && mios.length >= suyos.length && suyos.every(t => mios.some(m => VENCE[m][t]));
+    }
     if (j.k === 'carta') return top.k === 'carta' && !!VENCE[j.e][top.e];
     const lista = COMBOS[j.c].vence;
     return top.k === 'combo' ? lista.indexOf(top.c) >= 0 : lista.indexOf(top.e) >= 0;
@@ -103,7 +134,15 @@
       if (j && j.k === 'caos' && !caosPermitida(J)) continue;
       if (j && vence(j, top)) r.push({ t: 'jugar', ids: [c.id] });
     }
-    if (MODOS[J.modo].combos) {
+    if (MODOS[J.modo].ataque) {
+      const tipos = Object.keys(visto).filter(e => e !== 'caos'), uno = {}, n = tipos.length;
+      mano.forEach(c => { if (uno[c.e] == null) uno[c.e] = c; });
+      const prueba = es => { const cs = es.map(e => uno[e]), j = formarJugada(J, cs); if (j && vence(j, top)) r.push({ t: 'jugar', ids: cs.map(c => c.id) }); };
+      for (let x = 0; x < n; x++) for (let y = x + 1; y < n; y++) {
+        prueba([tipos[x], tipos[y]]);
+        for (let z = y + 1; z < n; z++) prueba([tipos[x], tipos[y], tipos[z]]);
+      }
+    } else if (MODOS[J.modo].combos) {
       const vc = {};
       for (let x = 0; x < mano.length; x++) for (let y = x + 1; y < mano.length; y++) {
         const j = formarJugada(J, [mano[x], mano[y]]);
@@ -144,7 +183,7 @@
         // de la mesa, se saca una carta nueva del mazo. Por defecto solo en Combos (sin ella nadie gana en Combos).
         mesaLimpia: cfg.mesaLimpia != null ? !!cfg.mesaLimpia : true, // si todos pasan y vuelve a quien puso la carta: sale carta nueva
         // Cartas Caos: el Clásico y el Solitario permiten elegir jugar con ellas o sin ellas; Familiar y Combos no las usan.
-        caos: (modo === 'solitario' || modo === 'clasico') ? cfg.caos !== false : M.caos,
+        caos: modo === 'solitario' || modo === 'clasico' ? cfg.caos !== false : M.caos,
         caosRemate: !!cfg.caosRemate,                                   // Eclipse: Caos solo con 2 cartas o menos
         topeMano: cfg.topeMano > 0 ? Math.max(3, Math.min(9, cfg.topeMano | 0)) : 0   // Eclipse: tope de cartas en mano (0 = sin tope)
       },
@@ -174,20 +213,20 @@
     const M = MODOS[J.modo];
     J.np++;
     J.jug.forEach(j => { j.mano = []; });
-    const p = J.p = { mazo: [], mesa: [], turno: 0, fase: 'turno', quietos: 0, robo: 0, fin: null, rival: null, puestasJ: 0, n: 0 };
+    const p = J.p = { mazo: [], mesa: [], turno: 0, fase: 'turno', quietos: 0, robo: 0, fin: null, rival: null, puestasJ: 0, n: 0, helado: -1 };
     if (J.modo === 'solitario') {
-      // Solitario: 2 mitades. A = tu mazo (carta inicial y auxiliares). B = tus 3 cartas + el mazo rival (21/22).
-      const todo = barajar(J, crearMazo(J.cfg.caos)), mitad = todo.length / 2;
+      // Solitario: 2 mitades de 51 (50 sin Caos). A = tu mazo (carta inicial y auxiliares). B = tus 3 cartas + el mazo rival (48/47).
+      const todo = barajar(J, crearMazo(J.cfg.caos, J.modo)), mitad = todo.length / 2;
       const A = todo.slice(0, mitad), B = todo.slice(mitad);
       J.jug[0].mano = B.splice(B.length - 3, 3);
       p.mazo = A;
       p.mesa.push(voltearInicial(J, p.mazo));
       p.rival = { mazo: B, puestas: 0, apartadas: [] };
-      p.turno = 1; // "El mazo de 21 sale primero"
+      p.turno = 1; // El mazo rival sale primero
       return J;
     }
     const act = activos(J);
-    p.mazo = barajar(J, crearMazo(J.cfg.caos));
+    p.mazo = barajar(J, crearMazo(J.cfg.caos, J.modo));
     if (J.inicia < 0) J.inicia = act[Math.floor(rnd(J) * act.length)];
     else if (J.jug[J.inicia].fuera) J.inicia = siguiente(J, J.inicia);
     const orden = []; let x = J.inicia;
@@ -224,7 +263,7 @@
     const jugs = jugadasValidas(J, j.mano, cima(p));
     if (a.t === 'jugar') {
       const ids = Array.isArray(a.ids) ? a.ids : [];
-      if (ids.length < 1 || ids.length > 2 || new Set(ids).size !== ids.length) return 'Cartas inválidas';
+      if (ids.length < 1 || ids.length > (MODOS[J.modo].ataque ? 3 : 2) || new Set(ids).size !== ids.length) return 'Cartas inválidas';
       const cartas = ids.map(id => j.mano.find(c => c.id === id));
       if (cartas.some(c => !c)) return 'Esa carta no está en tu mano';
       const jg = formarJugada(J, cartas);
@@ -270,7 +309,10 @@
       p.mesa.push(jg); p.quietos = 0;
       if (J.modo === 'solitario') p.puestasJ++;
       const ev = { t: 'jugar', p: i, jugada: jg, sobre: top };
-      if (jg.k === 'caos') finPartida(J, 'caos', i);
+      if (p.helado === i) p.helado = -1;
+      if (jg.k === 'fusion' && !j.mano.length) finPartida(J, cartas.length === 3 ? 'super' : 'normal', i); // cerrar con súper combo: +3
+      else if (jg.k === 'fusion') { atacar(J, i, jg, ev); avanzar(J); }
+      else if (jg.k === 'caos') finPartida(J, 'caos', i);
       else if (!j.mano.length || (J.modo === 'solitario' && p.puestasJ >= 3)) finPartida(J, 'normal', i);
       else avanzar(J);
       return { ok: true, ev };
@@ -282,6 +324,7 @@
       return { ok: true, ev: { t: 'robar', p: i, n } };
     }
     // pasar
+    if (p.helado === i) p.helado = -1;
     const robo = p.robo;
     if (!robo) p.quietos++;
     const ev = { t: 'pasar', p: i, robo };
@@ -296,6 +339,30 @@
       }
     }
     return { ok: true, ev };
+  }
+
+  // Combos Ataque: la fusión golpea. Par: el siguiente rival roba 1. Súper combo: todos los rivales roban 2.
+  // Rayo: el siguiente roba 1 más. Hielo: el siguiente queda congelado (su próximo turno, sin combos).
+  // Metal en la mano: te blinda del golpe y del hielo. Madera: devuelves al mazo una carta tuya (nunca la última).
+  function atacar(J, i, jg, ev) {
+    const p = J.p, sig = siguiente(J, i), hay = e => jg.es.indexOf(e) >= 0;
+    const blancos = jg.es.length === 3 ? activos(J).filter(x => x !== i) : [sig];
+    ev.golpes = blancos.filter(x => x !== i).map(x => {
+      const r = J.jug[x], g = { p: x, n: 0, escudo: r.mano.some(c => c.e === 'metal') };
+      if (g.escudo) return g;
+      const n = Math.max(0, Math.min((jg.es.length - 1) + (x === sig && hay('rayo') ? 1 : 0), tope(J) - r.mano.length, p.mazo.length));
+      for (let k = 0; k < n; k++) r.mano.push(p.mazo.pop());
+      g.n = n;
+      return g;
+    });
+    if (hay('hielo') && sig !== i && !J.jug[sig].mano.some(c => c.e === 'metal')) { p.helado = sig; ev.helado = sig; }
+    const mano = J.jug[i].mano;
+    if (hay('madera') && mano.length > 1) {
+      const cuenta = {}; mano.forEach(c => { cuenta[c.e] = (cuenta[c.e] || 0) + 1; });
+      let k = 0; mano.forEach((c, x) => { if (cuenta[c.e] > cuenta[mano[k].e]) k = x; });
+      const c = mano.splice(k, 1)[0];
+      p.mazo.splice(Math.floor(rnd(J) * (p.mazo.length + 1)), 0, c); ev.brota = 1;
+    }
   }
 
   // Solitario: el mazo rival voltea su carta. Si se sobrepone, la pone; si no (repetida/no vence), se aparta.
@@ -327,7 +394,7 @@
     if (J.modo === 'solitario' || p.fase === 'fin' || p.mazo.length || p.mesa.length < 2) return 0;
     const top = p.mesa.pop(), cartas = [];
     p.mesa.forEach(m => (m.ids || []).forEach((id, k) => {
-      const e = (m.es && m.es[k]) || (m.k === 'caos' ? 'caos' : m.k === 'combo' ? COMBOS[m.c].e[k] : m.e);
+      const e = (m.es && m.es[k]) || (m.k === 'caos' ? 'caos' : m.k === 'combo' ? COMBOS[m.c].e[k] : m.k === 'fusion' ? m.es[k] : m.e);
       cartas.push({ id, e });
     }));
     p.mazo = barajar(J, cartas);
@@ -340,6 +407,7 @@
   function castigo(modo, n) {
     if (modo === 'familiar') return n >= 3 ? -1 : 0;
     if (modo === 'combos') return n >= 2 ? -n : 0;
+    if (modo === 'ataque') return -Math.min(4, Math.floor(n / 2)); // cada 2 cartas, −1 (máximo −4)
     return n >= 2 ? -(n - 1) : 0; // clásico: 1→0, 2→-1, 3→-2, 4→-3, 5→-4…
   }
   // Con Caos (según cartas): 1→-1, 2→-2, 3 o más→-3 ("pierden 3 los que quedaron con 4 carta"; la sinopsis: máximo 3)
@@ -351,7 +419,7 @@
     const MD = MODOS[modo];
     const delta = js.map((j, i) => {
       if (j.fuera) return 0;
-      if (i === g) return tipo === 'caos' ? 5 : 2;
+      if (i === g) return tipo === 'caos' ? 5 : tipo === 'super' ? 3 : 2;
       if (tipo === 'caos') return j.caos ? 0 : (castigoCaos === 'fijo' ? -3 : castigoCaosCartas(j.n)); // se salva quien tenga la otra Caos
       return castigo(modo, j.n);
     });
@@ -409,7 +477,7 @@
       mazo: p.mazo.length, mesaN: p.mesa.length, racha: J.racha || { j: -1, n: 0 }, turno: p.turno, fase: p.fase, robo: p.robo, quietos: p.quietos,
       rival: R ? { mazo: R.mazo.length, puestas: R.puestas, apartadas: R.apartadas.length, ultApartada: R.apartadas.length ? R.apartadas[R.apartadas.length - 1].e : null } : null,
       reparte: J.reparte == null ? -1 : J.reparte,
-      puestasJ: p.puestasJ,
+      puestasJ: p.puestasJ, helado: p.helado == null ? -1 : p.helado,
       fin: p.fin ? JSON.parse(JSON.stringify(p.fin)) : null,
       terminado: J.terminado, campeon: J.campeon, inicia: J.inicia,
       acciones: (p.turno === yo) ? acciones(J) : []
@@ -425,7 +493,7 @@
     p.mazo.forEach(c => ids.push(c.id));
     p.mesa.forEach(m => (m.ids || []).forEach(id => ids.push(id)));
     if (p.rival) { p.rival.mazo.forEach(c => ids.push(c.id)); p.rival.apartadas.forEach(c => ids.push(c.id)); }
-    const total = J.cfg.caos ? 50 : 48;
+    const total = totalMazo(J.cfg.caos, J.modo);
     if (ids.length !== total) e.push('Cartas totales ' + ids.length + ' ≠ ' + total);
     if (new Set(ids).size !== ids.length) e.push('Carta duplicada');
     J.jug.forEach((j, i) => {
@@ -445,7 +513,7 @@
   }
 
   const Motor = {
-    ELEM, NOMBRE, VENCE, COMBOS, COMBO_DE, MODOS, META, DESCALIFICA,
+    ELEM, NUEVOS, TODOS, POR_ELEMENTO, elementos, totalMazo, PARES, TRIOS, nombreFusion, NOMBRE, VENCE, COMBOS, COMBO_DE, MODOS, META, DESCALIFICA,
     crearJuego, nuevaPartida, acciones, esValida, aplicar, vista, verificar,
     cima, siguiente, activos, formarJugada, vence, jugadasValidas, castigo, puntuarPartida, crearMazo, rnd
   };
