@@ -656,7 +656,7 @@ Se juega mejor con alguien
 Pásalo por Wi-Fi o Bluetooth. No hace falta internet
 Nació en una mesa
 Nexus Caos se inventó con cartas de verdad. Las mismas reglas sirven con 102 cartas y gente al lado
-Toca una carta que brille o arrástrala a la mesa. Si ninguna te sirve, roba. Gana quien se quede sin cartas
+Arrastra a la mesa una carta que brille, tírala hacia ella o tócala dos veces. Si ninguna te sirve, toca el mazo para robar. Gana quien se quede sin cartas
 La salida, a {0}
 La corona, a {0}
 Descalificado
@@ -763,3 +763,5 @@ Tu pago quedó pendiente. Lo recibes apenas se confirme.
 Compras restauradas
 No encontramos compras en esta cuenta
 Privacidad de los anuncios
+Ayúdame a probarlo
+Google Play, 14 días

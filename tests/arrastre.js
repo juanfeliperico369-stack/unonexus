@@ -16,7 +16,7 @@ const VER = () => { const J = NexusUI.G && NexusUI.G.J, v = J && NexusUI.vistaAc
     const D = tactil ? { baja: (x, y) => tq('touchStart', x, y), va: (x, y) => tq('touchMove', x, y), sube: () => tq('touchEnd'), corta: () => tq('touchCancel') } : { baja: async (x, y) => { await p.mouse.move(x, y); await p.mouse.down(); }, va: (x, y) => p.mouse.move(x, y), sube: () => p.mouse.up() };
     const caja = s => p.evaluate(s => { const r = document.querySelector(s).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height, l: r.left, t: r.top, b: r.bottom, r: r.right }; }, s);
     const carta = k => caja('.mano .c:nth-child(' + k + ')');
-    const ruta = async (a, z, n, ms) => { for (let k = 1; k <= n; k++) { await D.va(a.x + (z.x - a.x) * k / n, a.y + (z.y - a.y) * k / n); await p.waitForTimeout(ms); } };
+    const ruta = async (a, z, n, ms) => { if (!ms) { const L = []; for (let k = 1; k <= n; k++) L.push(D.va(a.x + (z.x - a.x) * k / n, a.y + (z.y - a.y) * k / n)); await Promise.all(L); return; } for (let k = 1; k <= n; k++) { await D.va(a.x + (z.x - a.x) * k / n, a.y + (z.y - a.y) * k / n); await p.waitForTimeout(ms); } };
     return { p, D, caja, carta, ruta, ver: () => p.evaluate(VER), poner: (...a) => p.evaluate('(' + MESA + ')(...' + JSON.stringify(a) + ')').then(() => p.waitForTimeout(700)), foto: n => FOTOS ? p.screenshot({ path: path.join(FOTOS, n + '.png') }) : 0, cierra: () => c.close() };
   }
   async function lote(nombre, w, h, tactil) {

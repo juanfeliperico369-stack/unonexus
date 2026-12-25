@@ -21,7 +21,7 @@
   const RITMO = { lenta: 1.4, normal: 1, rapida: 0.52, prueba: 0.03 }; // «prueba» solo la usan las pruebas
   const ritmo = ms => Math.round(ms * (RITMO[AJ.velocidad] || 1) * (AJ.quieto ? 0.3 : 1));
   const T_VUELO = 780, T_LEER = 1050, T_CAOS = 3600;
-  const VERSION = '3.0';
+  const VERSION = window.NEXUS_VERSION || '3';
   // Ganchos para src/extras.js (reto del día, anotador, logros, personalidades)
   const HOOKS = {};
   const on = (e, f) => { (HOOKS[e] = HOOKS[e] || []).push(f); };
@@ -177,7 +177,6 @@
     '<h3 class="tit">Tus datos</h3><p class="nota">La partida es tuya: se guarda en este dispositivo y puedes llevártela a otro.</p>' + historialHTML() +
     '<div class="fila-btn"><button class="btn" data-a="exportar">Exportar</button><button class="btn" data-a="importar">Importar</button></div><input type="file" id="archivo" accept=".json,application/json" class="oculto">' +
     '<button class="btn" data-a="borrar">Borrar todo y empezar de cero</button>' +
-    '<h3 class="tit">Bot de pruebas</h3><button class="btn ms" data-a="autoprueba">Ejecutar bot de pruebas</button>' +
     '<p class="nota">Privacidad: el juego no tiene cuentas ni analítica y no envía tu partida a ningún servidor. En las tiendas, los anuncios y las compras los maneja la tienda.</p><p class="nota">Política completa: juanfeliperico369-stack.github.io/unonexus/privacidad.html</p>' + (EXTRA.privacidad ? EXTRA.privacidad() : '') +
     '<p class="maq">' + (EDICION === 'pago' ? 'Edición completa' : 'Edición libre') + ' · v' + VERSION + '</p></div></div>';
 
@@ -206,7 +205,7 @@
   const cerrarNivel = () => document.querySelectorAll('.vuelo,.flash,.impacto').forEach(n => n.remove());
   function tutorial() {
     capa('<div class="cuerpo"><h2 class="tit">ANTES DE <span class="rojo">EMPEZAR</span></h2>' + tablaVence(vistaActual().modo) +
-      '<p class="ital">Toca una carta que brille o arrástrala a la mesa. Si ninguna te sirve, roba. Gana quien se quede sin cartas.</p>' +
+      '<p class="ital">Arrastra a la mesa una carta que brille, tírala hacia ella o tócala dos veces. Si ninguna te sirve, toca el mazo para robar. Gana quien se quede sin cartas.</p>' +
       '<button class="btn rj" data-a="cerrar">¡A jugar!</button></div>');
   }
   function vistaActual() { return G.J ? M.vista(G.J, G.viendo) : G.vista; }

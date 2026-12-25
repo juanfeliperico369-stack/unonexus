@@ -125,7 +125,7 @@ label.tg input:checked{background:var(--ac)}label.tg input:checked::after{transf
 body[data-p=inicio] #fondo .lugar{opacity:.5}
 .redondo{width:46px;height:46px;border:3px solid #e4ead9;background:#1c1230;color:#e4ead9;font-size:1.3rem;border-radius:var(--tr)}
 .marca{margin:0;line-height:0}.marca .rotulo{height:clamp(84px,15dvh,150px);width:auto;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
-@media (orientation:portrait) and (max-height:700px){.portada{--W:max(210px,min(94vw,calc(100dvh - var(--st) - var(--sb) - 352px)))}.bajita .portada{--W:max(188px,min(94vw,calc(100dvh - var(--st) - var(--sb) - 290px)))}.bajita .marca{display:none}.marca .rotulo{height:64px}}
+@media (orientation:portrait) and (max-height:700px){.portada{--W:max(210px,min(94vw,calc(100dvh - var(--st) - var(--sb) - 352px)))}.bajita .portada{--W:max(188px,min(94vw,calc(100dvh - var(--st) - var(--sb) - 304px)))}.bajita .marca{display:none}.marca .rotulo{height:64px}}
 .rueda{position:relative;width:var(--W);height:var(--W);touch-action:none;cursor:grab;--R:calc(var(--W)*.366)}
 .rueda:active{cursor:grabbing}
 .aro{position:absolute;inset:0;width:100%;height:100%}

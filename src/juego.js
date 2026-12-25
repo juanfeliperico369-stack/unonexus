@@ -102,7 +102,7 @@
   const TIENDA_N = { play: 'Google Play', ios: 'App Store', steam: 'Steam', epic: 'Epic Games', microsoft: 'Microsoft Store', amazon: 'Amazon' };
   function enlaces() {
     const web = CFG.canal === 'web', t = web ? Object.keys(CFG.tiendas).map(k => enlace(CFG.tiendas[k], TIENDA_N[k])).join('') : '';
-    return (web && !window.AndroidApp ? enlace(CFG.descargas, 'Descargar gratis <small>Windows, Mac, Linux, Android</small>', 'pt') : '') + (t ? '<span class="campo">Cómpralo para apoyarnos</span>' + t : '') + enlace(CFG.comunidad, 'Comunidad') + (web ? enlace(CFG.donar, 'Donar', 'ms') : '');
+    return (web && !window.AndroidApp ? enlace(CFG.descargas, 'Descargar gratis <small>Windows, Mac, Linux, Android</small>', 'pt') : '') + (t ? '<span class="campo">Cómpralo para apoyarnos</span>' + t : '') + (web ? enlace(CFG.probadores, 'Ayúdame a probarlo <small>Google Play, 14 días</small>', 'ms') : '') + enlace(CFG.comunidad, 'Comunidad') + (web ? enlace(CFG.donar, 'Donar', 'ms') : '');
   }
 
   // ====================================================================== HISTORIA

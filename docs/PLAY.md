@@ -86,7 +86,8 @@ Los textos viven en `tienda/textos.js` y todo se vuelve a sacar con `node tools/
 
 ## 6 · La prueba cerrada 👤
 Las cuentas personales nuevas necesitan [12 personas inscritas durante 14 días seguidos](https://support.google.com/googleplay/android-developer/answer/14151465) antes de poder publicar.
-- Invita a 15 o 20, por si alguien se sale.
+- El plan completo para encontrarlas, con mensajes y qué proponer cada día, está en `docs/COMUNIDAD.md`.
+- Junta 25 para quedarte con 12, por si alguien se sale.
 - Pídeles que jueguen varias veces, no solo que la instalen.
 - Anota lo que digan: al pedir la publicación, Google pregunta qué aprendiste.
 
@@ -106,5 +107,5 @@ ANDROID_HOME=… NEXUS_KS=…/nexus-caos-original.p12 NEXUS_KS_PASS=… bash too
 node tests/play.js     # la tienda y los anuncios, simulados
 ```
 - `ANDROID_HOME` necesita `platforms/android-36` y `build-tools/36.0.0`, de dl.google.com.
-- **Cada envío a Play lleva un `NEXUS_CODE` más alto** (`tools/aab.sh`). La APK directa va en el 17 y Play en el 18: la siguiente, sea cual sea, es la 19.
+- **Cada envío a Play lleva un `NEXUS_CODE` más alto** (`tools/aab.sh`). La APK directa va en el 19 y Play en el 20: la siguiente, sea cual sea, es la 21. La de Amazon es otro paquete (`….completo`) y usa el número de la directa.
 - El código está en `android/play/`: `Tienda.java` (compras), `Anuncios.java` (permiso y anuncio) y `PuentePlay.java` (lo que el juego puede pedir). La APK directa no lleva nada de esto.

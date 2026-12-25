@@ -55,7 +55,7 @@ const HEAD_WEB = [
   '<meta name="twitter:image" content="' + URL_WEB + 'compartir.png">',
   '<script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){})});</script>'
 ].join('\n');
-let html = leer('plantilla.html').replace('/*@edicion*/', edicion).replace('/*@variante*/', variante).replace('/*@canal*/', canal)
+let html = leer('plantilla.html').replace('/*@edicion*/', edicion).replace('/*@variante*/', variante).replace('/*@canal*/', canal).replace('/*@version*/', VERSION)
   .replace('<!--@icono-->', web ? '<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">' : ICONO_DATA)
   .replace('<!--@web-->', web ? HEAD_WEB : '')
   .replace('/*@fuentes*/', () => leer('fuentes.css')).replace('/*@css*/', () => leer('estilo.css')).replace('/*@js*/', () => js);

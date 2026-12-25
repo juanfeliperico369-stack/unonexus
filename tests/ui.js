@@ -133,7 +133,7 @@ async function jugarTurnos(p, max) {
   await p.setViewportSize({ width: 360, height: 740 });
   console.log('Bot de pruebas interno');
   await p.evaluate(() => window.NexusUI.ir('ajustes'));
-  await p.click('[data-a="autoprueba"]');
+  await p.evaluate(() => { window.NexusUI.autoprueba(); });
   await p.waitForFunction(() => window.__autoprueba, null, { timeout: 120000 });
   const ap = await p.evaluate(() => ({ ok: window.__autoprueba.ok, j: window.__autoprueba.r.juegos, e: window.__autoprueba.r.errores.concat(window.__autoprueba.r.fallosCasos, window.__autoprueba.errUI).slice(0, 5), ms: window.__autoprueba.r.ms }));
   ok(ap.ok, 'Bot de pruebas interno: ' + ap.j + ' juegos en ' + ap.ms + ' ms ' + ap.e.join(' | '));

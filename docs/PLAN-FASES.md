@@ -64,9 +64,12 @@ están en `docs/REGLAS-DE-TRABAJO.md`.
 | Mesa e inicio sin textos encimados en celulares bajitos, tabletas y portátiles (3.0.1) | ✅ |
 | Diseño propio: grabado en linóleo, tipografías nuevas y la mesa en frases (3.1.0) | ✅ |
 | Ventana propia en Windows, Mac y Linux (3.1.0), probada en equipos de GitHub (`.github/workflows/escritorio.yml`) | ✅ · 👤 abrirla en tu computador |
+| Arrastrar, tirar y acomodar cartas; pantalla completa con botones o gestos; mitad de procesador (3.2.0) | ✅ |
+| Plan para conseguir a los 12 probadores, con afiches (`tools/convocatoria.js`) y enlace en el juego | ✅ · 👤 crear los grupos y publicar |
+| APK completa para Amazon | ✅ |
 | Primeros seis videos verticales (`tools/videos.js`) | ✅ · 👤 publicarlos |
 | App de iPhone (necesita una Mac y la cuenta de Apple, 99 USD al año) | ⏳ |
 
 ## Al final (cuando todo esté por quedar completo)
-- La auditoría y la prueba completa de documentos, HTML, APK y enlaces. ✅ (3.1.0, 25‑dic) · 👤 falta en equipos reales
+- La auditoría y la prueba completa de documentos, HTML, APK y enlaces. ✅ (3.2.0, 25‑dic) · 👤 falta en equipos reales
 - Después, la publicación, que es un punto aparte.

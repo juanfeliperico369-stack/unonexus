@@ -9,6 +9,7 @@
     descargas: 'https://juanfeliperico369-stack.github.io/unonexus/descargas/',
     donar: '',                      // enlace público de donaciones (Ko-fi, PayPal.me, Mercado Pago…)
     comunidad: '',                  // invitación a la comunidad (Discord, WhatsApp, Telegram)
+    probadores: '',                 // enlace para unirse a la prueba cerrada de Google Play (docs/COMUNIDAD.md). Vacío: no se muestra
     tiendas: { play: '', ios: '', steam: '', epic: '', microsoft: '', amazon: '' }, // enlace de la ficha cuando exista
     precios: { completo: '3 USD', d1: '1 USD', d3: '3 USD', d5: '5 USD', d10: '10 USD' }
   };

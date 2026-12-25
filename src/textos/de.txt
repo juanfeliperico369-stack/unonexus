@@ -656,7 +656,7 @@ Zusammen spielt es sich besser
 Teile es per Wi-Fi oder Bluetooth. Ganz ohne Internet
 An einem Tisch geboren
 Nexus Caos wurde mit echten Karten erfunden. Dieselben Regeln gelten mit 102 Karten und Leuten neben dir
-Tippe auf eine leuchtende Karte oder zieh sie auf den Tisch. Passt keine, zieh. Wer keine Karten mehr hat, gewinnt
+Zieh eine leuchtende Karte auf den Tisch, wirf sie dorthin oder tippe sie zweimal an. Passt keine, tippe auf den Stapel und zieh. Wer keine Karten mehr hat, gewinnt
 Das Aus, noch {0}
 Die Krone, noch {0}
 Disqualifiziert
@@ -763,3 +763,5 @@ Deine Zahlung steht noch aus. Du bekommst es, sobald sie bestätigt ist.
 Käufe wiederhergestellt
 Keine Käufe in diesem Konto gefunden
 Datenschutz bei Werbung
+Hilf mir beim Testen
+Google Play, 14 Tage
