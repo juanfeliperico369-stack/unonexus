@@ -19,7 +19,7 @@ const titulo = "Nexus Caos"
 var marca string // archivo del seguro: «0» intentó y no cargó, «1» ya funciona
 
 func segura(casa string) bool {
-	marca = filepath.Join(casa, "ventana")
+	marca = filepath.Join(casa, "ventana.estado")
 	b, err := os.ReadFile(marca)
 	if err != nil {
 		os.WriteFile(marca, []byte("0"), 0o600)
