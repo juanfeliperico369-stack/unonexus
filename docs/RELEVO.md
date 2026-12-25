@@ -13,7 +13,8 @@
   - Los nombres de los guardianes no se traducen; en ruso, japonés, chino e hindi se escriben por su sonido.
   - «Caos» se escribe igual en todos los idiomas con alfabeto latino.
 - **Sin comprobar:** celulares, Windows y Mac reales, cómo se oye la música y las traducciones con personas nativas.
-- **Lo que sigue:** AAB de Play con anuncios y compras, ventana propia para Steam y app de iPhone (`docs/LANZAMIENTO.md`).
+- **Google Play (25‑dic):** el AAB está hecho en `android/play/` y se arma con `tools/aab.sh`. Todo en `docs/PLAY.md`. Lleva anuncios de prueba hasta que el titular pase sus códigos de AdMob. No se ha abierto en un celular.
+- **Lo que sigue:** la ficha de la tienda, la ventana propia para Steam y la app de iPhone (`docs/LANZAMIENTO.md`).
 
 ## Antes (22‑dic · sesión `claude/optimistic-cerf-jtnb9w`, encargada de Nexus Caos)
 - **2.6.0 «Tres idiomas»:**

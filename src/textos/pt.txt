@@ -759,3 +759,7 @@ sem anúncios
 Jogador {0}
 Falta essência
 Você já tem
+Seu pagamento está pendente. Você recebe assim que for confirmado.
+Compras restauradas
+Não encontramos compras nesta conta
+Privacidade dos anúncios

@@ -178,3 +178,4 @@ Formato: fecha · etapa · qué cambió · qué se probó · qué falta.
 - Diez idiomas, música nueva, programas de Windows, Mac y Linux. ✅
 - Documentos: historia, diseños, negocio, lanzamiento y comunidad. ✅
 - Pruebas en verde: reglas, seguridad, interfaz, LAN, Bluetooth simulado, extras, idiomas y campaña. ✅ Equipos reales: 👤
+- 2026-12-25 · Google Play: app en `android/play/` con compras (Billing 9) y un anuncio por nivel (AdMob con permiso UMP), API 36, firmada con la llave Original. Prueba nueva `tests/play.js` con tienda simulada. Guía `docs/PLAY.md`. ✅ Compra y anuncio reales en un celular: 👤

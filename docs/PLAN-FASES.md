@@ -59,7 +59,8 @@ están en `docs/REGLAS-DE-TRABAJO.md`.
 | Pedido | Estado |
 |---|---|
 | Registros DNDA y SIC, cuentas de tiendas, enlace de donación | 👤 |
-| AAB para Google Play con anuncios y compras | ⏳ |
+| AAB para Google Play con anuncios y compras (`docs/PLAY.md`) | ✅ construido y firmado, con anuncios de prueba · 👤 probarlo en la prueba interna y pasar los códigos de AdMob |
+| Ficha de Google Play en diez idiomas: textos, capturas y portada | ⏳ sigue |
 | Ventana propia para Steam, Epic y Microsoft | ⏳ |
 | App de iPhone (necesita una Mac) | ⏳ |
 

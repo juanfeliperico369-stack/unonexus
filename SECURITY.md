@@ -13,7 +13,7 @@ No abras una issue pública con detalles explotables. Usa **GitHub → Security 
 ## Diseño de seguridad (resumen)
 - **Sin servidores ni cuentas**: el juego no envía datos a ningún servidor. Todo queda en el dispositivo
   (`localStorage`); el jugador puede exportarlo e importarlo.
-- **Sin rastreadores, sin anuncios activos, sin librerías externas**: un solo HTML autocontenido.
+- **Sin rastreadores, sin anuncios activos, sin librerías externas**: un solo HTML autocontenido. La excepción es la app de Google Play (`android/play/`), que suma las compras y los anuncios de Google; la APK directa no los lleva.
 - **Content-Security-Policy** estricta con *hash* de cada script en línea (`default-src 'none'`, sin `eval`).
 - **Toda entrada externa se valida** en `src/seguridad.js` (LAN/Bluetooth, códigos QR, archivos importados):
   tamaño máximo, tipos y valores permitidos; los textos se escapan al pintar; las vistas de red se reconstruyen.

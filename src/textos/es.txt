@@ -759,3 +759,7 @@ sin anuncios
 Jugador {0}
 Te falta esencia
 Ya lo tienes
+Tu pago quedó pendiente. Lo recibes apenas se confirme.
+Compras restauradas
+No encontramos compras en esta cuenta
+Privacidad de los anuncios

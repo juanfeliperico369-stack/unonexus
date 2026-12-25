@@ -32,3 +32,6 @@ node_modules/
 skills-lock.json
 .skill-lock.json
 .hallmark/
+
+android/play/build/
+android/play/.gradle/
