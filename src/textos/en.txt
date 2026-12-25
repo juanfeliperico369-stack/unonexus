@@ -25,7 +25,7 @@ The Deck
 Table
 THE TABLE OPENS WITH
 Your turn
-you
+You
 MENU
 Direction
 Fire

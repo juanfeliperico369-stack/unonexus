@@ -18,7 +18,7 @@
   const NOM = e => (M.NOMBRE[e] || '').toUpperCase();
   const NIVEL = ['', 'Fácil', 'Normal', 'Difícil'];
   // 3.0 · Ritmo de mesa real: pensar, lanzar, que la carta caiga y leer lo que pasó. Un toque en la mesa salta la espera.
-  const RITMO = { lenta: 1.4, normal: 1, rapida: 0.52 };
+  const RITMO = { lenta: 1.4, normal: 1, rapida: 0.52, prueba: 0.03 }; // «prueba» solo la usan las pruebas
   const ritmo = ms => Math.round(ms * (RITMO[AJ.velocidad] || 1) * (AJ.quieto ? 0.3 : 1));
   const T_VUELO = 780, T_LEER = 1050, T_CAOS = 3600;
   const VERSION = '3.0';
@@ -521,7 +521,7 @@
       (G && G.prob && EXTRA.meta ? EXTRA.meta(v) : '') +
       '<div class="centro"><div class="tablero">' + E.tapete(PR.equipado('tapete')) + '<div class="mazo">' + mazo + '</div><div class="pila">' + pila + '<span class="cnt">' + (solo ? 'MESA · ' + v.mesaN : 'MESA') + '</span></div></div>' +
       '<div class="cartel">' + textoEvento(G ? G.ultimo : null, v) + '</div></div>' +
-      '<div class="abajo"><div class="pista">' + pista + '</div><div class="yo' + (miTurno ? ' turno' : '') + '">' + C.cara(PR.equipado('avatar'), animoYo) + '<span class="quien"><b data-no-tr>' + esc(yoJ.nombre) + '</b><small>' + (v.modo === 'solitario' ? '' : '★' + yoJ.ganadas + miRacha) + (miTurno ? ' TU TURNO' : '') + '</small></span><span class="pts">' + info + '</span></div>' +
+      '<div class="abajo"><div class="pista">' + pista + '</div><div class="yo' + (miTurno ? ' turno' : '') + '">' + C.cara(PR.equipado('avatar'), animoYo) + '<span class="quien"><b' + (yoJ.nombre === 'Tú' ? '' : ' data-no-tr') + '>' + esc(yoJ.nombre) + '</b><small>' + (v.modo === 'solitario' ? '' : '★' + yoJ.ganadas + miRacha) + (miTurno ? ' TU TURNO' : '') + '</small></span><span class="pts">' + info + '</span></div>' +
       '<div class="mano' + (muchas ? ' muchas' : '') + (miTurno ? '' : ' espera') + '" style="--n:' + Math.min(v.mano.length, 7) + '">' + mano + '</div>' +
       '<div class="acc">' + acc + '</div></div></div>' +
       (cubierta ? '<div class="cubre">' + A.logo() + '<p class="maq">Pasa el dispositivo a</p><h2>' + esc(yoJ.nombre) + '</h2><button class="btn ms" style="max-width:320px" data-a="destapar">Soy ' + esc(yoJ.nombre) + ': ver mis cartas</button></div>' : '');
@@ -654,7 +654,7 @@
           for (let i = 1; i < Math.min(MD.max, 5); i++) js.push({ nombre: 'B' + i, tipo: 'bot', nivel: 1 });
           G = { J: M.crearJuego({ modo, jugadores: js, semilla: 99 }), locales: [0], viendo: 0, sel: [], ultimo: null };
           for (let k = 0; k < 60 && G.J.p.fase !== 'fin'; k++) {
-            const h = mesaHTML(vistaActual()); if (h.indexOf('class="mesa"') < 0) errUI.push('Mesa mal: ' + modo);
+            const h = mesaHTML(vistaActual()); if (!/class="mesa[" ]/.test(h)) errUI.push('Mesa mal: ' + modo);
             const a = IA.elegir(G.J); const res = M.aplicar(G.J, a); G.ultimo = res.ev;
             if (res.ok) textoEvento(res.ev, vistaActual());
           }

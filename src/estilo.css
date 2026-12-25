@@ -130,7 +130,7 @@ body[data-p=inicio] #fondo .lugar{opacity:.5}
 .nodo.foco .ojo{transform:scale(1.1);box-shadow:0 0 0 5px var(--mc),0 9px 0 6px rgba(13,11,10,.55)}
 .nodo b,.nucleo b{position:absolute;left:50%;bottom:-3%;transform:translateX(-50%) rotate(-2deg);background:#0d0b0a;color:#efe6d0;font-family:var(--fd);font-size:calc(var(--W)*.042);line-height:1;padding:.32em .5em .24em;border:2px solid #efe6d0;border-radius:var(--tr);width:max-content;max-width:calc(var(--W)*.27)}
 .nodo{z-index:2}.nodo.foco{z-index:3}
-.nucleo b{max-width:none;font-size:calc(var(--W)*.092);bottom:2%;background:#c42222}
+.nucleo b{max-width:none;font-size:calc(var(--W)*.088);bottom:13%;background:#c42222}
 .nucleo:active .ojo,.nodo:active .ojo{transform:scale(.96)}
 .bajo{width:100%;max-width:560px}
 .lema{min-height:3.2em;margin:6px 0;padding:8px 12px;text-align:center;font:1rem/1.35 var(--fs);background:rgba(13,11,10,.78);border-radius:var(--tr2)}.lema b{color:var(--mostaza);font-family:var(--fd);font-weight:400;letter-spacing:.02em}
@@ -330,3 +330,5 @@ body[data-p=inicio] #fondo .lugar{opacity:.5}
 .sierpe{position:absolute;inset:-20px;width:320px;height:320px;animation:giro 4s linear infinite reverse}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .mini-remate .vortice{position:absolute;left:50%;top:50%;margin:-140px}
+:lang(ja) .nodo b,:lang(ru) .nodo b,:lang(de) .nodo b{font-size:calc(var(--W)*.036)}:lang(ja) .muelle button,:lang(ru) .muelle button,:lang(de) .muelle button{font-size:.7rem}:lang(ja) b,:lang(zh) b{word-break:keep-all}
+:lang(ja) i,:lang(ja) em,:lang(zh) i,:lang(zh) em,:lang(hi) i,:lang(hi) em{font-style:normal}

@@ -407,12 +407,13 @@
   });
 
   // ======================================================================
-  // MÚSICA (v2.4): el tema sigue a la carta de la mesa; «¡ÚLTIMA!» enciende la percusión
+  // MÚSICA (3.0): el tema sigue a la carta de la mesa; «¡ÚLTIMA!» enciende la percusión
   // ======================================================================
   const MU = U.SND.musica;
   if (MU) {
     MU.activa = U.AJ.musica !== false;
-    MU.cuando = () => (U.pantalla === 'mesa' && !!U.G) || U.pantalla === 'capitulo' || U.pantalla === 'historia';
+    MU.cuando = () => U.pantalla !== 'mesa' || !!U.G;
+    MU.iniciar();
     const temaDe = v => {
       const m = v && v.mesa && v.mesa[v.mesa.length - 1]; if (!m) return MU.tema || 'fuego';
       if (m.k === 'caos') return 'caos';

@@ -20,7 +20,7 @@
   let modo = 'clasico', giro = 0, foco = 0, fila = [];
 
   const barraNivel = () => { const p = PR.P, tope = p.nivel >= PR.TOPE; return '<div class="xp" role="progressbar" aria-label="Experiencia" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + (tope ? 100 : Math.floor(p.xp / PR.cuesta(p.nivel) * 100)) + '"><i style="width:' + (tope ? 100 : p.xp / PR.cuesta(p.nivel) * 100).toFixed(1) + '%"></i></div>'; };
-  const cabeza = () => { const p = PR.P, ti = PR.equipado('titulo'); return '<header class="cab"><button class="yo-ficha" data-a="coleccion" aria-label="Tu colección">' + C.cara(PR.equipado('avatar'), 'calma') + '<span><b data-no-tr>' + esc(AJ.nombre) + '</b><small>' + (ti !== 'nadie' ? PR.nombreDe('titulo', ti) : 'Nivel ' + p.nivel) + '</small>' + barraNivel() + '</span></button><span class="moneda" aria-label="Esencia">' + gota() + p.esencia + '</span><button class="redondo" data-a="ajustes" aria-label="Ajustes">⚙</button></header>'; };
+  const cabeza = () => { const p = PR.P, ti = PR.equipado('titulo'); return '<header class="cab"><button class="yo-ficha" data-a="coleccion" aria-label="Tu colección">' + C.cara(PR.equipado('avatar'), 'calma') + '<span><b' + (AJ.nombre === 'Tú' ? '' : ' data-no-tr') + '>' + esc(AJ.nombre) + '</b><small>' + (ti !== 'nadie' ? PR.nombreDe('titulo', ti) : 'Nivel ' + p.nivel) + '</small>' + barraNivel() + '</span></button><span class="moneda" aria-label="Esencia">' + gota() + p.esencia + '</span><button class="redondo" data-a="ajustes" aria-label="Ajustes">⚙</button></header>'; };
   const gota = () => '<svg class="gota" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 1L18 12 14 22H6L2 12Z" fill="var(--ac)" stroke="#0d0b0a" stroke-width="2"/><path d="M10 1L7 12 10 22" fill="none" stroke="#0d0b0a" stroke-width="1.4"/></svg>';
 
   // --- la rueda ---
@@ -87,7 +87,7 @@
     const D = MODO[modo], MD = M.MODOS[modo], solo = modo === 'solitario'; if (!solo) elegirFila();
     return '<div class="sitio" style="--mc:' + D[3] + '">' + U.barra(D[1]) + '<div class="sitio-c"><div class="viso"></div><div class="panel">' + '<h2 class="tit grande">' + D[0] + '</h2><p class="narra">' + D[2] + '</p>' +
       (solo ? '<div class="datos"><span>1 jugador</span><span>3 cartas</span><span>Sin puntos</span></div>' + '<label class="tg"><span>Con las 2 cartas Caos</span><input type="checkbox" data-c="caos"' + (U.NP.caos ? ' checked' : '') + '></label>'
-        : '<div class="rivs">' + fila.map((n, i) => '<button data-a="otroRival" data-i="' + i + '" aria-label="Cambiar rival">' + C.cara(n, 'calma') + '<small data-no-tr>' + esc(n) + '</small></button>').join('') + '</div><div class="paso-r"><button class="mini-btn" data-a="menosR" aria-label="Menos rivales"' + (fila.length <= Math.max(1, MD.min - 1) ? ' disabled' : '') + '>−</button><b>' + (fila.length + 1) + ' jugadores</b><button class="mini-btn" data-a="masR" aria-label="Más rivales"' + (fila.length >= MD.max - 1 ? ' disabled' : '') + '>+</button></div>' +
+        : '<div class="rivs">' + fila.map((n, i) => '<button data-a="otroRival" data-i="' + i + '" aria-label="Cambiar rival">' + C.cara(n, 'calma') + '<small>' + esc(n) + '</small></button>').join('') + '</div><div class="paso-r"><button class="mini-btn" data-a="menosR" aria-label="Menos rivales"' + (fila.length <= Math.max(1, MD.min - 1) ? ' disabled' : '') + '>−</button><b>' + (fila.length + 1) + ' jugadores</b><button class="mini-btn" data-a="masR" aria-label="Más rivales"' + (fila.length >= MD.max - 1 ? ' disabled' : '') + '>+</button></div>' +
         '<div class="chips">' + [1, 2, 3].map(n => '<button class="chip' + ((AJ.dif || 2) === n ? ' on' : '') + '" data-a="dif" data-v="' + n + '">' + U.nivelTxt[n] + '</button>').join('') + '</div>') +
       '<button class="btn rj grande" data-a="rapida">Jugar</button><div class="fila-btn"><button class="btn" data-a="nueva">A tu manera</button><button class="btn" data-a="reglas">Reglas</button></div></div></div></div>';
   };
@@ -139,7 +139,7 @@
     let h = '<div class="pag tebeo" style="--ac:' + colorT(t) + '">' + U.barra(x.titulo, (t + 1) + '.' + (c + 1)) + '<div class="hojas"' + (v < 3 ? ' data-a="pasa"' : '') + '>' + x.v.slice(0, v).map((q, k) => vineta(x.lugar, k, q, k === 1 ? x.quien : 0, 'calma', k === v - 1 && elegido < 0 ? 'entra' : '')).join('') + '</div><div class="cuerpo">';
     if (v < 3) return h + '<button class="btn" data-a="pasa">Seguir</button></div></div>';
     h += '<div class="opciones">' + x.op.map((o, k) => '<button class="btn opcion' + (elegido === k ? ' on' : elegido >= 0 ? ' no' : '') + '" data-a="decide" data-v="' + k + '">' + o + '</button>').join('') + '</div>';
-    if (elegido >= 0) h += '<p class="narra eco">' + x.res[elegido] + '</p><div class="problema"><small>Problema</small><b>' + metaTxt(x.p) + '</b><span>' + M.MODOS[x.p.modo].n + ' · ' + (x.p.n > 1 ? x.p.n + ' jugadores · ' : '') + U.nivelTxt[x.p.dif] + '</span><div class="rivs">' + x.p.rivales.map(n => '<span>' + C.cara(n, 'furia') + '<small data-no-tr>' + esc(n) + '</small></span>').join('') + '</div></div>' + seguir('jugarCap', e.r ? 'Jugarlo otra vez' : 'Enfrentarlo') + (PR.todoAbierto() && !e.r ? '<button class="btn" data-a="saltarCap">Saltar el problema</button>' : '');
+    if (elegido >= 0) h += '<p class="narra eco">' + x.res[elegido] + '</p><div class="problema"><small>Problema</small><b>' + metaTxt(x.p) + '</b><span>' + M.MODOS[x.p.modo].n + ' · ' + (x.p.n > 1 ? x.p.n + ' jugadores · ' : '') + U.nivelTxt[x.p.dif] + '</span><div class="rivs">' + x.p.rivales.map(n => '<span>' + C.cara(n, 'furia') + '<small>' + esc(n) + '</small></span>').join('') + '</div></div>' + seguir('jugarCap', e.r ? 'Jugarlo otra vez' : 'Enfrentarlo') + (PR.todoAbierto() && !e.r ? '<button class="btn" data-a="saltarCap">Saltar el problema</button>' : '');
     return h + '</div></div>';
   };
   function empezarProblema(id) { const [t, c] = id.split('.').map(Number), x = H.cap(t, c); U.iniciar({ modo: x.p.modo, jugadores: [{ nombre: AJ.nombre, tipo: 'humano' }].concat(x.p.rivales.map(n => ({ nombre: n, tipo: 'bot', nivel: x.p.dif }))), dir: 0 }, null, { prob: { id, gan: 0, logrado: false }, lugar: x.lugar }); }
@@ -226,7 +226,7 @@
   let tipo = 'avatar';
   const tipos = a => '<div class="chips tira-c">' + Object.keys(PR.TIPOS).map(t => '<button class="chip' + (tipo === t ? ' on' : '') + '" data-a="' + a + '" data-v="' + t + '">' + PR.TIPOS[t].n + '</button>').join('') + '</div>';
   const objetos = () => (tipo === 'trazo' ? ['tinta', 'universal'] : [PR.TIPOS[tipo].base]).map(id => ({ clave: tipo + ':' + id, tipo, id, nivel: 0, n: PR.nombreDe(tipo, id) })).concat(PR.CAMINO.filter(o => o.tipo === tipo));
-  VISTAS.coleccion = () => { const n = PR.CAMINO.filter(o => PR.tiene(o.tipo, o.id)).length; return '<div class="pag">' + U.barra('Colección', n + '/100') + '<div class="cuerpo"><div class="perfil">' + C.cara(PR.equipado('avatar'), 'alegre') + '<div><b data-no-tr>' + esc(AJ.nombre) + '</b><small>' + (PR.equipado('titulo') !== 'nadie' ? PR.nombreDe('titulo', PR.equipado('titulo')) : '') + '</small><span>Nivel ' + PR.P.nivel + '</span>' + barraNivel() + '</div></div>' + tipos('tipoC') +
+  VISTAS.coleccion = () => { const n = PR.CAMINO.filter(o => PR.tiene(o.tipo, o.id)).length; return '<div class="pag">' + U.barra('Colección', n + '/100') + '<div class="cuerpo"><div class="perfil">' + C.cara(PR.equipado('avatar'), 'alegre') + '<div><b' + (AJ.nombre === 'Tú' ? '' : ' data-no-tr') + '>' + esc(AJ.nombre) + '</b><small>' + (PR.equipado('titulo') !== 'nadie' ? PR.nombreDe('titulo', PR.equipado('titulo')) : '') + '</small><span>Nivel ' + PR.P.nivel + '</span>' + barraNivel() + '</div></div>' + tipos('tipoC') +
     '<div class="vitrina t-' + tipo + '">' + objetos().map(o => { const si = PR.tiene(tipo, o.id), on = PR.equipado(tipo) === o.id; return '<button class="pieza' + (on ? ' on' : '') + (si ? '' : ' falta') + '" data-a="usar" data-v="' + o.clave + '"' + (si ? '' : ' disabled') + ' aria-pressed="' + on + '"><span class="muestra">' + muestra(o) + '</span><b>' + o.n + '</b><small>' + (on ? 'Puesto' : si ? 'Usar' : 'Nivel ' + o.nivel) + '</small></button>'; }).join('') + '</div></div></div>'; };
   VISTAS.tienda = () => {
     const todo = PR.todoAbierto(), web = CFG.canal === 'web', sku = PR.haySku();
@@ -256,12 +256,15 @@
 
   // ====================================================================== PUESTA EN ESCENA
   function aplicar() { A.estilo = PR.equipado('trazo'); document.body.dataset.tema = U.VARIANTE === 'eclipse' && !PR.P.equipo.tema ? 'eclipse' : PR.equipado('tema'); }
+  // Cada lugar tiene su música: el jardín, la hoguera, el taller, el faro y la tormenta
+  const SON = { sincaos: 'aire', familiar: 'madera', combos: 'metal', solitario: 'agua', ataque: 'rayo' };
   EXTRA.fondo = p => {
     const MU = SND.musica; let ac = '#c42222';
+    if (p !== 'mesa' && p !== 'capitulo') { MU.tema = p === 'modo' ? SON[modo] || 'nexo' : 'nexo'; MU.intensidad = 0; }
     if (p === 'inicio') { E.poner('nexo', 'calma'); }
     else if (p === 'modo') { ac = MODO[modo][3]; E.poner(C.MODO_LUGAR[modo], MODO[modo][4]); }
-    else if (p === 'historia') { const t = verT < 0 ? (H.siguiente(PR.P.caps) || [9])[0] : verT; ac = colorT(t); E.poner(H.TIERRAS[t][3], PR.TEMPORADAS[t]); MU.tema = PR.TEMPORADAS[t] === 'orden' ? 'metal' : PR.TEMPORADAS[t]; }
-    else if (p === 'capitulo') { if (CAP && CAP.id === 'fin') MU.tema = 'hielo'; else if (CAP && CAP.id === 'pro') MU.tema = 'caos'; }
+    else if (p === 'historia') { const t = verT < 0 ? (H.siguiente(PR.P.caps) || [9])[0] : verT; ac = colorT(t); E.poner(H.TIERRAS[t][3], PR.TEMPORADAS[t]); MU.tema = PR.TEMPORADAS[t]; }
+    else if (p === 'capitulo') { if (CAP && CAP.id === 'fin') MU.tema = 'nexo'; else if (CAP && CAP.id === 'pro') MU.tema = 'caos'; }
     document.body.style.setProperty('--ac', ac);
   };
   EXTRA.trasPintar = p => { if (p === 'inicio') { colocar.dicho = 0; colocar(); } };
