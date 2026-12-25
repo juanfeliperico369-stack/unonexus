@@ -209,7 +209,8 @@
   // ====================================================================== ANUNCIOS: uno al terminar un nivel, nunca en medio de una partida
   // Con el puente nativo (Play, App Store) lo muestra la red de anuncios. Sin puente sale una página propia del juego, que se cierra al instante.
   const PROPIOS = () => [['Nació en una mesa', 'Nexus Caos se inventó con cartas de verdad. Las mismas reglas sirven con 102 cartas y gente al lado.', ''], ['Un anuncio por nivel', 'Así se sostiene el juego. Nunca en medio de una partida.', ''], ['Se juega mejor con alguien', 'Pásalo por Wi-Fi o Bluetooth. No hace falta internet.', '<button class="btn" data-a="compartir">Compartir</button>']]
-    .concat(CFG.donar && CFG.canal === 'web' ? [['¿Te gusta?', 'Una donación pequeña paga mucho tiempo de dibujo y código.', enlace(CFG.donar, 'Donar', 'ms')]] : []).concat(PR.haySku() ? [['Todo abierto', 'Una sola compra de ' + CFG.precios.completo + ': todo lo del juego y sin anuncios.', '<button class="btn ms" data-a="tienda">Ver la tienda</button>']] : []);
+    .concat(CFG.donar && CFG.canal === 'web' ? [['¿Te gusta?', 'Una donación pequeña paga mucho tiempo de dibujo y código.', enlace(CFG.donar, 'Donar', 'ms')]] : []).concat(PR.haySku() ? [['Todo abierto', 'Una sola compra de ' + precio('completo') + ': todo lo del juego y sin anuncios.', '<button class="btn ms" data-a="tienda">Ver la tienda</button>']] : []);
+  const precio = k => PR.PRECIO[k] || CFG.precios[k.replace('donar_', 'd')];
   let alCerrar = null;
   function anuncio(nivel, listo) {
     let hecho = false; const fin = () => { if (hecho) return; hecho = true; clearTimeout(reloj); alCerrar = null; listo(); }; let reloj = 0;
@@ -233,16 +234,23 @@
     let h = '<div class="pag">' + U.barra('Tienda', gota() + PR.P.esencia) + '<div class="cuerpo"><p class="lead">Todo se consigue jugando. Aquí puedes adelantarte.</p><div class="caja completo"><h2 class="tit">Todo abierto</h2><p>Los 100 objetos, las 10 temporadas y la historia entera. Sigues donde ibas o saltas a donde quieras.</p>';
     if (PR.esPago() || PR.P.completo === 'compra') h += '<p class="maq">Ya es tuyo. Gracias por apoyar.</p>';
     else if (web) h += todo ? '<button class="btn" data-a="cerrarTodo">Prefiero ganarlo jugando</button>' : '<button class="btn ms" data-a="abrirTodo">Abrir todo <small>gratis en la web</small></button>';
-    else if (sku) h += '<button class="btn ms" data-a="comprar" data-v="completo">Abrir todo <small>' + CFG.precios.completo + ' · una vez · sin anuncios</small></button><button class="btn" data-a="restaurar">Restaurar compras</button>';
+    else if (sku) h += '<button class="btn ms" data-a="comprar" data-v="completo">Abrir todo <small>' + precio('completo') + ' · una vez · sin anuncios</small></button><button class="btn" data-a="restaurar">Restaurar compras</button>';
     else h += '<p class="nota">Las compras se activan al instalar el juego desde la tienda.</p>';
-    h += '</div>' + (web ? enlaces() : '') + (sku ? '<div class="caja"><b>Donar</b><p class="nota">Es opcional y no cambia el juego.</p><div class="chips">' + [1, 3, 5, 10].map(n => '<button class="chip" data-a="comprar" data-v="donar_' + n + '">' + CFG.precios['d' + n] + '</button>').join('') + '</div></div>' : '') + tipos('tipoT') + '<div class="vitrina t-' + tipo + '">';
-    return h + objetos().filter(o => o.nivel).map(o => { const si = PR.tiene(tipo, o.id), p = PR.TIPOS[tipo]; return '<div class="pieza' + (si ? ' on' : '') + '"><span class="muestra">' + muestra(o) + '</span><b>' + o.n + '</b>' + (si ? '<small>Lo tienes</small>' : '<button class="chip" data-a="gastar" data-v="' + o.clave + '"' + (PR.P.esencia < p.es ? ' disabled' : '') + '>' + gota() + p.es + '</button>' + (sku ? '<button class="chip" data-a="comprar" data-v="' + PR.skuDe(o.clave) + '">' + p.usd + ' USD</button>' : '') + '<small>o en el nivel ' + o.nivel + '</small>') + '</div>'; }).join('') + '</div></div></div>';
+    h += '</div>' + (web ? enlaces() : '') + (sku ? '<div class="caja"><b>Donar</b><p class="nota">Es opcional y no cambia el juego.</p><div class="chips">' + [1, 3, 5, 10].map(n => '<button class="chip" data-a="comprar" data-v="donar_' + n + '">' + precio('donar_' + n) + '</button>').join('') + '</div></div>' : '') + tipos('tipoT') + '<div class="vitrina t-' + tipo + '">';
+    return h + objetos().filter(o => o.nivel).map(o => { const si = PR.tiene(tipo, o.id), p = PR.TIPOS[tipo]; return '<div class="pieza' + (si ? ' on' : '') + '"><span class="muestra">' + muestra(o) + '</span><b>' + o.n + '</b>' + (si ? '<small>Lo tienes</small>' : '<button class="chip" data-a="gastar" data-v="' + o.clave + '"' + (PR.P.esencia < p.es ? ' disabled' : '') + '>' + gota() + p.es + '</button>' + (sku && PR.PRECIO[PR.skuDe(o.clave)] ? '<button class="chip" data-a="comprar" data-v="' + PR.skuDe(o.clave) + '">' + PR.PRECIO[PR.skuDe(o.clave)] + '</button>' : '') + '<small>o en el nivel ' + o.nivel + '</small>') + '</div>'; }).join('') + '</div></div></div>';
   };
   ACC.tipoC = ACC.tipoT = b => { tipo = b.dataset.v; const y = window.scrollY; U.pintar(); window.scrollTo(0, y); };
   ACC.usar = b => { const [t, id] = b.dataset.v.split(':'); if (PR.equipar(t, id)) { aplicar(); SND.moneda(); const y = window.scrollY; U.pintar(); window.scrollTo(0, y); if (t === 'remate' && !AJ.quieto) { SND.caos(); E.remate(id, 2600); } } };
   ACC.gastar = b => { const e = PR.comprarEsencia(b.dataset.v); if (e) { U.aviso(e); SND.error(); return; } SND.moneda(); U.aviso('Ya es tuyo'); const y = window.scrollY; U.pintar(); window.scrollTo(0, y); };
   ACC.comprar = b => { try { PR.puente().comprar(b.dataset.v); } catch (e) { U.aviso('La tienda no respondió'); } };
   ACC.restaurar = () => { try { PR.puente().restaurar(); } catch (e) { U.aviso('La tienda no respondió'); } };
+  // Avisos del puente de la tienda (android/play). Los objetos sueltos solo se ofrecen si la tienda ya los tiene creados
+  window.NexusTienda.aviso = q => { const t = { pendiente: 'Tu pago quedó pendiente. Lo recibes apenas se confirme.', restaurado: 'Compras restauradas', nada: 'No encontramos compras en esta cuenta', error: 'La tienda no respondió' }[q]; if (t) U.aviso(t); };
+  window.NexusTienda.alCambiar = () => { if (U.pantalla === 'tienda') U.pintar(); };
+  // La red de anuncios se despierta después de la primera partida, y nunca si ya compró: quien apenas llega no ve permisos
+  on('finPartida', () => { const b = PR.puente(); if (b && b.preparar && PR.tocaAnuncio(1)) { try { b.preparar(); } catch (e) {} } });
+  EXTRA.privacidad = () => { const b = PR.puente(); try { return b && b.pidePrivacidad && b.pidePrivacidad() ? '<button class="btn" data-a="privacidadAnuncios">Privacidad de los anuncios</button>' : ''; } catch (e) { return ''; } };
+  ACC.privacidadAnuncios = () => { try { PR.puente().privacidad(); } catch (e) {} };
   window.NexusTienda.alEntregar = () => { SND.nivel(); U.aviso('Gracias, ya es tuyo'); aplicar(); if (U.pantalla !== 'mesa') U.pintar(); };
   ACC.abrirTodo = () => { PR.abrirTodoWeb(); SND.nivel(); aplicar(); U.pintar(); };
   ACC.cerrarTodo = () => { PR.P.completo = ''; PR.guardar(); aplicar(); U.pintar(); };

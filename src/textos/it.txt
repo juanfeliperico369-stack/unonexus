@@ -759,3 +759,7 @@ senza pubblicità
 Giocatore {0}
 Ti manca essenza
 Ce l'hai già
+Il pagamento è in sospeso. Lo ricevi appena viene confermato.
+Acquisti ripristinati
+Nessun acquisto trovato su questo account
+Privacy degli annunci

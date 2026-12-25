@@ -177,7 +177,7 @@
     '<div class="fila-btn"><button class="btn" data-a="exportar">Exportar</button><button class="btn" data-a="importar">Importar</button></div><input type="file" id="archivo" accept=".json,application/json" class="oculto">' +
     '<button class="btn" data-a="borrar">Borrar todo y empezar de cero</button>' +
     '<h3 class="tit">Bot de pruebas</h3><button class="btn ms" data-a="autoprueba">Ejecutar bot de pruebas</button>' +
-    '<p class="nota">Privacidad: el juego no tiene cuentas ni analítica y no envía tu partida a ningún servidor. En las tiendas, los anuncios y las compras los maneja la tienda.</p><p class="nota">Política completa: juanfeliperico369-stack.github.io/unonexus/privacidad.html</p>' +
+    '<p class="nota">Privacidad: el juego no tiene cuentas ni analítica y no envía tu partida a ningún servidor. En las tiendas, los anuncios y las compras los maneja la tienda.</p><p class="nota">Política completa: juanfeliperico369-stack.github.io/unonexus/privacidad.html</p>' + (EXTRA.privacidad ? EXTRA.privacidad() : '') +
     '<p class="maq">' + (EDICION === 'pago' ? 'Edición completa' : 'Edición libre') + ' · v' + VERSION + '</p></div></div>';
 
   function historialHTML() {

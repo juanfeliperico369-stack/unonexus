@@ -759,3 +759,7 @@ ohne Werbung
 Spieler {0}
 Zu wenig Essenz
 Hast du schon
+Deine Zahlung steht noch aus. Du bekommst es, sobald sie bestätigt ist.
+Käufe wiederhergestellt
+Keine Käufe in diesem Konto gefunden
+Datenschutz bei Werbung

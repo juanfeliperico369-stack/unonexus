@@ -85,14 +85,21 @@
   const puente = () => raiz.NexusPuente || null;
   const haySku = () => { const b = puente(); return !!(b && b.comprar && (CFG().canal === 'play' || CFG().canal === 'ios')); };
   const skuDe = clave => 'item_' + (POR_CLAVE[clave].nivel);
-  function entregar(sku) { // la tienda confirma una compra (o una restauración)
+  function entregar(sku) { // la tienda confirma una compra (o una restauración). Devuelve true si el juego la reconoce
     sku = String(sku || '');
+    const o = /^item_\d{1,3}$/.test(sku) && CAMINO[+sku.slice(5) - 1];
+    if (sku === 'completo' ? P.completo === 'compra' : o && P.items[o.clave]) return true; // ya la tenía: sin festejo
     if (sku === 'completo') P.completo = 'compra';
     else if (/^item_\d{1,3}$/.test(sku) && CAMINO[+sku.slice(5) - 1]) dar(CAMINO[+sku.slice(5) - 1].clave);
     else if (/^donar_\d{1,2}$/.test(sku)) P.donante += +sku.slice(6);
     else return false;
     guardar(); if (raiz.NexusTienda.alEntregar) raiz.NexusTienda.alEntregar(sku); return true;
   }
+  // Lo que la tienda dice que sigue pagado: si devolvieron «completo», se cierra (los objetos sueltos se quedan)
+  function vigentes(skus) { if (P.completo === 'compra' && Array.isArray(skus) && skus.indexOf('completo') < 0) { P.completo = ''; guardar(); } }
+  // Precios en la moneda de cada país, como los manda la tienda
+  const PRECIO = {};
+  function precios(x) { Object.keys(x || {}).slice(0, 200).forEach(k => { if (/^(completo|donar_\d{1,2}|item_\d{1,3})$/.test(k)) PRECIO[k] = String(x[k]).replace(/[<>&"']/g, '').slice(0, 24); }); }
   function abrirTodoWeb() { if (CFG().canal !== 'web') return false; P.completo = P.completo || 'web'; guardar(); return true; }
   // --- anuncios: uno al terminar cada nivel, nunca dentro de una partida; 100 por jugador en total ---
   function tocaAnuncio(nivel) { return !esPago() && P.completo !== 'compra' && P.anuncios < TOPE && nivel > 0; }
@@ -101,7 +108,7 @@
   const Progreso = {
     TOPE, TEMPORADAS, TIPOS, CAMINO, NOMBRE, POR_CLAVE, PENDIENTES, GRATIS, cuesta, sanear, nombreDe, skuDe,
     get P() { return P; }, cargar(x, f) { P = sanear(x); guardar = () => f(P); }, sumar, tiene, equipado, equipar, comprarEsencia,
-    todoAbierto, esPago, haySku, puente, entregar, abrirTodoWeb, tocaAnuncio, anuncioVisto, guardar: () => guardar(),
+    PRECIO, todoAbierto, esPago, haySku, puente, entregar, abrirTodoWeb, tocaAnuncio, anuncioVisto, guardar: () => guardar(),
     temporada: n => Math.min(9, Math.floor(Math.max(0, n) / 10)),
     // experiencia de una partida terminada
     premio(v, gano) {
@@ -111,6 +118,6 @@
     }
   };
   raiz.Progreso = Progreso;
-  raiz.NexusTienda = Object.assign(raiz.NexusTienda || {}, { entregar });
+  raiz.NexusTienda = Object.assign(raiz.NexusTienda || {}, { entregar, vigentes, precios });
   if (typeof module !== 'undefined' && module.exports) module.exports = Progreso;
 })(typeof window !== 'undefined' ? window : globalThis);

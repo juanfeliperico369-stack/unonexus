@@ -45,7 +45,7 @@
 | Cuenta de desarrollador (25 USD, una vez) y verificación de identidad | 👤 |
 | Prueba cerrada: 12 personas inscritas durante 14 días seguidos, si la cuenta es personal | 👤 |
 | Cuenta de AdMob y de pagos, y crear los productos de la tabla de abajo | 👤 |
-| Paquete AAB con anuncios y compras conectados | 🤖 |
+| Paquete AAB con anuncios y compras conectados | 🤖 ✅ hecho, con anuncios de prueba |
 | Ficha en 10 idiomas, capturas y video | 🤖 prepara, 👤 sube |
 
 **Decisión tuya:** declarar el juego para mayores de 13 años, o también para niños. Mi recomendación es **13 en adelante**: con niños, solo se permiten redes de anuncios certificadas y se gana menos.
@@ -77,7 +77,7 @@
 | Lugar | Versión | Comando |
 |---|---|---|
 | Página oficial, itch.io y descargas directas | Normal, gratis | `bash tools/escritorio.sh && bash tools/paquete.sh` |
-| Google Play | Normal, con anuncios y compras | `NEXUS_CANAL=play bash tools/apk.sh` (falta el AAB) |
+| Google Play | Normal, con anuncios y compras | `bash tools/aab.sh` (pasos en `docs/PLAY.md`) |
 | App Store | Normal, con anuncios y compras | `node tools/build.js --canal=ios` (falta la app) |
 | Steam, Epic, Microsoft | Completa, sin anuncios | `bash tools/escritorio.sh pago` |
 

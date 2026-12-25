@@ -759,3 +759,7 @@ no ads
 Player {0}
 Not enough essence
 You already have it
+Your payment is pending. You get it as soon as it is confirmed.
+Purchases restored
+We found no purchases on this account
+Ad privacy

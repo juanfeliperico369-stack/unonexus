@@ -759,3 +759,7 @@ sans publicité
 Joueur {0}
 Il te manque de l'essence
 Tu l'as déjà
+Ton paiement est en attente. Tu le reçois dès qu'il est confirmé.
+Achats restaurés
+Aucun achat trouvé sur ce compte
+Confidentialité des publicités

@@ -58,6 +58,7 @@ public class MainActivity extends Activity {
         bt = new PuenteBT(this, web);
         web.addJavascriptInterface(bt, "AndroidBT");
         web.addJavascriptInterface(new Puente(this), "AndroidApp");
+        puentes();
         // Seguridad: la WebView solo muestra el juego; cualquier otro enlace (p. ej. WhatsApp) se abre fuera, sin acceso a los puentes
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -88,6 +89,9 @@ public class MainActivity extends Activity {
         });
         if (b != null) web.restoreState(b); else web.loadUrl("file:///android_asset/index.html");
     }
+
+    /** Puentes extra de cada tienda (Google Play: android/play). La descarga directa no agrega ninguno. */
+    protected void puentes() { }
 
     @Override
     protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); web.saveState(b); }
