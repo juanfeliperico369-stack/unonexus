@@ -68,5 +68,5 @@ están en `docs/REGLAS-DE-TRABAJO.md`.
 | App de iPhone (necesita una Mac y la cuenta de Apple, 99 USD al año) | ⏳ |
 
 ## Al final (cuando todo esté por quedar completo)
-- La auditoría y la prueba completa de documentos, HTML, APK y enlaces.
+- La auditoría y la prueba completa de documentos, HTML, APK y enlaces. ✅ (3.1.0, 25‑dic) · 👤 falta en equipos reales
 - Después, la publicación, que es un punto aparte.
