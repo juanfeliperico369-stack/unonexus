@@ -1,6 +1,6 @@
 # Nexus Caos · Plan de lanzamiento por etapas
 
-*Versión 3.0.1 · 25 de diciembre de 2026. Quién hace qué: 👤 tú · 🤖 la IA. Cada etapa empieza cuando la anterior cumple su señal, no por fecha.*
+*Versión 3.1.0 · 25 de diciembre de 2026. Quién hace qué: 👤 tú · 🤖 la IA. Cada etapa empieza cuando la anterior cumple su señal, no por fecha.*
 
 ## Lo esencial
 
@@ -23,7 +23,7 @@
 | Probar en un Windows, un Mac y un Linux de verdad | 👤 |
 | Registrar el juego, la historia y el arte en la DNDA (gratis, en línea) | 👤 |
 | Radicar la marca «Nexus Caos» en la SIC, clases 9, 28 y 41 | 👤 |
-| Guardar las llaves de firma como secretos de GitHub y crear la versión `v3.0.1` | 👤 |
+| Guardar las llaves de firma como secretos de GitHub y crear la versión `v3.1.0` | 👤 |
 | Que una persona nativa revise inglés, y ojalá chino, ruso y japonés | 👤 |
 | Arreglar lo que salga de las pruebas | 🤖 |
 

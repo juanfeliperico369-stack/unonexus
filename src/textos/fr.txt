@@ -21,10 +21,10 @@ Solitaire
 Facile
 Normal
 Difficile
-LA PIOCHE
-TABLE
-LA TABLE S'OUVRE AVEC
-À TOI
+La pioche
+Table
+La table s'ouvre avec
+À toi
 Toi
 Menu
 Sens
@@ -41,7 +41,7 @@ Absorbe
 Éteint
 Affaiblit
 Assèche
-DERNIÈRE
+Dernière
 Fin de la manche
 Joueur
 Total
@@ -159,7 +159,7 @@ Passer
 + Joueur
 + Bot
 + Humain
-FINAL TOTAL
+Final total
 Tempête du chaos
 Score
 Pause
@@ -170,7 +170,7 @@ COURONNE
 Rouge : zone négative. À −5 tu es éliminé ; à 10 tu es le roi des rois
 Gagne qui arrive à 10
 Personne
-ENCORE À TOI
+Encore à toi
 Record solitaire
 Éclipse
 Il me reste une étincelle
@@ -185,10 +185,10 @@ gagné
 égalité
 perdu
 Caos adverse
-PIOCHE
-MANCHE
+Pioche
+Manche
 manches
-OBJECTIF
+Objectif
 Fin de la partie
 Succès débloqué
 Main
@@ -256,7 +256,7 @@ Piocher
 Tu as CAOS
 Ta CAOS est une carte finale : joue-la avec 2 cartes ou moins
 Touche 1 ou 2 cartes et joue
-LA PIOCHE GAGNE
+La pioche gagne
 ÉGALITÉ
 PAS DE CHAMPION
 Tous éliminés
@@ -323,11 +323,11 @@ code abîmé
 ce n'est pas un code de Nexus Caos
 cette réponse vient d'une autre invitation
 ce n'est pas une invitation d'hôte
-LA PIOCHE EST ÉPUISÉE
-POSÉES
-ÉCARTÉES
-RÉSERVE
-RIVAL
+La pioche est épuisée
+Posées
+Écartées
+Réserve
+Rival
 Date
 Tout brûle
 Des cendres pour tous

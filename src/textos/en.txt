@@ -23,7 +23,7 @@ Normal
 Hard
 The Deck
 Table
-THE TABLE OPENS WITH
+The table opens with
 Your turn
 You
 MENU
@@ -41,7 +41,7 @@ Absorbs
 Puts out
 Weakens
 Dries
-LAST CARD
+Last card
 End of the round
 Player
 Total
@@ -159,7 +159,7 @@ Pass
 + Player
 + Bot
 + Human
-total ending
+Total ending
 Storm of Caos
 Scoreboard
 Paused
@@ -170,7 +170,7 @@ crown
 Red: negative zone. At −5 you're out; at 10 you're the king of kings
 First to 10 wins
 nobody
-YOUR MOVE
+Your move
 Solitaire record
 ECLIPSE
 One spark left
@@ -186,9 +186,9 @@ tie
 you lost
 rival Caos
 Deck
-ROUND
+Round
 Rounds
-GOAL
+Goal
 End of the game
 Award unlocked
 Hand
@@ -256,7 +256,7 @@ Draw
 You have CAOS
 Your CAOS is a finisher: play it with 2 cards or fewer
 Tap 1 or 2 cards and play
-THE DECK WINS
+The deck wins
 TIE
 No champion
 Everyone's out
@@ -323,11 +323,11 @@ damaged code
 it's not a Nexus Caos code
 that reply belongs to another invitation
 it's not a host invitation
-THE DECK RAN OUT
-LAID
+The deck ran out
+Laid
 Aside
-SPARE
-RIVAL
+Spare
+Rival
 Date
 Everything burns
 Ashes for everyone

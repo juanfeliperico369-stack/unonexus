@@ -5,7 +5,7 @@ const fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '..');
 const WEB = path.join(R, 'web'), RES = path.join(R, 'android', 'res');
 fs.mkdirSync(WEB, { recursive: true });
-const PET = '#0d0b0a'; // tinta
+const PET = '#1c1230'; // tinta
 const pagina = `<!doctype html><meta charset="utf-8"><style>${fs.readFileSync(path.join(R, 'src/fuentes.css'), 'utf8')}
 body{margin:0;background:transparent}.i{position:absolute;left:0;top:0;display:grid;place-items:center;overflow:hidden}
 .i svg.l{display:block}</style><body><script>${fs.readFileSync(path.join(R, 'src/comic.js'), 'utf8')}</script><script>${fs.readFileSync(path.join(R, 'src/arte.js'), 'utf8')}</script>`;
@@ -44,11 +44,11 @@ body{margin:0;background:transparent}.i{position:absolute;left:0;top:0;display:g
     document.querySelectorAll('.i').forEach(x => x.remove());
     const A = window.Arte, C = window.Comic, d = document.createElement('div');
     d.className = 'i'; d.id = 'og'; A.estilo = 'tinta';
-    d.style.cssText += ';width:1200px;height:630px;background:#0d0b0a;display:block';
-    const carta = (e, x, y, r) => '<div style="position:absolute;left:' + x + 'px;top:' + y + 'px;width:182px;height:260px;transform:rotate(' + r + 'deg);filter:drop-shadow(9px 11px 0 #0d0b0a)"><svg viewBox="0 0 140 200" width="182" height="260">' + A.frente(e) + '</svg></div>';
+    d.style.cssText += ';width:1200px;height:630px;background:#1c1230;display:block';
+    const carta = (e, x, y, r) => '<div style="position:absolute;left:' + x + 'px;top:' + y + 'px;width:182px;height:260px;transform:rotate(' + r + 'deg);filter:drop-shadow(9px 11px 0 #1c1230)"><svg viewBox="0 0 140 200" width="182" height="260">' + A.frente(e, 'tinta') + '</svg></div>';
     d.innerHTML = '<div class="fondo" style="position:absolute;inset:0">' + C.lugar('nexo') + '</div><div class="rot" style="position:absolute;left:52px;top:44px;width:560px">' + C.rotulo() + '</div>' +
       carta('fuego', 560, 300, -16) + carta('agua', 672, 272, -8) + carta('rayo', 786, 260, 0) + carta('tierra', 900, 272, 8) + carta('caos', 1000, 300, 16) +
-      '<div style="position:absolute;left:44px;bottom:36px;background:#efe6d0;color:#0d0b0a;border:5px solid #0d0b0a;box-shadow:7px 7px 0 #c42222;transform:rotate(-1.2deg);font:700 33px Titulos,Impact,sans-serif;padding:12px 20px 9px">SOLO UN VERDADERO GANADOR</div>';
+      '<div style="position:absolute;left:44px;bottom:36px;background:#e4ead9;color:#1c1230;border:5px solid #1c1230;box-shadow:7px 7px 0 #c42222;transform:rotate(-1.2deg);font:700 33px Titulos,Impact,sans-serif;padding:12px 20px 9px">SOLO UN VERDADERO GANADOR</div>';
     document.body.appendChild(d);
     const L = d.querySelector('.fondo svg'); L.setAttribute('width', 1200); L.setAttribute('height', 630); L.setAttribute('preserveAspectRatio', 'xMidYMid slice');
     const Q = d.querySelector('.rot svg'); Q.setAttribute('width', 500);

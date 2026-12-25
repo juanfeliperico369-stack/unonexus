@@ -7,7 +7,7 @@
 const fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '..'), src = f => path.join(R, 'src', f);
 const leer = f => fs.readFileSync(src(f), 'utf8');
-const VERSION = '3.0.1';
+const VERSION = '3.1.0';
 const URL_BASE = 'https://juanfeliperico369-stack.github.io/unonexus/';
 const URL_WEB = URL_BASE + (process.argv.includes('--variante=eclipse') ? 'eclipse/' : '');
 const ORDEN = ['i18n.js', 'config.js', 'motor.js', 'ia.js', 'prueba.js', 'seguridad.js', 'comic.js', 'arte.js', 'progreso.js', 'historia.js', 'campana.js', 'sonido.js', 'musica.js', 'qr.js', 'red.js', 'escena.js', 'ui.js', 'juego.js', 'camino.js', 'extras.js', 'arranque.js'];
@@ -35,7 +35,7 @@ const TEXTOS = {};
 }
 const js = 'window.NEXUS_TEXTOS = ' + JSON.stringify(TEXTOS) + ';\n' + ORDEN.map(f => '/* ===== ' + f + ' ===== */\n' + leer(f)).join('\n');
 if (/<\/script/i.test(js)) throw new Error('El JS contiene </script>');
-const ICONO_DATA = '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Ccircle cx=\'50\' cy=\'50\' r=\'46\' fill=\'%23efe6d0\' stroke=\'%230d0b0a\' stroke-width=\'6\'/%3E%3Ccircle cx=\'62\' cy=\'38\' r=\'16\' fill=\'%23000\'/%3E%3Ccircle cx=\'38\' cy=\'60\' r=\'11\' fill=\'%23fff\' stroke=\'%230d0b0a\' stroke-width=\'4\'/%3E%3C/svg%3E">';
+const ICONO_DATA = '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Ccircle cx=\'50\' cy=\'50\' r=\'46\' fill=\'%23e4ead9\' stroke=\'%231c1230\' stroke-width=\'6\'/%3E%3Ccircle cx=\'62\' cy=\'38\' r=\'16\' fill=\'%23000\'/%3E%3Ccircle cx=\'38\' cy=\'60\' r=\'11\' fill=\'%23fff\' stroke=\'%231c1230\' stroke-width=\'4\'/%3E%3C/svg%3E">';
 const DESC = 'Un duelo de elementos en tinta y papel: Fuego, Agua, Tierra, Aire y Caos. Seis modos, una historia jugable y todo se gana jugando. Gratis y sin internet.';
 const HEAD_WEB = [
   '<link rel="manifest" href="manifest.webmanifest">',
@@ -80,7 +80,7 @@ if (web) {
   fs.writeFileSync(path.join(D, 'manifest.webmanifest'), JSON.stringify({
     id: './', name: ECL ? 'NEXUS CAOS ECLIPSE' : 'NEXUS CAOS', short_name: ECL ? 'Caos Eclipse' : 'Nexus Caos', description: DESC, lang: 'es', dir: 'ltr',
     start_url: './', scope: './', display: 'standalone', orientation: 'any',
-    background_color: '#0d0b0a', theme_color: '#0d0b0a', categories: ['games', 'entertainment'],
+    background_color: '#1c1230', theme_color: '#1c1230', categories: ['games', 'entertainment'],
     icons: [
       { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
       { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },

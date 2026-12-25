@@ -15,7 +15,7 @@
   const guardaAJ = () => { LS.set('ajustes', AJ); SND.activo = AJ.sonido; SND.musica.activa = AJ.musica !== false; SND.ambienteActivo = AJ.ambiente !== false; SND.vibrar = AJ.vibrar; document.body.classList.toggle('quieto', !!AJ.quieto); E.animar(); };
   const guardaST = () => LS.set('stats', ST);
   const CLAVES_DATOS = ['ajustes', 'stats', 'config', 'partida', 'historial', 'anotador', 'logros', 'reto', 'retoRacha', 'liga', 'ligaPasadas', 'progreso'];
-  const NOM = e => (M.NOMBRE[e] || '').toUpperCase();
+  const NOM = e => (M.NOMBRE[e] || '').toUpperCase(), Nom = e => M.NOMBRE[e] || '';
   const NIVEL = ['', 'Fácil', 'Normal', 'Difícil'];
   // 3.0 · Ritmo de mesa real: pensar, lanzar, que la carta caiga y leer lo que pasó. Un toque en la mesa salta la espera.
   const RITMO = { lenta: 1.4, normal: 1, rapida: 0.52, prueba: 0.03 }; // «prueba» solo la usan las pruebas
@@ -88,7 +88,7 @@
     return r;
   }
   const elemsJugada = m => m.k === 'fusion' ? m.es : m.k === 'combo' ? M.COMBOS[m.c].e : [m.k === 'caos' ? 'caos' : m.e];
-  const nombreJugada = m => m.k === 'fusion' ? M.nombreFusion(m.es).toUpperCase() + ' (' + m.es.map(NOM).join('+') + ')' : m.k === 'combo' ? M.COMBOS[m.c].n.toUpperCase() + ' (' + M.COMBOS[m.c].e.map(NOM).join('+') + ')' : NOM(m.k === 'caos' ? 'caos' : m.e);
+  const nombreJugada = m => m.k === 'fusion' ? M.nombreFusion(m.es) + ' (' + m.es.map(Nom).join('+') + ')' : m.k === 'combo' ? M.COMBOS[m.c].n + ' (' + M.COMBOS[m.c].e.map(Nom).join('+') + ')' : Nom(m.k === 'caos' ? 'caos' : m.e);
 
   // ---------- tabla "quién vence a quién" ----------
   function tablaVence(modo) {
@@ -97,7 +97,7 @@
       const v = Object.keys(M.VENCE[e]).filter(x => EL.indexOf(x) >= 0);
       return '<div style="--c:' + A.COLOR[e] + '">' + A.simbolo(e) + '<div><b>' + NOM(e) + '</b><div class="vv">' +
         v.map(x => '<span>' + A.simbolo(x, 'mini-s') + '<i>' + M.VENCE[e][x] + '</i></span>').join('') + '</div></div></div>';
-    }).join('') + (modo === 'sincaos' || modo === 'familiar' ? '' : '<div class="ancha" style="--c:#efe6d0">' + A.simbolo('caos') + '<div><b>CAOS</b><p>Vence a todo y termina la partida: +5.' + (VARIANTE === 'eclipse' ? ' Aquí es un remate: solo se lanza cuando te quedan 2 cartas o menos.' : '') + '</p></div></div>') + '</div>';
+    }).join('') + (modo === 'sincaos' || modo === 'familiar' ? '' : '<div class="ancha" style="--c:#e4ead9">' + A.simbolo('caos') + '<div><b>CAOS</b><p>Vence a todo y termina la partida: +5.' + (VARIANTE === 'eclipse' ? ' Aquí es un remate: solo se lanza cuando te quedan 2 cartas o menos.' : '') + '</p></div></div>') + '</div>';
   }
 
   // ======================================================================
@@ -182,7 +182,7 @@
 
   function historialHTML() {
     const h = Seguro.importar('historial', LS.get('historial', [])) || [];
-    if (!h.length) return '<p class="maq">Historial · aún no hay juegos terminados</p>';
+    if (!h.length) return '<p class="maq">Aún no hay juegos terminados</p>';
     return '<table class="res"><tr><th>Fecha</th><th>Modo</th><th>Campeón</th></tr>' + h.slice(0, 5).map(x => '<tr><td>' + esc(String(x.fecha).slice(0, 10)) + '</td><td>' + esc((M.MODOS[x.modo] || {}).n || x.modo) + '</td><td>' + esc(x.campeon || '—') + ' <small>(' + (Number(x.partidas) | 0) + ' p.)</small></td></tr>').join('') + '</table><p class="maq">Historial · ' + h.length + ' juegos guardados</p>';
   }
 
@@ -301,7 +301,7 @@
   // El lugar es el del modo (o el del capítulo) y el elemento de la mesa manda en el clima y en la tinta
   function ambientar(v) {
     const m = v.mesa[v.mesa.length - 1], e = elemsJugada(m)[0];
-    document.body.dataset.p = 'mesa'; document.body.dataset.e = e; document.body.style.setProperty('--ac', A.COLOR[e] === '#FFFFFF' ? '#efe6d0' : A.COLOR[e]);
+    document.body.dataset.p = 'mesa'; document.body.dataset.e = e; document.body.style.setProperty('--ac', A.COLOR[e] === '#FFFFFF' ? '#e4ead9' : A.COLOR[e]);
     E.poner(G && G.lugar || C.MODO_LUGAR[v.modo] || 'nexo', e);
   }
   function pintarMesaSegura() {
@@ -409,29 +409,30 @@
   }
 
   // ---------- texto del cartel ----------
+  const ap = t => ' <span class="ap">' + t + '</span>'; // un aparte del cartel: lo que pasó además de la jugada
   function textoEvento(ev, v) {
     const t = textoEvento0(ev, v);
-    return ev && ev.rebarajado ? t + ' · <b>SE BARAJA LA MESA</b> (+' + ev.rebarajado + ')' : t;
+    return ev && ev.rebarajado ? t + ap('<b>Se baraja la mesa</b> (+' + ev.rebarajado + ')') : t;
   }
   function textoEvento0(ev, v) {
-    const n = i => i >= 0 && v.jug[i] ? esc(v.jug[i].nombre).toUpperCase() : 'MESA';
+    const n = i => i >= 0 && v.jug[i] ? esc(v.jug[i].nombre) : 'Mesa';
     if (!ev) {
       const top = v.mesa[v.mesa.length - 1];
-      return 'PARTIDA ' + v.np + (v.reparte >= 0 && v.jug[v.reparte] ? ' · REPARTE: ' + n(v.reparte) : '') + ' · LA MESA ABRE CON <b>' + nombreJugada(top) + '</b> · INICIA: ' + n(v.turno);
+      return 'La mesa abre con <b>' + nombreJugada(top) + '</b>' + ap('Inicia: ' + n(v.turno)) + (v.reparte >= 0 && v.jug[v.reparte] ? ap('Reparte: ' + n(v.reparte)) : '');
     }
     if (ev.t === 'jugar') {
       const j = ev.jugada;
-      if (j.k === 'caos') return n(ev.p) + ': <b>CAOS</b> · ¡FINAL TOTAL!';
-      if (j.k === 'combo') return n(ev.p) + ': <b>' + nombreJugada(j) + '</b> VENCE A ' + nombreJugada(ev.sobre);
-      if (j.k === 'fusion') return n(ev.p) + ': <b>' + nombreJugada(j) + '</b> VENCE A ' + nombreJugada(ev.sobre) + (ev.golpes || []).filter(g => g.escudo || g.n > 0).map(g => ' · ' + n(g.p) + (g.escudo ? ': ESCUDO DE METAL' : ' +' + g.n)).join('') +
-        (ev.helado != null ? ' · ' + n(ev.helado) + ': CONGELADO' : '') + (ev.brota ? ' · LA MADERA RECOGE UNA CARTA' : '');
+      if (j.k === 'caos') return n(ev.p) + ': <b>Caos</b>' + ap('¡Final total!');
+      if (j.k === 'combo') return n(ev.p) + ': <b>' + nombreJugada(j) + '</b> vence a ' + nombreJugada(ev.sobre);
+      if (j.k === 'fusion') return n(ev.p) + ': <b>' + nombreJugada(j) + '</b> vence a ' + nombreJugada(ev.sobre) + (ev.golpes || []).filter(g => g.escudo || g.n > 0).map(g => ap(n(g.p) + (g.escudo ? ': escudo de metal' : ' +' + g.n))).join('') +
+        (ev.helado != null ? ap(n(ev.helado) + ': congelado') : '') + (ev.brota ? ap('La madera recoge una carta') : '');
       const vb = ev.sobre && ev.sobre.k === 'carta' && M.VENCE[j.e] ? (M.VENCE[j.e][ev.sobre.e] || '') : ''; // verbo calculado aquí, nunca recibido
-      return n(ev.p) + ': <b>' + NOM(j.e) + '</b> ' + vb.toUpperCase() + ' ' + nombreJugada(ev.sobre);
+      return n(ev.p) + ': <b>' + Nom(j.e) + '</b> ' + vb.toLowerCase() + ' ' + nombreJugada(ev.sobre);
     }
-    if (ev.t === 'robar') return n(ev.p) + ': SIN SALIDA, ROBA ' + ev.n;
-    if (ev.t === 'pasar') return (ev.robo ? n(ev.p) + ': CEDE EL TURNO' : n(ev.p) + ': PASA') + (ev.limpia ? ' · MESA LIMPIA: SALE ' + NOM(ev.limpia) : '');
-    if (ev.t === 'apartar') return 'EL MAZO SACA ' + NOM(ev.carta.e) + (ev.sobre && ev.sobre.e === ev.carta.e ? ': REPETIDA' : ': NO SE SOBREPONE A ' + nombreJugada(ev.sobre)) + ', SE APARTA · <b>SIGUES TÚ</b>';
-    if (ev.t === 'agotado') return 'EL MAZO SE AGOTÓ';
+    if (ev.t === 'robar') return n(ev.p) + ': sin salida, roba ' + ev.n;
+    if (ev.t === 'pasar') return (ev.robo ? n(ev.p) + ': cede el turno' : n(ev.p) + ': pasa') + (ev.limpia ? ap('Mesa limpia: sale ' + Nom(ev.limpia)) : '');
+    if (ev.t === 'apartar') return 'El mazo saca ' + Nom(ev.carta.e) + (ev.sobre && ev.sobre.e === ev.carta.e ? ': repetida' : ': no se sobrepone a ' + nombreJugada(ev.sobre)) + ', se aparta' + ap('<b>Sigues tú</b>');
+    if (ev.t === 'agotado') return 'El mazo se agotó';
     return '';
   }
 
@@ -446,8 +447,8 @@
       const j = v.jug[i], esMazo = j.tipo === 'mazo';
       const cnt = esMazo ? v.rival.mazo : j.n;
       const fan = Array.from({ length: Math.min(esMazo ? 3 : cnt, 5) }, () => A.reverso(rev)).join('');
-      const racha = v.racha && v.racha.j === i && v.racha.n >= 2 ? ' · RACHA ×' + v.racha.n : '';
-      const est = esMazo ? 'PUESTAS ' + v.rival.puestas + '/3 · APARTADAS ' + v.rival.apartadas : (j.fuera ? 'FUERA' : '★' + j.ganadas + racha + (j.tipo === 'bot' ? ' · ' + NIVEL[j.nivel] : j.tipo === 'red' ? ' · LAN' : ''));
+      const racha = v.racha && v.racha.j === i && v.racha.n >= 2 ? ' racha ×' + v.racha.n : '';
+      const est = esMazo ? 'Puestas ' + v.rival.puestas + '/3 · Apartadas ' + v.rival.apartadas : (j.fuera ? 'Fuera' : '★' + j.ganadas + racha + (j.tipo === 'bot' ? ' ' + NIVEL[j.nivel] : j.tipo === 'red' ? ' LAN' : ''));
       const ultima = !esMazo && !j.fuera && j.n === 1 && v.fase !== 'fin';
       const animo = j.fuera ? 'derrota' : v.fase === 'fin' ? (v.fin && v.fin.ganador === i ? 'alegre' : 'derrota') : ultima ? 'alegre' : v.turno === i ? 'pensar' : j.n > 5 ? 'furia' : 'calma';
       return '<div class="rival' + (v.turno === i && v.fase !== 'fin' ? ' turno' : '') + (j.fuera ? ' fuera' : '') + (ultima ? ' ultima' : '') + (v.helado === i ? ' helado' : '') + '" data-j="' + i + '" style="--gi:' + (((i * 37) % 5) - 2) * .6 + 'deg">' + (ultima ? '<span class="aviso1">¡ÚLTIMA!</span>' : '') +
@@ -464,7 +465,7 @@
       pila += '<div class="pc' + (arriba ? ' arriba' : '') + '"><div class="gi" style="transform:translate(' + dx + 'px,' + dy + 'px) rotate(' + giro + 'deg)">' + A.carta(es[0], '', ocho) + (es[1] ? A.carta(es[1], 'combo2', ocho) : '') + (es[2] ? A.carta(es[2], 'combo3', ocho) : '') + '</div></div>';
     });
     const mazoN = v.mazo, solo = v.modo === 'solitario';
-    const mazo = (mazoN ? Array.from({ length: Math.min(4, Math.ceil(mazoN / 20)) }, () => A.reverso(rev)).join('') : '<div class="vacio"></div>') + '<span class="cnt">' + (solo ? 'AUXILIAR ' : 'MAZO ') + mazoN + '</span>';
+    const mazo = (mazoN ? Array.from({ length: Math.min(4, Math.ceil(mazoN / 20)) }, () => A.reverso(rev)).join('') : '<div class="vacio"></div>') + '<span class="cnt">' + (solo ? 'Auxiliar ' : 'Mazo ') + mazoN + '</span>';
     let zonaRival = rivales;
     if (solo) { // Solitario: el mazo rival, sus 3 casillas y las cartas apartadas
       const R = v.rival, cas = k => [0, 1, 2].map(x => '<i class="casilla' + (x < k ? ' on' : '') + '"></i>').join('');
@@ -496,11 +497,11 @@
       const robos = v.acciones.filter(a => a.t === 'robar'), pasa = v.acciones.find(a => a.t === 'pasar'), hayJ = v.acciones.some(a => a.t === 'jugar');
       robos.forEach(a => { acc += '<button class="btn ms" data-a="robar" data-n="' + a.n + '">Robar ' + a.n + '</button>'; });
       const unaSel = !MD.combos && G.sel.length === 1 && v.mano.find(c => c.id === G.sel[0]);
-      if (unaSel) acc += '<button class="btn rj" data-a="lanzar">Lanzar ' + NOM(unaSel.e) + '</button>';
+      if (unaSel) acc += '<button class="btn rj" data-a="lanzar">Lanzar ' + Nom(unaSel.e) + '</button>';
       if (MD.combos && G.sel.length) acc += '<button class="btn rj" data-a="lanzar"' + (seleccionValida(v) ? '' : ' disabled') + '>Lanzar ' + (seleccionValida(v) ? esc(seleccionValida(v)) : '') + '</button>';
       if (pasa) acc += '<button class="btn" data-a="pasar">' + (v.fase === 'robado' ? 'Pasar turno' : 'Pasar') + '</button>';
-      if (unaSel) pista = '<b>' + NOM(unaSel.e) + '</b> ' + (unaSel.e === 'caos' ? '— ¡final total! +5' : (M.VENCE[unaSel.e][top.e] || '').toLowerCase() + ' ' + nombreJugada(top)) + ' · toca otra vez para lanzar';
-      else if (MD.combos && G.sel.length && seleccionValida(v)) pista = 'Lanzar <b>' + esc(seleccionValida(v)) + '</b> · vence a ' + nombreJugada(top);
+      if (unaSel) pista = '<b>' + Nom(unaSel.e) + '</b> ' + (unaSel.e === 'caos' ? '— ¡final total! +5' : (M.VENCE[unaSel.e][top.e] || '').toLowerCase() + ' ' + nombreJugada(top)) + ap('Toca otra vez para lanzar');
+      else if (MD.combos && G.sel.length && seleccionValida(v)) pista = 'Lanzar <b>' + esc(seleccionValida(v)) + '</b>' + ap('Vence a ' + nombreJugada(top));
       else if (MD.combos && G.sel.length) pista = 'Esa mezcla no vence a ' + nombreJugada(top) + '.';
       else if (v.helado === yo) pista = 'Estás congelado: este turno solo puedes jugar cartas sueltas.';
       else if (MD.ataque && hayJ && top.k !== 'carta') pista = 'Para vencer a ' + nombreJugada(top) + ' usa ' + elemsJugada(top).length + ' cartas o más que venzan a cada elemento.';
@@ -510,18 +511,18 @@
       else pista = 'Estás cerrado' + (v.mazo ? ' con el tope de cartas' : ' y el mazo está vacío') + ': pasa.';
     } else if (nt) pista = 'Turno de ' + esc(nt.nombre) + '…';
     const yoJ = v.jug[yo] || { nombre: '', puntos: 0, ganadas: 0 };
-    const info = v.modo === 'solitario' ? '<span class="casillas">' + [0, 1, 2].map(x => '<i class="casilla' + (x < v.puestasJ ? ' on' : '') + '"></i>').join('') + '</span>' : yoJ.puntos + ' PTS';
-    const miRacha = v.racha && v.racha.j === yo && v.racha.n >= 2 ? ' · RACHA ×' + v.racha.n : '';
+    const info = v.modo === 'solitario' ? '<span class="casillas">' + [0, 1, 2].map(x => '<i class="casilla' + (x < v.puestasJ ? ' on' : '') + '"></i>').join('') + '</span>' : yoJ.puntos + ' pts';
+    const miRacha = v.racha && v.racha.j === yo && v.racha.n >= 2 ? ' racha ×' + v.racha.n : '';
     const dirTxt = v.dir === 1 ? '↻' : '↺';
     const muchas = v.mano.length > 3;
     const animoYo = v.fase === 'fin' ? (v.fin && v.fin.ganador === yo ? 'alegre' : 'derrota') : v.mano.length === 1 ? 'alegre' : 'calma';
     return '<div class="mesa m-' + v.modo + '">' +
-      '<div class="msup"><button data-a="menuMesa" aria-label="Menú">☰</button><span class="t">PARTIDA ' + v.np + ' · ' + MD.n + (v.modo === 'solitario' ? '' : ' · META 10') + (G && G.red ? ' · LAN' : '') + '</span>' + (MD.combos ? '<button data-a="verCombos" aria-label="Tabla de combos">⁂</button>' : '<button data-a="verVence" aria-label="Quién vence a quién">?</button>') + '<span class="dir" aria-label="Dirección">' + dirTxt + '</span></div>' +
+      '<div class="msup"><button data-a="menuMesa" aria-label="Menú">☰</button><span class="t"><b>' + MD.n + '</b> <span>Partida ' + v.np + '</span> ' + (v.modo === 'solitario' ? '' : '<span>Meta 10</span> ') + (G && G.red ? '<span>LAN</span>' : '') + '</span>' + (MD.combos ? '<button data-a="verCombos" aria-label="Tabla de combos">⁂</button>' : '<button data-a="verVence" aria-label="Quién vence a quién">?</button>') + '<span class="dir" aria-label="Dirección">' + dirTxt + '</span></div>' +
       '<div class="rivales' + (solo ? ' solo' : '') + (n > 5 ? ' muchos' : '') + '">' + zonaRival + '</div>' +
       (G && G.prob && EXTRA.meta ? EXTRA.meta(v) : '') +
-      '<div class="centro"><div class="tablero">' + E.tapete(PR.equipado('tapete')) + '<div class="mazo">' + mazo + '</div><div class="pila">' + pila + '<span class="cnt">' + (solo ? 'MESA · ' + v.mesaN : 'MESA') + '</span></div></div>' +
+      '<div class="centro"><div class="tablero">' + E.tapete(PR.equipado('tapete')) + '<div class="mazo">' + mazo + '</div><div class="pila">' + pila + '<span class="cnt">' + (solo ? 'Mesa ' + v.mesaN : 'Mesa') + '</span></div></div>' +
       '<div class="cartel">' + textoEvento(G ? G.ultimo : null, v) + '</div></div>' +
-      '<div class="abajo"><div class="pista">' + pista + '</div><div class="yo' + (miTurno ? ' turno' : '') + '">' + C.cara(PR.equipado('avatar'), animoYo) + '<span class="quien"><b' + (yoJ.nombre === 'Tú' ? '' : ' data-no-tr') + '>' + esc(yoJ.nombre) + '</b><small>' + (v.modo === 'solitario' ? '' : '★' + yoJ.ganadas + miRacha) + (miTurno ? ' TU TURNO' : '') + '</small></span><span class="pts">' + info + '</span></div>' +
+      '<div class="abajo"><div class="pista">' + pista + '</div><div class="yo' + (miTurno ? ' turno' : '') + '">' + C.cara(PR.equipado('avatar'), animoYo) + '<span class="quien"><b' + (yoJ.nombre === 'Tú' ? '' : ' data-no-tr') + '>' + esc(yoJ.nombre) + '</b><small>' + (v.modo === 'solitario' ? '' : '★' + yoJ.ganadas + miRacha) + (miTurno ? ' Tu turno' : '') + '</small></span><span class="pts">' + info + '</span></div>' +
       '<div class="mano' + (muchas ? ' muchas' : '') + (miTurno ? '' : ' espera') + '" style="--n:' + Math.min(v.mano.length, 7) + '">' + mano + '</div>' +
       '<div class="acc">' + acc + '</div></div></div>' +
       (cubierta ? '<div class="cubre">' + A.logo() + '<p class="maq">Pasa el dispositivo a</p><h2>' + esc(yoJ.nombre) + '</h2><button class="btn ms" style="max-width:320px" data-a="destapar">Soy ' + esc(yoJ.nombre) + ': ver mis cartas</button></div>' : '');
@@ -559,7 +560,7 @@
       const mazoP = v.rival ? v.rival.puestas : 0;
       h += '<p class="ital">' + (f.tipo === 'caos' ? 'Una carta Caos decidió la batalla.' : f.tipo === 'agotado' ? 'El mazo rival se agotó: gana quien gastó más cartas.' : (f.ganador === 0 ? 'Gastaste tus 3 cartas primero' : 'El mazo gastó sus 3 cartas primero') + ', con la ' + f.mesaN + 'ª carta de la mesa.') + '</p>';
       h += '<div class="pelicula">Tú ' + v.puestasJ + '/3 · Mazo ' + mazoP + '/3 · Apartadas ' + (v.rival ? v.rival.apartadas : 0) + '</div>';
-      h += '<p class="maq">Marcador · Tú ' + v.jug[0].ganadas + ' — Mazo ' + v.jug[1].ganadas + '</p>';
+      h += '<p class="maq">Tú ' + v.jug[0].ganadas + ' — Mazo ' + v.jug[1].ganadas + '</p>';
     } else {
       const min = MD.desc ? M.DESCALIFICA : 0, rango = M.META - min;
       h += '<table class="res"><tr><th>Jugador</th><th>Mano</th><th style="text-align:right">±</th><th style="text-align:right">Total</th></tr>';
@@ -582,7 +583,7 @@
       });
       if (notas.length && !suelta) h += '<div class="caja roja">' + notas.join('<br>') + '</div>';
       const rp = f.reparte >= 0 ? v.jug[f.reparte].nombre : '—', ini = v.inicia >= 0 && v.jug[v.inicia] ? v.jug[v.inicia].nombre : '—';
-      if (!v.terminado && !suelta) h += '<p class="maq">Reparte: ' + esc(rp) + ' · Inicia: ' + esc(ini) + '</p>';
+      if (!v.terminado && !suelta) h += '<p class="maq">Reparte: ' + esc(rp) + '<br>Inicia: ' + esc(ini) + '</p>';
     }
     const manda = !!G.J;
     if (G.prob && G.prob.camp && (G.prob.listo || v.terminado)) h += EXTRA.finNivel(v);
@@ -850,7 +851,7 @@
         SND.toque(); pintarMesaSegura(); return;
       }
       const ok = v.acciones.some(a => a.t === 'jugar' && a.ids.length === 1 && (v.mano.find(x => x.id === a.ids[0]) || {}).e === c.e);
-      if (!ok) { const top = v.mesa[v.mesa.length - 1]; aviso(NOM(c.e) + ' no vence a ' + nombreJugada(top)); SND.error(); return; }
+      if (!ok) { const top = v.mesa[v.mesa.length - 1]; aviso(Nom(c.e) + ' no vence a ' + nombreJugada(top)); SND.error(); return; }
       if (!AJ.toqueRapido && G.sel[0] !== id) { G.sel = [id]; SND.toque(); pintarMesaSegura(); return; } // 1.er toque: elegir y ver el efecto
       jugadorActua({ t: 'jugar', ids: [id] }, b.getBoundingClientRect());
     },
@@ -899,7 +900,8 @@
       const d = { juego: 'nexus-caos', v: VERSION, fecha: new Date().toISOString(), datos: {} };
       CLAVES_DATOS.forEach(k => { const x = LS.get(k, null); if (x != null) d.datos[k] = x; });
       const nombre = 'nexus-caos-datos-' + d.fecha.slice(0, 10) + '.json';
-      if (window.AndroidApp && window.AndroidApp.exportar) { try { aviso('Guardado en ' + window.AndroidApp.exportar(nombre, JSON.stringify(d))); } catch (e) { aviso('No se pudo exportar: ' + e.message); } return; }
+      const casa = window.AndroidApp && window.AndroidApp.exportar ? window.AndroidApp : window.NexusEscritorio; // la app de Android o la ventana de computador
+      if (casa) { try { aviso('Guardado en ' + casa.exportar(nombre, JSON.stringify(d))); } catch (e) { aviso('No se pudo exportar: ' + e.message); } return; }
       try {
         const url = URL.createObjectURL(new Blob([JSON.stringify(d)], { type: 'application/json' }));
         const a = document.createElement('a'); a.href = url; a.download = nombre; document.body.appendChild(a); a.click(); a.remove();

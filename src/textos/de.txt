@@ -21,10 +21,10 @@ Solo
 Leicht
 Normal
 Schwer
-DER STAPEL
-TISCH
-DER TISCH BEGINNT MIT
-DU BIST DRAN
+Der Stapel
+Tisch
+Der Tisch beginnt mit
+Du bist dran
 Du
 Menü
 Richtung
@@ -41,7 +41,7 @@ Saugt auf
 Löscht
 Schwächt
 Trocknet
-LETZTE
+Letzte
 Ende der Runde
 Spieler
 Gesamt
@@ -159,7 +159,7 @@ Passen
 + Spieler
 + Bot
 + Mensch
-TOTALES FINALE
+Totales Finale
 Sturm des Chaos
 Punktestand
 Pause
@@ -170,7 +170,7 @@ KRONE
 Rot: negative Zone. Bei −5 bist du raus, bei 10 bist du König der Könige
 Wer 10 erreicht, gewinnt
 Niemand
-NOCHMAL DU
+Nochmal du
 Solo-Rekord
 Finsternis
 Ein Funke bleibt mir
@@ -185,10 +185,10 @@ gewonnen
 gleich
 verloren
 gegnerische Caos
-STAPEL
-RUNDE
+Stapel
+Runde
 Runden
-ZIEL
+Ziel
 Ende des Spiels
 Erfolg freigeschaltet
 Hand
@@ -256,7 +256,7 @@ Ziehen
 Du hast CAOS
 Deine CAOS ist ein Schlusszug: Spiel sie mit 2 Karten oder weniger
 Tippe 1 oder 2 Karten an und spiele
-DER STAPEL GEWINNT
+Der Stapel gewinnt
 UNENTSCHIEDEN
 KEIN CHAMPION
 Alle raus
@@ -323,11 +323,11 @@ Code beschädigt
 kein Code von Nexus Caos
 diese Antwort gehört zu einer anderen Einladung
 keine Einladung eines Hosts
-DER STAPEL IST LEER
-GELEGT
-AUSSORTIERT
-RESERVE
-GEGNER
+Der Stapel ist leer
+Gelegt
+Aussortiert
+Reserve
+Gegner
 Datum
 Alles brennt
 Asche für alle

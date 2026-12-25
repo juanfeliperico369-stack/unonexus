@@ -23,7 +23,7 @@ Normal
 Difícil
 O Monte
 Mesa
-A MESA ABRE COM
+A mesa abre com
 Sua vez
 Você
 MENU
@@ -41,7 +41,7 @@ Absorve
 Apaga
 Enfraquece
 Seca
-ÚLTIMA
+Última
 Fim da rodada
 Jogador
 Total
@@ -159,7 +159,7 @@ Passar
 + Jogador
 + Bot
 + Humano
-final total
+Final total
 Tempestade do caos
 Placar
 Pausa
@@ -170,7 +170,7 @@ coroa
 Vermelho: zona negativa. Com −5 você está fora; com 10 é o rei dos reis
 Vence quem chegar a 10
 ninguém
-SUA VEZ
+Sua vez
 Recorde na paciência
 ECLIPSE
 Me resta uma faísca
@@ -186,9 +186,9 @@ empate
 você perdeu
 Caos rival
 Monte
-rodada
+Rodada
 Rodadas
-META
+Meta
 Fim do jogo
 Troféu desbloqueado
 Mão
@@ -256,7 +256,7 @@ Comprar
 Você tem CAOS
 Sua CAOS é um arremate: jogue-a com 2 cartas ou menos
 Toque em 1 ou 2 cartas e jogue
-O MONTE VENCE
+O monte vence
 EMPATE
 Sem campeão
 Todos fora
@@ -323,11 +323,11 @@ código danificado
 não é um código do Nexus Caos
 essa resposta é de outro convite
 não é um convite de anfitrião
-O MONTE ACABOU
-POSTAS
+O monte acabou
+Postas
 Separadas
-AUXILIAR
-RIVAL
+Auxiliar
+Rival
 Data
 Tudo queima
 Cinzas para todos

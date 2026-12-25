@@ -202,6 +202,6 @@ Ver `docs/SUGERENCIAS.md` (juego, reglas del libro físico, lanzamiento, anuncio
   Eclipse = `cfg.caosRemate` (la Caos solo con 2 cartas o menos); aspecto más nocturno y sello "ECLIPSE".
   Paquete, nombre, llave, web (`/eclipse/`) y caché propios.
 - **Repositorio**: `LICENSE` (todos los derechos reservados), `SECURITY.md`, `docs/LICENCIAS-TERCEROS.md` (fuentes:
-  TeX Gyre Heros Cn = Titulos, Inter = Cuerpo, Courier Prime = Maquina, Playfair Display = Revista).
+  Piedra = Titulos, Macondo y Underdog = Voz, Alegreya Sans = Cuerpo; se arman con `python3 tools/fuentes.py CARPETA`).
 - **Documentos**: `docs/BIBLIA.md`, `docs/legal/*`, `docs/MERCADO-Y-LANZAMIENTO.md` (+ `tools/simular-lanzamiento.js`), `docs/RELEVO.md`.
 - **Nueva idea**: `ideas/cartas-para-historias/` (diseño, 50 cartas, 100 propósitos y prototipo).

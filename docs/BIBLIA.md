@@ -126,7 +126,7 @@ tinta del juego. `/eclipse/` sigue en línea con esa regla puesta. No sale APK n
 - **También:** Reto del día, Liga, Anotador para cartas físicas, logros, historial, y exportar e importar datos.
 - **En grupo sin internet:** pasar el celular, Wi‑Fi local con código o QR, y Bluetooth en la APK.
 - **Rivales:** Fácil, Normal y Difícil. Cada uno con su cara, su elemento y sus frases.
-- **Estética** ✔: novela gráfica ruda y cambiante. Tinta `#0d0b0a`, papel `#efe6d0` y un color por lugar. Todo es vector dibujado con código.
+- **Estética** ✔: novela gráfica ruda y cambiante. Tinta `#1c1230`, papel `#e4ead9` y un color por lugar. Todo es vector dibujado con código.
 - **Música y sonido:** los crea el propio juego, sin archivos.
 - **Idiomas:** diez (es, en, pt, fr, it, de, ru, ja, zh, hi).
 

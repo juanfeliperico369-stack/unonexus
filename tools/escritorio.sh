@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Arma Nexus Caos para Windows, Mac (Intel y Apple) y Linux con Go, sin otras dependencias.
+# Arma Nexus Caos para Windows, Mac (Intel y Apple) y Linux con Go. Dos librerías libres, fijadas en escritorio/go.sum.
 #   bash tools/escritorio.sh          → edición normal (descargas gratis de la página)
 #   bash tools/escritorio.sh pago     → edición de pago (Steam, Epic, Microsoft, Amazon): todo abierto y sin anuncios
 # RSRC (opcional): programa github.com/akavel/rsrc, para ponerle el ícono al .exe.
 set -euo pipefail
 R=$(cd "$(dirname "$0")/.." && pwd); cd "$R"
 ED=${1:-normal}; V=$(node -p "require('./package.json').version"); S=$([ "$ED" = pago ] && echo "-Completo" || echo "")
-D=dist/escritorio$S; rm -rf "$D"; mkdir -p "$D/obra"; cp escritorio/go.mod escritorio/main.go "$D/obra/"
+D=dist/escritorio$S; rm -rf "$D"; mkdir -p "$D/obra"; cp escritorio/go.mod escritorio/go.sum escritorio/*.go "$D/obra/"
 node tools/build.js --edicion="$ED" --salida="$D/obra/index.html"
 python3 tools/iconos_escritorio.py web "$D/obra"
 export CGO_ENABLED=0; G="go build -trimpath -buildvcs=false"
