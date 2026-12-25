@@ -1,0 +1,4 @@
+# Los guiones llevan huella (CSP): si Windows cambia los saltos de línea, el juego no arranca
+* text=auto eol=lf
+*.png binary
+*.ico binary

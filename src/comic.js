@@ -200,7 +200,14 @@
     return poli([[33, 53], [40, 50], [47, 54], [40, 58]], 'fill="' + P + '" ' + L) + '<circle cx="40.5" cy="54" r="2.2" fill="' + T + '"/><path d="M32 47L46 48" stroke="' + T + '" stroke-width="3.4"/>' + poli([[67, 53], [60, 50], [53, 54], [60, 58]], 'fill="' + c + '" ' + b);
   }
   const BOCA = { calma: 'M42 71H57', alegre: 'M39 68Q50 79 61 68Z', furia: 'M40 74L45 69 50 73 55 69 61 74', pensar: 'M44 72L56 69', derrota: 'M41 75Q50 67 59 75' };
+  // Cada rostro se dibuja una vez por ánimo: la mesa los repite en cada jugada
+  const caras = new Map();
   function cara(nombre, animo, cls) {
+    const k = nombre + '|' + animo + '|' + (cls || ''); let s = caras.get(k);
+    if (!s) { if (caras.size > 300) caras.clear(); caras.set(k, s = dibujarCara(nombre, animo, cls)); }
+    return s;
+  }
+  function dibujarCara(nombre, animo, cls) {
     const g = GENTE[nombre] || GENTE[NOMBRES[Math.abs([...String(nombre || 'x')].reduce((a, x) => a * 31 + x.charCodeAt(0) | 0, 7)) % NOMBRES.length]];
     const [e, cab, pelo, marca, traje, joya] = g, r = azar([...nombre || 'x'].reduce((a, x) => a + x.charCodeAt(0), 5)), c = COL[e], m = BOCA[animo] ? animo : 'calma', H = CABEZA[cab], claro = e === 'orden' ? T : c;
     const oscuro = pelo !== 'capucha' ? c : marca === 'vacio' ? '#3a2c5a' : e === 'aire' ? '#7f939c' : c;

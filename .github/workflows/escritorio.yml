@@ -3,7 +3,7 @@
 name: Ventana de computador
 on:
   push:
-    paths: ['escritorio/**', 'tools/escritorio.sh', '.github/workflows/escritorio.yml']
+    paths: ['escritorio/**', 'tools/escritorio.sh', '.gitattributes', '.github/workflows/escritorio.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,6 +27,7 @@ jobs:
           persist-credentials: false
       - name: Armar
         run: |
+          command -v go >/dev/null || brew install --quiet go
           node tools/build.js --salida=escritorio/index.html
           cd escritorio && CGO_ENABLED=0 go build -trimpath -o "../nexus$([ "$RUNNER_OS" = Windows ] && echo .exe)" .
       - name: WebKitGTK (solo Linux)
@@ -37,10 +38,11 @@ jobs:
           NEXUS_PRUEBA: ${{ github.workspace }}/resultado.txt
         run: |
           [ "$RUNNER_OS" = Linux ] && { Xvfb :7 -screen 0 1366x900x24 & export DISPLAY=:7; sleep 2; }
+          [ "$RUNNER_OS" = Windows ] && powershell -c "(New-Object -ComObject Shell.Application).MinimizeAll()"
           for i in 1 2; do
             rm -f resultado.txt; ./nexus* & P=$!
             for t in $(seq 60); do [ -s resultado.txt ] && break; sleep 1; done
-            sleep 1; cat resultado.txt || true
+            cat resultado.txt || true
             case "$RUNNER_OS" in
               macOS) screencapture -x "ventana-$i.png" || true;;
               Linux) import -window root "ventana-$i.png" || true;;
