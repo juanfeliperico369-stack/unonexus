@@ -1,6 +1,6 @@
 # Nexus Caos · La historia
 
-> Documento generado del juego (versión 3.0.0) con `node tools/documentos.js`. Los textos viven en `src/historia.js`: se cambian allá.
+> Documento generado del juego (versión 3.1.0) con `node tools/documentos.js`. Los textos viven en `src/historia.js`: se cambian allá.
 
 ## Las tres frases del autor
 
