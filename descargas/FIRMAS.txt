@@ -1,6 +1,2 @@
-== NexusCaos-2.6.0.apk
 Signer #1 certificate DN: CN=Nexus Caos original, O=Infinite Tree, OU=OneZero, C=CO
 Signer #1 certificate SHA-256 digest: 9900c067107a9d592312a534b0bcc14427ef4ff3a9c4bb35adf1204a2c0e3ed8
-== NexusCaos-Eclipse-2.6.0.apk
-Signer #1 certificate DN: CN=Nexus Caos eclipse, O=Infinite Tree, OU=OneZero, C=CO
-Signer #1 certificate SHA-256 digest: 127cb57379da5b8e5ddd5e17edda20f452135f6ecf0f4c01ef0ac8edc83fcc5d

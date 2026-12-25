@@ -2,15 +2,15 @@
   "id": "./",
   "name": "NEXUS CAOS ECLIPSE",
   "short_name": "Caos Eclipse",
-  "description": "Piedra, papel o tijera a nivel elemental y cósmico. Juego de cartas rápido y adictivo: Fuego, Tierra, Agua, Aire y Caos. Gratis, sin internet.",
+  "description": "Un duelo de elementos en tinta y papel: Fuego, Agua, Tierra, Aire y Caos. Seis modos, una historia jugable y todo se gana jugando. Gratis y sin internet.",
   "lang": "es",
   "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#efe9d6",
-  "theme_color": "#164a64",
+  "background_color": "#0d0b0a",
+  "theme_color": "#0d0b0a",
   "categories": [
     "games",
     "entertainment"
