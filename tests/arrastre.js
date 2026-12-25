@@ -16,8 +16,12 @@ const VER = () => { const J = NexusUI.G && NexusUI.G.J, v = J && NexusUI.vistaAc
     const D = tactil ? { baja: (x, y) => tq('touchStart', x, y), va: (x, y) => tq('touchMove', x, y), sube: () => tq('touchEnd'), corta: () => tq('touchCancel') } : { baja: async (x, y) => { await p.mouse.move(x, y); await p.mouse.down(); }, va: (x, y) => p.mouse.move(x, y), sube: () => p.mouse.up() };
     const caja = s => p.evaluate(s => { const r = document.querySelector(s).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height, l: r.left, t: r.top, b: r.bottom, r: r.right }; }, s);
     const carta = k => caja('.mano .c:nth-child(' + k + ')');
-    const ruta = async (a, z, n, ms) => { if (!ms) { const L = []; for (let k = 1; k <= n; k++) L.push(D.va(a.x + (z.x - a.x) * k / n, a.y + (z.y - a.y) * k / n)); await Promise.all(L); return; } for (let k = 1; k <= n; k++) { await D.va(a.x + (z.x - a.x) * k / n, a.y + (z.y - a.y) * k / n); await p.waitForTimeout(ms); } };
-    return { p, D, caja, carta, ruta, ver: () => p.evaluate(VER), poner: (...a) => p.evaluate('(' + MESA + ')(...' + JSON.stringify(a) + ')').then(() => p.waitForTimeout(700)), foto: n => FOTOS ? p.screenshot({ path: path.join(FOTOS, n + '.png') }) : 0, cierra: () => c.close() };
+    const ruta = async (a, z, n, ms) => { for (let k = 1; k <= n; k++) { await D.va(a.x + (z.x - a.x) * k / n, a.y + (z.y - a.y) * k / n); await p.waitForTimeout(ms); } };
+    // Un tiro completo con la hora exacta de cada punto, para que un equipo cargado no lo vuelva lento
+    const tiro = (a, z) => { const t0 = Date.now() / 1000, L = [], manda = (q, x, y, dt) => L.push(tactil ? cdp.send('Input.dispatchTouchEvent', { type: q, touchPoints: q === 'touchEnd' ? [] : [{ x, y }], timestamp: t0 + dt })
+      : cdp.send('Input.dispatchMouseEvent', { type: { touchStart: 'mousePressed', touchMove: 'mouseMoved', touchEnd: 'mouseReleased' }[q], x, y, button: 'left', buttons: q === 'touchEnd' ? 0 : 1, clickCount: 1, timestamp: t0 + dt }));
+      manda('touchStart', a.x, a.y, 0); for (let k = 1; k <= 6; k++) manda('touchMove', a.x + (z.x - a.x) * k / 6, a.y + (z.y - a.y) * k / 6, k * .016); manda('touchEnd', z.x, z.y, .106); return Promise.all(L); };
+    return { p, D, caja, carta, ruta, tiro, ver: () => p.evaluate(VER), poner: (...a) => p.evaluate('(' + MESA + ')(...' + JSON.stringify(a) + ')').then(() => p.waitForTimeout(700)), foto: n => FOTOS ? p.screenshot({ path: path.join(FOTOS, n + '.png') }) : 0, cierra: () => c.close() };
   }
   async function lote(nombre, w, h, tactil) {
     const T = await abrir(w, h, tactil), { p, D } = T, q = n => nombre + ': ' + n; let v, c, m;
@@ -29,8 +33,11 @@ const VER = () => { const J = NexusUI.G && NexusUI.G.J, v = J && NexusUI.vistaAc
     ok(v.mano.length === 2 && v.mesa.e === 'fuego' && !v.copias && !v.huecos, q('soltarla en la mesa la juega'), v);
     // Tirar: el dedo suelta antes de llegar
     await T.poner('clasico', ['fuego', 'tierra', 'agua'], 'aire'); c = await T.carta(1); m = await T.caja('.tablero'); const u = { x: c.x + (m.x - c.x) * .3, y: c.y + (m.y - c.y) * .3 };
-    await D.baja(c.x, c.y); await T.ruta(c, u, 3, 0); await D.sube(); await p.waitForTimeout(500); v = await T.ver();
+    await T.tiro(c, u); await p.waitForTimeout(500); v = await T.ver();
     ok(v.mano.length === 2 && v.mesa.e === 'fuego', q('tirarla hacia la mesa la juega'), v);
+    // Soltarla a medio camino, sin apuntar ni tirar: si sirve, se juega; si no, vuelve callada
+    for (const [e, n] of [['fuego', 2], ['tierra', 3]]) { await T.poner('clasico', [e, 'agua', 'aire'], 'aire'); c = await T.carta(1); m = await T.caja('.tablero'); const h = await T.caja('.mano'), k = { x: c.x + (m.x - c.x) * .5, y: Math.min(c.y + (m.y - c.y) * .5, w > h.w * 1.6 ? 1e4 : h.t - 12) };
+      await D.baja(c.x, c.y); await T.ruta(c, k, 8, 14); await p.waitForTimeout(220); await D.sube(); await p.waitForTimeout(500); v = await T.ver(); ok(v.mano.length === n && !v.copias && !v.huecos, q('a medio camino, ' + (n === 2 ? 'la que sirve se juega' : 'la que no sirve vuelve')), v); }
     // Celular atascado: la página se congela mientras el dedo va y suelta
     await T.poner('clasico', ['fuego', 'tierra', 'agua'], 'aire'); c = await T.carta(1); m = await T.caja('.tablero'); await D.baja(c.x, c.y); await p.waitForTimeout(60); const atasco = p.evaluate(() => { const f = performance.now() + 500; while (performance.now() < f); });
     await Promise.all([D.va(c.x + 14, c.y - 14), D.va((c.x + m.x) / 2, (c.y + m.y) / 2), D.va(m.x, m.y), D.sube(), atasco]); await p.waitForTimeout(600); v = await T.ver();

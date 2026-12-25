@@ -1138,7 +1138,9 @@
       if (r && Math.hypot(dx, dy) > 50 && dx * (z.x - a.x0) + dy * (z.y - a.y0) > 0) jugadorActua({ t: 'robar', n: r.n }); return;
     }
     if (a.movio) { const m = $('.mano'); G.orden = { k: v.np + ':' + v.yo, ids: [...m.children].map(c => +c.dataset.id) }; }
-    const ids = cae && v.mano.some(c => c.id === a.id) ? jugadaCon(v, a.id) : null;
+    // Si la carta sirve y ya iba para la mesa, basta soltarla fuera de la mano: no hay que apuntar
+    const q = centroDe(a.mesa), lx = q.x - a.x0, ly = q.y - a.y0, va = ((a.x - a.x0) * lx + (a.y - a.y0) * ly) / (lx * lx + ly * ly || 1), o = a.abajo, fuera = a.y < o.top || a.y > o.bottom || a.x < o.left || a.x > o.right;
+    const ids = (cae || (va > .3 && fuera)) && v.mano.some(c => c.id === a.id) ? jugadaCon(v, a.id) : null;
     if (ids) {
       const m = centroDe(a.mesa), lejos = Math.hypot(m.x - a.cx, m.y - a.cy), w = a.w * a.k;
       a.clon.remove();

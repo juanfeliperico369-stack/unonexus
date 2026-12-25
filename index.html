@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ci2KGzJjlSQi+o/tk1nfII94rTKX/u7SlnDr2CcpHaU=' 'sha256-J1a59/jsnBQQyzLIGM/m5xyg14ays1JoLPoiqAkd7hA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ci2KGzJjlSQi+o/tk1nfII94rTKX/u7SlnDr2CcpHaU=' 'sha256-9IN5jyH9wHzi3afkfkAa5dQh7JoN4UtzjCRIvkfy5zE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1c1230">
@@ -4393,7 +4393,9 @@ body[data-p=inicio] #fondo .lugar{opacity:.5}
       if (r && Math.hypot(dx, dy) > 50 && dx * (z.x - a.x0) + dy * (z.y - a.y0) > 0) jugadorActua({ t: 'robar', n: r.n }); return;
     }
     if (a.movio) { const m = $('.mano'); G.orden = { k: v.np + ':' + v.yo, ids: [...m.children].map(c => +c.dataset.id) }; }
-    const ids = cae && v.mano.some(c => c.id === a.id) ? jugadaCon(v, a.id) : null;
+    // Si la carta sirve y ya iba para la mesa, basta soltarla fuera de la mano: no hay que apuntar
+    const q = centroDe(a.mesa), lx = q.x - a.x0, ly = q.y - a.y0, va = ((a.x - a.x0) * lx + (a.y - a.y0) * ly) / (lx * lx + ly * ly || 1), o = a.abajo, fuera = a.y < o.top || a.y > o.bottom || a.x < o.left || a.x > o.right;
+    const ids = (cae || (va > .3 && fuera)) && v.mano.some(c => c.id === a.id) ? jugadaCon(v, a.id) : null;
     if (ids) {
       const m = centroDe(a.mesa), lejos = Math.hypot(m.x - a.cx, m.y - a.cy), w = a.w * a.k;
       a.clon.remove();
