@@ -5,10 +5,10 @@ const fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '..');
 const WEB = path.join(R, 'web'), RES = path.join(R, 'android', 'res');
 fs.mkdirSync(WEB, { recursive: true });
-const PET = '#164a64';
+const PET = '#0d0b0a'; // tinta
 const pagina = `<!doctype html><meta charset="utf-8"><style>${fs.readFileSync(path.join(R, 'src/fuentes.css'), 'utf8')}
 body{margin:0;background:transparent}.i{position:absolute;left:0;top:0;display:grid;place-items:center;overflow:hidden}
-.i svg.l{display:block}</style><body><script>${fs.readFileSync(path.join(R, 'src/arte.js'), 'utf8')}</script>`;
+.i svg.l{display:block}</style><body><script>${fs.readFileSync(path.join(R, 'src/comic.js'), 'utf8')}</script><script>${fs.readFileSync(path.join(R, 'src/arte.js'), 'utf8')}</script>`;
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
@@ -39,21 +39,19 @@ body{margin:0;background:transparent}.i{position:absolute;left:0;top:0;display:g
     await icono(path.join(dir, 'ic_launcher.png'), dens[k], PET, 0.84, Math.round(dens[k] * 0.22));
     await icono(path.join(dir, 'ic_frente.png'), Math.round(dens[k] * 2.25), '', 0.5, 0);
   }
-  // Imagen para compartir 1200x630 (Open Graph / WhatsApp)
+  // Imagen para compartir 1200x630 (Open Graph / WhatsApp): una viñeta del Nexo con el rótulo y cinco cartas
   await p.evaluate(() => {
     document.querySelectorAll('.i').forEach(x => x.remove());
-    const A = window.Arte, d = document.createElement('div');
-    d.className = 'i'; d.id = 'og';
-    d.style.cssText += ';width:1200px;height:630px;background:#efe9d6;display:block';
-    const carta = (e, x, y, r) => '<div style="position:absolute;left:' + x + 'px;top:' + y + 'px;width:210px;height:300px;transform:rotate(' + r + 'deg);filter:drop-shadow(10px 12px 0 rgba(0,0,0,.35))"><svg viewBox="0 0 140 200" width="210" height="300">' + A.frente(e) + '</svg></div>';
-    d.innerHTML =
-      '<div style="position:absolute;left:0;right:0;top:0;height:56px;background:#164a64;color:#efe9d6;font:700 22px Maquina,monospace;letter-spacing:.3em;display:flex;align-items:center;padding-left:40px">NEXUS CAOS · CARTAS ELEMENTALES</div>' +
-      '<div style="position:absolute;left:46px;top:80px;font:700 214px/0.8 Titulos,Impact,sans-serif;color:#164a64">NEXUS<br><span style="color:#c42222">CAOS</span></div>' +
-      '<div style="position:absolute;left:50px;top:440px;font:700 46px Titulos,Impact,sans-serif;color:#164a64">SOLO UN VERDADERO GANADOR</div>' +
-      '<svg style="position:absolute;left:820px;top:70px" width="300" height="300" viewBox="0 0 100 100">' + A.logoSVG() + '</svg>' +
-      carta('fuego', 702, 268, -11) + carta('agua', 838, 246, 2) + carta('caos', 968, 272, 12) +
-      '<div style="position:absolute;left:0;right:0;bottom:0;height:62px;background:#000;color:#e8c96a;font:700 21px Maquina,monospace;letter-spacing:.12em;display:flex;align-items:center;justify-content:center;white-space:nowrap">4 ELEMENTOS · 50 CARTAS · 2 A 12 JUGADORES · OFFLINE · ONEZERO</div>';
+    const A = window.Arte, C = window.Comic, d = document.createElement('div');
+    d.className = 'i'; d.id = 'og'; A.estilo = 'tinta';
+    d.style.cssText += ';width:1200px;height:630px;background:#0d0b0a;display:block';
+    const carta = (e, x, y, r) => '<div style="position:absolute;left:' + x + 'px;top:' + y + 'px;width:182px;height:260px;transform:rotate(' + r + 'deg);filter:drop-shadow(9px 11px 0 #0d0b0a)"><svg viewBox="0 0 140 200" width="182" height="260">' + A.frente(e) + '</svg></div>';
+    d.innerHTML = '<div class="fondo" style="position:absolute;inset:0">' + C.lugar('nexo') + '</div><div class="rot" style="position:absolute;left:52px;top:44px;width:560px">' + C.rotulo() + '</div>' +
+      carta('fuego', 560, 300, -16) + carta('agua', 672, 272, -8) + carta('rayo', 786, 260, 0) + carta('tierra', 900, 272, 8) + carta('caos', 1000, 300, 16) +
+      '<div style="position:absolute;left:44px;bottom:36px;background:#efe6d0;color:#0d0b0a;border:5px solid #0d0b0a;box-shadow:7px 7px 0 #c42222;transform:rotate(-1.2deg);font:700 33px Titulos,Impact,sans-serif;padding:12px 20px 9px">SOLO UN VERDADERO GANADOR</div>';
     document.body.appendChild(d);
+    const L = d.querySelector('.fondo svg'); L.setAttribute('width', 1200); L.setAttribute('height', 630); L.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    const Q = d.querySelector('.rot svg'); Q.setAttribute('width', 500);
   });
   await (await p.$('#og')).screenshot({ path: path.join(WEB, 'compartir.png') });
   await b.close();

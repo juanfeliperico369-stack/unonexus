@@ -6,7 +6,7 @@
   'use strict';
   const IDIOMAS = [['es', 'Español'], ['en', 'English'], ['pt', 'Português'], ['fr', 'Français'], ['it', 'Italiano'], ['de', 'Deutsch'], ['ru', 'Русский'], ['ja', '日本語'], ['zh', '中文'], ['hi', 'हिन्दी']];
   const TXT = raiz.NEXUS_TEXTOS || {}, CODIGOS = IDIOMAS.map(x => x[0]);
-  const DIC = new Map(), PLANTILLAS = [], FALTAN = new Set(), IGUALES = new Set();
+  const DIC = new Map(), PLANTILLAS = [], FALTAN = new Set();
   let ES = null, SAL = [];
   // El español se parte una sola vez y cada idioma solo cuando se elige
   function preparar(c) {
@@ -49,7 +49,6 @@
     for (const p of PLANTILLAS) {
       const m = s.match(p.re); if (!m || !SAL[p.k] || p.n < 3 && /[.!?] /.test(m[1])) continue; // «X: Y» no cruza de una frase a otra
       let r = SAL[p.k].replace(/\{(\d)\}/g, (_, k) => sub(m[+k + 1] || ''));
-      if (r === s) { IGUALES.add(s); continue; } // hay plantilla y en este idioma se escribe igual
       return esMayus(s) ? r.toUpperCase() : r;
     }
     return null;
@@ -71,7 +70,6 @@
     const p2 = patron(s2, sub);
     if (p2 != null) return (b ? b[1].replace(/[¡¿]/g, '') : '') + p2 + (b ? b[3] : '');
     const borde = x => (b ? b[1].replace(/[¡¿]/g, '') : '') + x + (b ? b[3] : '');
-    if (IGUALES.has(s2)) return borde(s2);
     q = s2.match(VERBO);
     if (q) { const f = ORDEN_VO[CODIGOS[L]], v = sub(q[1]), o = sub(q[2]); return borde(f ? f(v, o) : v + ' ' + o); }
     if (/^\p{L}+(\+\p{L}+)+$/u.test(s2)) return borde(s2.split('+').map(sub).join('+'));
@@ -82,7 +80,7 @@
     if (s2.indexOf(', ') >= 0) return s2.split(', ').map(sub).join(', ');
     const pal = s2.split(' ');
     if (pal.length > 1 && pal.every(p => DIC.has(p.toLowerCase()))) return pal.map(sub).join(' ');
-    if (!IGUALES.has(s2) && !IGUALES.has(s)) FALLO = true;
+    FALLO = true;
     return s;
   }
   // ── La capa sobre la página: traduce cada texto y los atributos que se leen en voz alta ──
@@ -141,7 +139,7 @@
     poner(c) {
       const k = Math.max(0, CODIGOS.indexOf(c));
       if (k === L && obs) return;
-      L = k; CACHE = new Map(); IGUALES.clear(); preparar(c);
+      L = k; CACHE = new Map(); preparar(c);
       if (typeof document === 'undefined') return;
       document.documentElement.lang = CODIGOS[L];
       if (document.body) { vigilar(); retraducir(); }

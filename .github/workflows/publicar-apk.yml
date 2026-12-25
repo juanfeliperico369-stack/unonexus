@@ -1,12 +1,10 @@
-# Publica una versión: al subir una etiqueta vX.Y.Z construye las APK Original y Eclipse firmadas con las llaves
-# del titular (guardadas como secretos del repositorio, nunca en el código), la web en .zip y las sumas SHA-256,
+# Publica una versión: al subir una etiqueta vX.Y.Z construye la APK firmada con la llave
+# del titular (guardada como secreto del repositorio, nunca en el código), Windows, Mac, Linux, la web en .zip y las sumas SHA-256,
 # y crea la versión (Release) en GitHub. Si faltan los secretos, avisa y no publica nada (sin marcar error).
 #
 # Secretos (Settings → Secrets and variables → Actions → New repository secret):
 #   NEXUS_KS_ORIGINAL_B64  = base64 del archivo nexus-caos-original.p12   (base64 -w0 nexus-caos-original.p12)
 #   NEXUS_KS_ORIGINAL_PASS = contraseña de esa llave
-#   NEXUS_KS_ECLIPSE_B64   = base64 del archivo nexus-caos-eclipse.p12
-#   NEXUS_KS_ECLIPSE_PASS  = contraseña de esa llave
 name: Publicar APK y web
 on:
   push:
@@ -29,9 +27,8 @@ jobs:
         id: llaves
         env:
           A: ${{ secrets.NEXUS_KS_ORIGINAL_B64 }}
-          B: ${{ secrets.NEXUS_KS_ECLIPSE_B64 }}
         run: |
-          if [ -z "$A" ] || [ -z "$B" ]; then
+          if [ -z "$A" ]; then
             echo "::warning::Faltan los secretos de firma (ver el encabezado de este archivo): no se publica nada."
             echo "hay=no" >> "$GITHUB_OUTPUT"
           else echo "hay=si" >> "$GITHUB_OUTPUT"; fi
@@ -50,23 +47,19 @@ jobs:
           unzip -q build-tools_r35.0.1_linux.zip && unzip -q platform-35_r02.zip
           echo "ANDROID_BT=$RUNNER_TEMP/sdk/android-15" >> "$GITHUB_ENV"
           echo "ANDROID_JAR=$RUNNER_TEMP/sdk/android-35/android.jar" >> "$GITHUB_ENV"
-      - name: APK Original y Eclipse firmadas
+      - name: APK firmada
         if: steps.llaves.outputs.hay == 'si'
         env:
           KO: ${{ secrets.NEXUS_KS_ORIGINAL_B64 }}
           PO: ${{ secrets.NEXUS_KS_ORIGINAL_PASS }}
-          KE: ${{ secrets.NEXUS_KS_ECLIPSE_B64 }}
-          PE: ${{ secrets.NEXUS_KS_ECLIPSE_PASS }}
         run: |
           umask 077
           echo "$KO" | base64 -d > "$RUNNER_TEMP/o.p12"
-          echo "$KE" | base64 -d > "$RUNNER_TEMP/e.p12"
           NEXUS_KS="$RUNNER_TEMP/o.p12" NEXUS_KS_PASS="$PO" NEXUS_VARIANTE=original bash tools/apk.sh
-          NEXUS_KS="$RUNNER_TEMP/e.p12" NEXUS_KS_PASS="$PE" NEXUS_VARIANTE=eclipse bash tools/apk.sh
-          rm -f "$RUNNER_TEMP/o.p12" "$RUNNER_TEMP/e.p12"
-      - name: Web en .zip y sumas SHA-256
+          rm -f "$RUNNER_TEMP/o.p12"
+      - name: Escritorio, web en .zip y sumas SHA-256
         if: steps.llaves.outputs.hay == 'si'
-        run: bash tools/paquete.sh
+        run: bash tools/escritorio.sh && bash tools/paquete.sh
       - name: Crear la versión en GitHub
         if: steps.llaves.outputs.hay == 'si' && startsWith(github.ref, 'refs/tags/')
         env:
