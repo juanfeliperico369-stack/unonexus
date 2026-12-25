@@ -194,7 +194,7 @@ Traguardo sbloccato
 Mano di carte
 Mano successiva
 Esci
-PT
+pt
 pt
 Vedi campione
 Il vero vincitore

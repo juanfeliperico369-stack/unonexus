@@ -194,7 +194,7 @@ Erfolg freigeschaltet
 Hand
 Nächste Runde
 Beenden
-PKT
+Pkt
 Pkt
 Champion ansehen
 Der wahre Gewinner

@@ -18,9 +18,19 @@ func ventana(dir, casa string) bool {
 		return false
 	}
 	runtime.LockOSThread()
-	user32.NewProc("SetProcessDpiAwarenessContext").Call(^uintptr(3)) // nitidez en cada pantalla (-4: por monitor, v2)
+	if p := user32.NewProc("SetProcessDpiAwarenessContext"); p.Find() == nil {
+		p.Call(^uintptr(3)) // nitidez en cada pantalla (-4: por monitor, v2)
+	}
+	// 1280×820 a la escala de la pantalla, sin pasar nunca del 92 % de lo que hay
+	medir := func(k uintptr) uint { v, _, _ := user32.NewProc("GetSystemMetrics").Call(k); return uint(v) }
+	escala := uint(96)
+	if p := user32.NewProc("GetDpiForSystem"); p.Find() == nil {
+		v, _, _ := p.Call()
+		escala = uint(v)
+	}
+	ancho, alto := min(1280*escala/96, medir(0)*92/100), min(820*escala/96, medir(1)*86/100)
 	w := webview2.NewWithOptions(webview2.WebViewOptions{AutoFocus: true, DataPath: filepath.Join(casa, "ventana"),
-		WindowOptions: webview2.WindowOptions{Title: titulo, Width: 1280, Height: 820, IconId: 1, Center: true}})
+		WindowOptions: webview2.WindowOptions{Title: titulo, Width: ancho, Height: alto, IconId: 1, Center: true}})
 	if w == nil {
 		return false
 	}

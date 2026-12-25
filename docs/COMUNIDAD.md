@@ -78,4 +78,4 @@ Con uno solo bien atendido alcanza para empezar. Abre el siguiente cuando el ant
 ## Lo que falta
 
 - 👤 Crear las cuentas con el mismo nombre en todas partes y pasar el enlace: se pone en `src/config.js` y aparece en el juego.
-- 🤖 Preparar los primeros seis videos con escenas del juego, cuando lo pidas.
+- 👤 Publicar los seis primeros videos. Ya están hechos con el juego de verdad y salen con `node tools/videos.js`.

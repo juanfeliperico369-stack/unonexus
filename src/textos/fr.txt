@@ -194,7 +194,7 @@ Succès débloqué
 Main
 Manche suivante
 Quitter
-PTS
+pts
 pt
 Voir le champion
 Le vrai vainqueur

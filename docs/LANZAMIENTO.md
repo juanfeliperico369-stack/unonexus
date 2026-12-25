@@ -46,7 +46,7 @@
 | Prueba cerrada: 12 personas inscritas durante 14 días seguidos, si la cuenta es personal | 👤 |
 | Cuenta de AdMob y de pagos, y crear los productos de la tabla de abajo | 👤 |
 | Paquete AAB con anuncios y compras conectados | 🤖 ✅ hecho, con anuncios de prueba |
-| Ficha en 10 idiomas y capturas (🤖 ✅ listas) y video | 🤖 prepara, 👤 sube |
+| Ficha en 10 idiomas, capturas y videos (🤖 ✅ listos) | 🤖 prepara, 👤 sube |
 
 **Decisión tuya:** declarar el juego para mayores de 13 años, o también para niños. Mi recomendación es **13 en adelante**: con niños, solo se permiten redes de anuncios certificadas y se gana menos.
 
@@ -81,7 +81,7 @@
 | App Store | Normal, con anuncios y compras | `node tools/build.js --canal=ios` (falta la app) |
 | Steam, Epic, Microsoft | Completa, sin anuncios | `bash tools/escritorio.sh pago` |
 
-**Ojo con Steam, Epic y Microsoft:** el programa de escritorio abre el juego con el navegador que ya tiene el equipo. Para la descarga gratis está bien. Para una tienda conviene que traiga su propia ventana, para que funcione la capa de Steam y no dependa de nada. Es lo que falta para la etapa 3.
+**Steam, Epic y Microsoft:** desde la 3.1.0 el programa de escritorio abre el juego en su propia ventana, sin navegador. En Linux y Steam Deck hace falta WebKitGTK; si no está, usa el navegador. La capa de Steam (Mayús + Tab) está sin probar: hay que verla dentro de Steam.
 
 ## Productos para las tiendas
 

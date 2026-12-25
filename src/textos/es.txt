@@ -194,7 +194,7 @@ Logro desbloqueado
 Mano
 Siguiente partida
 Salir
-PTS
+pts
 pt
 Ver campeón
 El verdadero ganador

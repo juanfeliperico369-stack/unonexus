@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: escritorio-${{ github.ref }}
+  group: escritorio-${{ github.sha }}
   cancel-in-progress: true
 jobs:
   abrir:
