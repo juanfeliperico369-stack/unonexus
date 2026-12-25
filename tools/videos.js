@@ -79,8 +79,8 @@ async function hacer(b, k) {
   }, [v.tema, v.seg, sonidos]); await s.close();
   fs.writeFileSync(path.join(D, '.' + k + '.pcm'), Buffer.from(wav, 'base64'));
   const sal = path.join(D, k + '-' + v.n + '.mp4');
-  await new Promise(r => spawn('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(D, '.' + k + '.mp4'), '-f', 's16le', '-ar', '44100', '-ac', '2', '-i', path.join(D, '.' + k + '.pcm'), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', sal], { stdio: 'inherit' }).on('close', r));
-  fs.readdirSync(D).filter(f => f[0] === '.' && f.indexOf(k) > 0).forEach(f => fs.unlinkSync(path.join(D, f)));
+  const cod = await new Promise(r => spawn('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(D, '.' + k + '.mp4'), '-f', 's16le', '-ar', '44100', '-ac', '2', '-i', path.join(D, '.' + k + '.pcm'), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', sal], { stdio: 'inherit' }).on('close', r)); if (cod) throw new Error('No salió el video ' + k);
+  fs.readdirSync(D).filter(f => f.startsWith('.' + k + '.')).forEach(f => fs.unlinkSync(path.join(D, f)));
   if (process.env.TIEMPOS) console.log(sonidos.map(x => x[0].toFixed(1) + ' ' + x[1]).join(', '));
   console.log('✓ ' + path.basename(sal) + ' ' + v.seg + ' s, ' + (fs.statSync(sal).size / 1048576).toFixed(1) + ' MB, ' + sonidos.length + ' sonidos');
 }

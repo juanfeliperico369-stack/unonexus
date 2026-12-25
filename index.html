@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ci2KGzJjlSQi+o/tk1nfII94rTKX/u7SlnDr2CcpHaU=' 'sha256-1jXhWqrloWPpGVBXH8IGiYBmKEUve2bXh+MM6ODfa7A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ci2KGzJjlSQi+o/tk1nfII94rTKX/u7SlnDr2CcpHaU=' 'sha256-6uirDthmMPs/Cx3uGUZEr0TP16uYlgVsioS2kQOrVI0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1c1230">
@@ -4381,10 +4381,10 @@ body[data-p=inicio] #fondo .lugar{opacity:.5}
     const a = soltarCarta(); if (!a.clon) return;
     setTimeout(() => { arrastre.hubo = false; }, 60);
     if (e.type !== 'pointerup' || !G || pantalla !== 'mesa') { devolver(a); return; }
-    // Fuerza del tiro: lo que recorrió el dedo en la última décima de segundo
-    const u = a.h[a.h.length - 1], p = a.h.find(q => u[0] - q[0] < 100) || u, dt = Math.max(16, u[0] - p[0]), quieto = e.timeStamp - u[0] > 90, vx = quieto ? 0 : (u[1] - p[1]) / dt, vy = quieto ? 0 : (u[2] - p[2]) / dt, vel = Math.hypot(vx, vy);
+    // Fuerza del tiro: lo que recorrió el dedo en la última décima de segundo (en un celular lento hay pocos puntos: sirve el anterior)
+    const u = a.h[a.h.length - 1], p = a.h.find(q => q !== u && u[0] - q[0] < 100) || (a.h.length > 1 && u[0] - a.h[a.h.length - 2][0] < 260 ? a.h[a.h.length - 2] : u), dt = Math.max(16, u[0] - p[0]), quieto = e.timeStamp - u[0] > 120, vx = quieto ? 0 : (u[1] - p[1]) / dt, vy = quieto ? 0 : (u[2] - p[2]) / dt, vel = Math.hypot(vx, vy);
     let cae = enMesa(a, a.cx, a.cy);
-    if (!cae && vel > .45) for (let k = 60; k <= 420; k += 40) if (enMesa(a, a.cx + vx * k, a.cy + vy * k)) { cae = true; break; }
+    if (!cae && vel > .45) for (let k = 60; k <= 420; k += 40) if (enMesa(a, a.cx + vx * k, a.cy + vy * k) || enMesa(a, a.x + vx * k, a.y + vy * k)) { cae = true; break; }
     const v = vistaActual();
     if (a.id == null) { // del mazo a la mano
       const r = v.acciones && v.acciones.find(x => x.t === 'robar'); a.clon.remove();
