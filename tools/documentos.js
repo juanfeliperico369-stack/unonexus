@@ -1,10 +1,10 @@
 // Documentos para leer: la historia y los diseños, sacados del código del juego para que siempre coincidan con él.
-//   node tools/documentos.js    → docs/HISTORIA.md y dist/documentos/Nexus-Caos-{Historia,Disenos}.{html,pdf}
+//   node tools/documentos.js    → docs/HISTORIA.md y dist/documentos/Nexus-Caos-{Historia,Disenos,Planes}.{html,pdf}
 'use strict';
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const R = path.join(__dirname, '..'), V = require('../package.json').version, S = path.join(R, 'dist', 'documentos');
-const H = require('../src/historia.js'), M = require('../src/motor.js');
+const H = require('../src/historia.js'), M = require('../src/motor.js'), K = (globalThis.Motor = M, require('../src/campana.js'));
 fs.mkdirSync(S, { recursive: true });
 const FRASES = ['El caos crea y destruye.', 'Toda la belleza surge de lo caótico, y del orden también rompe en caos.', 'Así el espacio temporal inicia sin un fin, y el fin sin un inicio.'];
 const HILOS = [
@@ -21,7 +21,10 @@ const FUENTES = [
   ['Escarcha', 'Snorri Sturluson, «Gylfaginning» (Ginnungagap) · hielo de Dome C, Antártida, proyecto EPICA'], ['Trueno', 'Relámpago del Catatumbo · Stanley Miller y Harold Urey, experimento de 1952'],
   ['La regla', '«Libro de los muertos» (el peso del corazón) · «Zhuangzi», capítulo 7 (Hundun)'], ['Vórtice', 'Hesíodo, «Teogonía», verso 116 · cuenta de 52 factorial · uróboros en papiros griegos y egipcios']
 ];
-const PREGUNTAS = ['¿Nadie debe quedar explicado al final, o prefieres que cada jugador lo adivine?', '¿El Orden te cae bien? Hoy se despide sonriendo. Podría quedar solo como rival.', '¿Falta algún lugar de Colombia? Hoy salen la sabana, el Tequendama, Guatavita y, aquí al lado, el Catatumbo.', '¿Quieres un guardián con el nombre o la cara de alguien tuyo? Hay espacio para uno más sin tocar las cuentas.', '¿Los tres finales te parecen parejos? Ninguno debe sentirse como castigo.'];
+const PREGUNTAS = ['¿Nadie debe quedar explicado al final, o prefieres que cada jugador lo adivine?', '¿El Orden te cae bien? Hoy se despide sonriendo. Podría quedar solo como rival.', '¿Te gustan los nombres de las cien mezclas? Son fáciles de cambiar uno por uno.', '¿Falta algún lugar de Colombia? Hoy salen la sabana, el Tequendama, Guatavita y, aquí al lado, el Catatumbo.', '¿Quieres un guardián con el nombre o la cara de alguien tuyo? Hay espacio para uno más sin tocar las cuentas.', '¿Los tres finales te parecen parejos? Ninguno debe sentirse como castigo.'];
+const nomNivel = x => x.tipo === 'guardian' ? x.rivales[0] : x.es.length === 1 ? M.NOMBRE[x.es[0]] : M.nombreFusion(x.es);
+const mez = x => x.tipo === 'guardian' ? 'duelo' : x.es.map(e => M.NOMBRE[e]).join(' + ');
+const CAMP = 'Es la campaña de Combos Ataque y va aparte de las diez temporadas. Con ocho elementos se pueden hacer 92 mezclas de una, dos o tres cartas. Sumando los ocho guardianes dan cien niveles exactos: ninguno se repite. Cada región suma un elemento y trae todas sus mezclas con los anteriores. La primera estrella es lograr la mezcla; las otras dos, ganar y ganar bien.';
 const metaTxt = p => { const n = p.dato; return { gana: n > 1 ? 'gana ' + n + ' partidas' : 'gana una partida', racha: 'gana ' + n + ' partidas seguidas', cierra: 'gana poniendo ' + (M.NOMBRE[n] || n) + ' de última', combo: 'juega ' + n + ' combos', fusion: n > 1 ? 'lanza ' + n + ' fusiones' : 'lanza una fusión', campeon: 'llega a ' + n + ' puntos' }[p.meta]; };
 const prob = p => M.MODOS[p.modo].n + ' · ' + metaTxt(p) + (p.rivales.length ? ' · contra ' + p.rivales.join(', ') : ' · a solas');
 
@@ -33,7 +36,7 @@ H.TIERRAS.forEach((T, t) => {
   for (let c = 0; c < 3; c++) { const x = H.cap(t, c); md += '\n### ' + (t + 1) + '.' + (c + 1) + ' ' + x.titulo + '\n\n' + x.v.join('\n\n') + '\n\n- **' + x.op[0] + '** (Orden) → ' + x.res[0] + '\n- **' + x.op[1] + '** (Caos) → ' + x.res[1] + '\n\n*Problema:* ' + prob(x.p) + '.\n'; }
   md += '\n**Códice:** ' + H.DATOS[t].join(' · ') + '\n';
 });
-md += '\n## Los tres finales\n\n' + Object.values(H.FINALES).map(f => '### ' + f[0] + '\n\n' + f[1] + '\n\n' + f[2]).join('\n\n') + '\n\n## Cierre\n\n' + H.CIERRE.join('\n\n') + '\n\n## De dónde sale\n\n' + FUENTES.map(f => '- **' + f[0] + ':** ' + f[1]).join('\n') + '\n\n## Preguntas para el autor\n\n' + PREGUNTAS.map((p, i) => (i + 1) + '. ' + p).join('\n') + '\n';
+md += '\n## Los tres finales\n\n' + Object.values(H.FINALES).map(f => '### ' + f[0] + '\n\n' + f[1] + '\n\n' + f[2]).join('\n\n') + '\n\n## Cierre\n\n' + H.CIERRE.join('\n\n') + '\n\n## La campaña · Las cien mezclas\n\n' + CAMP + '\n' + K.TIERRAS.map((T, t) => '\n### ' + (t + 1) + ' · ' + M.NOMBRE[T[0]] + ', con ' + T[1] + '\n\n- Al llegar: ' + T[3] + '\n- Al terminar: ' + T[4] + '\n- Niveles: ' + K.deTierra(t).map(x => x.n + ' ' + nomNivel(x) + ' (' + mez(x) + ')').join(' · ') + '\n').join('') + '\n## De dónde sale\n\n' + FUENTES.map(f => '- **' + f[0] + ':** ' + f[1]).join('\n') + '\n\n## Preguntas para el autor\n\n' + PREGUNTAS.map((p, i) => (i + 1) + '. ' + p).join('\n') + '\n';
 fs.writeFileSync(path.join(R, 'docs', 'HISTORIA.md'), md);
 
 // ---------------------------------------------------------------- Páginas dibujadas con el arte del juego
@@ -51,8 +54,20 @@ main{max-width:860px;margin:0 auto;background:var(--papel);padding:0 34px 40px}h
 .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}.g6{grid-template-columns:repeat(6,1fr)}.mar{border:4px solid var(--tinta);background:#000;overflow:hidden;aspect-ratio:16/10}.mar svg{width:100%!important;height:100%!important;display:block;position:static!important}
 .col{height:74px;border:3.5px solid var(--tinta)}.tema{border:3.5px solid var(--tinta);display:grid;grid-template-columns:2fr 1fr 1fr 1fr;height:78px}.osc{background:var(--tinta);padding:16px}.osc svg{max-width:100%}
 .rem{position:relative;height:150px;overflow:hidden;background:#17120f;border:4px solid var(--tinta)}.rem svg{position:absolute;inset:0;margin:auto;width:100%;height:100%}
+.reg{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;margin-top:22px;break-after:avoid}.reg h3{margin:0}.reg .cara{width:96px;height:96px}.cien{columns:2;font-size:15px;line-height:1.35;margin:8px 0;padding-left:34px}.cien b{font-family:Titulos,Impact,sans-serif;font-weight:400;font-size:16.5px}table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0;line-height:1.35}td,th{border:2px solid var(--tinta);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--tinta);color:var(--papel)}tr{break-inside:avoid}blockquote{margin:12px 0;padding:4px 16px;border-left:9px solid var(--rojo);background:#fbf5e3}code{font-size:.88em;background:#e0d4b6;padding:1px 4px}a{color:#8a1717;overflow-wrap:anywhere}
 h1{break-after:avoid}.nueva{break-before:page;margin-top:0}main{-webkit-box-decoration-break:clone}footer{border-top:5px solid var(--tinta);margin-top:34px;padding-top:12px;font-size:14px}@page{size:A4;margin:9mm 0;background:#efe6d0}@page:first{margin-top:0}@media print{body{background:var(--papel)}main{max-width:none}.g3 .carta-svg{max-width:150px;margin:auto}h3{break-after:avoid}}
 `;
+// Markdown sencillo (el de docs/): títulos, tablas, listas, citas, negrilla, código y enlaces
+const html = md => {
+  const li = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*]+)\*/g, '$1<i>$2</i>').replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, a, u) => /^https/.test(u) ? '<a href="' + u + '">' + a + '</a>' : a);
+  return md.replace(/^# .*\n/, '').split(/\n{2,}/).map(b => b.trim()).filter(Boolean).map(b => {
+    const l = b.split('\n'), h = b.match(/^(#{2,3}) (.*)/); if (h) { const n = h[1].length - 1; return '<h' + (n === 1 ? 1 : 3) + '>' + li(h[2]) + '</h' + (n === 1 ? 1 : 3) + '>' + (l.length > 1 ? html(l.slice(1).join('\n')) : ''); }
+    if (l[0][0] === '|') { const f = l.filter(x => !/^\|[-| ]+\|$/.test(x)).map(x => x.slice(1, -1).split('|').map(c => li(c.trim()))); return '<table><tr>' + f[0].map(c => '<th>' + c + '</th>').join('') + '</tr>' + f.slice(1).map(x => '<tr>' + x.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</table>'; }
+    if (l[0][0] === '>') return '<blockquote>' + li(l.map(x => x.replace(/^> ?/, '')).join(' ')) + '</blockquote>';
+    if (/^(- |\d+\. )/.test(l[0])) { const t = l[0][0] === '-' ? 'ul' : 'ol'; return '<' + t + '>' + l.join('\n').split(/\n(?=- |\d+\. )/).map(x => '<li>' + li(x.replace(/^(- |\d+\. )/, '')) + '</li>').join('') + '</' + t + '>'; }
+    return '<p>' + li(l.join(' ')) + '</p>';
+  }).join('');
+};
 const REMATES = fuente('estilo.css').split('\n').filter(l => /^\.(vortice|mini-remate|r-\w+ )|^\.flash\.r-tinta/.test(l)).join('\n') + '.mini-remate{width:100%;height:150px;border:4px solid #0d0b0a;border-radius:0;--tr:0}.mini-remate .vortice{scale:.5;display:block}';
 const pagina = (t, cuerpo, sprite) => '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + t + '</title><style>' + CSS + REMATES + '@media(max-width:640px){main{padding:0 16px 30px}.lug{margin-inline:-16px;height:210px}.lug .cara{width:130px;height:130px;right:8px}.port{height:300px}.port .rotulo{left:16px;width:250px}.op{grid-template-columns:1fr}.g5,.g6,.g4,.g3{grid-template-columns:repeat(2,1fr)}h1{font-size:34px}}</style></head><body>' + sprite + '<main>' + cuerpo + '<footer>Nexus Caos ' + V + ' · Un juego de OneZero por Infinite Tree · © 2026, todos los derechos reservados.</footer></main></body></html>';
 
@@ -75,7 +90,7 @@ const pagina = (t, cuerpo, sprite) => '<!doctype html><html lang="es"><head><met
       h += '<div class="cod"><b class="s">Códice</b><ul>' + H.DATOS[t].map(d => '<li>' + d + '</li>').join('') + '</ul></div>';
     });
     Object.values(H.FINALES).forEach(f => { h += '<article>' + lug(f[3], '<h2>' + f[0] + '</h2><small>Final</small>') + '<p>' + f[1] + '</p><p>' + f[2] + '</p></article>'; });
-    h += '<h1>Cierre</h1>' + H.CIERRE.map(x => '<p>' + x + '</p>').join('') + '<h1>De dónde sale</h1><p>Los mitos se cuentan con respeto y como lo que son: relatos de sus pueblos. La ciencia va aparte y dicha como ciencia. La alquimia se presenta como intento que falló y dejó algo.</p><ul>' + FUENTES.map(f => '<li><b>' + f[0] + ':</b> ' + f[1] + '</li>').join('') + '</ul><h1>Preguntas para ti</h1><ol>' + PREGUNTAS.map(q => '<li>' + q + '</li>').join('') + '</ol>';
+    h += '<h1>Cierre</h1>' + H.CIERRE.map(x => '<p>' + x + '</p>').join('') + lug('tormenta', '<h2>Las cien mezclas</h2><small>La campaña de Combos Ataque</small>', C.cara('Centella', 'furia'), 'nueva') + '<!--CAMP--><h1>De dónde sale</h1><p>Los mitos se cuentan con respeto y como lo que son: relatos de sus pueblos. La ciencia va aparte y dicha como ciencia. La alquimia se presenta como intento que falló y dejó algo.</p><ul>' + FUENTES.map(f => '<li><b>' + f[0] + ':</b> ' + f[1] + '</li>').join('') + '</ul><h1>Preguntas para ti</h1><ol>' + PREGUNTAS.map(q => '<li>' + q + '</li>').join('') + '</ol>';
     // ---- Diseños
     const EL = ['fuego', 'agua', 'tierra', 'aire', 'rayo', 'metal', 'madera', 'hielo', 'caos'], INTENCION = { fuego: 'impulso', agua: 'calma', tierra: 'peso', aire: 'soltura', rayo: 'sobresalto', metal: 'filo', madera: 'paciencia', hielo: 'pausa', orden: 'medida', caos: 'hueco' };
     const LN = { nexo: ['El Nexo', 'Clásico · inicio y final'], jardin: ['El jardín', 'Sin Caos · final del Orden'], fogata: ['La fogata', 'Familiar'], faro: ['El faro', 'Solitario'], taller: ['El taller', 'Combos'], tormenta: ['La tormenta', 'Combos Ataque · Trueno'], volcan: ['El volcán', 'Temporada 1'], monte: ['El monte', 'Temporada 2'], mar: ['El mar', 'Temporada 3'], aire: ['Las islas del aire', 'Temporada 4'], bosque: ['El bosque', 'Temporada 5'], engranes: ['La forja', 'Temporada 6'], glaciar: ['El glaciar', 'Temporada 7'], orden: ['El templo del Orden', 'Temporada 9'], caos: ['El vórtice', 'Temporada 10'] };
@@ -94,8 +109,10 @@ const pagina = (t, cuerpo, sprite) => '<!doctype html><html lang="es"><head><met
       '<h1>Golpes</h1><p>Cada elemento suena distinto y se escribe distinto.</p>' + g(4, de('golpe').map((id, k) => { const e = EL[k % 9]; return fig(C.golpe(C.VOZ[e], C.COL[e], id, 9), PR.nombreDe('golpe', id), nv('golpe', id)); })) +
       '<h1>Remates</h1><p>Lo que pasa en la pantalla cuando una partida termina.</p>' + g(3, de('remate').map(id => fig('<div class="mini-remate r-' + id + '"><span class="vortice">' + E.REMATE[id]() + '</span></div>', PR.nombreDe('remate', id), nv('remate', id)))) +
       '<h1>Títulos</h1><p>' + de('titulo').slice(1).map(id => PR.nombreDe('titulo', id)).join(' · ') + '</p><h1>Pantallas</h1><!--PANT--><h1>Letra</h1><p><b>TeX Gyre Heros Condensed</b> para títulos, <b>Inter</b> para los botones y <b>Courier Prime</b> para la narración, todas con licencia libre (ver <code>docs/LICENCIAS-TERCEROS.md</code>). En japonés, chino, ruso e hindi se usa la letra del propio equipo.</p>';
-    return { h, d, sprite: document.body.firstElementChild.outerHTML };
+    const caras = {}; ['Ígnea', 'Céfiro', 'Marea', 'Raíz', 'Savia', 'Filo', 'Escarcha', 'Centella'].forEach(n => { caras[n] = C.cara(n, 'calma'); });
+    return { h, d, caras, sprite: document.body.firstElementChild.outerHTML };
   }, { FRASES, HILOS, FUENTES, PREGUNTAS, V });
+  r.h = r.h.replace('<!--CAMP-->', '<p>' + CAMP + '</p>' + K.TIERRAS.map((T, t) => '<article class="reg"><div>' + r.caras[T[1]] + '</div><div><h3>' + (t + 1) + ' · ' + M.NOMBRE[T[0]] + '</h3><p>' + T[3] + '<br><i>Al terminar:</i> ' + T[4] + '</p></div></article><ol class="cien" start="' + (K.INICIO[t] + 1) + '">' + K.deTierra(t).map(x => '<li><b>' + nomNivel(x) + '</b> ' + mez(x) + '</li>').join('') + '</ol>').join(''));
   r.h = r.h.replace(/<!--P(\d)(\d)-->/g, (_, t, c) => prob(H.cap(+t, +c).p));
   const css = fuente('estilo.css'), var_ = (id, v) => { const m = (id === 'papel' ? css : (css.match(new RegExp('\\[data-tema=' + id + '\\]\\{[^}]*')) || [''])[0]).match(new RegExp('--' + v + ':([^;}]+)')); return m ? m[1] : '#000'; };
   r.d = r.d.replace(/<!--T(\w+)-->/g, (_, id) => '<div class="tema">' + ['papel', 'papel2', 'tinta', 'rojo'].map(v => '<span style="background:' + var_(id, v) + '"></span>').join('') + '</div>');
@@ -105,12 +122,14 @@ const pagina = (t, cuerpo, sprite) => '<!doctype html><html lang="es"><head><met
     await x.evaluate(f); await x.waitForTimeout(q); const s = (await x.screenshot({ type: 'jpeg', quality: 72 })).toString('base64'); await x.close(); return '<img alt="" src="data:image/jpeg;base64,' + s + '" style="border:4px solid #0d0b0a">';
   };
   const mesa = "NexusUI.iniciar({modo:'ataque',jugadores:[{nombre:'Tú',tipo:'humano'},{nombre:'Ígnea',tipo:'bot',nivel:1},{nombre:'Marea',tipo:'bot',nivel:1}],semilla:5})";
-  const F = await Promise.all([foto(200, 390, 800, '0'), foto(500, 390, 800, "NexusJuego.abrirModo('sincaos')"), foto(3500, 390, 800, mesa), foto(2600, 390, 800, "NexusUI.ACC.capitulo({dataset:{v:'0.0'}})"), foto(300, 390, 800, "NexusUI.ir('historia')"), foto(300, 390, 800, "NexusUI.ir('coleccion')"), foto(3500, 960, 480, mesa)]);
+  const F = await Promise.all([foto(200, 390, 800, '0'), foto(500, 390, 800, "NexusJuego.abrirModo('sincaos')"), foto(3500, 390, 800, mesa), foto(2600, 390, 800, "NexusUI.ACC.capitulo({dataset:{v:'0.0'}})"), foto(300, 390, 800, "NexusUI.ir('historia')"), foto(300, 390, 800, "NexusUI.ir('coleccion')"), foto(3500, 960, 480, mesa), foto(400, 390, 800, "for(let i=1;i<22;i++)Progreso.P.camp[i]=1+i%3;NexusUI.ACC.campana()"), foto(500, 390, 800, "NexusUI.ACC.campana();NexusCamino.hoja(26)"), foto(4500, 390, 800, "NexusCamino.empezar(48)")]);
   const fg = (x, n) => '<figure>' + x + '<figcaption><b>' + n + '</b></figcaption></figure>';
-  r.d = r.d.replace('<!--PANT-->', '<div class="g g3">' + ['Inicio: la rueda', 'Entrar a un modo', 'La mesa', 'Un capítulo', 'El mapa de la historia', 'La colección'].map((n, k) => fg(F[k], n)).join('') + '</div><div class="g">' + fg(F[6], 'La mesa, acostada') + '</div>');
-  for (const [n, t, c] of [['Historia', 'Nexus Caos · La historia', r.h], ['Disenos', 'Nexus Caos · Los diseños', r.d]]) {
+  r.d = r.d.replace('<!--PANT-->', '<div class="g g3">' + ['Inicio: la rueda', 'Entrar a un modo', 'La mesa', 'Un capítulo', 'El mapa de la historia', 'La colección'].map((n, k) => fg(F[k], n)).concat(['La campaña', 'Un nivel de la campaña', 'La campaña en la mesa'].map((n, k) => fg(F[7 + k], n))).join('') + '</div><div class="g">' + fg(F[6], 'La mesa, acostada') + '</div>');
+  const PLAN = [['NEGOCIO', 'Negocio', 'taller', 'Filo'], ['LANZAMIENTO', 'Lanzamiento', 'faro', 'Centella'], ['COMUNIDAD', 'Comunidad', 'fogata', 'Ígnea']], lugares = await p.evaluate(a => a.map(x => window.Comic.lugar(x[2]) + window.Comic.cara(x[3], 'calma')), PLAN);
+  r.p = PLAN.map((x, k) => '<div class="lug ' + (k ? 'nueva' : '') + '">' + lugares[k] + '<div class="cap"><h2>' + x[1] + '</h2><small>Nexus Caos</small></div></div>' + html(fs.readFileSync(path.join(R, 'docs', x[0] + '.md'), 'utf8'))).join('');
+  await Promise.all([['Planes', 'Nexus Caos · Negocio, lanzamiento y comunidad', r.p], ['Historia', 'Nexus Caos · La historia', r.h], ['Disenos', 'Nexus Caos · Los diseños', r.d]].map(async ([n, t, c]) => {
     const a = path.join(S, 'Nexus-Caos-' + n + '.html'); fs.writeFileSync(a, pagina(t, c, r.sprite));
     const q = await b.newPage(); await q.goto('file://' + a); await q.evaluate(() => document.fonts.ready); await q.pdf({ path: a.replace('.html', '.pdf'), format: 'A4', printBackground: true }); await q.close();
-  }
+  }));
   await b.close(); console.log(fs.readdirSync(S).map(f => f + ' ' + Math.round(fs.statSync(path.join(S, f)).size / 1024) + ' KB').join('\n'));
 })().catch(e => { console.error(e); process.exit(1); });

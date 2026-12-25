@@ -15,4 +15,7 @@ las fuentes por sí solas y se conserven sus avisos de copyright. Textos complet
 - GUST Font License: https://www.gust.org.pl/projects/e-foundry/licenses
 
 Herramientas usadas solo para construir (no se distribuyen): Node.js, Playwright/Chromium (pruebas),
-Android build-tools y plataforma 35 (Google), OpenJDK.
+Android build-tools y plataforma 35 (Google), OpenJDK, `rsrc` (ícono de Windows, licencia MIT).
+
+Los programas de Windows, Mac y Linux se compilan con Go y solo usan su librería estándar (licencia BSD de 3 cláusulas,
+© The Go Authors: https://go.dev/LICENSE). No traen navegador: usan el que tenga el equipo.

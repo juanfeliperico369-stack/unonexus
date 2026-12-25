@@ -23,7 +23,7 @@
 
 ## Cuánto tarda alguien en conseguirlo todo
 
-Llegar al nivel 100 toma unas 1.100 partidas contando lo que dan los capítulos, unas 45 horas. Los primeros cinco niveles salen en las primeras 12 partidas, para que el juego premie desde el comienzo. Los números están en `src/progreso.js`.
+Llegar al nivel 100 toma unas 1.100 partidas contando lo que dan los capítulos, unas 45 horas. Los primeros cinco niveles salen en las primeras 12 partidas, para que el juego premie desde el comienzo. La campaña de cien niveles aporta cerca del 30 % de esa experiencia, así que quien la juega llega antes. Los números están en `src/progreso.js`.
 
 ## Simulación a 24 meses
 

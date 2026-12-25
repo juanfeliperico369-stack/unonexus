@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OQxOIbHtTA75vwIuCHjM7ZBQnbDngJclvnHDqhotjuQ=' 'sha256-Ze5vY8D5hcJWfEFyIFquzDcY+JIz2WvwXMGlDyGlvPA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OQxOIbHtTA75vwIuCHjM7ZBQnbDngJclvnHDqhotjuQ=' 'sha256-+MaHQRK9J/miJ5J6OjmBxcMZ2uUqbn1m8rYlHZhOqK0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0b0a">
@@ -2423,7 +2423,7 @@ body[data-p=inicio] #fondo .lugar{opacity:.5}
     INICIO.push(NIVELES.length);
     mezclas.forEach((es, k) => {
       let r = t < 2 ? 'normal' : RITMO[(k + t) % 10]; if (r === 'sinescudo' && t < 5) r = 'larga'; if (r === 'caos' && t < 3) r = 'normal'; if (r === 'corta' && es.length === 3) r = 'larga';
-      const n = r === 'corta' ? 2 : es.length === 3 || t > 3 ? 2 + (k % (t > 5 ? 3 : 2)) : 2, dif = t < 4 ? 1 : t < 7 ? 1 + (k % 3 ? 1 : 0) : 2;
+      const n = r === 'corta' ? 2 : es.length === 3 || t > 3 ? 2 + (k % (t > 5 && es.length === 3 ? 3 : 2)) : 2, dif = t < 4 ? 1 : t < 7 ? 1 + (k % 3 ? 1 : 0) : 2;
       NIVELES.push({ n: NIVELES.length + 1, t, tipo: 'mezcla', es, regla: r, jug: n, dif, fina: k % 2 || r === 'sinescudo' ? 'veloz' : 'limpia', turnos: r === 'larga' || t < 4 ? 9 : 7, rivales: BOTS[ORDEN[(t + k) % (t + 1)]].slice(0, n - 1) });
     });
     NIVELES.push({ n: NIVELES.length + 1, t, tipo: 'guardian', es: [e], regla: 'don', jug: 2, dif: t < 3 ? 1 : t < 6 ? 2 : 3, rivales: [T[1]] });

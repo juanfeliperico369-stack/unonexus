@@ -170,3 +170,11 @@ Formato: fecha · etapa · qué cambió · qué se probó · qué falta.
 - La fuente de los títulos con las letras del portugués. ✅
 - Prueba nueva `tests/idiomas.js` (en `npm test`). APK oficiales 2.6.0. ✅
 - 2026-12-24 · Reporte del estado, valoración y plan de lanzamiento a 24 meses (`docs/REPORTE-ESTADO.md`, `tools/simular-lanzamiento.js`). ✅
+
+## 2026-12-25 · v3.0.0 «El juego completo» (Claude, `claude/optimistic-cerf-jtnb9w`)
+- Mazo de 102, ritmo real, Sin Caos y Combos Ataque con ocho elementos. ✅
+- Arte de novela gráfica, rueda de modos, lugares, historia de 30 capítulos, 100 niveles y 100 objetos. ✅
+- Campaña «Las cien mezclas»: cien niveles; un bot los jugó todos y ninguno queda imposible. ✅
+- Diez idiomas, música nueva, programas de Windows, Mac y Linux. ✅
+- Documentos: historia, diseños, negocio, lanzamiento y comunidad. ✅
+- Pruebas en verde: reglas, seguridad, interfaz, LAN, Bluetooth simulado, extras, idiomas y campaña. ✅ Equipos reales: 👤

@@ -18,8 +18,8 @@ function persona(J, x, pr) {
   const gasta = a => es(a).reduce((k, e) => k + (x.es.indexOf(e) >= 0 && cuenta[e] < 2 ? 10 : 0), 0) - a.ids.length * .5;
   return ju.slice().sort((a, b) => gasta(a) - gasta(b))[0];
 }
-const res = C.NIVELES.map(x => {
-  const c = [0, 0, 0, 0]; const V = x.dif === 3 ? Math.ceil(N / 4) : N;
+const jugar = (x, V) => {
+  const c = [0, 0, 0, 0];
   for (let k = 0; k < V; k++) {
     const J = M.crearJuego({ modo: 'ataque', reto: C.reto(x), dir: 0, semilla: 1 + k * 97 + x.n * 1009, jugadores: [{ nombre: 'Tú', tipo: 'humano', nivel: 2 }].concat(x.rivales.map(n => ({ nombre: n, tipo: 'bot', nivel: x.dif }))) }), pr = C.nuevo(); let q = null;
     for (let z = 0; z < 9; z++) {
@@ -30,9 +30,12 @@ const res = C.NIVELES.map(x => {
     for (let e = 1; e <= q.estrellas; e++) c[e]++;
   }
   return { x, p: c.map(v => v / V) };
-});
+};
+// Con pocas partidas un nivel puede parecer malo por azar: el dudoso se vuelve a medir con 400
+const dudoso = q => q.p[1] < .25 || (q.x.dif < 3 && !q.p[3]);
+const res = C.NIVELES.map(x => { const q = jugar(x, x.dif === 3 ? Math.ceil(N / 4) : N); return dudoso(q) ? jugar(x, x.dif === 3 ? 60 : 400) : q; });
 C.TIERRAS.forEach((T, t) => { const g = res.filter(q => q.x.t === t), m = e => Math.round(100 * g.reduce((a, q) => a + q.p[e], 0) / g.length); console.log('  ' + T[0].padEnd(7) + String(g.length).padStart(3) + ' niveles · ★ ' + m(1) + ' % · ★★ ' + m(2) + ' % · ★★★ ' + m(3) + ' %'); });
-res.forEach(q => { ok(q.p[1] >= .2, 'nivel ' + q.x.n + ' (' + q.x.es + ', ' + q.x.regla + ', ' + q.x.jug + 'j) muy difícil: ' + q.p[1]); if (N >= 40 && q.x.dif < 3) ok(q.p[3] > 0, 'nivel ' + q.x.n + ' (' + q.x.es + ', ' + q.x.regla + ', ' + q.x.fina + ') sin tres estrellas'); });
+res.forEach(q => { ok(q.p[1] >= .2, 'nivel ' + q.x.n + ' (' + q.x.es + ', ' + q.x.regla + ', ' + q.x.jug + 'j) muy difícil: ' + q.p[1]); if (q.x.dif < 3) ok(q.p[3] > 0, 'nivel ' + q.x.n + ' (' + q.x.es + ', ' + q.x.regla + ', ' + q.x.fina + ') sin tres estrellas'); });
 ok(largas <= N * 100 * .005, 'partidas que no terminan: ' + largas);
 console.log('  partidas de más de 900 turnos: ' + largas);
 console.log(mal ? 'FALLÓ ✘ ' + mal : 'OK ✔'); process.exit(mal ? 1 : 0);

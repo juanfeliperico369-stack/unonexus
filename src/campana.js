@@ -29,7 +29,7 @@
     INICIO.push(NIVELES.length);
     mezclas.forEach((es, k) => {
       let r = t < 2 ? 'normal' : RITMO[(k + t) % 10]; if (r === 'sinescudo' && t < 5) r = 'larga'; if (r === 'caos' && t < 3) r = 'normal'; if (r === 'corta' && es.length === 3) r = 'larga';
-      const n = r === 'corta' ? 2 : es.length === 3 || t > 3 ? 2 + (k % (t > 5 ? 3 : 2)) : 2, dif = t < 4 ? 1 : t < 7 ? 1 + (k % 3 ? 1 : 0) : 2;
+      const n = r === 'corta' ? 2 : es.length === 3 || t > 3 ? 2 + (k % (t > 5 && es.length === 3 ? 3 : 2)) : 2, dif = t < 4 ? 1 : t < 7 ? 1 + (k % 3 ? 1 : 0) : 2;
       NIVELES.push({ n: NIVELES.length + 1, t, tipo: 'mezcla', es, regla: r, jug: n, dif, fina: k % 2 || r === 'sinescudo' ? 'veloz' : 'limpia', turnos: r === 'larga' || t < 4 ? 9 : 7, rivales: BOTS[ORDEN[(t + k) % (t + 1)]].slice(0, n - 1) });
     });
     NIVELES.push({ n: NIVELES.length + 1, t, tipo: 'guardian', es: [e], regla: 'don', jug: 2, dif: t < 3 ? 1 : t < 6 ? 2 : 3, rivales: [T[1]] });

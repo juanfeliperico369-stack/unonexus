@@ -38,8 +38,9 @@ Con uno solo bien atendido alcanza para empezar. Abre el siguiente cuando el ant
 2. **Diez segundos para decidir.** Tres cartas en mano, una en la mesa. «¿Cuál juegas?». La respuesta va en los comentarios.
 3. **Un dato del códice.** «La palabra gas la inventaron pensando en caos». Una viñeta y una frase.
 4. **Orden o Caos.** Una decisión de la historia, con encuesta. El domingo se muestra qué eligió la gente.
-5. **Cómo se dibuja.** Una cara o una carta apareciendo trazo por trazo.
-6. **La mesa de la semana.** Un grupo real, con su foto si quieren, y su marcador.
+5. **La mezcla del día.** Tres elementos y una pregunta: «¿qué sale de Fuego, Tierra y Madera?». Hay cien para gastar.
+6. **Cómo se dibuja.** Una cara o una carta apareciendo trazo por trazo.
+7. **La mesa de la semana.** Un grupo real, con su foto si quieren, y su marcador.
 
 **Ritmo:** tres videos por semana. Mejor tres buenos que siete cansados.
 

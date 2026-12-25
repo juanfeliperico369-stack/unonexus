@@ -55,7 +55,7 @@
 ## Etapa 3 · Steam (página en el mes 3 o 4, venta en el mes 6)
 
 - Abrir la página «Próximamente» apenas haya video. Cuesta 100 USD.
-- Presentarlo a un Steam Next Fest con una demo: Clásico, Sin Caos y la primera temporada.
+- Presentarlo a un Steam Next Fest con una demo: Clásico, Sin Caos, la primera temporada y las tres primeras regiones de la campaña.
 - Salir con 10 % de descuento la primera semana.
 
 **Señal:** 2.000 personas en la lista de deseos. Si hay menos, se aplaza un mes.
@@ -93,7 +93,7 @@
 
 ## Texto corto para las fichas
 
-> **Nexus Caos.** Fuego, agua, tierra y aire en una mesa. Dos cartas que nadie puso ahí. Vence a la carta de arriba, quédate sin mano y cuídate del Caos. Seis modos, una historia que cambia con tus decisiones y cien cosas por ganar jugando. De 2 a 12 personas, sin internet.
+> **Nexus Caos.** Fuego, agua, tierra y aire en una mesa. Dos cartas que nadie puso ahí. Vence a la carta de arriba, quédate sin mano y cuídate del Caos. Seis modos, una historia que cambia con tus decisiones, una campaña de cien niveles y cien cosas por ganar jugando. De 2 a 12 personas, sin internet.
 
 ## Riesgos
 

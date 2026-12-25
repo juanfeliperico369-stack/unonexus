@@ -504,6 +504,58 @@ Toda la belleza surge de lo caótico, y del orden también rompe en caos.
 
 Así el espacio temporal inicia sin un fin, y el fin sin un inicio.
 
+## La campaña · Las cien mezclas
+
+Es la campaña de Combos Ataque y va aparte de las diez temporadas. Con ocho elementos se pueden hacer 92 mezclas de una, dos o tres cartas. Sumando los ocho guardianes dan cien niveles exactos: ninguno se repite. Cada región suma un elemento y trae todas sus mezclas con los anteriores. La primera estrella es lograr la mezcla; las otras dos, ganar y ganar bien.
+
+### 1 · Fuego, con Ígnea
+
+- Al llegar: «Todo empieza con algo que arde. Enséñame que no te quema la prisa.»
+- Al terminar: «Bien. El fuego ya sabe tu nombre.»
+- Niveles: 1 Fuego (Fuego) · 2 Ígnea (duelo)
+
+### 2 · Aire, con Céfiro
+
+- Al llegar: «Sin aire no hay fuego, y con mucho aire tampoco. Busca el punto.»
+- Al terminar: «Respiraste a tiempo. Casi nadie lo hace.»
+- Niveles: 3 Aire (Aire) · 4 Oxígeno maligno (Fuego + Aire) · 5 Céfiro (duelo)
+
+### 3 · Agua, con Marea
+
+- Al llegar: «Mézclame con lo que quieras. Siempre vuelvo a ser agua.»
+- Al terminar: «Me venciste. Mañana sube la marea otra vez.»
+- Niveles: 6 Agua (Agua) · 7 Evaporación masiva (Fuego + Agua) · 8 Tormenta (Aire + Agua) · 9 Nube ardiente (Fuego + Aire + Agua) · 10 Marea (duelo)
+
+### 4 · Tierra, con Raíz
+
+- Al llegar: «Pon algo encima de mí y espera. Esa es toda mi técnica.»
+- Al terminar: «Buen suelo. Aquí ya puede crecer algo.»
+- Niveles: 11 Tierra (Tierra) · 12 Fogata máxima (Fuego + Tierra) · 13 Vendaval (Aire + Tierra) · 14 Lodo (Agua + Tierra) · 15 Tormenta de ceniza (Fuego + Aire + Tierra) · 16 Génesis (Fuego + Agua + Tierra) · 17 Ciclón (Aire + Agua + Tierra) · 18 Raíz (duelo)
+
+### 5 · Madera, con Savia
+
+- Al llegar: «Desde aquí la mesa tiene más de cuatro lados. Crece despacio.»
+- Al terminar: «Te doblaste y no te partiste.»
+- Niveles: 19 Madera (Madera) · 20 Incendio (Fuego + Madera) · 21 Polen (Aire + Madera) · 22 Manglar (Agua + Madera) · 23 Bosque (Tierra + Madera) · 24 Mar de fuego (Fuego + Aire + Madera) · 25 Alambique (Fuego + Agua + Madera) · 26 Carbón (Fuego + Tierra + Madera) · 27 Bosque de niebla (Aire + Agua + Madera) · 28 Otoño (Aire + Tierra + Madera) · 29 Selva (Agua + Tierra + Madera) · 30 Savia (duelo)
+
+### 6 · Metal, con Filo
+
+- Al llegar: «Todo metal fue piedra con paciencia y calor. Muéstrame las dos cosas.»
+- Al terminar: «Buen temple. Lo digo poco.»
+- Niveles: 31 Metal (Metal) · 32 Forja (Fuego + Metal) · 33 Campanada (Aire + Metal) · 34 Óxido (Agua + Metal) · 35 Mina (Tierra + Metal) · 36 Hacha (Madera + Metal) · 37 Soplete (Fuego + Aire + Metal) · 38 Caldera (Fuego + Agua + Metal) · 39 Volcán de hierro (Fuego + Tierra + Metal) · 40 Locomotora (Fuego + Madera + Metal) · 41 Campana de buzo (Aire + Agua + Metal) · 42 Meteorito (Aire + Tierra + Metal) · 43 Flauta (Aire + Madera + Metal) · 44 Acueducto (Agua + Tierra + Metal) · 45 Astillero (Agua + Madera + Metal) · 46 Arado (Tierra + Madera + Metal) · 47 Filo (duelo)
+
+### 7 · Hielo, con Escarcha
+
+- Al llegar: «No corras. Lo que se congela no se pierde: espera su turno.»
+- Al terminar: «Hiciste crujir el lago sin caerte.»
+- Niveles: 48 Hielo (Hielo) · 49 Choque térmico (Fuego + Hielo) · 50 Ventisca (Aire + Hielo) · 51 Iceberg (Agua + Hielo) · 52 Permafrost (Tierra + Hielo) · 53 Invierno (Madera + Hielo) · 54 Filo helado (Metal + Hielo) · 55 Equinoccio (Fuego + Aire + Hielo) · 56 Niebla espesa (Fuego + Agua + Hielo) · 57 Deshielo (Fuego + Tierra + Hielo) · 58 Hoguera de invierno (Fuego + Madera + Hielo) · 59 Temple (Fuego + Metal + Hielo) · 60 Era de hielo (Aire + Agua + Hielo) · 61 Tundra (Aire + Tierra + Hielo) · 62 Pino nevado (Aire + Madera + Hielo) · 63 Viento cortante (Aire + Metal + Hielo) · 64 Glaciar (Agua + Tierra + Hielo) · 65 Rocío (Agua + Madera + Hielo) · 66 Rompehielos (Agua + Metal + Hielo) · 67 Semilla dormida (Tierra + Madera + Hielo) · 68 Cripta (Tierra + Metal + Hielo) · 69 Trineo (Madera + Metal + Hielo) · 70 Escarcha (duelo)
+
+### 8 · Rayo, con Centella
+
+- Al llegar: «Ya tienes siete. Conmigo todo pasa a la vez.»
+- Al terminar: «Cien mezclas. Las hiciste todas. El Caos sonríe y vuelve a barajar.»
+- Niveles: 71 Rayo (Rayo) · 72 Plasma (Fuego + Rayo) · 73 Aurora (Aire + Rayo) · 74 Descarga (Agua + Rayo) · 75 Fulgurita (Tierra + Rayo) · 76 Astilla (Madera + Rayo) · 77 Electroimán (Metal + Rayo) · 78 Granizo (Hielo + Rayo) · 79 Tormenta solar (Fuego + Aire + Rayo) · 80 Monzón (Fuego + Agua + Rayo) · 81 Erupción (Fuego + Tierra + Rayo) · 82 Árbol partido (Fuego + Madera + Rayo) · 83 Reactor (Fuego + Metal + Rayo) · 84 Estrella fugaz (Fuego + Hielo + Rayo) · 85 Supercelda (Aire + Agua + Rayo) · 86 Tormenta de arena (Aire + Tierra + Rayo) · 87 Chispa al viento (Aire + Madera + Rayo) · 88 Pararrayos (Aire + Metal + Rayo) · 89 Tormenta blanca (Aire + Hielo + Rayo) · 90 Diluvio (Agua + Tierra + Rayo) · 91 Raíz de tormenta (Agua + Madera + Rayo) · 92 Batería (Agua + Metal + Rayo) · 93 Cometa (Agua + Hielo + Rayo) · 94 Micelio (Tierra + Madera + Rayo) · 95 Brújula (Tierra + Metal + Rayo) · 96 Cristal de roca (Tierra + Hielo + Rayo) · 97 Telégrafo (Madera + Metal + Rayo) · 98 Rama de cristal (Madera + Hielo + Rayo) · 99 Superconductor (Metal + Hielo + Rayo) · 100 Centella (duelo)
+
 ## De dónde sale
 
 - **Chispa:** Heráclito, fragmento B30 · Hesíodo, «Los trabajos y los días» (Prometeo y el hinojo)
@@ -521,6 +573,7 @@ Así el espacio temporal inicia sin un fin, y el fin sin un inicio.
 
 1. ¿Nadie debe quedar explicado al final, o prefieres que cada jugador lo adivine?
 2. ¿El Orden te cae bien? Hoy se despide sonriendo. Podría quedar solo como rival.
-3. ¿Falta algún lugar de Colombia? Hoy salen la sabana, el Tequendama, Guatavita y, aquí al lado, el Catatumbo.
-4. ¿Quieres un guardián con el nombre o la cara de alguien tuyo? Hay espacio para uno más sin tocar las cuentas.
-5. ¿Los tres finales te parecen parejos? Ninguno debe sentirse como castigo.
+3. ¿Te gustan los nombres de las cien mezclas? Son fáciles de cambiar uno por uno.
+4. ¿Falta algún lugar de Colombia? Hoy salen la sabana, el Tequendama, Guatavita y, aquí al lado, el Catatumbo.
+5. ¿Quieres un guardián con el nombre o la cara de alguien tuyo? Hay espacio para uno más sin tocar las cuentas.
+6. ¿Los tres finales te parecen parejos? Ninguno debe sentirse como castigo.

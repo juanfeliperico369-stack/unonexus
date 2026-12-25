@@ -4,6 +4,27 @@
 > El usuario y creador firma como **OneZero** (créditos del juego: "Un juego de OneZero por Infinite Tree"). Quiere respuestas **cortas, en español**,
 > trabajo quirúrgico, pocas capturas, y que **se respeten las reglas originales del documento** `NEXUS-CAOS-1.docx`.
 
+> **Lo vigente es la § 0 (3.0).** Las secciones de abajo cuentan cómo se llegó; donde choquen, manda la § 0.
+
+## 0. Versión 3.0 en corto
+| Archivo | Para qué |
+|---|---|
+| `src/motor.js` | Reglas puras. `POR_ELEMENTO = 25`, ocho elementos, `PARES`, `TRIOS`, `atacar()`. `cfg.reto` cambia la mesa en la campaña |
+| `src/ia.js`, `src/prueba.js`, `src/seguridad.js` | Rivales, bot de pruebas y validación de todo lo que entra |
+| `src/config.js` | Canal (`web`, `play`, `ios`, `pago`), precios y enlaces de tiendas y donación. Vacío = el botón no sale |
+| `src/comic.js`, `src/arte.js`, `src/escena.js` | Lugares, caras, logotipo, cartas, reversos, mesas, remates y fondo vivo |
+| `src/progreso.js` | Niveles, esencia, los 100 objetos (`CAMINO`) y lo comprado |
+| `src/historia.js` + `src/juego.js` | Textos de la historia; rueda, modos, capítulos, colección y tienda |
+| `src/campana.js` + `src/camino.js` | Los cien niveles (datos y cuentas) y sus pantallas |
+| `src/musica.js` | Orquesta sintetizada: un tema por lugar y elemento |
+| `src/i18n.js` + `src/textos/` | Diez idiomas, tres archivos cada uno: `xx.txt`, `xx-historia.txt`, `xx-campana.txt` |
+| `escritorio/` | Programa de Windows, Mac y Linux (Go, sin librerías): abre el juego en una ventana |
+
+- **Un texto nuevo:** agrega la línea al final de `es.txt` y su traducción **en la misma posición** en los otros nueve. Comprueba con `node tests/idiomas.js`.
+- **Un nivel de la campaña:** se calcula solo en `campana.js`. Comprueba con `node tests/campana.js 80`: juega los cien y mide las estrellas.
+- **Documentos:** `node tools/documentos.js` hace la historia, los diseños y los planes en PDF y HTML (`dist/documentos/`).
+- **Entrega completa:** `node tools/build.js`, `bash tools/apk.sh`, `bash tools/escritorio.sh`, `bash tools/paquete.sh`.
+
 ## 1. Qué es
 Videojuego de cartas **offline** en **un solo HTML** (`index.html`), con modo **LAN** sin internet.
 Plataformas: web/PC, Android (navegador o empaquetado con Capacitor). Celulares modestos. Sin librerías externas.
