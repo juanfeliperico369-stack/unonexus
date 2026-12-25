@@ -3,7 +3,7 @@
 name: Celular Android
 on:
   push:
-    paths: ['android/java/**', 'android/res/**', 'android/AndroidManifest.xml', 'tools/apk.sh', 'tests/celular.js', '.github/workflows/celular.yml']
+    paths: ['src/ui.js', 'src/estilo.css', 'android/java/**', 'android/res/**', 'android/AndroidManifest.xml', 'tools/apk.sh', 'tests/celular.js', '.github/workflows/celular.yml']
   workflow_dispatch:
 permissions:
   contents: read
