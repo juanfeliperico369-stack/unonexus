@@ -656,7 +656,7 @@ Better with someone
 Share it over Wi-Fi or Bluetooth. No internet needed
 Born at a table
 Nexus Caos was invented with real cards. The same rules work with 102 cards and people beside you
-Tap a card that glows or drag it to the table. If none fits, draw. Whoever runs out of cards wins
+Drag a glowing card to the table, throw it there or tap it twice. If none fits, tap the deck to draw. Whoever runs out of cards wins
 Knockout, {0} away
 The crown, {0} away
 Disqualified
@@ -763,3 +763,5 @@ Your payment is pending. You get it as soon as it is confirmed.
 Purchases restored
 We found no purchases on this account
 Ad privacy
+Help me test it
+Google Play, 14 days

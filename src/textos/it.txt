@@ -656,7 +656,7 @@ In compagnia è meglio
 Passalo via Wi-Fi o Bluetooth. Non serve internet
 Nato su un tavolo
 Nexus Caos è stato inventato con carte vere. Le stesse regole valgono con 102 carte e gente accanto
-Tocca una carta che brilla o trascinala sul tavolo. Se nessuna va bene, pesca. Vince chi resta senza carte
+Trascina sul tavolo una carta che brilla, lanciala o toccala due volte. Se nessuna va bene, tocca il mazzo per pescare. Vince chi resta senza carte
 L'uscita, a {0}
 La corona, a {0}
 Squalificato
@@ -763,3 +763,5 @@ Il pagamento è in sospeso. Lo ricevi appena viene confermato.
 Acquisti ripristinati
 Nessun acquisto trovato su questo account
 Privacy degli annunci
+Aiutami a provarlo
+Google Play, 14 giorni

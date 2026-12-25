@@ -656,7 +656,7 @@ C'est mieux à plusieurs
 Partage-le en Wi-Fi ou Bluetooth. Pas besoin d'internet
 Né sur une table
 Nexus Caos a été inventé avec de vraies cartes. Les mêmes règles marchent avec 102 cartes et du monde à côté
-Touche une carte qui brille ou glisse-la sur la table. Si aucune ne va, pioche. Gagne qui vide sa main
+Glisse sur la table une carte qui brille, lance-la ou touche-la deux fois. Si aucune ne va, touche la pioche pour piocher. Gagne qui vide sa main
 L'élimination, à {0}
 La couronne, à {0}
 Disqualifié
@@ -763,3 +763,5 @@ Ton paiement est en attente. Tu le reçois dès qu'il est confirmé.
 Achats restaurés
 Aucun achat trouvé sur ce compte
 Confidentialité des publicités
+Aide-moi à le tester
+Google Play, 14 jours

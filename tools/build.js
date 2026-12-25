@@ -7,7 +7,7 @@
 const fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '..'), src = f => path.join(R, 'src', f);
 const leer = f => fs.readFileSync(src(f), 'utf8');
-const VERSION = '3.1.0';
+const VERSION = '3.2.0';
 const URL_BASE = 'https://juanfeliperico369-stack.github.io/unonexus/';
 const URL_WEB = URL_BASE + (process.argv.includes('--variante=eclipse') ? 'eclipse/' : '');
 const ORDEN = ['i18n.js', 'config.js', 'motor.js', 'ia.js', 'prueba.js', 'seguridad.js', 'comic.js', 'arte.js', 'progreso.js', 'historia.js', 'campana.js', 'sonido.js', 'musica.js', 'qr.js', 'red.js', 'escena.js', 'ui.js', 'juego.js', 'camino.js', 'extras.js', 'arranque.js'];
@@ -55,7 +55,7 @@ const HEAD_WEB = [
   '<meta name="twitter:image" content="' + URL_WEB + 'compartir.png">',
   '<script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){})});</script>'
 ].join('\n');
-let html = leer('plantilla.html').replace('/*@edicion*/', edicion).replace('/*@variante*/', variante).replace('/*@canal*/', canal)
+let html = leer('plantilla.html').replace('/*@edicion*/', edicion).replace('/*@variante*/', variante).replace('/*@canal*/', canal).replace('/*@version*/', VERSION)
   .replace('<!--@icono-->', web ? '<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">' : ICONO_DATA)
   .replace('<!--@web-->', web ? HEAD_WEB : '')
   .replace('/*@fuentes*/', () => leer('fuentes.css')).replace('/*@css*/', () => leer('estilo.css')).replace('/*@js*/', () => js);
@@ -79,7 +79,7 @@ if (web) {
   fs.copyFileSync(path.join(R, 'web', 'privacidad.html'), path.join(D, 'privacidad.html')); // política de privacidad (Play Store)
   fs.writeFileSync(path.join(D, 'manifest.webmanifest'), JSON.stringify({
     id: './', name: ECL ? 'NEXUS CAOS ECLIPSE' : 'NEXUS CAOS', short_name: ECL ? 'Caos Eclipse' : 'Nexus Caos', description: DESC, lang: 'es', dir: 'ltr',
-    start_url: './', scope: './', display: 'standalone', orientation: 'any',
+    start_url: './', scope: './', display: 'fullscreen', display_override: ['fullscreen', 'standalone'], orientation: 'any',
     background_color: '#1c1230', theme_color: '#1c1230', categories: ['games', 'entertainment'],
     icons: [
       { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },

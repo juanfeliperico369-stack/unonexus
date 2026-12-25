@@ -40,7 +40,7 @@ async function escena(p, n, ancho) {
     if (n === 4) { for (let k = 1; k <= 33; k++) P.camp[k] = k % 5 ? 3 : 2; A.campana(); }
     if (n === 5) { A.tipoC({ dataset: { v: 'trazo' } }); U.ir('coleccion'); }
     if (n === 6) await mesa('clasico', ['Ígnea', 'Marea', 'Raíz', 'Céfiro'], J => J.jug[0].mano.length >= 3 && distintos(J) >= 3 && puede(J));
-    await z(500); scrollTo(0, 0); document.querySelectorAll('.aviso,.toast').forEach(x => x.remove());
+    await z(500); document.getElementById('app').scrollTop = 0; document.querySelectorAll('.aviso,.toast').forEach(x => x.remove());
   }, [n, ancho]);
 }
 async function idioma(b, k) {
