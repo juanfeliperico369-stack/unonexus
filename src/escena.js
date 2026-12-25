@@ -25,11 +25,11 @@
   const AMB = { nexo: 'vacio', jardin: 'viento', fogata: 'fuego', faro: 'lluvia', taller: 'taller', tormenta: 'tormenta', volcan: 'fuego', monte: 'viento', mar: 'mar', aire: 'viento', bosque: 'noche', engranes: 'taller', glaciar: 'viento', orden: 'vacio', caos: 'vacio' };
   // --- clima ---
   const CL = {
-    fuego: { c: ['#eb7a2b', '#f2a04a', '#c42222'], n: 26, vx: [-.3, .3], vy: [-1.6, -.6], z: [1, 3.4], f: 'punto' }, agua: { c: ['#9fd0e2', '#efe6d0'], n: 34, vx: [-1.6, -1], vy: [6, 9], z: [8, 16], f: 'raya' },
-    tierra: { c: ['#8fb35a', '#c9a23a'], n: 16, vx: [-.8, .5], vy: [.4, 1.1], z: [3, 6], f: 'hoja' }, aire: { c: ['#efe6d0', '#c9d6da'], n: 14, vx: [4, 8], vy: [-.2, .2], z: [26, 60], f: 'linea' },
+    fuego: { c: ['#eb7a2b', '#f2a04a', '#c42222'], n: 26, vx: [-.3, .3], vy: [-1.6, -.6], z: [1, 3.4], f: 'punto' }, agua: { c: ['#9fd0e2', '#e4ead9'], n: 34, vx: [-1.6, -1], vy: [6, 9], z: [8, 16], f: 'raya' },
+    tierra: { c: ['#8fb35a', '#c9a23a'], n: 16, vx: [-.8, .5], vy: [.4, 1.1], z: [3, 6], f: 'hoja' }, aire: { c: ['#e4ead9', '#c9d6da'], n: 14, vx: [4, 8], vy: [-.2, .2], z: [26, 60], f: 'linea' },
     madera: { c: ['#b8793a', '#7a9a2e', '#e6b45a'], n: 20, vx: [-1, -.2], vy: [.5, 1.3], z: [4, 7], f: 'hoja' }, metal: { c: ['#d9cfee', '#f0c419'], n: 18, vx: [-1.8, 1.8], vy: [1, 3], z: [1, 2.6], f: 'punto' },
     hielo: { c: ['#eefaf7', '#ffffff'], n: 38, vx: [-.6, .4], vy: [.5, 1.6], z: [1.2, 3.6], f: 'punto' }, rayo: { c: ['#f0c419', '#b9aede'], n: 34, vx: [-2, -1.2], vy: [7, 11], z: [8, 18], f: 'raya' },
-    caos: { c: ['#efe6d0', '#C42222', '#257CA2', '#308936'], n: 30, f: 'giro', z: [1.4, 4], vx: [0, 0], vy: [0, 0] }, calma: { c: ['#efe6d0', '#e6b45a'], n: 16, vx: [-.25, .25], vy: [-.3, .1], z: [1, 2.6], f: 'luz' }
+    caos: { c: ['#e4ead9', '#C42222', '#257CA2', '#308936'], n: 30, f: 'giro', z: [1.4, 4], vx: [0, 0], vy: [0, 0] }, calma: { c: ['#e4ead9', '#e6b45a'], n: 16, vx: [-.25, .25], vy: [-.3, .1], z: [1, 2.6], f: 'luz' }
   };
   const al = ([a, b]) => a + Math.random() * (b - a), una = l => l[Math.floor(Math.random() * l.length)];
   function nace(k, dentro) {
@@ -70,7 +70,7 @@
     escarcha: () => ovalo('#2b7780', '#eefaf7') + eq(8, (k, a) => '<path d="M204 116L' + (204 + 160 * Math.cos(a)).toFixed(0) + ' ' + (116 + 84 * Math.sin(a)).toFixed(0) + 'M' + (204 + 90 * Math.cos(a)).toFixed(0) + ' ' + (116 + 47 * Math.sin(a)).toFixed(0) + 'L' + (204 + 120 * Math.cos(a + .25)).toFixed(0) + ' ' + (116 + 63 * Math.sin(a + .25)).toFixed(0) + '" stroke="#bfe9e6" stroke-width="3"/>'),
     tormenta: () => ovalo('#2b2150', '#b9aede') + '<path d="M96 50L70 112H98L78 176M320 44L296 104H322L300 170M210 40L196 90H214L200 130" fill="none" stroke="#f0c419" stroke-width="5"/>',
     compas: () => ovalo('#d9cfae', T) + '<g fill="none" stroke="' + T + '" stroke-width="2.6"><ellipse cx="204" cy="116" rx="110" ry="62"/><path d="M204 30V202M40 116H368M94 116L204 54 314 116 204 178Z"/></g>',
-    nexo: () => ovalo('#0d0b0a', '#c42222') + eq(8, (k, a) => '<path d="M' + (204 + 132 * Math.cos(a)).toFixed(0) + ' ' + (116 + 70 * Math.sin(a)).toFixed(0) + 'l14-9 10 11-12 12z" fill="' + ['#C42222', '#F0C419', '#308936', '#5FD0D8', '#257CA2', '#8D7BC4', '#B8793A', '#A7B7BB'][k] + '" stroke="' + P + '" stroke-width="2"/>')
+    nexo: () => ovalo('#1c1230', '#c42222') + eq(8, (k, a) => '<path d="M' + (204 + 132 * Math.cos(a)).toFixed(0) + ' ' + (116 + 70 * Math.sin(a)).toFixed(0) + 'l14-9 10 11-12 12z" fill="' + ['#C42222', '#F0C419', '#308936', '#5FD0D8', '#257CA2', '#8D7BC4', '#B8793A', '#A7B7BB'][k] + '" stroke="' + P + '" stroke-width="2"/>')
   };
   const tapete = (id, cls) => '<svg class="tapete ' + (cls || '') + '" viewBox="0 0 408 232" preserveAspectRatio="none" aria-hidden="true">' + (TAPETE[id] || TAPETE.piedra)() + '</svg>';
 

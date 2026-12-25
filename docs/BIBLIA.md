@@ -15,7 +15,7 @@
 | Duración | Partidas de 1 a 3 minutos; un juego completo (hasta 10 puntos) de 10 a 25 minutos |
 | Formatos | Cartas físicas (gamas baja, media y alta) · Web/PWA · Android (APK) · Windows, Mac y Linux |
 | Creación | 20 al 23 de agosto de 2025 (juego físico) · noviembre–diciembre de 2026 (videojuego) |
-| Versión del videojuego | 3.0.1 (25‑dic‑2026), arreglos sobre la 3.0.0 «El juego completo» · notas en `docs/versiones/` |
+| Versión del videojuego | 3.1.0 «A mano» (25‑dic‑2026) · notas en `docs/versiones/` |
 | Créditos | Un juego de OneZero por Infinite Tree |
 | Referencias | Piedra, papel o tijera; UNO; los 4 elementos clásicos; el Tao |
 
@@ -126,7 +126,7 @@ tinta del juego. `/eclipse/` sigue en línea con esa regla puesta. No sale APK n
 - **También:** Reto del día, Liga, Anotador para cartas físicas, logros, historial, y exportar e importar datos.
 - **En grupo sin internet:** pasar el celular, Wi‑Fi local con código o QR, y Bluetooth en la APK.
 - **Rivales:** Fácil, Normal y Difícil. Cada uno con su cara, su elemento y sus frases.
-- **Estética** ✔: novela gráfica ruda y cambiante. Tinta `#0d0b0a`, papel `#efe6d0` y un color por lugar. Todo es vector dibujado con código.
+- **Estética** ✔: novela gráfica ruda y cambiante, tallada como un grabado en linóleo: tinta morada `#1c1230`, papel verdoso `#e4ead9`, marcas de gubia en vez de tramas y el color un poco corrido, como impreso a mano. Cada elemento talla distinto y ese gesto se repite en su carta y en sus personajes. Letras: Piedra (títulos), Macondo (historia) y Alegreya Sans (lectura). Todo es vector dibujado con código.
 - **Música y sonido:** los crea el propio juego, sin archivos.
 - **Idiomas:** diez (es, en, pt, fr, it, de, ru, ja, zh, hi).
 

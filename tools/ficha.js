@@ -16,9 +16,9 @@ if (arg.includes('--textos')) process.exit(0);
 const HTML = path.join(D, 'juego.html'), LUGAR = ['volcan', 'tormenta', 'nexo', 'monte', 'bosque', 'mar', 'aire'], COLOR = ['#c42222', '#257ca2', '#e8a51c', '#308936', '#c42222', '#257ca2', '#308936'];
 execFileSync('node', [path.join(R, 'tools/build.js'), '--android', '--canal=play', '--salida=' + HTML]);
 const leer = f => fs.readFileSync(path.join(R, 'src', f), 'utf8');
-const MARCO = '<!doctype html><meta charset="utf-8"><style>' + leer('fuentes.css') + `body{margin:0;background:#0d0b0a}#q{position:relative;overflow:hidden}
-.f,.f svg{position:absolute;inset:0;width:100%;height:100%}.r{position:absolute;display:grid;place-items:center;text-align:center;color:#0d0b0a;background:#efe6d0;border:7px solid #0d0b0a;font:700 74px/1.06 Titulos,"Noto Sans CJK SC","Noto Sans JP","Noto Sans Devanagari",Impact,sans-serif;text-transform:uppercase;transform:rotate(-1.4deg);padding:14px 34px 10px;box-sizing:border-box;text-wrap:balance;word-break:auto-phrase}
-.s{position:absolute;display:block;border:9px solid #0d0b0a;border-radius:34px;box-sizing:border-box}</style><body><script>` + leer('comic.js') + '</script><script>' + leer('arte.js') + '</script>';
+const MARCO = '<!doctype html><meta charset="utf-8"><style>' + leer('fuentes.css') + `body{margin:0;background:#1c1230}#q{position:relative;overflow:hidden}
+.f,.f svg{position:absolute;inset:0;width:100%;height:100%}.r{position:absolute;display:grid;place-items:center;text-align:center;color:#1c1230;background:#e4ead9;border:7px solid #1c1230;font:700 74px/1.06 Titulos,"Noto Sans CJK SC","Noto Sans JP","Noto Sans Devanagari",Impact,sans-serif;text-transform:uppercase;transform:rotate(-1.4deg);padding:14px 34px 10px;box-sizing:border-box;text-wrap:balance;word-break:auto-phrase}
+.s{position:absolute;display:block;border:9px solid #1c1230;border-radius:34px;box-sizing:border-box}</style><body><script>` + leer('comic.js') + '</script><script>' + leer('arte.js') + '</script>';
 
 // Lleva el juego a cada escena. Son partidas de verdad, jugadas por los bots hasta que la mesa se ve interesante
 async function escena(p, n, ancho) {
@@ -56,7 +56,7 @@ async function idioma(b, k) {
     await escena(cel, n); const s = 'data:image/png;base64,' + (await cel.screenshot()).toString('base64');
     await m.evaluate(async ([s, t, lugar, col, k]) => {
       document.querySelectorAll('#q').forEach(e => e.remove()); const q = document.createElement('div'); q.id = 'q'; q.style.cssText = 'width:1080px;height:1920px';
-      q.innerHTML = '<div class="f">' + Comic.lugar(lugar) + '</div><div class="r" style="left:50px;top:46px;width:980px;height:238px;box-shadow:12px 12px 0 ' + col + '"><span></span></div><img class="s" style="left:101px;top:326px;width:878px;height:1568px;box-shadow:16px 16px 0 #0d0b0a">';
+      q.innerHTML = '<div class="f">' + Comic.lugar(lugar) + '</div><div class="r" style="left:50px;top:46px;width:980px;height:238px;box-shadow:12px 12px 0 ' + col + '"><span></span></div><img class="s" style="left:101px;top:326px;width:878px;height:1568px;box-shadow:16px 16px 0 #1c1230">';
       q.querySelector('svg').setAttribute('preserveAspectRatio', 'xMidYMid slice'); const e = q.querySelector('.r span'), i = q.querySelector('img'); document.documentElement.lang = k; e.textContent = t; i.src = s; document.body.appendChild(q); await i.decode(); await document.fonts.ready;
       let f = 88; const R = q.querySelector('.r'); while (f > 40) { R.style.fontSize = f + 'px'; if (e.scrollWidth <= 900 && e.offsetHeight <= 200) break; f -= 2; }
     }, [s, x.v[n], LUGAR[n], COLOR[n], k]);
@@ -69,7 +69,7 @@ async function idioma(b, k) {
   const linea = i => leer('textos/' + k + '.txt').split('\n')[i], es = leer('textos/es.txt').split('\n'), nom = {}; ['Fuego', 'Agua', 'Caos', 'Tierra', 'Aire'].forEach(q => { nom[q.toUpperCase()] = linea(es.indexOf(q)).toUpperCase(); });
   await m.evaluate(([t, nom]) => {
     document.querySelectorAll('#q').forEach(e => e.remove()); const A = window.Arte, q = document.createElement('div'); q.id = 'q'; q.style.cssText = 'width:1024px;height:500px';
-    const carta = (e, x, y, r) => '<div style="position:absolute;left:' + x + 'px;top:' + y + 'px;transform:rotate(' + r + 'deg);filter:drop-shadow(8px 9px 0 #0d0b0a)"><svg viewBox="0 0 140 200" width="150" height="214">' + A.frente(e, 'tinta') + '</svg></div>';
+    const carta = (e, x, y, r) => '<div style="position:absolute;left:' + x + 'px;top:' + y + 'px;transform:rotate(' + r + 'deg);filter:drop-shadow(8px 9px 0 #1c1230)"><svg viewBox="0 0 140 200" width="150" height="214">' + A.frente(e, 'tinta') + '</svg></div>';
     q.innerHTML = '<div class="f">' + Comic.lugar('nexo') + '</div><div style="position:absolute;left:46px;top:34px">' + Comic.rotulo() + '</div>' + carta('fuego', 500, 222, -16) + carta('agua', 594, 200, -8) + carta('caos', 688, 190, 0) + carta('tierra', 782, 200, 8) + carta('aire', 870, 222, 16) +
       '<div class="r" style="left:44px;bottom:38px;border-width:5px;padding:12px 20px 9px;max-width:430px;box-shadow:7px 7px 0 #c42222"><span></span></div>';
     q.querySelector('.f svg').setAttribute('preserveAspectRatio', 'xMidYMid slice'); q.querySelectorAll('svg')[1].setAttribute('width', 420); q.querySelectorAll('text').forEach(x => { if (nom[x.textContent]) x.textContent = nom[x.textContent]; }); document.body.appendChild(q);

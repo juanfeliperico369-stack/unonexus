@@ -62,10 +62,11 @@ están en `docs/REGLAS-DE-TRABAJO.md`.
 | AAB para Google Play con anuncios y compras (`docs/PLAY.md`) | ✅ construido y firmado, con anuncios de prueba · 👤 probarlo en la prueba interna y pasar los códigos de AdMob |
 | Ficha de Google Play en diez idiomas: textos, capturas y portada (`tools/ficha.js`) | ✅ · 👤 que una persona nativa lea cada idioma |
 | Mesa e inicio sin textos encimados en celulares bajitos, tabletas y portátiles (3.0.1) | ✅ |
-| Ventana propia para Steam, Epic y Microsoft Store | ⏳ sigue |
-| Ventana propia para Steam, Epic y Microsoft | ⏳ |
-| App de iPhone (necesita una Mac) | ⏳ |
+| Diseño propio: grabado en linóleo, tipografías nuevas y la mesa en frases (3.1.0) | ✅ |
+| Ventana propia en Windows, Mac y Linux (3.1.0), probada en equipos de GitHub (`.github/workflows/escritorio.yml`) | ✅ · 👤 abrirla en tu computador |
+| Primeros seis videos verticales (`tools/videos.js`) | ✅ · 👤 publicarlos |
+| App de iPhone (necesita una Mac y la cuenta de Apple, 99 USD al año) | ⏳ |
 
 ## Al final (cuando todo esté por quedar completo)
-- La auditoría y la prueba completa de documentos, HTML, APK y enlaces.
+- La auditoría y la prueba completa de documentos, HTML, APK y enlaces. ✅ (3.1.0, 25‑dic) · 👤 falta en equipos reales
 - Después, la publicación, que es un punto aparte.

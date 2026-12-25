@@ -19,7 +19,7 @@
 | `src/musica.js` | Orquesta sintetizada: un tema por lugar y elemento |
 | `src/i18n.js` + `src/textos/` | Diez idiomas, tres archivos cada uno: `xx.txt`, `xx-historia.txt`, `xx-campana.txt` |
 | `android/play/` | La app de Google Play (Gradle): hereda la de `android/` y suma compras y anuncios. Ver `docs/PLAY.md` |
-| `escritorio/` | Programa de Windows, Mac y Linux (Go, sin librerías): abre el juego en una ventana |
+| `escritorio/` | Programa de Windows, Mac y Linux (Go): ventana propia con WebView2, WebKit o WebKitGTK; si faltan, el navegador |
 
 - **Un texto nuevo:** agrega la línea al final de `es.txt` y su traducción **en la misma posición** en los otros nueve. Comprueba con `node tests/idiomas.js`.
 - **Un nivel de la campaña:** se calcula solo en `campana.js`. Comprueba con `node tests/campana.js 80`: juega los cien y mide las estrellas.
@@ -202,6 +202,6 @@ Ver `docs/SUGERENCIAS.md` (juego, reglas del libro físico, lanzamiento, anuncio
   Eclipse = `cfg.caosRemate` (la Caos solo con 2 cartas o menos); aspecto más nocturno y sello "ECLIPSE".
   Paquete, nombre, llave, web (`/eclipse/`) y caché propios.
 - **Repositorio**: `LICENSE` (todos los derechos reservados), `SECURITY.md`, `docs/LICENCIAS-TERCEROS.md` (fuentes:
-  TeX Gyre Heros Cn = Titulos, Inter = Cuerpo, Courier Prime = Maquina, Playfair Display = Revista).
+  Piedra = Titulos, Macondo y Underdog = Voz, Alegreya Sans = Cuerpo; se arman con `python3 tools/fuentes.py CARPETA`).
 - **Documentos**: `docs/BIBLIA.md`, `docs/legal/*`, `docs/MERCADO-Y-LANZAMIENTO.md` (+ `tools/simular-lanzamiento.js`), `docs/RELEVO.md`.
 - **Nueva idea**: `ideas/cartas-para-historias/` (diseño, 50 cartas, 100 propósitos y prototipo).

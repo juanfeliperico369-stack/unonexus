@@ -1,6 +1,6 @@
 # Nexus Caos · Plan de lanzamiento por etapas
 
-*Versión 3.0.1 · 25 de diciembre de 2026. Quién hace qué: 👤 tú · 🤖 la IA. Cada etapa empieza cuando la anterior cumple su señal, no por fecha.*
+*Versión 3.1.0 · 25 de diciembre de 2026. Quién hace qué: 👤 tú · 🤖 la IA. Cada etapa empieza cuando la anterior cumple su señal, no por fecha.*
 
 ## Lo esencial
 
@@ -23,7 +23,7 @@
 | Probar en un Windows, un Mac y un Linux de verdad | 👤 |
 | Registrar el juego, la historia y el arte en la DNDA (gratis, en línea) | 👤 |
 | Radicar la marca «Nexus Caos» en la SIC, clases 9, 28 y 41 | 👤 |
-| Guardar las llaves de firma como secretos de GitHub y crear la versión `v3.0.1` | 👤 |
+| Guardar las llaves de firma como secretos de GitHub y crear la versión `v3.1.0` | 👤 |
 | Que una persona nativa revise inglés, y ojalá chino, ruso y japonés | 👤 |
 | Arreglar lo que salga de las pruebas | 🤖 |
 
@@ -46,7 +46,7 @@
 | Prueba cerrada: 12 personas inscritas durante 14 días seguidos, si la cuenta es personal | 👤 |
 | Cuenta de AdMob y de pagos, y crear los productos de la tabla de abajo | 👤 |
 | Paquete AAB con anuncios y compras conectados | 🤖 ✅ hecho, con anuncios de prueba |
-| Ficha en 10 idiomas y capturas (🤖 ✅ listas) y video | 🤖 prepara, 👤 sube |
+| Ficha en 10 idiomas, capturas y videos (🤖 ✅ listos) | 🤖 prepara, 👤 sube |
 
 **Decisión tuya:** declarar el juego para mayores de 13 años, o también para niños. Mi recomendación es **13 en adelante**: con niños, solo se permiten redes de anuncios certificadas y se gana menos.
 
@@ -81,7 +81,7 @@
 | App Store | Normal, con anuncios y compras | `node tools/build.js --canal=ios` (falta la app) |
 | Steam, Epic, Microsoft | Completa, sin anuncios | `bash tools/escritorio.sh pago` |
 
-**Ojo con Steam, Epic y Microsoft:** el programa de escritorio abre el juego con el navegador que ya tiene el equipo. Para la descarga gratis está bien. Para una tienda conviene que traiga su propia ventana, para que funcione la capa de Steam y no dependa de nada. Es lo que falta para la etapa 3.
+**Steam, Epic y Microsoft:** desde la 3.1.0 el programa de escritorio abre el juego en su propia ventana, sin navegador. En Linux y Steam Deck hace falta WebKitGTK; si no está, usa el navegador. La capa de Steam (Mayús + Tab) está sin probar: hay que verla dentro de Steam.
 
 ## Productos para las tiendas
 

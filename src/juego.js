@@ -21,12 +21,12 @@
 
   const barraNivel = () => { const p = PR.P, tope = p.nivel >= PR.TOPE; return '<div class="xp" role="progressbar" aria-label="Experiencia" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + (tope ? 100 : Math.floor(p.xp / PR.cuesta(p.nivel) * 100)) + '"><i style="width:' + (tope ? 100 : p.xp / PR.cuesta(p.nivel) * 100).toFixed(1) + '%"></i></div>'; };
   const cabeza = () => { const p = PR.P, ti = PR.equipado('titulo'); return '<header class="cab"><button class="yo-ficha" data-a="coleccion" aria-label="Tu colección">' + C.cara(PR.equipado('avatar'), 'calma') + '<span><b' + (AJ.nombre === 'Tú' ? '' : ' data-no-tr') + '>' + esc(AJ.nombre) + '</b><small>' + (ti !== 'nadie' ? PR.nombreDe('titulo', ti) : 'Nivel ' + p.nivel) + '</small>' + barraNivel() + '</span></button><span class="moneda" aria-label="Esencia">' + gota() + p.esencia + '</span><button class="redondo" data-a="ajustes" aria-label="Ajustes">⚙</button></header>'; };
-  const gota = () => '<svg class="gota" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 1L18 12 14 22H6L2 12Z" fill="var(--ac)" stroke="#0d0b0a" stroke-width="2"/><path d="M10 1L7 12 10 22" fill="none" stroke="#0d0b0a" stroke-width="1.4"/></svg>';
+  const gota = () => '<svg class="gota" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 1L18 12 14 22H6L2 12Z" fill="var(--ac)" stroke="#1c1230" stroke-width="2"/><path d="M10 1L7 12 10 22" fill="none" stroke="#1c1230" stroke-width="1.4"/></svg>';
 
   // --- la rueda ---
   function aro() {
     const EL = ['fuego', 'madera', 'rayo', 'tierra', 'hielo', 'agua', 'metal', 'aire'], pol = (r, a) => (100 + r * Math.cos(a)).toFixed(1) + ' ' + (100 + r * Math.sin(a)).toFixed(1);
-    return '<svg class="aro" viewBox="0 0 200 200" aria-hidden="true">' + EL.map((e, k) => { const a = k / 8 * 6.2832 - 1.5708, w = .3927, d = 'M' + pol(52, a - w) + 'L' + pol(96 + (k % 3), a - w) + 'A97 97 0 0 1 ' + pol(97, a + w) + 'L' + pol(53, a + w) + 'A52 52 0 0 0 ' + pol(52, a - w) + 'Z'; return '<path d="' + d + '" fill="' + A.COLOR[e] + '" stroke="#0d0b0a" stroke-width="2.6"/><path d="' + d + '" fill="url(#nx-puntos2)" opacity=".7"/>'; }).join('') + '</svg>';
+    return '<svg class="aro" viewBox="0 0 200 200" aria-hidden="true">' + EL.map((e, k) => { const a = k / 8 * 6.2832 - 1.5708, w = .3927, d = 'M' + pol(52, a - w) + 'L' + pol(96 + (k % 3), a - w) + 'A97 97 0 0 1 ' + pol(97, a + w) + 'L' + pol(53, a + w) + 'A52 52 0 0 0 ' + pol(52, a - w) + 'Z'; return '<path d="' + d + '" fill="' + A.COLOR[e] + '" stroke="#1c1230" stroke-width="2.6"/><path d="' + d + '" fill="url(#nx-puntos2)" opacity=".7"/>'; }).join('') + '</svg>';
   }
   VISTAS.inicio = () => {
     const hay = !!LS.get('partida', null), sig = H.siguiente(PR.P.caps), listo = sig && abierto(sig[0], sig[1]);
@@ -102,14 +102,14 @@
   const TIENDA_N = { play: 'Google Play', ios: 'App Store', steam: 'Steam', epic: 'Epic Games', microsoft: 'Microsoft Store', amazon: 'Amazon' };
   function enlaces() {
     const web = CFG.canal === 'web', t = web ? Object.keys(CFG.tiendas).map(k => enlace(CFG.tiendas[k], TIENDA_N[k])).join('') : '';
-    return (web && !window.AndroidApp ? enlace(CFG.descargas, 'Descargar gratis <small>Windows · Mac · Linux · Android</small>', 'pt') : '') + (t ? '<span class="campo">Cómpralo para apoyarnos</span>' + t : '') + enlace(CFG.comunidad, 'Comunidad') + (web ? enlace(CFG.donar, 'Donar', 'ms') : '');
+    return (web && !window.AndroidApp ? enlace(CFG.descargas, 'Descargar gratis <small>Windows, Mac, Linux, Android</small>', 'pt') : '') + (t ? '<span class="campo">Cómpralo para apoyarnos</span>' + t : '') + enlace(CFG.comunidad, 'Comunidad') + (web ? enlace(CFG.donar, 'Donar', 'ms') : '');
   }
 
   // ====================================================================== HISTORIA
   const abierto = (t, c) => { if (PR.todoAbierto()) return true; if (PR.P.nivel < H.nivelDe(t, c)) return false; const ant = c ? H.id(t, c - 1) : t ? H.id(t - 1, 2) : null; return !ant || !!(PR.P.caps[ant] && PR.P.caps[ant].r); };
   const resuelto = (t, c) => !!(PR.P.caps[H.id(t, c)] || {}).r;
   let verT = -1, CAP = null;
-  const colorT = t => C.COL[PR.TEMPORADAS[t]] === '#EFE6D0' ? '#c9a23a' : C.COL[PR.TEMPORADAS[t]];
+  const colorT = t => C.COL[PR.TEMPORADAS[t]] === '#e4ead9' ? '#c9a23a' : C.COL[PR.TEMPORADAS[t]];
   const taoHTML = () => { const x = H.tao(PR.P.caps); return '<div class="tao"><span>Orden</span><div><i style="left:' + (50 + x * 50).toFixed(1) + '%"></i></div><span>Caos</span></div>'; };
   VISTAS.historia = () => {
     if (verT < 0) { const s = H.siguiente(PR.P.caps); verT = s ? s[0] : 9; }
@@ -234,7 +234,7 @@
     let h = '<div class="pag">' + U.barra('Tienda', gota() + PR.P.esencia) + '<div class="cuerpo"><p class="lead">Todo se consigue jugando. Aquí puedes adelantarte.</p><div class="caja completo"><h2 class="tit">Todo abierto</h2><p>Los 100 objetos, las 10 temporadas y la historia entera. Sigues donde ibas o saltas a donde quieras.</p>';
     if (PR.esPago() || PR.P.completo === 'compra') h += '<p class="maq">Ya es tuyo. Gracias por apoyar.</p>';
     else if (web) h += todo ? '<button class="btn" data-a="cerrarTodo">Prefiero ganarlo jugando</button>' : '<button class="btn ms" data-a="abrirTodo">Abrir todo <small>gratis en la web</small></button>';
-    else if (sku) h += '<button class="btn ms" data-a="comprar" data-v="completo">Abrir todo <small>' + precio('completo') + ' · una vez · sin anuncios</small></button><button class="btn" data-a="restaurar">Restaurar compras</button>';
+    else if (sku) h += '<button class="btn ms" data-a="comprar" data-v="completo">Abrir todo <small>' + precio('completo') + ', una vez, sin anuncios</small></button><button class="btn" data-a="restaurar">Restaurar compras</button>';
     else h += '<p class="nota">Las compras se activan al instalar el juego desde la tienda.</p>';
     h += '</div>' + (web ? enlaces() : '') + (sku ? '<div class="caja"><b>Donar</b><p class="nota">Es opcional y no cambia el juego.</p><div class="chips">' + [1, 3, 5, 10].map(n => '<button class="chip" data-a="comprar" data-v="donar_' + n + '">' + precio('donar_' + n) + '</button>').join('') + '</div></div>' : '') + tipos('tipoT') + '<div class="vitrina t-' + tipo + '">';
     return h + objetos().filter(o => o.nivel).map(o => { const si = PR.tiene(tipo, o.id), p = PR.TIPOS[tipo]; return '<div class="pieza' + (si ? ' on' : '') + '"><span class="muestra">' + muestra(o) + '</span><b>' + o.n + '</b>' + (si ? '<small>Lo tienes</small>' : '<button class="chip" data-a="gastar" data-v="' + o.clave + '"' + (PR.P.esencia < p.es ? ' disabled' : '') + '>' + gota() + p.es + '</button>' + (sku && PR.PRECIO[PR.skuDe(o.clave)] ? '<button class="chip" data-a="comprar" data-v="' + PR.skuDe(o.clave) + '">' + PR.PRECIO[PR.skuDe(o.clave)] + '</button>' : '') + '<small>o en el nivel ' + o.nivel + '</small>') + '</div>'; }).join('') + '</div></div></div>';

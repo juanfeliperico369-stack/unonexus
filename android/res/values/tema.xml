@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="tinta">#0d0b0a</color>
+    <color name="tinta">#1c1230</color>
     <style name="Tema" parent="@android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/tinta</item>
         <item name="android:statusBarColor">@color/tinta</item>

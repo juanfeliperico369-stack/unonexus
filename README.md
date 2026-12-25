@@ -1,6 +1,6 @@
 # NEXUS CAOS
 **Solo un verdadero ganador.** Juego de cartas elementales con historia, sin internet, de 1 a 12 jugadores.
-Un juego de **OneZero** por **Infinite Tree**. Versión 3.0.1.
+Un juego de **OneZero** por **Infinite Tree**. Versión 3.1.0.
 
 - **Jugar en la web:** https://juanfeliperico369-stack.github.io/unonexus/
 - **Descargar** (Android, Windows, Mac y Linux): https://juanfeliperico369-stack.github.io/unonexus/descargas/

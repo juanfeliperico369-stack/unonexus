@@ -21,10 +21,10 @@ Solitario
 Facile
 Normale
 Difficile
-IL MAZZO
-TAVOLO
-IL TAVOLO APRE CON
-TOCCA A TE
+Il mazzo
+Tavolo
+Il tavolo apre con
+Tocca a te
 Tu
 Menu
 Direzione
@@ -41,7 +41,7 @@ Assorbe
 Spegne
 Indebolisce
 Prosciuga
-ULTIMA
+Ultima
 Fine della mano
 Giocatore
 Totale
@@ -159,7 +159,7 @@ Passa
 + Giocatore
 + Bot
 + Umano
-FINALE TOTALE
+Finale totale
 Tempesta del caos
 Punteggio
 Pausa
@@ -170,7 +170,7 @@ CORONA
 Rosso: zona negativa. A −5 sei fuori; a 10 sei il re dei re
 Vince chi arriva a 10
 Nessuno
-TOCCA ANCORA A TE
+Tocca ancora a te
 Record solitario
 Eclissi
 Mi resta una scintilla
@@ -185,16 +185,16 @@ vinto
 pari
 perso
 Caos rivale
-MAZZO
-MANO
+Mazzo
+Mano
 mani
-META
+Meta
 Fine della partita
 Traguardo sbloccato
 Mano di carte
 Mano successiva
 Esci
-PT
+pt
 pt
 Vedi campione
 Il vero vincitore
@@ -256,7 +256,7 @@ Pesca
 Hai CAOS
 La tua CAOS è un colpo finale: giocala con 2 carte o meno
 Tocca 1 o 2 carte e gioca
-VINCE IL MAZZO
+Vince il mazzo
 PAREGGIO
 NESSUN CAMPIONE
 Tutti fuori
@@ -323,11 +323,11 @@ codice danneggiato
 non è un codice di Nexus Caos
 quella risposta è di un altro invito
 non è un invito dell'host
-IL MAZZO È FINITO
-POSATE
-SCARTATE
-RISERVA
-RIVALE
+Il mazzo è finito
+Posate
+Scartate
+Riserva
+Rivale
 Data
 Tutto arde
 Cenere per tutti

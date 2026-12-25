@@ -21,10 +21,10 @@ Solitario
 Fácil
 Normal
 Difícil
-EL MAZO
-MESA
-LA MESA ABRE CON
-TU TURNO
+El mazo
+Mesa
+La mesa abre con
+Tu turno
 Tú
 Menú
 Dirección
@@ -41,7 +41,7 @@ Absorbe
 Apaga
 Debilita
 Seca
-ÚLTIMA
+Última
 Fin de la partida
 Jugador
 Total
@@ -159,7 +159,7 @@ Pasar
 + Jugador
 + Bot
 + Humano
-FINAL TOTAL
+Final total
 Tormenta del caos
 Marcador
 Pausa
@@ -170,7 +170,7 @@ CORONA
 Rojo: zona negativa. En −5 quedas fuera; con 10 eres el rey de reyes
 Gana quien llegue a 10
 Nadie
-SIGUES TÚ
+Sigues tú
 Récord solitario
 Eclipse
 Una chispa me queda
@@ -185,16 +185,16 @@ ganaste
 igual
 perdiste
 Caos rival
-MAZO
-PARTIDA
+Mazo
+Partida
 partidas
-META
+Meta
 Fin del juego
 Logro desbloqueado
 Mano
 Siguiente partida
 Salir
-PTS
+pts
 pt
 Ver campeón
 El verdadero ganador
@@ -256,7 +256,7 @@ Robar
 Tienes CAOS
 Tu CAOS es un remate: lánzala con 2 cartas o menos
 Toca 1 o 2 cartas y lanza
-GANA EL MAZO
+Gana el mazo
 EMPATE
 SIN CAMPEÓN
 Todos fuera
@@ -323,11 +323,11 @@ código dañado
 no es un código de Nexus Caos
 esa respuesta es de otra invitación
 no es una invitación de anfitrión
-EL MAZO SE AGOTÓ
-PUESTAS
-APARTADAS
-AUXILIAR
-RIVAL
+El mazo se agotó
+Puestas
+Apartadas
+Auxiliar
+Rival
 Fecha
 Todo arde
 Ceniza para todos

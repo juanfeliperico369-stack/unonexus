@@ -22,11 +22,11 @@
   }
   const LETRAS = /\p{L}/u;
   const esMayus = s => s !== s.toLowerCase() && s === s.toUpperCase();
-  function caso(fuente, clave, sal) {
+  function caso(fuente, clave, sal) { // en alemán no se baja la primera letra: los sustantivos van con mayúscula
     if (esMayus(fuente) && !esMayus(clave)) return sal.toUpperCase();
     if (fuente === clave) return sal;
     const f0 = fuente.match(LETRAS), k0 = clave.match(LETRAS);
-    if (f0 && k0 && f0[0] !== f0[0].toUpperCase() && k0[0] === k0[0].toUpperCase()) return sal.replace(LETRAS, c => c.toLowerCase());
+    if (CODIGOS[L] !== 'de' && f0 && k0 && f0[0] !== f0[0].toUpperCase() && k0[0] === k0[0].toUpperCase()) return sal.replace(LETRAS, c => c.toLowerCase());
     if (f0 && k0 && f0[0] === f0[0].toUpperCase() && k0[0] !== k0[0].toUpperCase()) return sal.replace(LETRAS, c => c.toUpperCase());
     return sal;
   }
