@@ -179,3 +179,4 @@ Formato: fecha · etapa · qué cambió · qué se probó · qué falta.
 - Documentos: historia, diseños, negocio, lanzamiento y comunidad. ✅
 - Pruebas en verde: reglas, seguridad, interfaz, LAN, Bluetooth simulado, extras, idiomas y campaña. ✅ Equipos reales: 👤
 - 2026-12-25 · Google Play: app en `android/play/` con compras (Billing 9) y un anuncio por nivel (AdMob con permiso UMP), API 36, firmada con la llave Original. Prueba nueva `tests/play.js` con tienda simulada. Guía `docs/PLAY.md`. ✅ Compra y anuncio reales en un celular: 👤
+- 2026-12-25 · 3.0.1: mesa e inicio sin textos encimados (medido en 11 tamaños y 4 idiomas), dos columnas en tabletas y portátiles, y ficha de Google Play en diez idiomas (`tienda/textos.js`, `tools/ficha.js`). ✅

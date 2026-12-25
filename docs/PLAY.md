@@ -69,6 +69,21 @@ Todo viaja cifrado. Compara esta tabla con la [guía de AdMob](https://developer
 
 **Menores en Europa:** en varios países, quien tiene menos de 16 no puede autorizar solo los anuncios personalizados. Mientras no lo revise un abogado, lo más prudente es apagar los anuncios personalizados en AdMob o no publicar allá todavía.
 
+## La ficha de la tienda 👤
+La carpeta `Nexus-Caos-ficha-Google-Play.zip` trae una subcarpeta por idioma. En Play Console: *Presencia en la tienda → Ficha principal*, y luego *Administrar traducciones*.
+
+| Archivo | Dónde va |
+|---|---|
+| `title.txt` | Nombre de la app |
+| `short_description.txt` | Descripción breve |
+| `full_description.txt` | Descripción completa |
+| `images/icon.png` | Ícono |
+| `images/featureGraphic.png` | Gráfico de funciones |
+| `images/phoneScreenshots/` | Capturas de teléfono, en orden |
+| `images/tenInchScreenshots/` | Capturas de tablet de 7 y de 10 pulgadas |
+
+Los textos viven en `tienda/textos.js` y todo se vuelve a sacar con `node tools/ficha.js`.
+
 ## 6 · La prueba cerrada 👤
 Las cuentas personales nuevas necesitan [12 personas inscritas durante 14 días seguidos](https://support.google.com/googleplay/android-developer/answer/14151465) antes de poder publicar.
 - Invita a 15 o 20, por si alguien se sale.
@@ -91,5 +106,5 @@ ANDROID_HOME=… NEXUS_KS=…/nexus-caos-original.p12 NEXUS_KS_PASS=… bash too
 node tests/play.js     # la tienda y los anuncios, simulados
 ```
 - `ANDROID_HOME` necesita `platforms/android-36` y `build-tools/36.0.0`, de dl.google.com.
-- **Cada envío a Play lleva un `NEXUS_CODE` más alto** (`tools/aab.sh`). La APK directa va en el 13 y Play en el 14: la siguiente, sea cual sea, es la 15.
+- **Cada envío a Play lleva un `NEXUS_CODE` más alto** (`tools/aab.sh`). La APK directa va en el 15 y Play en el 16: la siguiente, sea cual sea, es la 17.
 - El código está en `android/play/`: `Tienda.java` (compras), `Anuncios.java` (permiso y anuncio) y `PuentePlay.java` (lo que el juego puede pedir). La APK directa no lleva nada de esto.

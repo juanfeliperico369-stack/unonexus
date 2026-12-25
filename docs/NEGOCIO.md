@@ -1,6 +1,6 @@
 # Nexus Caos · Negocio y simulación de ganancias
 
-*Versión 3.0.0 · 25 de diciembre de 2026. Las cifras son estimaciones para decidir, no promesas. Los pesos van a 4.000 COP por dólar, solo como referencia.*
+*Versión 3.0.1 · 25 de diciembre de 2026. Las cifras son estimaciones para decidir, no promesas. Los pesos van a 4.000 COP por dólar, solo como referencia.*
 
 ## Lo esencial
 
