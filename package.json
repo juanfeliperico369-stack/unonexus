@@ -1,15 +1,16 @@
 {
   "name": "nexus-caos",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "private": true,
   "description": "NEXUS CAOS: juego de cartas elementales con historia, offline y en un solo HTML",
   "scripts": {
     "build": "node tools/build.js",
-    "test": "node tools/build.js && node tests/simular.js 400 1 && node tests/seguridad.js && node tests/ui.js && node tests/lan.js && node tests/bt.js && node tests/extras.js && node tests/idiomas.js && node tests/campana.js 40 && node tests/play.js",
+    "test": "node tools/build.js && node tests/simular.js 400 1 && node tests/seguridad.js && node tests/ui.js && node tests/lan.js && node tests/bt.js && node tests/extras.js && node tests/idiomas.js && node tests/campana.js 40 && node tests/play.js && node tests/arrastre.js",
     "test:reglas": "node tests/simular.js 1500 1",
     "test:ui": "node tests/ui.js",
     "test:lan": "node tests/lan.js",
     "test:bt": "node tests/bt.js",
+    "test:arrastre": "node tests/arrastre.js",
     "test:campana": "node tests/campana.js 80",
     "test:extras": "node tests/extras.js",
     "web": "node tools/build.js --web",

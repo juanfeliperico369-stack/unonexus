@@ -12,10 +12,18 @@ import java.io.FileOutputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 
-/** Puente "AndroidApp": exportar datos del jugador a la carpeta Descargas. */
+/** Puente "AndroidApp": exportar datos del jugador a Descargas, bordes de la pantalla y gestos. */
 public class Puente {
     final Activity act;
     Puente(Activity a) { act = a; }
+
+    /** Espacio que ocupan la muesca y las barras: arriba, derecha, abajo, izquierda. */
+    @JavascriptInterface
+    public String bordes() { return act instanceof MainActivity ? ((MainActivity) act).bordes : "0,0,0,0"; }
+
+    /** El juego avisa cuándo está en la mesa, para que el gesto de «atrás» no se lleve las cartas. */
+    @JavascriptInterface
+    public void gestos(boolean mesa) { act.runOnUiThread(() -> { if (act instanceof MainActivity) { ((MainActivity) act).enMesa = mesa; ((MainActivity) act).zonaDeCartas(); } }); }
 
     @JavascriptInterface
     public String exportar(String nombre, String contenido) throws Exception {

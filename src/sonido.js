@@ -38,6 +38,8 @@
   Object.assign(S, {
     toque() { tono(880, 0.05, 'square', 0.04); },
     carta(e) { chss(0.12, 0.25, 3000); const x = ELEM[e]; if (x) tono(x[0], 0.18, x[1], 0.07, 0.03); vib(15); },
+    levanta() { chss(0.06, 0.1, 4200); vib(8); },
+    lanza() { chss(0.2, 0.22, 1500); },
     reparte() { chss(0.05, 0.12, 3400); },
     robar() { chss(0.09, 0.18, 1800); chss(0.09, 0.14, 2200, 0.08); },
     pasar() { tono(260, 0.12, 'triangle', 0.06, 0, 200); },

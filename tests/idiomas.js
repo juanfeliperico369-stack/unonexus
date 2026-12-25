@@ -18,7 +18,7 @@ async function revisar(b, L) {
   ok(await p.evaluate(L => document.documentElement.lang === L && I18N.idioma === L, L), L + ': la página queda en el idioma');
   const anchas = await p.evaluate(async () => {
     const U = NexusUI, A = U.ACC, z = ms => new Promise(r => setTimeout(r, ms)), mal = [];
-    const ver = async s => { U.ir(s); await z(15); if (document.documentElement.scrollWidth > innerWidth) mal.push(s); };
+    const ver = async s => { U.ir(s); await z(15); if (document.getElementById('app').scrollWidth > innerWidth) mal.push(s); };
     for (const s of ['inicio', 'reglas', 'ajustes', 'mas', 'historia', 'codice', 'tienda', 'reto', 'anotador', 'logros', 'liga', 'lan']) await ver(s);
     for (const t of Object.keys(Progreso.TIPOS)) { A.tipoC({ dataset: { v: t } }); await ver('coleccion'); }
     Historia.textos().forEach(t => I18N.t(t));

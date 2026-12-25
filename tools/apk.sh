@@ -5,7 +5,7 @@
 set -euo pipefail
 R=$(cd "$(dirname "$0")/.." && pwd)
 BT=${ANDROID_BT:?Falta ANDROID_BT}; JAR=${ANDROID_JAR:?Falta ANDROID_JAR}; KS=${NEXUS_KS:?Falta NEXUS_KS}
-VERSION=3.1.0; CODE=17
+VERSION=3.2.0; CODE=19
 # Variante: original (com.infinitetree.nexuscaos) o eclipse (com.infinitetree.nexuscaos.eclipse): mismo juego, otra firma
 VARIANTE=${NEXUS_VARIANTE:-original}
 PKG=com.infinitetree.nexuscaos; ETIQUETA="Nexus Caos"; SUF=""
@@ -21,7 +21,7 @@ sed "s/android:label=\"Nexus Caos\"/android:label=\"$ETIQUETA\"/" "$R/android/An
 "$BT/aapt2" compile --dir "$R/android/res" -o "$B/res.zip"
 "$BT/aapt2" link -o "$B/base.apk" -I "$JAR" --manifest "$B/AndroidManifest.xml" --rename-manifest-package "$PKG" --java "$B/gen" \
   --min-sdk-version 24 --target-sdk-version 35 --version-code $CODE --version-name $VERSION \
-  -A "$B/assets" "$B/res.zip" --auto-add-overlay
+  -A "$B/assets" "$B/res.zip" --auto-add-overlay $([ "${NEXUS_PRUEBA:-0}" = 1 ] && echo --debug-mode)
 echo "package com.infinitetree.nexuscaos; final class BuildConfigNexus { static final String VERSION = \"$VERSION\"; }" > "$B/gen/com/infinitetree/nexuscaos/BuildConfigNexus.java"
 javac --release 11 -encoding UTF-8 -nowarn -cp "$JAR" -d "$B/classes" $(find "$R/android/java" "$B/gen" -name '*.java')
 "$BT/d8" --release --min-api 24 --lib "$JAR" --output "$B/dex" $(find "$B/classes" -name '*.class')

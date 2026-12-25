@@ -3,7 +3,7 @@
 (function (raiz) {
   'use strict';
   const C = raiz.Comic, T = C.T, P = C.P;
-  let fondo = null, lienzo = null, cx = null, lugar = '', clima = '', part = [], ultimo = 0, activo = false, reloj = 0;
+  let fondo = null, lienzo = null, cx = null, lugar = '', clima = '', part = [], activo = false, reloj = 0, antes = 0, paso = 0, vivas = [], calmo = 0, lento = 0, liviano = false;
   const quieto = () => document.body.classList.contains('quieto');
   function montar() {
     if (fondo) return;
@@ -18,8 +18,8 @@
     montar(); if (cl !== undefined) tiempo(cl);
     if (id === lugar) return; lugar = id;
     const viejo = fondo.querySelector('.plano:not(.sale)');
-    const d = document.createElement('div'); d.className = 'plano'; d.innerHTML = id ? C.lugar(id) : ''; fondo.insertBefore(d, lienzo);
-    if (viejo) { viejo.classList.add('sale'); setTimeout(() => viejo.remove(), quieto() ? 0 : 900); }
+    const d = document.createElement('div'); d.className = 'plano'; d.innerHTML = id ? C.lugar(id) : ''; fondo.insertBefore(d, lienzo); tomar();
+    if (viejo) { viejo.classList.add('sale'); setTimeout(() => { viejo.remove(); tomar(); }, quieto() ? 0 : 900); }
     if (raiz.Sonido && raiz.Sonido.ambiente) raiz.Sonido.ambiente(AMB[id] || '');
   }
   const AMB = { nexo: 'vacio', jardin: 'viento', fogata: 'fuego', faro: 'lluvia', taller: 'taller', tormenta: 'tormenta', volcan: 'fuego', monte: 'viento', mar: 'mar', aire: 'viento', bosque: 'noche', engranes: 'taller', glaciar: 'viento', orden: 'vacio', caos: 'vacio' };
@@ -37,10 +37,29 @@
     return { x: Math.random() * W, y: dentro ? Math.random() * H : K.vy[0] < 0 ? H + 8 : -10, vx: al(K.vx), vy: al(K.vy), z: al(K.z), c: una(K.c), a: Math.random() * 6.28, r: 60 + Math.random() * Math.max(W, H) * .6 };
   }
   function tiempo(e) { montar(); e = CL[e] ? e : 'calma'; if (e === clima) return; clima = e; part = Array.from({ length: CL[e].n }, (_, k) => nace(k, true)); animar(); }
-  function animar() { const debe = !document.hidden && !quieto() && !!clima; if (debe && !activo) { activo = true; requestAnimationFrame(cuadro); } if (!debe) { activo = false; if (cx) cx.clearRect(0, 0, lienzo.width, lienzo.height); } }
+  // Las piezas del dibujo (humo, astros, llamas…) se mueven a mano, nueve veces por segundo, como un grabado que respira. Así el
+  // celular no repinta la pantalla entera en cada cuadro: es lo que más batería gastaba.
+  const oculto = () => document.hidden || (fondo && getComputedStyle(fondo).visibility === 'hidden');
+  function tomar() { vivas = fondo.getAnimations ? fondo.getAnimations({ subtree: true }).filter(a => a.effect && a.effect.target && (a.effect.target.ownerSVGElement || a.animationName === 'pasea')) : []; vivas.forEach(a => a.pause()); }
+  function mover(ms) { for (const a of vivas) a.currentTime = (a.currentTime || 0) + ms; }
+  function animar() {
+    const debe = !document.hidden && !quieto() && !!clima;
+    if (debe && !activo) { activo = true; antes = 0; reloj = setTimeout(turno, 30); }
+    if (!debe) { activo = false; clearTimeout(reloj); if (cx) cx.clearRect(0, 0, lienzo.width, lienzo.height); }
+  }
+  // Mientras una carta vuela o va en el dedo, todo el procesador es para ella
+  function calma(ms) { calmo = Math.max(calmo, performance.now() + ms); }
+  const turno = () => { if (activo) requestAnimationFrame(cuadro); };
   function cuadro(t) {
-    if (!activo) return; requestAnimationFrame(cuadro);
-    if (t - ultimo < 32) return; const dt = Math.min(3, (t - ultimo) / 33); ultimo = t;
+    if (!activo) return;
+    const dt0 = antes ? t - antes : 33; antes = t;
+    if (oculto()) { reloj = setTimeout(turno, 400); return; }
+    // Si el equipo no alcanza a dibujar a tiempo, el fondo se queda quieto y el juego sigue fluido
+    if (dt0 < 500) { lento = lento * .95 + (dt0 > 75 ? .05 : 0); if (lento > .55 && !liviano) { liviano = true; document.body.classList.add('liviano'); part.length = Math.min(part.length, 12); } }
+    reloj = setTimeout(turno, liviano ? 58 : 34);
+    if (t < calmo) return;
+    paso += Math.min(200, dt0); if (paso > 110) { if (!liviano) mover(paso); paso = 0; }
+    const dt = Math.min(3, dt0 / 33);
     const W = lienzo.width, H = lienzo.height, K = CL[clima]; cx.clearRect(0, 0, W, H);
     for (let k = 0; k < part.length; k++) {
       const p = part[k]; cx.fillStyle = cx.strokeStyle = p.c;
@@ -96,5 +115,5 @@
     d.className = 'impacto'; d.style.cssText = 'left:' + (r.left + r.width / 2) + 'px;top:' + (r.top + r.height * .3) + 'px;--dur:' + dur + 'ms;--g:' + Math.round(Math.random() * 16 - 8) + 'deg';
     d.innerHTML = C.golpe(texto, color, forma, 1 + Math.floor(Math.random() * 30)); document.body.appendChild(d); setTimeout(() => d.remove(), dur);
   }
-  raiz.Escena = { poner, tiempo, animar, tapete, TAPETE, REMATE, remate, impacto, get lugar() { return lugar; } };
+  raiz.Escena = { poner, tiempo, animar, calma, tapete, TAPETE, REMATE, remate, impacto, get lugar() { return lugar; } };
 })(window);

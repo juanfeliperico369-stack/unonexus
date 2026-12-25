@@ -42,7 +42,7 @@ async function jugar(p, max) {
   console.log('Inicio');
   await p.click('[data-a="mas"]');
   ok(await p.isVisible('[data-a="reto"]') && await p.isVisible('[data-a="anotador"]') && await p.isVisible('[data-a="logros"]'), 'Botones de Reto, Anotador y Logros');
-  ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 360, '«Más» sin desbordamiento');
+  ok(await p.evaluate(() => document.getElementById('app').scrollWidth) <= 360, '«Más» sin desbordamiento');
   await p.evaluate(() => window.NexusUI.ir('inicio'));
   console.log('Reto del día');
   await p.evaluate(() => window.NexusUI.ir('inicio')); await mas(p, 'reto');
@@ -93,7 +93,7 @@ async function jugar(p, max) {
   await p.click('[data-a="anDeshacer"]');
   T = await p.evaluate(() => JSON.parse(localStorage.getItem('nexus.anotador')));
   ok(T.jug.map(j => j.puntos).join() === '2,-1,-2' && !T.jug[2].fuera, 'Deshacer la última partida');
-  ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 360, 'Anotador sin desbordamiento');
+  ok(await p.evaluate(() => document.getElementById('app').scrollWidth) <= 360, 'Anotador sin desbordamiento');
   console.log('Lanzar en dos toques');
   await p.evaluate(() => { window.NexusUI.AJ.toqueRapido = false; window.NexusUI.ACC.rapida(); });
   let probado = false;
@@ -140,7 +140,7 @@ async function jugar(p, max) {
   const tabla = await p.evaluate(() => window.NexusExtras.tablaLiga(JSON.parse(localStorage.getItem('nexus.liga'))).map(x => x.nombre + ':' + x.pts).join());
   ok(tabla === 'Jugador 1:5,Jugador 2:3', 'Tabla de liga: campeón 5, 2.º 3 (' + tabla + ')');
   await p.evaluate(() => window.NexusUI.ir('inicio')); await mas(p, 'liga');
-  ok(await p.isVisible('[data-a="ligaCompartir"]') && await p.evaluate(() => document.documentElement.scrollWidth) <= 360, 'Pantalla de liga con tabla y sin desbordamiento');
+  ok(await p.isVisible('[data-a="ligaCompartir"]') && await p.evaluate(() => document.getElementById('app').scrollWidth) <= 360, 'Pantalla de liga con tabla y sin desbordamiento');
   const mala = await p.evaluate(() => window.Seguro.importar('liga', { nombre: '<img src=x onerror=alert(1)>'.repeat(3), juegos: [{ puestos: ['A'] }, { modo: 'x', puestos: ['A', 'B'], fuera: ['C', 'B'] }] }));
   ok(mala.nombre.length <= 24 && mala.juegos.length === 1 && mala.juegos[0].modo === 'clasico' && mala.juegos[0].fuera.join() === 'B', 'Liga importada se valida (nombre acotado, juegos de 1 jugador fuera, modo y descalificados saneados)');
   ok(!errores.length, 'Sin errores de consola ' + errores.slice(0, 3).join(' | '));

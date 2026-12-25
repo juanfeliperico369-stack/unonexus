@@ -49,7 +49,7 @@ async function jugarTurnos(p, max) {
   await p.goto(URL);
   console.log('Inicio');
   ok(await p.isVisible('.rueda') && await p.evaluate(() => document.querySelectorAll('.rueda [data-a="lugar"]').length === 6), 'Portada: la rueda con los seis modos');
-  const ancho = await p.evaluate(() => document.documentElement.scrollWidth);
+  const ancho = await p.evaluate(() => document.getElementById('app').scrollWidth);
   ok(ancho <= 360, 'Sin desbordamiento horizontal en portada (' + ancho + 'px)');
   if (OUT) await p.screenshot({ path: path.join(OUT, 'ui-inicio.png') });
   console.log('Jugar ya (clásico vs 3 bots)');
@@ -60,7 +60,7 @@ async function jugarTurnos(p, max) {
   ok(await p.isVisible('.mesa'), 'Mesa visible');
   await p.waitForTimeout(500);
   if (OUT) await p.screenshot({ path: path.join(OUT, 'ui-mesa.png') });
-  const anchoM = await p.evaluate(() => document.documentElement.scrollWidth);
+  const anchoM = await p.evaluate(() => document.getElementById('app').scrollWidth);
   ok(anchoM <= 360, 'Sin desbordamiento en mesa (' + anchoM + 'px)');
   const r1 = await jugarTurnos(p, 1500);
   ok(r1 === 'campeon', 'Juego clásico completo hasta el campeón (' + r1 + ')');
@@ -106,14 +106,14 @@ async function jugarTurnos(p, max) {
   console.log('Pantallas');
   for (const s of ['reglas', 'ajustes', 'lan']) {
     await p.evaluate(() => window.NexusUI.ir('inicio')); await mas(p, s);
-    const w = await p.evaluate(() => document.documentElement.scrollWidth);
+    const w = await p.evaluate(() => document.getElementById('app').scrollWidth);
     ok(w <= 360, s + ' sin desbordamiento (' + w + 'px)');
     if (OUT && s === 'reglas') await p.screenshot({ path: path.join(OUT, 'ui-reglas.png'), fullPage: true });
   }
   console.log('Historia, colección y tienda');
   for (const s of ['historia', 'codice', 'coleccion', 'tienda']) {
     await p.evaluate(s => window.NexusUI.ir(s), s);
-    ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 360, s + ' sin desbordamiento');
+    ok(await p.evaluate(() => document.getElementById('app').scrollWidth) <= 360, s + ' sin desbordamiento');
   }
   await p.evaluate(() => window.NexusUI.ACC.capitulo({ dataset: { v: '0.0' } }));
   for (let k = 0; k < 12 && await p.isVisible('[data-a="pasa"]'); k++) await p.click('[data-a="pasa"]');
@@ -127,7 +127,7 @@ async function jugarTurnos(p, max) {
   for (const [w, h] of [[320, 568], [844, 390], [768, 1024], [1366, 768]]) {
     await p.setViewportSize({ width: w, height: h });
     const malas = [];
-    for (const s of ['inicio', 'modo', 'historia', 'coleccion', 'mas']) { await p.evaluate(s => window.NexusUI.ir(s), s); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) malas.push(s); }
+    for (const s of ['inicio', 'modo', 'historia', 'coleccion', 'mas']) { await p.evaluate(s => window.NexusUI.ir(s), s); if (await p.evaluate(() => document.getElementById('app').scrollWidth > innerWidth)) malas.push(s); }
     ok(!malas.length, w + '×' + h + ' sin desbordamiento ' + malas.join(' '));
   }
   await p.setViewportSize({ width: 360, height: 740 });

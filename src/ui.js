@@ -35,6 +35,7 @@
 
   // ---------- estado ----------
   let pantalla = 'inicio';
+  let lleva = null; // la carta que va en el dedo
   let G = null; // sesión de juego: { J, locales, viendo, cubierto, ultimo, sel, timer, red, asientoRed, vista, contado }
   let NP = Object.assign({ modo: 'clasico', asientos: null, dir: 1, castigoCaos: 'cartas', mesaLimpia: null, caos: true, remate: false }, Seguro.importar('config', LS.get('config', {})) || {});
   if (!Array.isArray(NP.asientos) || !NP.asientos.length) NP.asientos = [{ nombre: AJ.nombre, tipo: 'humano', nivel: 2 }, { nombre: 'Ígnea', tipo: 'bot', nivel: 2 }, { nombre: 'Marea', tipo: 'bot', nivel: 2 }, { nombre: 'Céfiro', tipo: 'bot', nivel: 2 }];
@@ -67,11 +68,11 @@
   }
   const PADRE = { lan: 'lanSalir', nueva: 'volverModo', campana: 'volverModo', capitulo: 'historia', codice: 'historia', reglas: 'mas', ajustes: 'mas', logros: 'mas', liga: 'mas', anotador: 'mas', reto: 'mas' };
   const volverDe = () => ACC[PADRE[pantalla]] ? PADRE[pantalla] : 'inicio';
-  function ir(p) { pantalla = p; cerrarCapa(); pintar(); window.scrollTo(0, 0); }
+  function ir(p) { pantalla = p; cerrarCapa(); pintar(); $('#app').scrollTop = 0; }
   function pintar() {
     const app = $('#app');
     const f = VISTAS[pantalla] || VISTAS.inicio;
-    document.body.dataset.p = pantalla;
+    document.body.dataset.p = pantalla; soltarCarta(true); gestos(pantalla === 'mesa');
     if (pantalla !== 'mesa' && EXTRA.fondo) EXTRA.fondo(pantalla);
     try { app.innerHTML = f(); } catch (e) { console.error(e); app.innerHTML = '<div class="pag cuerpo"><h2 class="tit">Error</h2><p>' + esc(e.message) + '</p><button class="btn" data-a="inicio">Inicio</button></div>'; }
     if (EXTRA.trasPintar) EXTRA.trasPintar(pantalla);
@@ -226,8 +227,8 @@
     d.style.cssText = 'left:' + desde.left + 'px;top:' + desde.top + 'px;width:' + desde.width + 'px;height:' + desde.height + 'px';
     document.body.appendChild(d);
     const k = hacia.width / desde.width, dx = hacia.left - desde.left, dy = hacia.top - desde.top;
-    setTimeout(() => { d.style.transition = 'transform ' + dur + 'ms cubic-bezier(.2,.8,.25,1)'; d.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')'; }, retraso + 20);
-    setTimeout(() => d.remove(), retraso + dur + 80);
+    const a = d.animate([{ transform: 'none' }, { transform: 'translate3d(' + dx + 'px,' + dy + 'px,0) scale(' + k + ')' }], { delay: retraso, duration: dur, easing: 'cubic-bezier(.2,.8,.25,1)', fill: 'both' });
+    a.onfinish = a.oncancel = () => d.remove(); E.calma(retraso + dur);
   }
   function rectChico(r, base) { const w = base.width * 0.36; return { left: r.left + r.width / 2 - w / 2, top: r.top + r.height / 2 - w * 0.7, width: w }; }
   // Al empezar cada partida: el que reparte da las cartas una por una y luego voltea la primera carta del mazo.
@@ -304,9 +305,32 @@
     document.body.dataset.p = 'mesa'; document.body.dataset.e = e; document.body.style.setProperty('--ac', A.COLOR[e] === '#FFFFFF' ? '#e4ead9' : A.COLOR[e]);
     E.poner(G && G.lugar || C.MODO_LUGAR[v.modo] || 'nexo', e);
   }
+  // En la mesa, el gesto de «atrás» de Android no se roba las cartas que se arrastran cerca del borde
+  let conGestos = null;
+  function gestos(si) { if (si === conGestos) return; conGestos = si; if (window.AndroidApp && window.AndroidApp.gestos) try { window.AndroidApp.gestos(si); } catch (e) {} }
   function pintarMesaSegura() {
     if (pantalla !== 'mesa') return;
-    try { const v = vistaActual(); ambientar(v); $('#app').innerHTML = mesaHTML(v); marcarNuevas(v); } catch (e) { console.error(e); aviso('Error al pintar: ' + e.message); }
+    gestos(true);
+    try { const v = vistaActual(); ambientar(v); ponerMesa(v); marcarNuevas(v); } catch (e) { console.error(e); aviso('Error al pintar: ' + e.message); }
+  }
+  // La mesa se cambia por partes: solo se toca lo que de verdad cambió. Lo demás se queda como está, con sus animaciones.
+  const LUGARES = { cab: '.msup', meta: '.meta-c', mazo: '.mazo', pila: '.pila', cartel: '.cartel', pista: '.pista', acc: '.acc' };
+  function ponerMesa(v) {
+    const app = $('#app'), p = partesMesa(v), vieja = app.firstElementChild, a = vieja && vieja.partes;
+    if (!a || a.clave !== p.clave || a.G !== G) { soltarCarta(true); app.innerHTML = armarMesa(p); }
+    else {
+      for (const k in LUGARES) if (a[k] !== p[k]) app.querySelector(LUGARES[k]).innerHTML = p[k];
+      const yo = app.querySelector('.yo'); if (a.yo !== p.yo) yo.innerHTML = p.yo; yo.classList.toggle('turno', p.miTurno);
+      const R = app.querySelector('.rivales'); p.rivales.forEach((h, k) => { if (a.rivales[k] !== h) { const t = document.createElement('template'); t.innerHTML = h; R.children[k].replaceWith(t.content.firstChild); } });
+      const m = app.querySelector('.mano');
+      if (lleva && lleva.clon) p.mano = a.mano; // la mano no se toca mientras una carta va en el dedo; al soltarla se pone al día
+      else {
+        const hay = [...m.children]; m.className = p.manoCls; m.style.setProperty('--n', p.n);
+        if (hay.length === p.mano.length && hay.every((el, k) => el.dataset.id === String(p.mano[k].id))) hay.forEach((el, k) => { const c = p.mano[k].cls + (el.classList.contains('nueva') ? ' nueva' : '') + (el.classList.contains('oculta') ? ' oculta' : ''); if (el.className !== c) el.className = c; });
+        else m.innerHTML = p.mano.map(cartaMano).join('');
+      }
+    }
+    p.G = G; app.firstElementChild.partes = p;
   }
   // Animación de reparto/robo: las cartas nuevas de mi mano entran desde el mazo; el contador del rival que robó salta.
   function marcarNuevas(v) {
@@ -318,8 +342,8 @@
     G.nPrev = { np: v.np, n: v.jug.map(j => j.n) };
     if (AJ.quieto || G.cubierto) return;
     let k = 0;
-    nuevas.forEach(id => { const el = document.querySelector('.mano .c[data-id="' + id + '"]'); if (el) { el.classList.add('nueva'); el.style.animationDelay = (k++ * ritmo(200)) + 'ms'; } });
-    if (nPrev) v.jug.forEach((j, i) => { if (j.n > nPrev[i]) { const el = document.querySelector('.rival[data-j="' + i + '"]'); if (el) el.classList.add('robo'); } });
+    nuevas.forEach(id => { const el = document.querySelector('.mano .c[data-id="' + id + '"]'); if (el) { el.classList.add('nueva'); el.style.animationDelay = (k++ * ritmo(200)) + 'ms'; el.addEventListener('animationend', () => { el.classList.remove('nueva'); el.style.animationDelay = ''; }, { once: true }); } });
+    if (nPrev) v.jug.forEach((j, i) => { if (j.n > nPrev[i]) { const el = document.querySelector('.rival[data-j="' + i + '"]'); if (el) { el.classList.add('robo'); el.addEventListener('animationend', () => el.classList.remove('robo'), { once: true }); } } });
   }
   function rectDe(sel) { const el = document.querySelector(sel); return el ? el.getBoundingClientRect() : null; }
   // Aplica una acción (local o anfitrión). quien = asiento que actúa.
@@ -335,34 +359,36 @@
     G.ultimo = r.ev; G.sel = [];
     if (r.ev.t === 'jugar' && (G.red ? quien === (G.asientoLocal || 0) : G.locales.indexOf(quien) >= 0)) { G.jugados = G.jugados || {}; elemsJugada(r.ev.jugada).forEach(e => { G.jugados[e] = 1; }); }
     disparar('evento', r.ev, M.vista(G.J, -1));
-    tiempos(r.ev);
+    const tv = rectOrigen && rectOrigen.tv;
+    tiempos(r.ev, tv);
     ciclo();
-    efectos(r.ev);
+    efectos(r.ev, tv);
     animar(r.ev, r.ev.t === 'jugar' ? origen : null);
     vueloRobo(r.ev, vistaActual());
     return r;
   }
   // Tiempo que necesita cada suceso para verse y leerse
-  function tiempos(ev) {
+  const vuelo = tv => tv ? Math.min(tv, ritmo(T_VUELO)) : ritmo(T_VUELO); // una carta soltada con la mano llega antes
+  function tiempos(ev, tv) {
     if (!ev) return; G.libre = 0;
-    if (ev.t === 'jugar') pausa(ev.jugada.k === 'caos' ? ritmo(T_VUELO) + (AJ.quieto ? 200 : T_CAOS) : ritmo(T_VUELO + T_LEER + (ev.golpes && ev.golpes.length ? 900 : 0)));
+    if (ev.t === 'jugar') pausa(vuelo(tv) + (ev.jugada.k === 'caos' ? (AJ.quieto ? 200 : T_CAOS) : ritmo(T_LEER + (ev.golpes && ev.golpes.length ? 900 : 0))));
     else if (ev.t === 'robar') pausa(ritmo(420 + ev.n * 400));
     else pausa(ritmo(ev.limpia ? 1700 : 800));
   }
   const mio = p => misAsientos().indexOf(p) >= 0;
-  function efectos(ev) {
+  function efectos(ev, tv) {
     if (!ev) return;
     if (ev.t === 'jugar') {
-      const vuelo = ritmo(T_VUELO), e = elemsJugada(ev.jugada)[0];
-      SND.carta();
-      if (ev.jugada.k === 'caos') setTimeout(() => { if (pantalla !== 'mesa') return; SND.caos(); if (!AJ.quieto) E.remate(mio(ev.p) ? PR.equipado('remate') : 'vortice', T_CAOS); }, vuelo);
+      const llega = vuelo(tv), e = elemsJugada(ev.jugada)[0];
+      E.calma(llega); if (!tv) SND.carta();
+      if (ev.jugada.k === 'caos') setTimeout(() => { if (pantalla !== 'mesa') return; SND.caos(); if (!AJ.quieto) E.remate(mio(ev.p) ? PR.equipado('remate') : 'vortice', T_CAOS); }, llega);
       else setTimeout(() => {
         if (pantalla !== 'mesa') return; SND.golpe(e); SND.carta(e);
         if (AJ.quieto) return;
         const m = document.querySelector('.mesa'); if (m) { m.classList.add('tiembla'); setTimeout(() => m.classList.remove('tiembla'), 260); }
         const j = ev.jugada, txt = j.k === 'fusion' ? '¡' + M.nombreFusion(j.es).toUpperCase() + '!' : j.k === 'combo' ? '¡' + M.COMBOS[j.c].n.toUpperCase() + '!' : C.VOZ[e];
         E.impacto(window.I18N ? I18N.t(txt) : txt, A.COLOR[e], mio(ev.p) ? PR.equipado('golpe') : (C.GENTE[(vistaActual().jug[ev.p] || {}).nombre] ? Object.keys(C.FORMAS)[ev.p % 8] : 'estallido'), ritmo(1150));
-      }, vuelo);
+      }, llega);
     } else if (ev.t === 'robar') SND.robar();
     else if (ev.t === 'pasar' || ev.t === 'apartar') SND.pasar();
   }
@@ -372,10 +398,9 @@
     const d = el.getBoundingClientRect(); if (!d.width) return;
     const dx = origen.left + origen.width / 2 - (d.left + d.width / 2), dy = origen.top + origen.height / 2 - (d.top + d.height / 2);
     const s = Math.max(0.25, Math.min(1.2, origen.width / d.width));
-    el.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
-    el.getBoundingClientRect();
-    el.style.setProperty('--tv', ritmo(T_VUELO) + 'ms'); el.classList.add('vuela');
-    requestAnimationFrame(() => { el.style.transform = ''; });
+    el.classList.add('vuela');
+    el.animate([{ transform: 'translate3d(' + dx + 'px,' + dy + 'px,0) scale(' + s + ') rotate(' + (origen.giro || 0) + 'deg)' }, { transform: 'none' }],
+      { duration: vuelo(origen.tv), easing: origen.tv ? 'cubic-bezier(.15,.75,.3,1)' : 'cubic-bezier(.3,.7,.2,1)' }).onfinish = () => el.classList.remove('vuela');
   }
   // Acción del jugador de este dispositivo
   function jugadorActua(a, rect) {
@@ -437,7 +462,9 @@
   }
 
   // ---------- mesa ----------
-  function mesaHTML(v) {
+  const cartaMano = c => c.id == null ? '<div class="c">' + c.html + '</div>' : '<button class="' + c.cls + '" data-a="carta" data-id="' + c.id + '" aria-label="' + c.n + '">' + c.html + '</button>';
+  const mesaHTML = v => armarMesa(partesMesa(v));
+  function partesMesa(v) {
     const MD = M.MODOS[v.modo], yo = v.yo, top = v.mesa[v.mesa.length - 1], miTurno = v.turno === yo && v.fase !== 'fin';
     const rev = PR.equipado('reverso'), ocho = { ocho: !!MD.ataque };
     // rivales en orden de juego a partir de mí
@@ -455,7 +482,7 @@
         '<div class="retrato">' + C.cara(j.nombre, animo) + (esMazo ? '' : '<span class="pt' + (j.puntos < 0 ? ' neg' : '') + '">' + j.puntos + '</span>') + '</div><span class="n">' + cnt + '</span>' +
         '<div class="nm" data-no-tr>' + esc(j.nombre) + '</div><div class="abanico">' + fan + '</div><div class="est">' + est + '</div>' +
         (G && G.globos && G.globos[i] && G.globos[i].hasta > Date.now() ? '<span class="globo">' + esc(G.globos[i].t) + '</span>' : '') + '</div>';
-    }).join('');
+    });
     // pila realista: las últimas jugadas apiladas, cada carta con su propio giro
     const ult = v.mesa.slice(-5);
     let pila = '';
@@ -469,10 +496,10 @@
     let zonaRival = rivales;
     if (solo) { // Solitario: el mazo rival, sus 3 casillas y las cartas apartadas
       const R = v.rival, cas = k => [0, 1, 2].map(x => '<i class="casilla' + (x < k ? ' on' : '') + '"></i>').join('');
-      zonaRival = '<div class="solo-rival' + (v.turno === 1 && v.fase !== 'fin' ? ' turno' : '') + '" data-j="1">' +
+      zonaRival = ['<div class="solo-rival' + (v.turno === 1 && v.fase !== 'fin' ? ' turno' : '') + '" data-j="1">' +
         '<div class="sr-pila">' + (R.mazo ? A.reverso(rev) : '<div class="vacio"></div>') + '<span class="cnt">RIVAL ' + R.mazo + '</span></div>' +
         '<div class="sr-info"><b>EL MAZO</b><div class="casillas">' + cas(R.puestas) + '</div></div>' +
-        '<div class="sr-pila">' + (R.ultApartada ? A.carta(R.ultApartada) : '<div class="vacio"></div>') + '<span class="cnt">APARTADAS ' + R.apartadas + '</span></div></div>';
+        '<div class="sr-pila">' + (R.ultApartada ? A.carta(R.ultApartada) : '<div class="vacio"></div>') + '<span class="cnt">APARTADAS ' + R.apartadas + '</span></div></div>'];
     }
     // mano
     const jugables = {}, enCombo = {};
@@ -483,18 +510,20 @@
     });
     const cubierta = G && G.cubierto;
     const ORD = { fuego: 0, tierra: 1, agua: 2, aire: 3, rayo: 4, metal: 5, madera: 6, hielo: 7, caos: 8 };
-    const manoOrd = v.mano.slice().sort((a, b) => ORD[a.e] - ORD[b.e] || a.id - b.id);
-    const mano = cubierta ? v.mano.map(() => '<div class="c">' + A.reverso(rev) + '</div>').join('') : manoOrd.map(c => {
+    const mio = G && G.orden && G.orden.k === v.np + ':' + yo ? G.orden.ids : [], pos = c => { const k = mio.indexOf(c.id); return k < 0 ? 99 : k; }; // el orden que le dio el jugador manda
+    const manoOrd = v.mano.slice().sort((a, b) => pos(a) - pos(b) || ORD[a.e] - ORD[b.e] || a.id - b.id);
+    const mano = cubierta ? v.mano.map(() => ({ id: null, cls: 'c', html: A.reverso(rev) })) : manoOrd.map(c => {
       const ok = miTurno && (jugables[c.e] || enCombo[c.e]);
       const sel = G && G.sel.indexOf(c.id) >= 0;
-      return '<button class="c ' + (miTurno ? (ok ? 'ok' : 'no') : '') + (sel ? ' sel' : '') + '" data-a="carta" data-id="' + c.id + '" aria-label="' + M.NOMBRE[c.e] + '">' + A.carta(c.e, '', ocho) + '</button>';
-    }).join('');
+      return { id: c.id, cls: 'c' + (miTurno ? (ok ? ' ok' : ' no') : '') + (sel ? ' sel' : ''), n: M.NOMBRE[c.e], html: A.carta(c.e, '', ocho) };
+    });
     // acciones
-    let acc = '', pista = '';
+    let acc = '', pista = '', puedeRobar = false;
     const nt = v.jug[v.turno];
     if (v.fase === 'fin') { pista = 'Fin de la partida'; }
     else if (miTurno && !cubierta) {
       const robos = v.acciones.filter(a => a.t === 'robar'), pasa = v.acciones.find(a => a.t === 'pasar'), hayJ = v.acciones.some(a => a.t === 'jugar');
+      puedeRobar = robos.length > 0;
       robos.forEach(a => { acc += '<button class="btn ms" data-a="robar" data-n="' + a.n + '">Robar ' + a.n + '</button>'; });
       const unaSel = !MD.combos && G.sel.length === 1 && v.mano.find(c => c.id === G.sel[0]);
       if (unaSel) acc += '<button class="btn rj" data-a="lanzar">Lanzar ' + Nom(unaSel.e) + '</button>';
@@ -516,19 +545,24 @@
     const dirTxt = v.dir === 1 ? '↻' : '↺';
     const muchas = v.mano.length > 3;
     const animoYo = v.fase === 'fin' ? (v.fin && v.fin.ganador === yo ? 'alegre' : 'derrota') : v.mano.length === 1 ? 'alegre' : 'calma';
-    return '<div class="mesa m-' + v.modo + '">' +
-      '<div class="msup"><button data-a="menuMesa" aria-label="Menú">☰</button><span class="t"><b>' + MD.n + '</b> <span>Partida ' + v.np + '</span> ' + (v.modo === 'solitario' ? '' : '<span>Meta 10</span> ') + (G && G.red ? '<span>LAN</span>' : '') + '</span>' + (MD.combos ? '<button data-a="verCombos" aria-label="Tabla de combos">⁂</button>' : '<button data-a="verVence" aria-label="Quién vence a quién">?</button>') + '<span class="dir" aria-label="Dirección">' + dirTxt + '</span></div>' +
-      '<div class="rivales' + (solo ? ' solo' : '') + (n > 5 ? ' muchos' : '') + '">' + zonaRival + '</div>' +
-      (G && G.prob && EXTRA.meta ? EXTRA.meta(v) : '') +
-      '<div class="centro"><div class="tablero">' + E.tapete(PR.equipado('tapete')) + '<div class="mazo">' + mazo + '</div><div class="pila">' + pila + '<span class="cnt">' + (solo ? 'Mesa ' + v.mesaN : 'Mesa') + '</span></div></div>' +
-      '<div class="cartel">' + textoEvento(G ? G.ultimo : null, v) + '</div></div>' +
-      '<div class="abajo"><div class="pista">' + pista + '</div><div class="yo' + (miTurno ? ' turno' : '') + '">' + C.cara(PR.equipado('avatar'), animoYo) + '<span class="quien"><b' + (yoJ.nombre === 'Tú' ? '' : ' data-no-tr') + '>' + esc(yoJ.nombre) + '</b><small>' + (v.modo === 'solitario' ? '' : '★' + yoJ.ganadas + miRacha) + (miTurno ? ' Tu turno' : '') + '</small></span><span class="pts">' + info + '</span></div>' +
-      '<div class="mano' + (muchas ? ' muchas' : '') + (miTurno ? '' : ' espera') + '" style="--n:' + Math.min(v.mano.length, 7) + '">' + mano + '</div>' +
-      '<div class="acc">' + acc + '</div></div></div>' +
-      (cubierta ? '<div class="cubre">' + A.logo() + '<p class="maq">Pasa el dispositivo a</p><h2>' + esc(yoJ.nombre) + '</h2><button class="btn ms" style="max-width:320px" data-a="destapar">Soy ' + esc(yoJ.nombre) + ': ver mis cartas</button></div>' : '');
+    const meta = G && G.prob && EXTRA.meta ? EXTRA.meta(v) : '';
+    return {
+      clave: [v.modo, v.np, yo, n, !!cubierta, !!meta, PR.equipado('tapete')].join('|'), modo: v.modo, tapete: E.tapete(PR.equipado('tapete')), miTurno, solo, muchos: n > 5, meta,
+      cab: '<button data-a="menuMesa" aria-label="Menú">☰</button><span class="t"><b>' + MD.n + '</b> <span>Partida ' + v.np + '</span> ' + (solo ? '' : '<span>Meta 10</span> ') + (G && G.red ? '<span>LAN</span>' : '') + '</span>' + (MD.combos ? '<button data-a="verCombos" aria-label="Tabla de combos">⁂</button>' : '<button data-a="verVence" aria-label="Quién vence a quién">?</button>') + '<span class="dir" aria-label="Dirección">' + dirTxt + '</span>',
+      rivales: zonaRival, mazo: (puedeRobar ? '<i class="toma" data-a="mazo"></i>' : '') + mazo, pila: pila + '<span class="cnt">' + (solo ? 'Mesa ' + v.mesaN : 'Mesa') + '</span>', cartel: textoEvento(G ? G.ultimo : null, v), pista,
+      yo: C.cara(PR.equipado('avatar'), animoYo) + '<span class="quien"><b' + (yoJ.nombre === 'Tú' ? '' : ' data-no-tr') + '>' + esc(yoJ.nombre) + '</b><small>' + (solo ? '' : '★' + yoJ.ganadas + miRacha) + (miTurno ? ' Tu turno' : '') + '</small></span><span class="pts">' + info + '</span>',
+      mano, manoCls: 'mano' + (muchas ? ' muchas' : '') + (miTurno ? '' : ' espera'), n: Math.min(v.mano.length, 7), acc,
+      cubre: cubierta ? '<div class="cubre">' + A.logo() + '<p class="maq">Pasa el dispositivo a</p><h2>' + esc(yoJ.nombre) + '</h2><button class="btn ms" style="max-width:320px" data-a="destapar">Soy ' + esc(yoJ.nombre) + ': ver mis cartas</button></div>' : ''
+    };
   }
-  function seleccionValida(v) {
-    const cartas = G.sel.map(id => v.mano.find(c => c.id === id)).filter(Boolean);
+  function armarMesa(p) {
+    return '<div class="mesa m-' + p.modo + '"><div class="msup">' + p.cab + '</div><div class="rivales' + (p.solo ? ' solo' : '') + (p.muchos ? ' muchos' : '') + '">' + p.rivales.join('') + '</div>' +
+      (p.meta ? '<div class="meta-c">' + p.meta + '</div>' : '') + '<div class="centro"><div class="tablero">' + p.tapete + '<div class="mazo">' + p.mazo + '</div><div class="pila">' + p.pila + '</div></div>' +
+      '<div class="cartel">' + p.cartel + '</div></div><div class="abajo"><div class="pista">' + p.pista + '</div><div class="yo' + (p.miTurno ? ' turno' : '') + '">' + p.yo + '</div>' +
+      '<div class="' + p.manoCls + '" style="--n:' + p.n + '">' + p.mano.map(cartaMano).join('') + '</div><div class="acc">' + p.acc + '</div></div></div>' + p.cubre;
+  }
+  function seleccionValida(v, ids) {
+    const cartas = (ids || G.sel).map(id => v.mano.find(c => c.id === id)).filter(Boolean);
     if (!cartas.length) return '';
     const a = v.acciones.find(x => x.t === 'jugar' && x.ids.length === cartas.length && x.ids.map(id => (v.mano.find(c => c.id === id) || {}).e).sort().join('+') === cartas.map(c => c.e).sort().join('+'));
     if (!a) return '';
@@ -768,12 +802,12 @@
           if (o.ev && o.ev.t === 'jugar' && o.ev.p === o.v.yo) { G.jugados = G.jugados || {}; elemsJugada(o.ev.jugada).forEach(e => { G.jugados[e] = 1; }); }
           if (o.ev && (!antes || JSON.stringify(antes.mesa) !== JSON.stringify(o.v.mesa) || antes.fase !== o.v.fase)) disparar('evento', o.ev, o.v);
           const nuevo = !antes || antes.np !== o.v.np || JSON.stringify(antes.mesa) !== JSON.stringify(o.v.mesa) || antes.turno !== o.v.turno || antes.fase !== o.v.fase;
-          const eco = nuevo && o.ev && (!antes || antes.fase !== 'fin' || o.v.fase !== 'fin'); if (eco) tiempos(o.ev);
-          const origen = o.ev && o.ev.t === 'jugar' ? (o.ev.p === o.v.yo ? G.rectPend : rectDe('[data-j="' + o.ev.p + '"]')) : null;
+          const eco = nuevo && o.ev && (!antes || antes.fase !== 'fin' || o.v.fase !== 'fin'); const origen = o.ev && o.ev.t === 'jugar' ? (o.ev.p === o.v.yo ? G.rectPend : rectDe('[data-j="' + o.ev.p + '"]')) : null, tv = origen && origen.tv;
+          if (eco) tiempos(o.ev, tv);
           if (!antes || antes.np !== o.v.np) { cerrarCapa(); G.ritualPend = true; }
           pintarMesaSegura();
           ritual();
-          if (eco) efectos(o.ev);
+          if (eco) efectos(o.ev, tv);
           if (nuevo) { animar(o.ev, origen); vueloRobo(o.ev, o.v); }
           if (o.v.turno === o.v.yo && o.v.fase !== 'fin' && nuevo) SND.turno();
           if (o.v.fase === 'fin' && (!antes || antes.fase !== 'fin' || antes.np !== o.v.np)) {
@@ -862,6 +896,7 @@
       jugadorActua({ t: 'jugar', ids: G.sel.slice() }, el ? el.getBoundingClientRect() : null);
     },
     robar: b => jugadorActua({ t: 'robar', n: +b.dataset.n }),
+    mazo: () => { const r = vistaActual().acciones.find(a => a.t === 'robar'); if (r) jugadorActua({ t: 'robar', n: r.n }); },
     pasar: () => jugadorActua({ t: 'pasar' }),
     destapar: () => { G.cubierto = false; SND.turno(); pintarMesaSegura(); },
     menuMesa: () => menuMesa(),
@@ -1010,26 +1045,124 @@
     else if (c === 'minombre') { AJ.nombre = t.value.slice(0, 16) || 'Tú'; if (NP.asientos[0] && NP.asientos[0].tipo === 'humano') NP.asientos[0].nombre = AJ.nombre; guardaAJ(); LS.set('config', NP); }
     else if (c === 'sonido' || c === 'musica' || c === 'ambiente' || c === 'vibrar' || c === 'quieto' || c === 'auto' || c === 'toqueRapido') { AJ[c] = t.checked; guardaAJ(); }
   });
-  // 3.0 · Arrastrar una carta a la mesa
-  const arrastre = { id: null, el: null, x: 0, y: 0, hubo: false };
-  document.addEventListener('pointerdown', e => { arrastre.hubo = false; const c = e.target.closest && e.target.closest('.mano .c.ok'); if (c && G && !G.cubierto) { arrastre.el = c; arrastre.id = e.pointerId; arrastre.x = e.clientX; arrastre.y = e.clientY; } });
+  // 3.2 · La carta va en el dedo: se coloca sobre la mesa, se tira hacia ella o se cambia de lugar en la mano.
+  // Del mazo también se puede arrastrar (o tocar) para robar. La carta que se ve es una copia: la mesa puede cambiar debajo sin que se caiga.
+  const arrastre = { hubo: false };
+  const centroDe = r => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+  // Qué se lanzaría al soltar esta carta: con las que ya estaban elegidas, o ella sola
+  function jugadaCon(v, id) {
+    if (v.turno !== v.yo || v.fase === 'fin') return null;
+    const MD = M.MODOS[v.modo], s = G.sel, L = MD.combos && s.length ? (s.indexOf(id) >= 0 ? [s.slice()] : s.length < (MD.ataque ? 3 : 2) ? [s.concat(id), [id]] : [[id]]) : [[id]];
+    return L.find(ids => seleccionValida(v, ids)) || null;
+  }
+  function coger(e) {
+    arrastre.hubo = false;
+    if (lleva || e.button > 0 || pantalla !== 'mesa' || !G || G.cubierto || $('#capa') || !e.target.closest) return;
+    const c = e.target.closest('.mano .c[data-id]'), t = c ? null : e.target.closest('.mazo .toma'); if (!c && !t) return;
+    lleva = { ptr: e.pointerId, el: c || t.parentNode, id: c ? +c.dataset.id : null, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, h: [[e.timeStamp, e.clientX, e.clientY]], dedo: e.pointerType !== 'mouse' };
+  }
+  function levantar() {
+    const a = lleva, v = vistaActual(), juntas = a.id != null && G.sel.length > 1 && G.sel.indexOf(a.id) >= 0 && M.MODOS[v.modo].combos ? G.sel.slice() : [a.id];
+    const w = a.el.offsetWidth, h = a.el.offsetHeight, q = centroDe(a.el.getBoundingClientRect());
+    a.w = w; a.h1 = h; a.dx = q.x - a.x0; a.dy = q.y - a.y0; a.cx = q.x; a.cy = q.y; a.giro = 0; a.k = 1; a.ids = juntas;
+    a.jug = a.id == null ? null : jugadaCon(v, a.id);
+    const d = document.createElement('div'); d.className = 'lleva'; d.style.cssText = 'width:' + w + 'px;height:' + h + 'px;margin:' + -h / 2 + 'px 0 0 ' + -w / 2 + 'px';
+    const ocho = { ocho: !!M.MODOS[v.modo].ataque };
+    d.innerHTML = a.id == null ? A.reverso(PR.equipado('reverso')) : juntas.map((id, k) => '<span style="transform:rotate(' + (k - (juntas.length - 1) / 2) * 13 + 'deg) translateX(' + (k - (juntas.length - 1) / 2) * 34 + '%)">' + A.carta(v.mano.find(c => c.id === id).e, '', ocho) + '</span>').join('');
+    a.clon = d; document.body.appendChild(d);
+    if (a.id != null) juntas.forEach(id => { const c = document.querySelector('.mano .c[data-id="' + id + '"]'); if (c) c.classList.add('hueco'); });
+    a.mesa = $('.tablero').getBoundingClientRect(); a.abajo = $('.mano').getBoundingClientRect();
+    E.calma(60000); SND.levanta(); a.raf = requestAnimationFrame(seguir);
+  }
+  const enMesa = (a, x, y) => { const r = a.mesa, m = 26; return x > r.left - m && x < r.right + m && y > r.top - m && y < r.bottom + m; };
+  const enMano = (a, y) => y > a.abajo.top - 26;
+  function seguir() {
+    const a = lleva; if (!a || !a.clon) return;
+    // El dedo no tapa la carta: sube un poco. Se inclina hacia donde la llevan.
+    a.dx *= .8; const alto = a.dedo ? -a.h1 * .42 : 0; a.dy += (alto - a.dy) * .2;
+    const nx = a.x + a.dx, ny = a.y + a.dy, vx = nx - a.cx; a.cx = nx; a.cy = ny;
+    a.giro += (Math.max(-16, Math.min(16, vx * 1.1)) - a.giro) * .18; a.k += (1.12 - a.k) * .25;
+    a.clon.style.transform = 'translate3d(' + nx.toFixed(1) + 'px,' + ny.toFixed(1) + 'px,0) rotate(' + a.giro.toFixed(2) + 'deg) scale(' + a.k.toFixed(3) + ')';
+    if (a.id != null) {
+      const sobre = enMesa(a, nx, ny), t = $('.tablero');
+      if (t && sobre !== a.sobre) { a.sobre = sobre; t.classList.toggle('recibe', sobre && !!a.jug); t.classList.toggle('niega', sobre && !a.jug); if (sobre && a.jug) SND.toque(); }
+      if (!sobre && a.ids.length === 1 && enMano(a, ny)) acomodar(a, nx, ny);
+    }
+    a.raf = requestAnimationFrame(seguir);
+  }
+  // Cambiar de lugar en la mano: las vecinas se corren para hacerle campo
+  function acomodar(a, x, y) {
+    const m = $('.mano'), yo = m && m.querySelector('.hueco'); if (!yo || performance.now() < (a.quieta || 0)) return;
+    const L = [...m.children], caja = L.map(c => ({ x: c.offsetLeft + c.offsetWidth / 2, y: c.offsetTop + c.offsetHeight / 2 })), r = m.getBoundingClientRect(), o = m.offsetParent === m ? { left: 0, top: 0 } : m.offsetParent.getBoundingClientRect();
+    let k = 0, d = 1e9; caja.forEach((q, i) => { const z = Math.hypot(q.x + o.left - x, (q.y + o.top - y) * (r.height > a.h1 * 1.9 ? 1 : .1)); if (z < d) { d = z; k = i; } });
+    const de = L.indexOf(yo); if (k === de) return;
+    m.insertBefore(yo, k > de ? L[k].nextSibling : L[k]); a.movio = true; a.quieta = performance.now() + 120;
+    if (!AJ.quieto) L.forEach((c, i) => { if (c === yo) return; const dx = caja[i].x - (c.offsetLeft + c.offsetWidth / 2), dy = caja[i].y - (c.offsetTop + c.offsetHeight / 2); if (dx || dy) c.animate([{ translate: dx + 'px ' + dy + 'px' }, { translate: '0 0' }], { duration: 170, easing: 'ease-out' }); });
+    SND.toque();
+  }
+  // Fin del arrastre. callado = la pantalla cambió debajo: solo se recoge
+  function soltarCarta(callado) {
+    const a = lleva; lleva = null; if (!a || !a.clon) return a;
+    cancelAnimationFrame(a.raf); E.calma(0);
+    const t = $('.tablero'); if (t) t.classList.remove('recibe', 'niega');
+    if (callado) { a.clon.remove(); document.querySelectorAll('.mano .hueco').forEach(c => c.classList.remove('hueco')); }
+    return a;
+  }
+  // La carta vuelve a su puesto
+  function devolver(a, mal) {
+    const h = document.querySelector('.mano .hueco') || a.el, r = h.isConnected ? centroDe(h.getBoundingClientRect()) : { x: a.x0, y: a.y0 };
+    const fin = () => { a.clon.remove(); document.querySelectorAll('.mano .hueco').forEach(c => c.classList.remove('hueco')); };
+    const g = G; if (AJ.quieto) fin();
+    else a.clon.animate([{ transform: a.clon.style.transform }, { transform: 'translate3d(' + r.x + 'px,' + r.y + 'px,0) rotate(' + (mal ? -5 : 0) + 'deg) scale(1)' }], { duration: mal ? 260 : 170, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'forwards' }).onfinish = fin;
+    if (G === g) pintarMesaSegura();
+  }
+  document.addEventListener('pointerdown', coger);
   document.addEventListener('pointermove', e => {
-    const a = arrastre; if (!a.el || e.pointerId !== a.id) return;
-    const dx = e.clientX - a.x, dy = e.clientY - a.y; if (!a.hubo && Math.hypot(dx, dy) < 14) return;
-    if (!a.el.isConnected) { a.el = null; return; }
-    a.hubo = true; a.el.classList.add('lleva'); a.el.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(' + Math.max(-9, Math.min(9, dx / 14)) + 'deg) scale(1.05)';
-  });
+    const a = lleva; if (!a || e.pointerId !== a.ptr) return;
+    a.x = e.clientX; a.y = e.clientY; a.h.push([e.timeStamp, a.x, a.y]); if (a.h.length > 12) a.h.shift();
+    if (!a.clon && Math.hypot(a.x - a.x0, a.y - a.y0) > 9) { if (!a.el.isConnected) { lleva = null; return; } arrastre.hubo = true; levantar(); }
+  }, { passive: true });
   function soltar(e) {
-    const a = arrastre, el = a.el; if (!el || (e.pointerId !== a.id)) return; a.el = null; if (!a.hubo) return;
-    setTimeout(() => { a.hubo = false; }, 60);
-    const p = document.querySelector('.tablero'), r = p && p.getBoundingClientRect(), dentro = r && e.type === 'pointerup' && e.clientY < r.bottom + 30 && a.y - e.clientY > 30;
-    const id = +el.dataset.id, rect = el.getBoundingClientRect(); el.classList.remove('lleva'); el.style.transform = '';
-    if (!dentro || !G) return;
-    const v = vistaActual(), MD = M.MODOS[v.modo];
-    if (G.sel.indexOf(id) < 0) { if (!MD.combos) G.sel = []; else if (G.sel.length >= (MD.ataque ? 3 : 2)) G.sel.shift(); G.sel.push(id); }
-    if (seleccionValida(v)) jugadorActua({ t: 'jugar', ids: G.sel.slice() }, rect); else { SND.toque(); pintarMesaSegura(); }
+    if (!lleva || e.pointerId !== lleva.ptr) return;
+    const a = soltarCarta(); if (!a.clon) return;
+    setTimeout(() => { arrastre.hubo = false; }, 60);
+    if (e.type !== 'pointerup' || !G || pantalla !== 'mesa') { devolver(a); return; }
+    // Fuerza del tiro: lo que recorrió el dedo en la última décima de segundo
+    const u = a.h[a.h.length - 1], p = a.h.find(q => u[0] - q[0] < 100) || u, dt = Math.max(16, u[0] - p[0]), quieto = e.timeStamp - u[0] > 90, vx = quieto ? 0 : (u[1] - p[1]) / dt, vy = quieto ? 0 : (u[2] - p[2]) / dt, vel = Math.hypot(vx, vy);
+    let cae = enMesa(a, a.cx, a.cy);
+    if (!cae && vel > .45) for (let k = 60; k <= 420; k += 40) if (enMesa(a, a.cx + vx * k, a.cy + vy * k)) { cae = true; break; }
+    const v = vistaActual();
+    if (a.id == null) { // del mazo a la mano
+      const r = v.acciones && v.acciones.find(x => x.t === 'robar'); a.clon.remove();
+      const z = centroDe(a.abajo), dx = a.x - a.x0, dy = a.y - a.y0;
+      if (r && Math.hypot(dx, dy) > 50 && dx * (z.x - a.x0) + dy * (z.y - a.y0) > 0) jugadorActua({ t: 'robar', n: r.n }); return;
+    }
+    if (a.movio) { const m = $('.mano'); G.orden = { k: v.np + ':' + v.yo, ids: [...m.children].map(c => +c.dataset.id) }; }
+    const ids = cae && v.mano.some(c => c.id === a.id) ? jugadaCon(v, a.id) : null;
+    if (ids) {
+      const m = centroDe(a.mesa), lejos = Math.hypot(m.x - a.cx, m.y - a.cy), w = a.w * a.k;
+      a.clon.remove();
+      jugadorActua({ t: 'jugar', ids }, { left: a.cx - w / 2, top: a.cy - a.h1 * a.k / 2, width: w, height: a.h1 * a.k, giro: a.giro, tv: Math.round(Math.max(150, Math.min(420, lejos / Math.max(vel, .8)))) });
+      if (vel > 1.4) SND.lanza(); return;
+    }
+    if (!cae) { devolver(a); return; }
+    const c = v.mano.find(x => x.id === a.id), MD = M.MODOS[v.modo];
+    if (v.turno !== v.yo || v.fase === 'fin') aviso('Espera tu turno');
+    else if (c && MD.combos && v.acciones.some(x => x.t === 'jugar' && x.ids.length > 1 && x.ids.some(id => (v.mano.find(q => q.id === id) || {}).e === c.e))) {
+      if (G.sel.indexOf(a.id) < 0) { if (G.sel.length >= (MD.ataque ? 3 : 2)) G.sel.shift(); G.sel.push(a.id); } // queda elegida: falta otra para la mezcla
+      SND.toque(); devolver(a); return;
+    } else if (c) { SND.error(); aviso(Nom(c.e) + ' no vence a ' + nombreJugada(v.mesa[v.mesa.length - 1])); }
+    devolver(a, true);
   }
   document.addEventListener('pointerup', soltar); document.addEventListener('pointercancel', soltar);
+  // El juego no es una página: sin menú de «copiar imagen» ni zoom de dos dedos
+  document.addEventListener('contextmenu', e => { if (!/^(INPUT|TEXTAREA|A)$/.test(e.target.tagName)) e.preventDefault(); });
+  document.addEventListener('gesturestart', e => e.preventDefault());
+  // Bordes de la pantalla (muesca, esquinas, barra de gestos): en Android los dice la app; en la web, el navegador
+  window.NexusBordes = (t, r, b, l) => { const s = document.documentElement.style; [['--st', t], ['--sr', r], ['--sb', b], ['--sl', l]].forEach(x => s.setProperty(x[0], (+x[1] || 0) + 'px')); medir(); };
+  // Pantallas bajitas: el inicio cabe completo sin deslizar
+  function medir() { const s = getComputedStyle(document.documentElement), q = k => parseFloat(s.getPropertyValue(k)) || 0; document.body.classList.toggle('bajita', innerHeight - q('--st') - q('--sb') < 610); }
+  addEventListener('resize', medir);
   // Teclado (computador): 1–9 elige carta, Enter lanza, R roba, P pasa, Espacio salta la espera
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { if (!$('#capa')) window.NexusAtras(); else if (!capaFija()) cerrarCapa(); return; }
@@ -1045,6 +1178,8 @@
   // ---------- arranque ----------
   function arrancar() {
     A.instalar();
+    if (window.AndroidApp && window.AndroidApp.bordes) try { window.NexusBordes.apply(null, String(window.AndroidApp.bordes()).split(',')); } catch (e) {}
+    medir();
     // Idioma: el elegido, el de la dirección (?lang=en) o el del dispositivo la primera vez
     const hay = I18N.IDIOMAS.map(x => x[0]), qi = (location.search.match(/[?&](?:lang|idioma)=([a-z]{2})\b/) || []).slice(1).filter(x => hay.indexOf(x) >= 0)[0] || (!AJ.idioma && [String(navigator.language || 'es').slice(0, 2).toLowerCase()].filter(x => hay.indexOf(x) >= 0)[0]) || (AJ.idioma ? '' : 'en');
     if (qi) { AJ.idioma = qi; LS.set('ajustes', AJ); }
