@@ -1,0 +1,761 @@
+NEXUS CAOS
+Active JavaScript pour jouer à NEXUS CAOS
+Multijoueur
+Marqueur
+Ligue
+Succès
+Règles
+Réglages
+Un jeu de
+par
+Défi du jour
+Jouer le défi
+avec Caos
+éliminé
+Retour
+Classique
+Familial
+Famille et enfants
+Combos
+Solitaire
+Facile
+Normal
+Difficile
+LA PIOCHE
+TABLE
+LA TABLE S'OUVRE AVEC
+À TOI
+Toi
+Menu
+Sens
+Feu
+Eau
+Terre
+Air
+Caos
+Tao
+Brûle
+Évapore
+Incendie
+Absorbe
+Éteint
+Affaiblit
+Assèche
+DERNIÈRE
+Fin de la manche
+Joueur
+Total
+ROI DES ROIS
+Partager
+Mode
+Pénalité avec Caos
+Selon les cartes
+Caos selon les cartes
+−3 pour tous
+Commencer à noter
+Nom
+Noter une manche
+Nouvelle partie
+Autres joueurs
+A l'autre Caos
+Jouer
+touche encore pour jouer
+Première flamme
+Gagne ta première manche
+Caos total
+Gagne une manche avec une carte Caos
+Sauvé par le chaos
+Sauve-toi grâce à la seconde carte Caos
+Gagne 3 manches de suite
+Gagne 5 manches de suite
+Quatre éléments
+Gagne une manche où tu as joué les 4 éléments
+Gagne une partie complète
+Impeccable
+Sois champion sans jamais descendre sous 0
+Remontée cosmique
+Sois champion après être tombé à −3 ou moins
+Grande table
+Sois champion à une table de 8 joueurs ou plus
+Alchimiste
+Contre la pioche
+Bats la pioche en Solitaire
+En réseau
+Termine une manche en LAN ou Bluetooth
+Défi accompli
+Termine un Défi du jour
+Constance
+Joue le Défi du jour 3 jours de suite
+Marqueur officiel
+Note une manche jouée avec de vraies cartes
+saison
+Une saison entre amis : chaque partie complète (de 10 points) compte au classement, dans l'appli ou notée avec les vraies cartes
+les autres 1
+disqualifié 0
+Nom de la ligue
+Commencer la saison
+cartes
+COMMENCER
+Sans Caos, personne n'est éliminé et le score ne descend pas sous 0
+Humain
+Bot
+Gauche → Droite
+Droite → Gauche
+Au hasard
+Avec les 2 cartes Caos
+Pénalité quand on gagne avec Caos
+Selon les cartes (−1/−2/−3)
+Si tous passent, une nouvelle carte sort
+Type
+Niveau
+Retirer
+Qui bat qui
+QUI BAT
+Points
+À la fin
+Gagnant (0 carte)
+4 cartes ou plus
+Fin par logique
+Si un tour complet passe sans que personne puisse jouer ni piocher, la manche se ferme sans gagnant : 1 carte ne perd rien, 2 cartes −1, 3 cartes −2
+l'original
+Oxygène malin
+Boue
+Brasier maximal
+Évaporation massive
+Bourrasque
+Tempête
+Ton nom
+Son
+Musique
+Vibration
+Réduire les animations
+Manche suivante automatique
+Jouer d'une seule touche
+Bot de test
+Lancer le bot de test
+Tes données
+Historique
+aucune partie terminée
+Exporter
+Importer
+Langue
+sans internet
+Créer une salle
+je suis l'hôte
+Rejoindre
+j'ai un code
+1 · L'hôte crée la salle et invite · 2 · L'invité scanne ou colle le code · 3 · L'invité montre sa réponse · 4 · L'hôte la scanne ou la colle · C'est prêt !
+Le mode Bluetooth marche dans l'
+appli Android (APK)
+Les navigateurs ne permettent pas de relier deux téléphones en Bluetooth
+Autre option dans le navigateur
+sur le téléphone hôte, active « Partage de connexion Bluetooth », connecte l'autre téléphone à ce réseau et utilise la section Wi-Fi
+Une carte seule ne bat pas un combo. Touche 2 cartes pour les combiner
+Elle va ! Tu dois jouer une carte en relief
+Tu es bloqué : pioche 1 ou 2 cartes (plus de cartes, plus d'options… et plus de pénalité si tu perds)
+Rien d'utile : passe ton tour
+Passer le tour
+Passer
++ Joueur
++ Bot
++ Humain
+FINAL TOTAL
+Tempête du chaos
+Score
+Pause
+Continuer à jouer
+Enregistrer et quitter
+LE CHEMIN DE LA
+COURONNE
+Rouge : zone négative. À −5 tu es éliminé ; à 10 tu es le roi des rois
+Gagne qui arrive à 10
+Personne
+ENCORE À TOI
+Record solitaire
+Éclipse
+Il me reste une étincelle
+Presque en flammes
+Encore une goutte
+J'arrive à l'embouchure
+Un souffle et j'ai fini
+Le vent m'emporte
+même pioche pour tous
+Continuer le défi
+gagné
+égalité
+perdu
+Caos adverse
+PIOCHE
+MANCHE
+manches
+OBJECTIF
+Fin de la partie
+Succès débloqué
+Main
+Manche suivante
+Quitter
+PTS
+pt
+Voir le champion
+Le vrai vainqueur
+Copier
+Revanche
+Accueil
+champion
+Ton résultat
+S'entraîner
+ne compte pas
+NOTER
+Comment ça a fini
+Fermeture (personne)
+Enregistrer la manche
+Annuler
+Avec une carte Caos
+Non
+Oui, avec Caos (+5)
+Cartes restantes de chacun
+Manche notée
+Annuler la dernière
+Continuer la manche
+parties
+partie
+Pas encore de parties. Termine une partie complète (Classique, Familial ou Combos) ou note-la avec le Marqueur
+Clore la saison
+Saisons passées
+Dernières parties
+carte
+Partager le classement
+Retirer la dernière partie
+Ligue d'amis
+AVANT DE
+C'est parti
+On distribue 3 cartes
+Modes
+Extras
+Lente
+Rapide
+Vérification des règles, des points et des écrans
+Fermer
+Créer une salle Bluetooth
+hôte
+Rejoindre en Bluetooth
+téléphones associés
+Avant, associe les téléphones dans les Réglages du système → Bluetooth. Jusqu'à 7 invités en Bluetooth
++ Inviter en Wi-Fi
+Ouvrir aussi en Bluetooth
+Quitter la salle
+ouverture
+salle ouverte
+les invités associés touchent « Rejoindre en Bluetooth »
+connecté
+Choisis le téléphone de l'hôte (il doit avoir touché « Créer une salle Bluetooth »)
+Connecté. En attente du départ de l'hôte
+Tu es bloqué
+et la pioche est vide
+Piocher
+Tu as CAOS
+Ta CAOS est une carte finale : joue-la avec 2 cartes ou moins
+Touche 1 ou 2 cartes et joue
+LA PIOCHE GAGNE
+ÉGALITÉ
+PAS DE CHAMPION
+Tous éliminés
+Personne n'a pu jouer ni piocher pendant un tour complet : pas de gagnant, pénalité selon les cartes
+Une carte Caos a tranché la bataille
+La pioche adverse est épuisée : gagne qui a posé le plus de cartes
+Tu as posé tes 3 cartes en premier
+La pioche a posé ses 3 cartes en premier
+Passe l'appareil à
+Mettre en pause
+En attente de l'hôte
+Ce n'est pas ton tour
+Attends ton tour
+Ce coup ne bat pas la table
+Elle ne couvre pas la table
+Tu as déjà pioché ce tour
+Tu peux jouer : tu n'es pas bloqué
+Tu peux jouer : tu dois poser une carte
+Tu es bloqué : tu dois piocher
+La Caos est une carte finale : joue-la quand il te reste 2 cartes ou moins
+Cette carte n'est pas dans ta main
+Cette combinaison n'existe pas
+Aucune partie enregistrée valide
+Données exportées
+Données importées
+Fichier trop lourd
+ce n'est pas un fichier de Nexus Caos
+Commencer une nouvelle partie avec les mêmes joueurs
+Retirer la dernière partie de la ligue
+Résultat copié
+Impossible de copier
+Code copié
+Copier le code
+Scanner avec l'appareil photo
+Ou colle le code
+Connecter
+Invité
+Erreur de connexion
+Connexion perdue avec l'hôte
+Connexion
+Bluetooth seulement dans l'appli Android
+Autorise le Bluetooth et touche à nouveau
+Active le Bluetooth et touche à nouveau
+Cet appareil n'a pas de Bluetooth
+Connexion Bluetooth impossible
+Ce navigateur n'autorise pas les connexions directes (WebRTC). Essaie avec Chrome, Edge ou Firefox à jour
+Ce navigateur ne gère pas le Wi-Fi direct (WebRTC)
+Scanne ou colle le code de l'hôte
+Demande à l'hôte de toucher « + Inviter » et de te montrer son code
+INVITER
+Préparation du code
+Étape 1 : l'invité scanne ou colle ce code
+Étape 2 : sa réponse
+Colle ou scanne le code
+En attente que l'hôte lise ta réponse
+TA RÉPONSE
+Montre ce code à l'hôte pour qu'il le scanne ou le colle
+Prêt
+Colle ou scanne la réponse
+Sans nom
+Aucun téléphone associé. Associe-les dans les Réglages du système → Bluetooth et reviens ici
+code trop long
+code abîmé
+ce n'est pas un code de Nexus Caos
+cette réponse vient d'une autre invitation
+ce n'est pas une invitation d'hôte
+LA PIOCHE EST ÉPUISÉE
+POSÉES
+ÉCARTÉES
+RÉSERVE
+RIVAL
+Date
+Tout brûle
+Des cendres pour tous
+Personne n'éteint cette flamme
+Que l'univers brûle
+On m'a éteint
+La marée revient toujours
+Couler, c'est gagner
+Goutte à goutte
+Déluge cosmique
+Je me suis évaporé
+Tu ne m'as pas vu passer
+Léger comme le vent
+Un souffle et voilà
+Je me suis dissipé
+Ferme comme le roc
+Patience de montagne
+Je prends racine au sommet
+Tremblement de terre
+Il me manque une pierre
+Ferme jusqu'au bout
+Je me suis écroulé
+couronnes
+{0} : {1}
+Défi du jour #{0}
+Défi #{0}
+série de {0} jours
+Prochain défi dans {0} h {1} min
+Pour battre {0} : {1}
+{0} joue Caos : final total !
+{0} gagne
+{0} a gagné
+Au tour de {0}
+Champion en {0} manches
+Disqualifié à la manche {0}
+Caos de {0}
+depuis {0}
+{0} est le roi des rois
+Téléphone de {0}
+Connexion Bluetooth avec {0}
+Jouer {0}
+Piocher {0}
+{0}, avec la carte n° {1} de la table
+La pioche sort {0} : déjà là, écartée
+La pioche sort {0} : ne couvre pas {1}, écartée
+Table nette : {0} arrive
+Je suis {0} : voir mes cartes
+Je suis {0}
+Manche suivante ({0})
+Ajouté à la ligue « {0} »
+Clore la saison « {0} » ? Le classement final reste dans Saisons passées
+Enregistré dans {0}
+{0} s'est déconnecté : un bot prend sa place
+{0} sur {1}
+Ta collection
+Expérience
+Essence
+Sans Caos
+Combos Attaque
+Le jardin au calme
+Le feu de camp
+L'atelier
+Le phare
+Les règles du Classique, sans les cartes Caos. Personne ne finit la manche d'un coup
+Pour la maison et les enfants : sans Caos, personne n'est éliminé et personne ne descend sous zéro
+Six cartes en main. Unis deux éléments en un seul coup
+Huit éléments. Mélange deux ou trois cartes, frappe, gèle et protège-toi
+Toi contre la pioche. Gagne qui pose trois cartes en premier
+L'original. Trois cartes, deux Caos en liberté dans la pioche et un seul roi
+Continue l'histoire
+Histoire
+Collection
+Boutique
+Plus
+FOUUH
+SPLASH
+BROUM
+WOUSH
+KRAK
+CLANG
+CROC
+CRISS
+ZAP
+Braise vive
+Coup de pinceau
+Sang
+Volcan
+Soleil d'encre
+Main de braise
+Racines
+Racine têtue
+Prairie
+Gravure
+Grecque
+Argile fraîche
+Marées
+Éclaboussure
+Marée basse
+Aquarelle
+Abyssal
+Abysse
+Écaille de jade
+Brise
+Voile
+Souffle
+Nuages
+Lunaire
+Veines
+Vieille sève
+Anneaux
+Codex
+Sceau
+Labyrinthe
+Parchemin
+Vitrail
+Argent
+Écho
+Forgeron
+Forge
+Lame sans fourreau
+Acier
+Rune
+Fissure
+Long hiver
+Nocturne
+Cosmos
+Aurore
+Mer d'encre
+Épines
+Tonnerre tardif
+Mille yeux
+Pleine couleur
+Néon
+Grande explosion
+Trigrammes
+Règle brisée
+Trame
+Compas
+Arlequin
+Architecte
+Or
+Ouroboros
+Enfant du bâillement
+Papier déchiré
+Nexus
+Fissure blanche
+Encre
+Pierre
+Papier
+Éclat
+Sans titre
+Braise
+Lave
+Vague
+Céfiro
+Rafale
+Brume
+Brouillard
+Raíz
+Roche
+Mousse
+Centella
+Enclume
+Écorce
+Iceberg
+Ordre
+Joueurs
+Changer de rival
+Moins de rivaux
+Plus de rivaux
+Jouer
+À ta façon
+À plusieurs humains, l'appareil passe de main en main
+Caos en carte finale
+se joue seulement avec 2 cartes ou moins
+Vide ta main et tu gagnes la manche. Arrive à 10 points et tu gagnes la partie
+Bat tout et termine la manche
+Un élément ne se bat pas lui-même
+On distribue 3 cartes et on en retourne une de la pioche
+Joue une carte qui bat celle de la table
+Aucune ne va ? Tu es bloqué : pioche 1 ou 2, même si tu en as déjà 3
+Si ta pioche te sert, joue-la. Sinon, passe
+Si tous passent, une nouvelle carte sort de la pioche
+Si la pioche est vide, on mélange les cartes de la table
+25 cartes de chaque élément et 2 Caos : 102 au total
+Ou −3 pour tous, selon le réglage. À −5 tu es éliminé ; à 10 tu es roi des rois
+Les règles du Classique, sans les 2 cartes Caos. Personne ne finit la manche d'un coup
+Sans Caos, personne n'est éliminé et le score ne descend pas sous 0. Seul qui garde 3 cartes perd 1
+De 2 à 6 joueurs, 6 cartes et 9 au maximum. Unis deux éléments en un coup
+De 2 à 6 joueurs, 8 cartes et 12 au maximum. Foudre, Métal, Bois et Glace arrivent : huit éléments
+Foudre
+Métal
+Bois
+Glace
+Fond
+Brûle
+Dégèle
+Met à la terre
+Rouille
+Renverse
+Électrise
+Ionise
+Magnétise
+Fend
+Abat
+Brise
+Coupe
+Conduit
+S'enracine dans
+Boit
+Isole
+Gèle
+Flétrit
+Refroidit
+Super combo
+Fusion de 2
+Super combo de 3
+Couvrir
+Unis 2 éléments différents. Le rival suivant pioche 1
+Unis 3 éléments différents. Tous les rivaux piochent 2
+Une fusion ne tombe que devant une autre, égale ou plus grande, qui bat chacun de ses éléments
+Dans une fusion, le rival suivant pioche 1 de plus
+Dans une fusion, gèle le suivant : à son tour il ne peut jouer que des cartes seules
+Dans ta main, il te protège des coups et de la glace
+Dans une fusion, renvoie une de tes cartes dans la pioche
+Fermeture
+Finir avec un super combo vaut +3. Avec Caos, +5
+Toi contre la pioche. Le paquet se coupe en deux moitiés de 51 cartes (50 sans Caos). De la première viennent la carte initiale et celles que tu pioches. De la seconde, tes 3 cartes et la pioche rivale. La pioche rivale retourne sa carte : si elle couvre la table, elle se pose ; sinon, elle est écartée et c'est encore à toi. Gagne qui pose ses 3 cartes en premier
+Rythme de la table
+Tranquille
+Réel
+Vif
+Touche la table pour sauter une attente
+Son du lieu
+La partie est à toi : elle reste sur cet appareil et tu peux l'emporter sur un autre
+Tout effacer et repartir de zéro
+Confidentialité : le jeu n'a ni comptes ni statistiques et n'envoie ta partie à aucun serveur. Dans les boutiques, la publicité et les achats sont gérés par la boutique
+Politique complète
+Édition libre
+Le même paquet pour tous
+Wi-Fi ou Bluetooth, sans internet
+Compte les points avec de vraies cartes
+Le classement de tes amis
+Des buts à montrer
+Tout en une page
+Rythme, son et tes données
+Fais passer
+Télécharger gratuitement
+Prologue
+Lire et jouer
+{0} faits sur 40
+Mythes, science et Wu Xing. Chaque chapitre résolu ouvre un fait
+À découvrir
+Visages
+Dos
+Traits
+Tables
+Encres
+Coups
+Finals
+Titres
+Équipé
+Utiliser
+Tout s'obtient en jouant. Ici tu peux prendre de l'avance
+Tout ouvert
+Les 100 objets, les 10 saisons et toute l'histoire. Reprends où tu en étais ou saute où tu veux
+Tout ouvrir
+gratuit sur le web
+Je préfère le gagner en jouant
+ou au niveau {0}
+Niveau {0}
+Saison {0}
+Gagne une manche en Combos ou en Combos Attaque
+Trois en un
+Termine une manche avec un super combo de 3 éléments
+Tourner la page
+Résous un problème de l'histoire
+Arrive à la fin de l'histoire
+Sans points
+Continuer
+Problème
+Problème résolu
+L'affronter
+Gagne une manche
+Gagne {0} manches
+Gagne {0} manches de suite
+Gagne avec {0} en dernière carte
+Joue {0} combos
+Joue une fusion
+Joue {0} fusions
+Arrive à {0} points
+Tableau des combos
+Ce mélange ne bat pas {0}
+{0} ne bat pas {1}
+Tu es bloqué : pioche 1 carte
+Tu es bloqué au maximum de cartes : passe
+Tu es gelé : ce tour, seulement des cartes seules
+Pour battre {0} utilise {1} cartes ou plus qui battent chaque élément
+Ou mélange 2 ou 3 cartes différentes qui les couvrent
+bat {0}
+{0} : {1} bat {2}
+Le bois reprend une carte
+Bouclier de métal
+Gelé
+Bloqué, pioche {0}
+Passe son tour
+Passe
+Réacteur
+Volcan de fer
+Mer de feu
+Supraconducteur
+Supercellule
+Décharge
+Pollen
+Grêle
+Hache
+Rouille
+Hiver
+Tu montes de niveau
+L'utiliser
+Une pause
+annonce maison
+Une annonce par niveau
+C'est ce qui fait vivre le jeu. Jamais au milieu d'une manche
+C'est mieux à plusieurs
+Partage-le en Wi-Fi ou Bluetooth. Pas besoin d'internet
+Né sur une table
+Nexus Caos a été inventé avec de vraies cartes. Les mêmes règles marchent avec 102 cartes et du monde à côté
+Touche une carte qui brille ou glisse-la sur la table. Si aucune ne va, pioche. Gagne qui vide sa main
+L'élimination, à {0}
+La couronne, à {0}
+Disqualifié
+Distribue
+Commence
+Lien copié
+C'est à toi
+Merci
+La boutique n'a pas répondu
+Tu n'as même pas entendu le tonnerre
+Un clin d'œil et c'est fait
+Le ciel s'est fendu
+Compte jusqu'à un
+Ça sent l'ozone
+Je n'ai plus de nuage
+Bien trempé
+Un coup juste
+Le moule s'est brisé
+Encore un coup de marteau
+Presque affûté
+J'ai plié
+Tout pousse à son heure
+Un anneau de plus
+La forêt est tombée
+Il me reste une feuille
+Ça sent déjà le printemps
+Je reviendrai en graine
+Sans hâte
+Tout s'est arrêté
+Le glacier s'est fendu
+Une goutte et je pars
+Silence
+J'ai fondu
+Tout à sa place
+Comme il se doit
+Ce n'était pas prévu
+Il en manque une. C'est exact
+Je perds le compte
+Encore une fois, depuis le début
+Ce n'était pas moi. C'était toi
+Me voici
+La fin a déjà commencé
+À avant
+Plasma
+Incendie
+Choc thermique
+Fulgurite
+Mine
+Forêt
+Pergélisol
+Mangrove
+Coup de cloche
+Blizzard
+Électroaimant
+Lame gelée
+Genèse
+Jungle
+Ère glaciaire
+Iceberg
+Original
+Dos
+cartes réelles
+Série ×{0}
+Joueurs ({0} sur {1}–{2})
+Bat tout et termine la manche : +5
+Ici c'est un coup final : il ne se joue qu'avec 2 cartes ou moins
+Les mêmes paquets pour tous aujourd'hui : toi contre Ígnea, Marea et Céfiro, en mode classique
+record {0}
+toi {0} — paquet {1}
+La table est mélangée
+Retour à l'histoire
+Effacer toute ta progression et repartir de zéro
+Édition complète
+Salon fermé
+Ouvrir la main
+Communauté
+Achète-le pour nous soutenir
+Faire un don
+C'est facultatif et ça ne change pas le jeu
+Fin
+Feu, eau, terre, air et Caos. Gratuit et sans internet
+Merci, c'est à toi
+Le rejouer
+Les achats s'activent en installant le jeu depuis la boutique
+Tu l'as
+Restaurer les achats
+Résolu
+Résous le précédent
+Passer le problème
+La saison {0} s'ouvre
+Ça te plaît
+Un petit don paie beaucoup de dessin et de code
+Un seul achat de {0} : tout le jeu et sans publicité
+Voir la boutique
+Revenir au début
+Tout est à toi. La fin ressemble beaucoup au début
+C'est à toi. Merci de ton soutien
+une fois
+sans publicité
+Joueur {0}
+Il te manque de l'essence
+Tu l'as déjà

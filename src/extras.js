@@ -9,19 +9,24 @@
   // ======================================================================
   // PERSONALIDADES: cada bot tiene un elemento y frases propias
   // ======================================================================
-  const ELEM_DE = { 'Ígnea': 'fuego', 'Brasa': 'fuego', 'Lava': 'fuego', 'Marea': 'agua', 'Ola': 'agua', 'Céfiro': 'aire', 'Ráfaga': 'aire', 'Bruma': 'aire', 'Niebla': 'aire', 'Raíz': 'tierra', 'Roca': 'tierra', 'Musgo': 'tierra' };
+  const ELEM_DE = { 'Ígnea': 'fuego', 'Brasa': 'fuego', 'Lava': 'fuego', 'Marea': 'agua', 'Ola': 'agua', 'Céfiro': 'aire', 'Ráfaga': 'aire', 'Bruma': 'aire', 'Niebla': 'aire', 'Raíz': 'tierra', 'Roca': 'tierra', 'Musgo': 'tierra', 'Centella': 'rayo', 'Trueno': 'rayo', 'Filo': 'metal', 'Yunque': 'metal', 'Savia': 'madera', 'Corteza': 'madera', 'Escarcha': 'hielo', 'Témpano': 'hielo', 'Orden': 'orden', 'El Mazo': 'orden', 'Caos': 'caos', 'Nadie': 'caos' };
   const FRASES = {
     fuego: { gana: ['¡Todo arde!', 'Ceniza para todos.', 'Nadie apaga esta llama.'], caos: ['¡Que arda el universo!'], ultima: ['Una chispa me queda…', 'Casi en llamas.'], fuera: ['Me apagaron…'] },
     agua: { gana: ['La marea siempre vuelve.', 'Fluir es ganar.', 'Gota a gota.'], caos: ['¡Diluvio cósmico!'], ultima: ['Una gota más…', 'Ya casi desemboco.'], fuera: ['Me evaporé.'] },
     aire: { gana: ['Ni me viste pasar.', 'Ligero como el viento.', 'Soplo y listo.'], caos: ['¡Tormenta del caos!'], ultima: ['Un soplo y termino.', 'Me lleva el viento…'], fuera: ['Me disipé…'] },
-    tierra: { gana: ['Firme como roca.', 'Paciencia de montaña.', 'Echo raíces en la cima.'], caos: ['¡Terremoto!'], ultima: ['Una piedra me falta.', 'Firme hasta el final.'], fuera: ['Me desmoroné.'] }
+    tierra: { gana: ['Firme como roca.', 'Paciencia de montaña.', 'Echo raíces en la cima.'], caos: ['¡Terremoto!'], ultima: ['Una piedra me falta.', 'Firme hasta el final.'], fuera: ['Me desmoroné.'] },
+    rayo: { gana: ['Ni oíste el trueno.', 'Un parpadeo y ya.'], caos: ['¡Se partió el cielo!'], ultima: ['Cuenta hasta uno.', 'Huele a ozono…'], fuera: ['Me quedé sin nube.'] },
+    metal: { gana: ['Bien templado.', 'Un golpe justo.'], caos: ['¡Se rompió el molde!'], ultima: ['Falta un martillazo.', 'Casi afilado.'], fuera: ['Me doblé.'] },
+    madera: { gana: ['Todo crece a su hora.', 'Un anillo más.'], caos: ['¡Se cayó el bosque!'], ultima: ['Una hoja me queda.', 'Ya huele a primavera.'], fuera: ['Vuelvo en semilla.'] },
+    hielo: { gana: ['Sin prisa.', 'Se quedó todo quieto.'], caos: ['¡Se quebró el glaciar!'], ultima: ['Una gota más y me voy.', 'Silencio…'], fuera: ['Me derretí.'] },
+    orden: { gana: ['Todo en su sitio.', 'Como debía ser.'], caos: ['Eso no estaba previsto.'], ultima: ['Falta una. Es exacto.'], fuera: ['Pierdo la cuenta.'] },
+    caos: { gana: ['Otra vez, desde el principio.', 'No fui yo. Fuiste tú.'], caos: ['Aquí estoy.'], ultima: ['El final ya empezó.'], fuera: ['Nos vemos antes.'] }
   };
   const elementoDe = (nombre, i) => ELEM_DE[nombre] || ELEM[i % 4];
   const al = l => l[Math.floor(Math.random() * l.length)];
   function globo(i, t) {
     const G = U.G; if (!G) return;
-    G.globos = G.globos || {}; G.globos[i] = { t, hasta: Date.now() + 2600 };
-    clearTimeout(G.tGlobo); G.tGlobo = setTimeout(() => U.pintarMesaSegura(), 2700);
+    G.globos = G.globos || {}; G.globos[i] = { t, hasta: Date.now() + 3800 };
   }
   U.on('evento', (ev, v) => {
     if (!ev || ev.t !== 'jugar' || !v.jug[ev.p] || v.jug[ev.p].tipo !== 'bot') return;
@@ -39,7 +44,7 @@
   };
 
   // ======================================================================
-  // LOGROS (no desbloquean nada: todo está desbloqueado; son metas)
+  // LOGROS (metas para presumir; los objetos se ganan por nivel en progreso.js)
   // ======================================================================
   const LOGROS = [
     ['primera', 'Primera llama', 'Gana tu primera partida.', 'fuego'],
@@ -52,8 +57,11 @@
     ['impecable', 'Impecable', 'Sé campeón sin bajar nunca de 0.', 'agua'],
     ['remontada', 'Remontada cósmica', 'Sé campeón después de haber estado en −3 o menos.', 'agua'],
     ['mesaGrande', 'Mesa grande', 'Sé campeón en una mesa de 8 o más jugadores.', 'tierra'],
-    ['combo', 'Alquimista', 'Gana una partida en modo Combos.', 'fuego'],
+    ['combo', 'Alquimista', 'Gana una partida en Combos o en Combos Ataque.', 'fuego'],
     ['solitario', 'Contra el mazo', 'Vence al mazo en Solitario.', 'aire'],
+    ['super', 'Tres en una', 'Cierra una partida con un súper combo de 3 elementos.', 'fuego'],
+    ['historia', 'Pasar la página', 'Resuelve un problema de la historia.', 'aire'],
+    ['circulo', 'Uróboros', 'Llega al final de la historia.', 'tao'],
     ['red', 'En red', 'Termina una partida por LAN o Bluetooth.', 'agua'],
     ['reto', 'Reto cumplido', 'Termina un Reto del día.', 'tierra'],
     ['constancia', 'Constancia', 'Juega el Reto del día 3 días seguidos.', 'aire'],
@@ -92,7 +100,8 @@
       if (f.tipo === 'caos') logro('caos');
       if (f.racha >= 3) logro('racha3');
       if (f.racha >= 5) logro('racha5');
-      if (v.modo === 'combos') logro('combo');
+      if (v.modo === 'combos' || v.modo === 'ataque') logro('combo');
+      if (f.tipo === 'super') logro('super');
       if (ELEM.every(e => d.jugados[e])) logro('cuatro');
     }
     if (f.tipo === 'caos' && !gano && loc.some(i => (f.cartas[i] || []).indexOf('caos') >= 0)) logro('salvado');
@@ -157,7 +166,7 @@
     const x = r.resultado, R = window.Seguro.importar('retoRacha', LS.get('retoRacha', null)) || { dias: 0 };
     const linea = x.campeon ? '👑 Campeón en ' + x.partidas + ' partidas · ' + x.puntos + ' pts'
       : x.fuera ? '💀 Descalificado en la partida ' + x.partidas
-      : (x.puesto === 2 ? '🥈' : x.puesto === 3 ? '🥉' : '✦') + ' ' + x.puesto + '.º lugar · ' + x.puntos + (Math.abs(x.puntos) === 1 ? ' pt' : ' pts') + ' · ganó ' + (x.ganador || 'nadie');
+      : (x.puesto === 2 ? '🥈' : x.puesto === 3 ? '🥉' : '✦') + ' ' + x.puesto + ' · ' + x.puntos + (Math.abs(x.puntos) === 1 ? ' pt' : ' pts') + ' · ganó ' + (x.ganador || 'nadie');
     return 'NEXUS CAOS · Reto #' + r.num + ' ✦\n' + linea + '\n' + r.hist.join('') + (R.dias > 1 ? '\nRacha: ' + R.dias + ' días 🔥' : '') + '\n' + U.URL_JUEGO;
   }
   function compartir(t) {
@@ -182,7 +191,7 @@
     const guard = LS.get('partida', null), enCurso = guard && guard.reto === r.fecha && !r.resultado;
     const fin = new Date(); fin.setHours(24, 0, 0, 0);
     const faltan = Math.max(0, fin - new Date()), hh = Math.floor(faltan / 3600000), mm = Math.floor(faltan % 3600000 / 60000);
-    let h = '<div class="pag">' + U.barra('Reto del día', '#' + r.num) + '<div class="cuerpo"><p class="lead">Las mismas barajas para todos hoy: tú contra Ígnea, Marea y Céfiro, modo clásico.</p>' +
+    let h = '<div class="pag">' + U.barra('Reto del día', '#' + r.num) + '<div class="cuerpo"><p class="lead">Las mismas barajas para todos hoy: tú contra Ígnea, Marea y Céfiro, en modo clásico.</p>' +
       '<div class="pelicula">Reto #' + r.num + ' · ' + r.fecha + ' · racha ' + racha + ' día' + (racha === 1 ? '' : 's') + ' · mejor ' + (R.mejor || 0) + '</div>';
     if (r.resultado) h += '<h3 class="tit">Tu resultado</h3>' + resultadoHTML(r) + '<p class="maq">Próximo reto en ' + hh + ' h ' + mm + ' min</p><button class="btn" data-a="retoPractica">Practicar <small>no cuenta</small></button>';
     else if (enCurso) h += '<button class="btn ms" data-a="continuar">Continuar reto</button>';
@@ -229,7 +238,7 @@
     let h = '<div class="pag">' + U.barra('Anotador', 'cartas físicas') + '<div class="cuerpo">';
     if (!T) {
       const MD = M.MODOS[NUEVO.modo];
-      h += '<span class="campo">Modo</span>' + [['clasico', 'Clásico'], ['familiar', 'Familiar'], ['combos', 'Combos']].map(([k, n]) => '<button class="chip' + (NUEVO.modo === k ? ' on' : '') + '" data-a="anModo" data-v="' + k + '">' + n + '</button>').join('') +
+      h += '<span class="campo">Modo</span>' + [['clasico', 'Clásico'], ['sincaos', 'Sin Caos'], ['familiar', 'Familiar'], ['combos', 'Combos'], ['ataque', 'Combos Ataque']].map(([k, n]) => '<button class="chip' + (NUEVO.modo === k ? ' on' : '') + '" data-a="anModo" data-v="' + k + '">' + n + '</button>').join('') +
         (NUEVO.modo === 'clasico' ? '<span class="campo">Castigo con Caos</span>' + [['cartas', 'Según cartas'], ['fijo', '−3 a todos']].map(([k, n]) => '<button class="chip' + (NUEVO.castigo === k ? ' on' : '') + '" data-a="anCastigo" data-v="' + k + '">' + n + '</button>').join('') : '') +
         '<span class="campo">Jugadores (' + NUEVO.nombres.length + ' de 2–' + MD.max + ')</span>' +
         NUEVO.nombres.map((n, i) => '<div class="asiento" style="grid-template-columns:1fr auto"><input data-c="anNombre" data-i="' + i + '" value="' + esc(n) + '" maxlength="16" aria-label="Nombre">' +
@@ -358,7 +367,7 @@
     let h = '<div class="pag">' + U.barra('Liga', L ? L.juegos.length + ' juegos' : 'temporada') + '<div class="cuerpo">';
     if (!L) {
       h += '<p class="lead">Una temporada entre amigos: cada juego completo (de 10 puntos) suma a la tabla, en la app o anotado con las cartas físicas.</p>' +
-        '<p class="maq">Campeón 5 · 2.º 3 · 3.º 2 · los demás 1 · descalificado 0</p>' +
+        '<p class="maq">Campeón 5 · #2: 3 · #3: 2 · los demás 1 · descalificado 0</p>' +
         '<span class="campo">Nombre de la liga</span><div class="asiento" style="grid-template-columns:1fr"><input data-c="ligaNombre" value="' + esc(NUEVA_LIGA) + '" maxlength="24" aria-label="Nombre de la liga"></div>' +
         '<button class="btn rj" data-a="ligaEmpezar">Empezar temporada</button>';
       const P = window.Seguro.importar('ligaPasadas', LS.get('ligaPasadas', null)) || [];
@@ -398,17 +407,19 @@
   });
 
   // ======================================================================
-  // MÚSICA (v2.4): el tema sigue a la carta de la mesa; «¡ÚLTIMA!» enciende la percusión
+  // MÚSICA (3.0): el tema sigue a la carta de la mesa; «¡ÚLTIMA!» enciende la percusión
   // ======================================================================
   const MU = U.SND.musica;
   if (MU) {
     MU.activa = U.AJ.musica !== false;
-    MU.cuando = () => U.pantalla === 'mesa' && !!U.G;
+    MU.cuando = () => U.pantalla !== 'mesa' || !!U.G;
+    MU.iniciar();
     const temaDe = v => {
       const m = v && v.mesa && v.mesa[v.mesa.length - 1]; if (!m) return MU.tema || 'fuego';
       if (m.k === 'caos') return 'caos';
       if (m.k === 'combo') { const C = M.COMBOS[m.c]; return C ? C.e[0] : MU.tema; }
-      return ELEM.indexOf(m.e) >= 0 ? m.e : MU.tema;
+      if (m.k === 'fusion') return m.es[0];
+      return M.TODOS.indexOf(m.e) >= 0 ? m.e : MU.tema;
     };
     const ajustar = v => { if (!v) return; MU.tema = temaDe(v); MU.intensidad = v.fase !== 'fin' && v.jug.some(j => !j.fuera && j.n === 1) ? 1 : 0; MU.iniciar(); };
     U.on('evento', (ev, v) => ajustar(v));
@@ -417,17 +428,8 @@
     document.addEventListener('click', () => { if (U.pantalla === 'mesa' && U.G && !MU.tema) ajustar(U.vistaActual()); }, true);
   }
 
-  // ======================================================================
-  // INICIO: botones nuevos
-  // ======================================================================
-  U.EXTRA.inicio1 = () => {
-    const r = estado();
-    return '<button class="btn ms" data-a="reto">Reto del día #' + r.num + ' <small>' + (r.resultado ? '✓ ' + (r.resultado.campeon ? 'campeón' : r.resultado.puesto + '.º lugar') : 'mismo mazo para todos') + '</small></button>';
-  };
-  U.EXTRA.inicio2 = () => {
-    const n = Object.keys(tengo()).length;
-    const L = leerLiga();
-    return '<div class="fila-btn tres"><button class="btn" data-a="anotador">Anotador</button><button class="btn" data-a="liga">Liga' + (L ? ' <small>' + L.juegos.length + '</small>' : '') + '</button><button class="btn" data-a="logros">Logros ' + n + '/' + LOGROS.length + '</button></div>';
-  };
+  // La historia también da logros
+  U.on('finPartida', () => { const p = window.Progreso.P; if (Object.values(p.caps).some(c => c.r)) logro('historia'); if (p.fin) logro('circulo'); });
+  U.EXTRA.reto = estado;
   window.NexusExtras = { LOGROS, logro, textoReto, estadoReto: estado, numeroReto: numero, semillaReto: semilla, recalcular, tablaLiga, textoLiga, puestos };
 })();

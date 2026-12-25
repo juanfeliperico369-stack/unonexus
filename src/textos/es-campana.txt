@@ -1,0 +1,98 @@
+Las cien mezclas
+Campaña
+Cien niveles, cien mezclas
+Región {0}
+Gana 2 partidas a {0}
+Juega 3 cartas de {0}
+Lanza {0}
+Pierde una partida o ninguna
+No pierdas ninguna
+Gana esa misma partida
+Gana sin robar por tu cuenta
+Gana en {0} turnos o menos
+{0} de {1} estrellas
+Nivel {0} de 100
+Las cartas de la mezcla ya vienen en tu mano. Con una estrella sigues.
+Ahora gana la partida
+Nivel superado
+Todavía no
+Siguiente nivel
+Ver el mapa
+Otra vez
+Saltar este nivel
+«Todo empieza con algo que arde. Enséñame que no te quema la prisa.»
+«Bien. El fuego ya sabe tu nombre.»
+«Sin aire no hay fuego, y con mucho aire tampoco. Busca el punto.»
+«Respiraste a tiempo. Casi nadie lo hace.»
+«Mézclame con lo que quieras. Siempre vuelvo a ser agua.»
+«Me venciste. Mañana sube la marea otra vez.»
+«Pon algo encima de mí y espera. Esa es toda mi técnica.»
+«Buen suelo. Aquí ya puede crecer algo.»
+«Desde aquí la mesa tiene más de cuatro lados. Crece despacio.»
+«Te doblaste y no te partiste.»
+«Todo metal fue piedra con paciencia y calor. Muéstrame las dos cosas.»
+«Buen temple. Lo digo poco.»
+«No corras. Lo que se congela no se pierde: espera su turno.»
+«Hiciste crujir el lago sin caerte.»
+«Ya tienes siete. Conmigo todo pasa a la vez.»
+«Cien mezclas. Las hiciste todas. El Caos sonríe y vuelve a barajar.»
+Mano corta
+Se reparten 5 cartas.
+Mano larga
+Se reparten 10 cartas.
+Golpe doble
+Cada fusión hace robar una carta más.
+Sin escudo
+El Metal no protege a nadie.
+El Caos entra
+Hay 2 cartas Caos en el mazo.
+Don del guardián
+Empieza con 3 cartas de su elemento.
+Tormenta de ceniza
+Erupción
+Carbón
+Deshielo
+Nube ardiente
+Monzón
+Caldera
+Alambique
+Niebla espesa
+Tormenta solar
+Soplete
+Equinoccio
+Árbol partido
+Estrella fugaz
+Locomotora
+Temple
+Hoguera de invierno
+Ciclón
+Diluvio
+Acueducto
+Glaciar
+Tormenta de arena
+Meteorito
+Otoño
+Tundra
+Brújula
+Micelio
+Cristal de roca
+Arado
+Cripta
+Semilla dormida
+Campana de buzo
+Bosque de niebla
+Batería
+Raíz de tormenta
+Cometa
+Astillero
+Rompehielos
+Rocío
+Pararrayos
+Chispa al viento
+Tormenta blanca
+Flauta
+Viento cortante
+Pino nevado
+Telégrafo
+Rama de cristal
+Trineo

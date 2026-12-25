@@ -1,4 +1,6 @@
 # NEXUS CAOS · Reporte del estado del proyecto (24‑dic‑2026, versión 2.6.0)
+
+> **Historia.** Desde la 3.0 mandan [`NEGOCIO.md`](NEGOCIO.md), [`LANZAMIENTO.md`](LANZAMIENTO.md) y [`COMUNIDAD.md`](COMUNIDAD.md). Aquí queda el estudio de mercado de la 2.x.
 *Para el titular. Junta en un solo lugar lo que se hizo, dónde estamos, qué falta, lo que hay que mejorar, cuánto vale
 el proyecto, el plan de lanzamiento con la simulación de ganancias y los pasos que siguen. Las cifras de dinero son
 estimaciones para decidir, no promesas. Los dólares se pasan a pesos a 4.000 COP por USD, solo como referencia.*

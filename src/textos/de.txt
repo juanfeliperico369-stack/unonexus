@@ -1,0 +1,761 @@
+NEXUS CAOS
+Aktiviere JavaScript, um NEXUS CAOS zu spielen
+Mehrspieler
+Punkteblock
+Liga
+Erfolge
+Regeln
+Einstellungen
+Ein Spiel von
+von
+Tagesduell
+Duell spielen
+mit Caos
+raus
+Zurück
+Klassisch
+Familie
+Familie und Kinder
+Combos
+Solo
+Leicht
+Normal
+Schwer
+DER STAPEL
+TISCH
+DER TISCH BEGINNT MIT
+DU BIST DRAN
+Du
+Menü
+Richtung
+Feuer
+Wasser
+Erde
+Luft
+Caos
+Tao
+Verbrennt
+Verdampft
+Entzündet
+Saugt auf
+Löscht
+Schwächt
+Trocknet
+LETZTE
+Ende der Runde
+Spieler
+Gesamt
+KÖNIG DER KÖNIGE
+Teilen
+Modus
+Strafe bei Caos
+Nach Karten
+Caos nach Karten
+−3 für alle
+Punkte aufschreiben
+Name
+Runde eintragen
+Neues Spiel
+Andere Spieler
+Hat die andere Caos
+Spielen
+zum Spielen noch einmal tippen
+Erste Flamme
+Gewinne deine erste Runde
+Totales Caos
+Gewinne eine Runde mit einer Caos-Karte
+Vom Chaos gerettet
+Rette dich mit der zweiten Caos-Karte
+Gewinne 3 Runden in Folge
+Gewinne 5 Runden in Folge
+Vier Elemente
+Gewinne eine Runde, in der du alle 4 Elemente gespielt hast
+Gewinne ein ganzes Spiel
+Makellos
+Werde Champion, ohne je unter 0 zu fallen
+Kosmische Aufholjagd
+Werde Champion, nachdem du bei −3 oder weniger warst
+Großer Tisch
+Werde Champion an einem Tisch mit 8 oder mehr Spielern
+Alchemist
+Gegen den Stapel
+Schlage den Stapel im Solo
+Im Netz
+Beende eine Runde per LAN oder Bluetooth
+Duell geschafft
+Beende ein Tagesduell
+Beständigkeit
+Spiele das Tagesduell 3 Tage in Folge
+Offizieller Schreiber
+Trage eine Runde mit echten Karten ein
+Saison
+Eine Saison unter Freunden: Jedes ganze Spiel (auf 10 Punkte) zählt für die Tabelle, in der App oder mit echten Karten
+die anderen 1
+disqualifiziert 0
+Name der Liga
+Saison starten
+Karten
+ANFANG
+Ohne Caos fliegt niemand raus, und der Stand fällt nicht unter 0
+Mensch
+Bot
+Links → Rechts
+Rechts → Links
+Zufällig
+Mit den 2 Caos-Karten
+Strafe, wenn mit Caos gewonnen wird
+Nach Karten (−1/−2/−3)
+Wenn alle passen, kommt eine neue Karte
+Typ
+Stufe
+Entfernen
+Wer schlägt wen
+WER SCHLÄGT
+Punkte
+Am Ende
+Gewinner (0 Karten)
+4 Karten oder mehr
+Logischer Schluss
+Kann eine ganze Runde lang niemand spielen oder ziehen, endet sie ohne Gewinner: 1 Karte verliert nichts, 2 Karten −1, 3 Karten −2
+das Original
+Böser Sauerstoff
+Schlamm
+Riesenfeuer
+Massenverdampfung
+Sturmwind
+Sturm
+Dein Name
+Ton
+Musik
+Vibration
+Weniger Animationen
+Nächste Runde automatisch
+Mit einem Tipp spielen
+Test-Bot
+Test-Bot starten
+Deine Daten
+Verlauf
+noch keine beendeten Spiele
+Exportieren
+Importieren
+Sprache
+ohne Internet
+Raum erstellen
+ich bin der Host
+Beitreten
+ich habe einen Code
+1 · Der Host erstellt den Raum und lädt ein · 2 · Der Gast scannt den Code oder fügt ihn ein · 3 · Der Gast zeigt seine Antwort · 4 · Der Host scannt sie oder fügt sie ein · Fertig!
+Der Bluetooth-Modus läuft in der
+Android-App (APK)
+Browser können keine zwei Handys per Bluetooth verbinden
+Alternative im Browser
+aktiviere auf dem Host-Handy «Bluetooth-Tethering», verbinde das andere Handy mit diesem Netz und nutze den Bereich Wi-Fi
+Eine einzelne Karte schlägt keine Combo. Tippe 2 Karten an, um sie zu verbinden
+Passt! Du musst eine markierte Karte spielen
+Du bist blockiert: Zieh 1 oder 2 Karten (mehr Karten, mehr Optionen… und mehr Strafe, wenn du verlierst)
+Nichts dabei: Gib den Zug ab
+Zug abgeben
+Passen
++ Spieler
++ Bot
++ Mensch
+TOTALES FINALE
+Sturm des Chaos
+Punktestand
+Pause
+Weiterspielen
+Speichern und beenden
+DER WEG ZUR
+KRONE
+Rot: negative Zone. Bei −5 bist du raus, bei 10 bist du König der Könige
+Wer 10 erreicht, gewinnt
+Niemand
+NOCHMAL DU
+Solo-Rekord
+Finsternis
+Ein Funke bleibt mir
+Fast in Flammen
+Noch ein Tropfen
+Gleich münde ich
+Ein Hauch und fertig
+Der Wind trägt mich
+gleicher Stapel für alle
+Duell fortsetzen
+gewonnen
+gleich
+verloren
+gegnerische Caos
+STAPEL
+RUNDE
+Runden
+ZIEL
+Ende des Spiels
+Erfolg freigeschaltet
+Hand
+Nächste Runde
+Beenden
+PKT
+Pkt
+Champion ansehen
+Der wahre Gewinner
+Kopieren
+Revanche
+Start
+Champion
+Dein Ergebnis
+Üben
+zählt nicht
+EINTRAGEN
+Wie ging es aus
+Schluss (niemand)
+Runde speichern
+Abbrechen
+Mit Caos-Karte
+Nein
+Ja, mit Caos (+5)
+Übrige Karten pro Person
+Runde eingetragen
+Letzte rückgängig
+Runde fortsetzen
+Spiele
+Spiel
+Noch keine Spiele. Beende ein ganzes Spiel (Klassisch, Familie oder Combos) oder trage es mit dem Punkteblock ein
+Saison abschließen
+Frühere Saisons
+Letzte Spiele
+Karte
+Tabelle teilen
+Letztes Spiel entfernen
+Freundesliga
+VOR DEM
+Los geht's
+Es gibt 3 Karten
+Modi
+Extras
+Langsam
+Schnell
+Regeln, Punkte und Bildschirme werden geprüft
+Schließen
+Bluetooth-Raum erstellen
+Host
+Per Bluetooth beitreten
+gekoppelte Handys
+Kopple die Handys vorher in den Systemeinstellungen → Bluetooth. Bis zu 7 Gäste per Bluetooth
++ Per Wi-Fi einladen
+Auch per Bluetooth öffnen
+Raum verlassen
+wird geöffnet
+Raum offen
+gekoppelte Gäste tippen auf «Per Bluetooth beitreten»
+verbunden
+Wähle das Handy des Hosts (dort muss «Bluetooth-Raum erstellen» angetippt sein)
+Verbunden. Warten, bis der Host beginnt
+Du bist blockiert
+und der Stapel ist leer
+Ziehen
+Du hast CAOS
+Deine CAOS ist ein Schlusszug: Spiel sie mit 2 Karten oder weniger
+Tippe 1 oder 2 Karten an und spiele
+DER STAPEL GEWINNT
+UNENTSCHIEDEN
+KEIN CHAMPION
+Alle raus
+Eine ganze Runde lang konnte niemand spielen oder ziehen: kein Gewinner, Strafe nach Karten
+Eine Caos-Karte entschied die Schlacht
+Der gegnerische Stapel ist leer: Wer mehr Karten gelegt hat, gewinnt
+Du hast deine 3 Karten zuerst gelegt
+Der Stapel hat seine 3 Karten zuerst gelegt
+Gib das Gerät an
+Pausieren
+Warten auf den Host
+Du bist nicht dran
+Warte auf deinen Zug
+Dieser Zug schlägt den Tisch nicht
+Sie deckt den Tisch nicht
+Du hast in diesem Zug schon gezogen
+Du kannst spielen: Du bist nicht blockiert
+Du kannst spielen: Du musst eine Karte legen
+Du bist blockiert: Du musst ziehen
+Die Caos ist ein Schlusszug: Spiel sie, wenn du 2 Karten oder weniger hast
+Diese Karte ist nicht auf deiner Hand
+Diese Kombination gibt es nicht
+Kein gültiger Spielstand vorhanden
+Daten exportiert
+Daten importiert
+Datei zu groß
+keine Datei von Nexus Caos
+Neues Spiel mit denselben Spielern beginnen
+Das letzte Spiel aus der Liga entfernen
+Ergebnis kopiert
+Kopieren nicht möglich
+Code kopiert
+Code kopieren
+Mit der Kamera scannen
+Oder Code einfügen
+Verbinden
+Gast
+Verbindungsfehler
+Verbindung zum Host verloren
+Verbinde
+Bluetooth nur in der Android-App
+Erlaube Bluetooth und tippe noch einmal
+Schalte Bluetooth ein und tippe noch einmal
+Dieses Gerät hat kein Bluetooth
+Bluetooth-Verbindung fehlgeschlagen
+Dieser Browser erlaubt keine Direktverbindungen (WebRTC). Versuch es mit aktuellem Chrome, Edge oder Firefox
+Dieser Browser unterstützt kein direktes Wi-Fi (WebRTC)
+Scanne den Code des Hosts oder füge ihn ein
+Bitte den Host, auf «+ Einladen» zu tippen und dir den Code zu zeigen
+EINLADEN
+Code wird vorbereitet
+Schritt 1: Der Gast scannt diesen Code oder fügt ihn ein
+Schritt 2: die Antwort
+Code einfügen oder scannen
+Warten, bis der Host deine Antwort liest
+DEINE ANTWORT
+Zeig dem Host diesen Code zum Scannen oder Einfügen
+Fertig
+Antwort einfügen oder scannen
+Ohne Namen
+Keine gekoppelten Handys. Kopple sie in den Systemeinstellungen → Bluetooth und komm zurück
+Code zu lang
+Code beschädigt
+kein Code von Nexus Caos
+diese Antwort gehört zu einer anderen Einladung
+keine Einladung eines Hosts
+DER STAPEL IST LEER
+GELEGT
+AUSSORTIERT
+RESERVE
+GEGNER
+Datum
+Alles brennt
+Asche für alle
+Niemand löscht diese Flamme
+Das Universum soll brennen
+Man hat mich gelöscht
+Die Flut kommt immer wieder
+Fließen heißt gewinnen
+Tropfen für Tropfen
+Kosmische Sintflut
+Ich bin verdampft
+Du hast mich nicht kommen sehen
+Leicht wie der Wind
+Ein Hauch und fertig war's
+Ich habe mich aufgelöst
+Fest wie Fels
+Geduld eines Berges
+Ich schlage Wurzeln am Gipfel
+Erdbeben
+Mir fehlt noch ein Stein
+Fest bis zum Schluss
+Ich bin zerbröckelt
+Kronen
+{0}: {1}
+Tagesduell #{0}
+Duell #{0}
+Serie: {0} Tage
+Nächstes Duell in {0} Std. {1} Min.
+Um {0} zu schlagen: {1}
+{0} spielt Caos: totales Finale!
+{0} gewinnt
+{0} hat gewonnen
+{0} ist dran
+Champion in {0} Runden
+Disqualifiziert in Runde {0}
+Caos von {0}
+seit {0}
+{0} ist König der Könige
+Handy von {0}
+Bluetooth-Verbindung mit {0}
+{0} spielen
+{0} ziehen
+{0}, mit Karte Nr. {1} auf dem Tisch
+Der Stapel zeigt {0}: doppelt, kommt weg
+Der Stapel zeigt {0}: deckt {1} nicht, kommt weg
+Freier Tisch: {0} kommt
+Ich bin {0}: meine Karten zeigen
+Ich bin {0}
+Nächste Runde ({0})
+Zur Liga «{0}» hinzugefügt
+Saison «{0}» abschließen? Die Endtabelle bleibt unter Frühere Saisons
+Gespeichert in {0}
+{0} ist weg: Ein Bot übernimmt
+{0} von {1}
+Deine Sammlung
+Erfahrung
+Essenz
+Ohne Caos
+Combo-Angriff
+Der stille Garten
+Das Lagerfeuer
+Die Werkstatt
+Der Leuchtturm
+Klassische Regeln ohne Caos-Karten. Niemand beendet die Runde auf einen Schlag
+Für Zuhause und Kinder: ohne Caos, niemand fliegt raus und niemand fällt unter null
+Sechs Karten auf der Hand. Verbinde zwei Elemente in einem Zug
+Acht Elemente. Mische zwei oder drei Karten, schlag zu, friere ein und schütze dich
+Du gegen den Stapel. Wer zuerst drei Karten legt, gewinnt
+Das Original. Drei Karten, zwei Caos lose im Stapel und nur ein König
+Geschichte fortsetzen
+Geschichte
+Sammlung
+Laden
+Mehr
+FUUSCH
+PLATSCH
+BRUMM
+WUSCH
+KRACH
+KLANG
+KNACK
+KLIRR
+ZAPP
+Lebende Glut
+Pinselhieb
+Blut
+Vulkan
+Tintensonne
+Gluthand
+Wurzeln
+Sture Wurzel
+Wiese
+Gravur
+Mäander
+Frischer Lehm
+Gezeiten
+Spritzer
+Ebbe
+Aquarell
+Abyssal
+Abgrund
+Jadeschuppe
+Brise
+Schleier
+Hauch
+Wolken
+Mondkalender
+Maserung
+Alter Saft
+Baumringe
+Kodex
+Siegel
+Labyrinth
+Pergament
+Buntglas
+Silber
+Echo
+Schmied
+Schmiede
+Blanke Klinge
+Stahl
+Rune
+Riss
+Langer Winter
+Nachtstück
+Kosmos
+Polarlicht
+Tintenmeer
+Stacheln
+Später Donner
+Tausend Augen
+Volle Farbe
+Neon
+Großer Knall
+Trigramme
+Zerbrochenes Lineal
+Raster
+Zirkel
+Harlekin
+Architekt
+Gold
+Ouroboros
+Kind des Gähnens
+Zerrissenes Papier
+Nexus
+Weißer Riss
+Tinte
+Stein
+Papier
+Knall
+Ohne Titel
+Glut
+Lava
+Welle
+Céfiro
+Bö
+Dunst
+Nebel
+Raíz
+Fels
+Moos
+Centella
+Amboss
+Rinde
+Eisberg
+Ordnung
+Mitspieler
+Gegner wechseln
+Weniger Gegner
+Mehr Gegner
+Los
+Nach deiner Art
+Bei mehreren Menschen wandert das Gerät von Hand zu Hand
+Caos als Schlusszug
+nur mit 2 Karten oder weniger spielbar
+Leg alle Karten ab und du gewinnst die Runde. Erreiche 10 Punkte und du gewinnst das Spiel
+Schlägt alles und beendet die Runde
+Ein Element schlägt sich nicht selbst
+Jeder bekommt 3 Karten, eine vom Stapel wird aufgedeckt
+Spiel eine Karte, die die auf dem Tisch schlägt
+Passt keine? Du bist blockiert: Zieh 1 oder 2, auch wenn du schon 3 hast
+Passt die gezogene, spiel sie. Wenn nicht, passe
+Wenn alle passen, kommt eine neue Karte vom Stapel
+Ist der Stapel leer, werden die Karten vom Tisch gemischt
+25 Karten je Element und 2 Caos: 102 insgesamt
+Oder −3 für alle, je nach Einstellung. Bei −5 bist du raus, bei 10 bist du König der Könige
+Klassische Regeln ohne die 2 Caos-Karten. Niemand beendet die Runde auf einen Schlag
+Ohne Caos fliegt niemand raus, und der Stand fällt nicht unter 0. Nur wer 3 Karten behält, verliert 1
+2 bis 6 Spieler, 6 Karten, höchstens 9. Verbinde zwei Elemente in einem Zug
+2 bis 6 Spieler, 8 Karten, höchstens 12. Blitz, Metall, Holz und Eis kommen dazu: acht Elemente
+Blitz
+Metall
+Holz
+Eis
+Schmilzt
+Verbrennt
+Taut
+Erdet
+Lässt rosten
+Wirft um
+Elektrisiert
+Ionisiert
+Magnetisiert
+Zersplittert
+Fällt
+Zerbricht
+Schneidet
+Leitet
+Durchwurzelt
+Trinkt
+Isoliert
+Gefriert
+Lässt welken
+Kühlt
+Super-Combo
+Fusion aus 2
+Super-Combo aus 3
+Decken
+Verbinde 2 verschiedene Elemente. Der nächste Gegner zieht 1
+Verbinde 3 verschiedene Elemente. Alle Gegner ziehen 2
+Eine Fusion fällt nur vor einer gleich großen oder größeren, die jedes ihrer Elemente schlägt
+In einer Fusion zieht der nächste Gegner 1 mehr
+In einer Fusion friert es den Nächsten ein: In seinem Zug kann er nur einzelne Karten spielen
+Auf deiner Hand schützt es dich vor Schlägen und Eis
+In einer Fusion legt es eine deiner Karten zurück in den Stapel
+Schluss
+Mit einer Super-Combo zu enden bringt +3. Mit Caos +5
+Du gegen den Stapel. Das Spiel wird in zwei Hälften zu 51 Karten geteilt (50 ohne Caos). Aus der ersten kommen die Startkarte und die, die du ziehst. Aus der zweiten deine 3 Karten und der gegnerische Stapel. Der gegnerische Stapel deckt seine Karte auf: Deckt sie den Tisch, wird sie gelegt; wenn nicht, kommt sie weg und du bist wieder dran. Wer seine 3 Karten zuerst legt, gewinnt
+Tempo am Tisch
+Ruhig
+Echt
+Flott
+Tippe auf den Tisch, um eine Pause zu überspringen
+Klang des Ortes
+Das Spiel gehört dir: Es wird auf diesem Gerät gespeichert und du kannst es auf ein anderes mitnehmen
+Alles löschen und bei null beginnen
+Datenschutz: Das Spiel hat keine Konten und keine Analyse und sendet deinen Spielstand an keinen Server. In den Stores regelt der Store Werbung und Käufe
+Vollständige Erklärung
+Freie Ausgabe
+Derselbe Stapel für alle
+Wi-Fi oder Bluetooth, ohne Internet
+Punkte zählen mit echten Karten
+Die Tabelle deiner Freunde
+Ziele zum Angeben
+Alles auf einer Seite
+Tempo, Ton und deine Daten
+Gib es weiter
+Kostenlos laden
+Prolog
+Lesen und spielen
+{0} von 40 Fakten
+Mythen, Wissenschaft und Wu Xing. Jedes gelöste Kapitel öffnet einen Fakt
+Unentdeckt
+Gesichter
+Rückseiten
+Striche
+Tische
+Tinten
+Treffer
+Finale
+Titel
+Angelegt
+Nutzen
+Alles lässt sich erspielen. Hier kannst du vorgreifen
+Alles offen
+Alle 100 Stücke, die 10 Staffeln und die ganze Geschichte. Mach weiter, wo du warst, oder spring, wohin du willst
+Alles öffnen
+im Web gratis
+Ich erspiele es mir lieber
+oder auf Stufe {0}
+Stufe {0}
+Staffel {0}
+Gewinne eine Runde in Combos oder Combo-Angriff
+Drei in einem
+Beende eine Runde mit einer Super-Combo aus 3 Elementen
+Umblättern
+Löse ein Problem der Geschichte
+Erreiche das Ende der Geschichte
+Ohne Punkte
+Weiter
+Problem
+Problem gelöst
+Annehmen
+Gewinne eine Runde
+Gewinne {0} Runden
+Gewinne {0} Runden in Folge
+Gewinne mit {0} als letzter Karte
+Spiele {0} Combos
+Spiele eine Fusion
+Spiele {0} Fusionen
+Erreiche {0} Punkte
+Combo-Tabelle
+Diese Mischung schlägt {0} nicht
+{0} schlägt {1} nicht
+Du bist blockiert: Zieh 1 Karte
+Du bist blockiert und hast die Höchstzahl an Karten: Passe
+Du bist eingefroren: In diesem Zug gehen nur einzelne Karten
+Um {0} zu schlagen, nimm {1} oder mehr Karten, die jedes Element schlagen
+Oder mische 2 oder 3 verschiedene, die sie decken
+schlägt {0}
+{0}: {1} schlägt {2}
+Holz nimmt eine Karte zurück
+Schild aus Metall
+Eingefroren
+Blockiert, zieht {0}
+Gibt den Zug ab
+Passt
+Reaktor
+Eisenvulkan
+Feuermeer
+Supraleiter
+Superzelle
+Entladung
+Pollen
+Hagel
+Axt
+Rost
+Winter
+Du bist aufgestiegen
+Gleich anlegen
+Kurz durchatmen
+Anzeige des Hauses
+Eine Anzeige pro Stufe
+So trägt sich das Spiel. Nie mitten in einer Runde
+Zusammen spielt es sich besser
+Teile es per Wi-Fi oder Bluetooth. Ganz ohne Internet
+An einem Tisch geboren
+Nexus Caos wurde mit echten Karten erfunden. Dieselben Regeln gelten mit 102 Karten und Leuten neben dir
+Tippe auf eine leuchtende Karte oder zieh sie auf den Tisch. Passt keine, zieh. Wer keine Karten mehr hat, gewinnt
+Das Aus, noch {0}
+Die Krone, noch {0}
+Disqualifiziert
+Gibt
+Beginnt
+Link kopiert
+Gehört dir
+Danke
+Der Laden hat nicht geantwortet
+Du hast nicht mal den Donner gehört
+Ein Blinzeln und vorbei
+Der Himmel ist gerissen
+Zähl bis eins
+Es riecht nach Ozon
+Mir ist die Wolke ausgegangen
+Gut gehärtet
+Ein gerechter Schlag
+Die Form ist zerbrochen
+Noch ein Hammerschlag
+Fast geschärft
+Ich habe mich verbogen
+Alles wächst zu seiner Zeit
+Ein Ring mehr
+Der Wald ist gefallen
+Ein Blatt bleibt mir
+Es riecht schon nach Frühling
+Ich komme als Samen wieder
+Keine Eile
+Alles wurde still
+Der Gletscher ist gebrochen
+Noch ein Tropfen und ich gehe
+Stille
+Ich bin geschmolzen
+Alles an seinem Platz
+Wie es sein sollte
+Das war nicht vorgesehen
+Eine fehlt. Es ist exakt
+Ich verzähle mich
+Noch einmal, von Anfang an
+Das war nicht ich. Das warst du
+Hier bin ich
+Das Ende hat schon begonnen
+Bis vorhin
+Plasma
+Waldbrand
+Thermoschock
+Fulgurit
+Mine
+Wald
+Permafrost
+Mangrove
+Glockenschlag
+Blizzard
+Elektromagnet
+Frostklinge
+Genesis
+Dschungel
+Eiszeit
+Eisberg
+Original
+Rückseite
+echte Karten
+Serie ×{0}
+Spieler ({0} von {1}–{2})
+Schlägt alles und beendet die Runde: +5
+Hier ist sie ein Schlusszug: nur mit 2 Karten oder weniger spielbar
+Heute dieselben Stapel für alle: du gegen Ígnea, Marea und Céfiro, im klassischen Modus
+Rekord {0}
+du {0} — Stapel {1}
+Der Tisch wird gemischt
+Zurück zur Geschichte
+Deinen ganzen Fortschritt löschen und bei null beginnen
+Vollständige Ausgabe
+Raum geschlossen
+Die Hand öffnen
+Community
+Kauf es, um uns zu unterstützen
+Spenden
+Freiwillig, und es ändert nichts am Spiel
+Ende
+Feuer, Wasser, Erde, Luft und Caos. Kostenlos und ohne Internet
+Danke, es gehört dir
+Noch einmal spielen
+Käufe sind möglich, wenn du das Spiel aus dem Store installierst
+Hast du
+Käufe wiederherstellen
+Gelöst
+Löse erst das vorige
+Problem überspringen
+Staffel {0} öffnet sich
+Gefällt es dir
+Eine kleine Spende bezahlt viel Zeichnen und Code
+Ein einziger Kauf für {0}: alles im Spiel und keine Werbung
+Zum Laden
+Zurück zum Anfang
+Jetzt gehört dir alles. Das Ende ähnelt sehr dem Anfang
+Es gehört dir. Danke für die Unterstützung
+einmalig
+ohne Werbung
+Spieler {0}
+Zu wenig Essenz
+Hast du schon

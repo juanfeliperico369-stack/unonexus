@@ -46,3 +46,10 @@ personales solo en el formulario oficial (no en archivos públicos).*
 ## Después del registro
 - Guarda los certificados en PDF y cítalos en la tienda de aplicaciones y en la web ("Obra registrada en la DNDA, n.º …").
 - Vuelve a registrar cuando haya cambios grandes (por ejemplo, una nueva edición física o la versión 3 del videojuego).
+
+## Actualización para la versión 3.0.0 (25‑dic‑2026)
+Conviene registrar la 3.0.0, que reúne todo, y declarar la edición física de 50 cartas como obra anterior:
+- **Reglamento:** mazo nuevo de 102 cartas (25 por elemento y 2 Caos), el modo Sin Caos y Combos Ataque.
+- **Obra literaria:** `docs/HISTORIA.md` (10 temporadas, 30 capítulos, 3 finales y los nombres de las cien mezclas).
+- **Obra artística:** el logotipo, las cartas, los personajes y los lugares (`Nexus-Caos-Disenos.pdf`).
+- **Software:** el código de la versión `v3.0.0` y sus diez traducciones.

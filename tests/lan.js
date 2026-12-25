@@ -6,19 +6,22 @@ const path = require('path');
 const URL = 'file://' + path.join(__dirname, '..', 'index.html');
 const OUT = process.argv[2] || '';
 const fallos = [];
+const premios = async p => { for (let k = 0; k < 8; k++) { const h = await p.evaluate(() => { const b = document.querySelector('[data-a="tomarPremio"], [data-a="cerrarAnuncio"]:not([disabled])'); if (b) b.click(); return !!document.querySelector('[data-a="tomarPremio"], [data-a="cerrarAnuncio"]') || !!b; }); if (!h) return; await p.waitForTimeout(60); } }; // cierra la subida de nivel y su anuncio
+const mas = async (p, a) => { await p.click('[data-a="mas"]'); await p.click('[data-a="' + a + '"]'); }; // en «Más» viven reto, sala, anotador, liga, logros, reglas y ajustes
 const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  ✗', m); } else console.log('  ✓', m); };
 async function pagina(b, nombre, errores) {
-  const ctx = await b.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
+  const ctx = await b.newContext({ locale: 'es-CO', viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
   const p = await ctx.newPage();
   p.on('pageerror', e => errores.push(nombre + ' pageerror: ' + e.message));
   p.on('console', m => { if (m.type() === 'error') errores.push(nombre + ' console: ' + m.text()); });
-  await p.addInitScript(n => { try { localStorage.setItem('nexus.ajustes', JSON.stringify({ velocidad: 'rapida', quieto: true, sonido: false, tutorial: true, nombre: n, toqueRapido: true })); } catch (e) {} }, nombre);
+  await p.addInitScript(n => { try { localStorage.setItem('nexus.ajustes', JSON.stringify({ velocidad: 'prueba', quieto: true, sonido: false, tutorial: true, nombre: n, toqueRapido: true })); } catch (e) {} }, nombre);
   await p.goto(URL);
   return p;
 }
 async function tocar(p) {
   return p.evaluate(() => {
     const q = s => document.querySelector(s);
+    { const pr = q('[data-a=\"tomarPremio\"], [data-a=\"cerrarAnuncio\"]:not([disabled])'); if (pr) { pr.click(); return 'premio'; } }
     if (q('[data-a="campeon"]')) return 'campeon';
     if (q('[data-a="siguiente"]')) { q('[data-a="siguiente"]').click(); return 'sig'; }
     const c = document.querySelectorAll('.mano .c.ok'); if (c.length) { c[0].click(); return 'carta'; }
@@ -31,13 +34,15 @@ async function tocar(p) {
   const b = await chromium.launch();
   const errores = [];
   const H = await pagina(b, 'Ana', errores), I = await pagina(b, 'Beto', errores);
+  // Se pierde a propósito el primer mensaje del invitado (pasa de verdad al abrirse el canal): la sala debe armarse igual
+  await I.evaluate(() => { const P = RTCDataChannel.prototype, enviar = P.send; let k = 0; P.send = function (x) { if (k++) return enviar.call(this, x); }; });
   console.log('Conexión por códigos');
-  await H.click('[data-a="lan"]'); await H.click('[data-a="crearSala"]'); await H.click('[data-a="invitar"]');
+  await mas(H, 'lan'); await H.click('[data-a="crearSala"]'); await H.click('[data-a="invitar"]');
   await H.waitForSelector('#micod', { timeout: 15000 });
   const oferta = await H.inputValue('#micod');
   ok(oferta.startsWith('NX1') || oferta.startsWith('NX0'), 'Código de invitación generado (' + oferta.length + ' caracteres)');
   ok(await H.isVisible('svg.qr'), 'QR de invitación visible');
-  await I.click('[data-a="lan"]'); await I.click('[data-a="unirme"]');
+  await mas(I, 'lan'); await I.click('[data-a="unirme"]');
   await I.fill('#sucod', oferta); await I.click('[data-a="responder"]');
   await I.waitForSelector('#micod', { timeout: 15000 });
   const resp = await I.inputValue('#micod');
@@ -65,7 +70,7 @@ async function tocar(p) {
   ok(vh.np === vi.np && vh.pts === vi.pts && vh.mesa === vi.mesa, 'Anfitrión e invitado sincronizados (partida ' + vh.np + ', puntos ' + vh.pts + ')');
   if (OUT) await I.screenshot({ path: path.join(OUT, 'lan-invitado.png') });
   console.log('Desconexión');
-  await H.click('[data-a="campeon"]'); await H.click('#capa [data-a="revancha"]');
+  await H.click('[data-a="campeon"]'); await premios(H); await H.click('#capa [data-a="revancha"]');
   await I.waitForTimeout(600);
   await I.close();
   await H.waitForFunction(() => window.NexusUI.G && window.NexusUI.G.J.jug[1].tipo === 'bot', null, { timeout: 15000 }).catch(() => {});

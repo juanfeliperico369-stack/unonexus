@@ -37,6 +37,32 @@ están en `docs/REGLAS-DE-TRABAJO.md`.
 | Prueba en mesa con cartas impresas y la preventa de la caja | 👤 |
 | Registros DNDA y SIC | 👤 |
 
+## F4 · 3.0 «El juego completo» (24 y 25‑dic‑2026)
+
+| Pedido | Estado |
+|---|---|
+| Clásico: 25 cartas por elemento y 2 Caos, ritmo real de mesa | ✅ |
+| Modo Sin Caos | ✅ |
+| Gráficos vectoriales, novela gráfica, logotipo, rueda de modos, vertical y horizontal | ✅ |
+| Cada modo como un lugar de inmersión | ✅ |
+| Historia interactiva con mitos, ciencia y Wu Xing | ✅ (el titular la lee: `docs/HISTORIA.md`) |
+| Combos Ataque, la expansión de ocho elementos | ✅ |
+| Campaña de 100 niveles sobre Combos Ataque | ✅ |
+| Modelo gratis: niveles, 100 objetos, tienda, donación, un anuncio por nivel | ✅ en el juego · ⏳ conectar AdMob y el cobro de cada tienda |
+| Diez idiomas | ✅ · 👤 revisión de personas nativas |
+| Música nueva | ✅ · 👤 oírla |
+| APK, web, Windows, Mac y Linux | ✅ · 👤 probarlos en equipos reales |
+| Negocio, lanzamiento, comunidad, historia y diseños | ✅ |
+
+## F5 · A las tiendas
+
+| Pedido | Estado |
+|---|---|
+| Registros DNDA y SIC, cuentas de tiendas, enlace de donación | 👤 |
+| AAB para Google Play con anuncios y compras | ⏳ |
+| Ventana propia para Steam, Epic y Microsoft | ⏳ |
+| App de iPhone (necesita una Mac) | ⏳ |
+
 ## Al final (cuando todo esté por quedar completo)
 - La auditoría y la prueba completa de documentos, HTML, APK y enlaces.
 - Después, la publicación, que es un punto aparte.

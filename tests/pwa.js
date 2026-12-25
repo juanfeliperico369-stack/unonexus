@@ -16,7 +16,7 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  ✗', m); } else
   p.on('console', m => { if (m.type() === 'error') errores.push(m.text()); });
   const r = await p.goto(URL, { waitUntil: 'load' });
   ok(r && r.status() === 200, 'Carga ' + URL + ' (HTTP ' + (r && r.status()) + ')');
-  ok(await p.isVisible('text=SOLO UN VERDADERO GANADOR'), 'Se ve la portada del juego');
+  ok(await p.isVisible('.rueda'), 'Se ve la portada del juego');
   const sw = await p.evaluate(async () => {
     const reg = await Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(() => r(null), 15000))]);
     if (!reg) return null;
@@ -39,8 +39,8 @@ const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  ✗', m); } else
   }
   await ctx.setOffline(true);
   await p.reload({ waitUntil: 'load' }).catch(e => errores.push('offline: ' + e.message));
-  ok(await p.isVisible('text=SOLO UN VERDADERO GANADOR'), 'Abre sin conexión');
-  await p.click('[data-a="rapida"]');
+  ok(await p.isVisible('.rueda'), 'Abre sin conexión');
+  await p.click('[data-a="lugar"][data-v="clasico"]'); await p.click('[data-a="rapida"]');
   ok(await p.isVisible('.mesa'), 'Se puede jugar sin conexión');
   await ctx.setOffline(false);
   const errs = errores.filter(e => !/Failed to load resource|net::ERR_INTERNET_DISCONNECTED/.test(e));

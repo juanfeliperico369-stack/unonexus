@@ -15,7 +15,8 @@
   // Oráculo independiente: puntaje esperado según el documento (no reutiliza el motor).
   function deltaEsperado(modo, tipo, g, i, cartas, castigoCaos) {
     const n = cartas.length;
-    if (i === g) return tipo === 'caos' ? 5 : 2;
+    if (i === g) return tipo === 'caos' ? 5 : tipo === 'super' ? 3 : 2;
+    if (modo === 'ataque') return n >= 8 ? -4 : -Math.floor(n / 2);
     if (modo === 'familiar') return n >= 3 ? -1 : 0;
     if (modo === 'combos') return n >= 2 ? -n : 0;
     if (tipo === 'caos') {
@@ -99,7 +100,24 @@
     J = escenario('familiar', [['fuego'], ['agua', 'agua', 'agua'], ['agua', 'agua']], 'aire', []);
     M.aplicar(J, { t: 'jugar', ids: [0] });
     ok(J.jug.map(j => j.puntos).join() === '2,0,0', 'Familiar: piso 0');
-    ok(!M.crearMazo(false).some(c => c.e === 'caos') && M.crearMazo(true).length === 50, 'Mazo 48 sin Caos / 50 con Caos');
+    ok(!M.crearMazo(false).some(c => c.e === 'caos') && M.crearMazo(true).length === 102 && M.crearMazo(false).length === 100, 'Mazo 100 sin Caos / 102 con Caos');
+    // Combos Ataque: 8 elementos, fusión por cobertura, golpes, escudo y súper combo
+    ok(M.crearMazo(false, 'ataque').length === 200 && M.TODOS.length === 8, 'Combos Ataque: 200 cartas de 8 elementos');
+    const F = (a, b) => M.vence({ k: a.length > 1 ? 'fusion' : 'carta', e: a[0], es: a }, { k: b.length > 1 ? 'fusion' : 'carta', e: b[0], es: b });
+    ok(F(['fuego', 'metal'], ['madera', 'hielo']) && F(['fuego'], ['metal']) && !F(['fuego'], ['metal', 'hielo']) && F(['agua', 'rayo'], ['metal']) && !F(['agua', 'aire'], ['agua', 'fuego']), 'Fusión: cubre todos los elementos de la mesa con igual o mayor número');
+    ok(['madera', 'tierra', 'agua', 'fuego', 'metal'].every((e, k, l) => M.VENCE[e][l[(k + 1) % 5]]), 'Ciclo de control del Wu Xing completo');
+    J = escenario('ataque', [['fuego', 'rayo', 'agua', 'agua'], ['tierra', 'tierra'], ['metal', 'agua']], 'metal', ['tierra', 'tierra', 'tierra', 'tierra']);
+    let ra = M.aplicar(J, { t: 'jugar', ids: [0, 1] });
+    ok(ra.ok && ra.ev.golpes.length === 1 && ra.ev.golpes[0].p === 1 && ra.ev.golpes[0].n === 2 && J.jug[1].mano.length === 4, 'Rayo: el siguiente roba 2');
+    J = escenario('ataque', [['fuego', 'hielo', 'agua', 'agua', 'aire'], ['tierra', 'metal'], ['agua', 'agua']], 'metal', ['tierra', 'tierra', 'tierra', 'tierra']);
+    ra = M.aplicar(J, { t: 'jugar', ids: [0, 1, 4] });
+    ok(ra.ok && ra.ev.golpes.length === 2 && ra.ev.golpes[0].escudo && ra.ev.golpes[1].n === 2 && ra.ev.helado == null, 'Súper combo golpea a todos; Metal blinda del golpe y del hielo');
+    J = escenario('ataque', [['fuego', 'madera', 'agua', 'agua'], ['tierra', 'tierra']], 'metal', ['tierra', 'tierra']);
+    ra = M.aplicar(J, { t: 'jugar', ids: [0, 1] });
+    ok(ra.ev.brota === 1 && J.jug[0].mano.length === 1, 'Madera: devuelve una carta al mazo');
+    J = escenario('ataque', [['fuego', 'agua', 'aire'], ['tierra', 'tierra', 'tierra', 'tierra']], 'metal', ['tierra']);
+    M.aplicar(J, { t: 'jugar', ids: [0, 1, 2] });
+    ok(J.jug.map(j => j.puntos).join() === '3,-2', 'Cerrar con súper combo: +3; 4 cartas −2');
     // Combos: combo vence, castigo -n
     J = escenario('combos', [['agua', 'tierra'], ['fuego', 'fuego', 'agua']], 'fuego', []);
     ok(M.esValida(J, { t: 'jugar', ids: [0, 1] }) === '', 'Lodo se juega sobre Fuego');
@@ -108,17 +126,17 @@
     // Solitario: el mazo sale primero; repetida se aparta
     J = M.crearJuego({ modo: 'solitario', jugadores: [{ nombre: 'T', tipo: 'humano' }], semilla: 3 });
     ok(J.p.turno === 1 && M.acciones(J)[0].t === 'voltear', 'Solitario: el mazo sale primero');
-    ok(J.p.rival.mazo.length === 22 && M.verificar(J).length === 0, 'Solitario con Caos: mazo rival de 22');
+    ok(J.p.rival.mazo.length === 48 && M.verificar(J).length === 0, 'Solitario con Caos: mazo rival de 48');
     J = M.crearJuego({ modo: 'solitario', jugadores: [{ nombre: 'T', tipo: 'humano' }], semilla: 3, caos: false });
-    ok(J.p.rival.mazo.length === 21, 'Solitario sin Caos: mazo rival de 21');
+    ok(J.p.rival.mazo.length === 47, 'Solitario sin Caos: mazo rival de 47');
     // Mazo vacío: se rebaraja la mesa (menos la de arriba)
     J = escenario('clasico', [['agua', 'agua'], ['fuego']], 'tierra', ['agua']);
     J.p.mesa = [{ k: 'carta', e: 'fuego', ids: [90], por: -1 }, { k: 'carta', e: 'agua', ids: [91], es: ['agua'], por: 1 }, { k: 'carta', e: 'aire', ids: [92], es: ['aire'], por: 1 }];
     const rr = M.aplicar(J, { t: 'robar', n: 1 });
     ok(rr.ok && rr.ev.rebarajado === 2 && J.p.mazo.length === 2 && J.p.mesa.length === 1 && J.p.mesa[0].e === 'aire', 'Mazo vacío: se rebaraja la mesa menos la carta de arriba');
     // Clásico sin cartas Caos (opción del documento)
-    J = M.crearJuego({ modo: 'clasico', jugadores: [{ tipo: 'bot' }, { tipo: 'bot' }], semilla: 5, caos: false });
-    ok(J.cfg.caos === false && M.verificar(J).length === 0 && !J.p.mazo.concat(J.jug[0].mano, J.jug[1].mano).some(c => c.e === 'caos'), 'Clásico sin cartas Caos: mazo de 48');
+    J = M.crearJuego({ modo: 'sincaos', jugadores: [{ tipo: 'bot' }, { tipo: 'bot' }], semilla: 5 });
+    ok(J.cfg.caos === false && M.verificar(J).length === 0 && !J.p.mazo.concat(J.jug[0].mano, J.jug[1].mano).some(c => c.e === 'caos'), 'Modo Sin Caos: mazo de 100 sin cartas Caos');
     // Edición Eclipse: la Caos es un remate (solo con 2 cartas o menos)
     J = escenario('clasico', [['caos', 'agua', 'agua'], ['fuego']], 'aire', ['tierra'], { caosRemate: true });
     ok(M.esValida(J, { t: 'jugar', ids: [0] }) !== '' && !M.acciones(J).some(a => a.t === 'jugar'), 'Eclipse: con 3 cartas la Caos no se puede lanzar');
@@ -129,12 +147,18 @@
     const antes = JSON.stringify(J);
     M.aplicar(J, { t: 'jugar', ids: [0] }); M.aplicar(J, { t: 'jugar', ids: [99] }); M.aplicar(J, { t: 'xx' }); M.aplicar(J, null);
     ok(JSON.stringify(J) === antes, 'Acciones inválidas no cambian nada');
+    // Campaña: la mesa de un nivel (elementos, reparto, siembra y don)
+    J = M.crearJuego({ modo: 'ataque', semilla: 5, reto: { elems: ['fuego', 'agua', 'tierra', 'aire', 'madera'], mano: 5, siembra: ['fuego', 'madera'], don: ['aire', 'aire', 'aire'], sinEscudo: true }, jugadores: [{ nombre: 'A', tipo: 'humano' }, { nombre: 'B', tipo: 'bot', nivel: 1 }] });
+    ok(J.jug[0].mano.length === 5 && J.jug[0].mano.some(c => c.e === 'fuego') && J.jug[0].mano.some(c => c.e === 'madera'), 'Campaña: la mezcla debe venir en la mano');
+    ok(J.jug[1].mano.filter(c => c.e === 'aire').length >= 3, 'Campaña: el don del guardián');
+    ok(!M.verificar(J).length && !J.p.mazo.some(c => c.e === 'metal'), 'Campaña: solo los elementos del nivel');
+    if (raiz.Campana) { const K = raiz.Campana, x = K.nivel(100); ok(K.TOTAL === 100 && x.tipo === 'guardian', 'Campaña: cien niveles'); ok(K.cierra(x, { yo: 1, rival: 0 }, true, false).estrellas === 3, 'Campaña: tres estrellas al guardián'); }
     casos.total = total;
     return f;
   }
 
   // ---------- 2) simulación masiva ----------
-  const MODOS_SIM = ['clasico', 'clasico', 'familiar', 'combos', 'solitario'];
+  const MODOS_SIM = ['clasico', 'clasico', 'sincaos', 'familiar', 'combos', 'ataque', 'solitario'];
   function unJuego(sem, opt, est) {
     const r = prng(sem);
     const modo = opt.modo || MODOS_SIM[Math.floor(r() * MODOS_SIM.length)], MD = M.MODOS[modo];
@@ -154,7 +178,7 @@
         for (const a of acc) { const e = M.esValida(J, a); if (e) return fallo('acción canónica inválida: ' + e); }
         if (opt.fuzz && r() < 0.15) {
           const yo = J.jug[J.p.turno], ids = yo.mano.map(c => c.id);
-          const raro = [{ t: 'jugar', ids: [Math.floor(r() * 60)] }, { t: 'robar', n: Math.floor(r() * 5) - 1 }, { t: 'pasar' }, { t: 'jugar', ids: ids.slice(0, 2) }, { t: 'voltear' }, { t: 'jugar', ids: [ids[0], ids[0]] }][Math.floor(r() * 6)];
+          const raro = [{ t: 'jugar', ids: [Math.floor(r() * 210)] }, { t: 'robar', n: Math.floor(r() * 5) - 1 }, { t: 'pasar' }, { t: 'jugar', ids: ids.slice(0, 2) }, { t: 'voltear' }, { t: 'jugar', ids: [ids[0], ids[0]] }][Math.floor(r() * 6)];
           const foto = JSON.stringify(J), res = M.aplicar(J, raro);
           if (!res.ok && JSON.stringify(J) !== foto) return fallo('acción inválida alteró el estado');
           est.fuzz++;

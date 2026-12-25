@@ -1,0 +1,761 @@
+Nexus Caos
+Ative o JavaScript para jogar NEXUS CAOS
+Multijogador
+Anotador
+Liga
+Troféus
+Regras
+Ajustes
+Um jogo de
+por
+Desafio do dia
+Jogar o desafio
+Com Caos
+Fora
+Voltar
+Clássico
+Família
+Família e crianças
+COMBOS
+Paciência
+Fácil
+Normal
+Difícil
+O Monte
+Mesa
+A MESA ABRE COM
+Sua vez
+Você
+MENU
+Direção
+Fogo
+Água
+Terra
+Ar
+Caos
+Tao
+Queima
+Evapora
+Incendeia
+Absorve
+Apaga
+Enfraquece
+Seca
+ÚLTIMA
+Fim da rodada
+Jogador
+Total
+Rei dos reis
+Compartilhar
+Modo
+Castigo com Caos
+pelas cartas
+Caos pelas cartas
+−3 para todos
+Começar a anotar
+Nome
+Anotar rodada
+Novo jogo
+Outros jogadores
+Tem a outra Caos
+Jogar
+toque de novo para jogar
+Primeira chama
+Vença sua primeira rodada
+Caos total
+Vença uma rodada com uma carta Caos
+Salvo pelo caos
+Salve-se com a segunda carta Caos
+Vença 3 rodadas seguidas
+Vença 5 rodadas seguidas
+Quatro elementos
+Vença uma rodada em que você jogou os 4 elementos
+Vença um jogo completo
+Impecável
+Seja campeão sem nunca ficar abaixo de 0
+Virada cósmica
+Seja campeão depois de ter estado em −3 ou menos
+Mesa grande
+Seja campeão numa mesa de 8 ou mais jogadores
+Alquimista
+Contra o monte
+Vença o monte na Paciência
+Em rede
+Termine uma rodada por LAN ou Bluetooth
+Desafio cumprido
+Termine um Desafio do dia
+Constância
+Jogue o Desafio do dia 3 dias seguidos
+Anotador oficial
+Anote uma rodada jogada com as cartas físicas
+temporada
+Uma temporada entre amigos: cada jogo completo (de 10 pontos) soma na tabela, no app ou anotado com as cartas físicas
+os demais 1
+desclassificado 0
+Nome da liga
+Começar temporada
+Cartas
+Começar
+Sem Caos, ninguém fica fora e o placar não fica abaixo de 0
+Humano
+Bot
+Esq → Dir
+Dir → Esq
+Aleatório
+Com as 2 cartas Caos
+Castigo quando vencem com Caos
+Pelas cartas (−1/−2/−3)
+Se todos passarem, sai carta nova
+Tipo
+Nível
+Tirar
+Quem vence quem
+QUEM VENCE
+Pontos
+Ao terminar
+Vencedor (0 cartas)
+4 cartas ou mais
+FECHAMENTO POR LÓGICA
+Se der uma volta completa sem que ninguém possa jogar nem comprar, a rodada fecha sem vencedor: 1 carta não perde, 2 cartas −1, 3 cartas −2
+o original
+Oxigênio maligno
+Lodo
+Fogueira máxima
+Evaporação em massa
+Vendaval
+Tempestade
+Seu nome
+Som
+Música
+Vibração
+Reduzir animações
+Próxima rodada automática
+Jogar com um só toque
+ROBÔ DE TESTES
+Rodar o robô de testes
+Seus dados
+Histórico
+ainda não há jogos terminados
+Exportar
+Importar
+Idioma
+sem internet
+Criar sala
+sou o anfitrião
+ENTRAR
+tenho um código
+1 · O anfitrião cria a sala e convida · 2 · O convidado escaneia ou cola o código · 3 · O convidado mostra sua resposta · 4 · O anfitrião a escaneia ou cola · Pronto!
+O modo Bluetooth funciona no
+app Android (APK)
+Os navegadores não permitem conectar dois celulares por Bluetooth
+Alternativa no navegador
+no celular anfitrião ative o «Compartilhar internet via Bluetooth» (ancoragem Bluetooth), conecte o outro celular a essa rede e use a seção Wi-Fi
+Uma carta solta não vence um combo. Toque em 2 cartas para combiná-las
+Serve! Você deve jogar uma carta destacada
+Você está travado: compre 1 ou 2 cartas (mais cartas, mais opções… e mais castigo se perder)
+Não serviu: passe a vez
+Passar a vez
+Passar
++ Jogador
++ Bot
++ Humano
+final total
+Tempestade do caos
+Placar
+Pausa
+Continuar jogando
+Salvar e sair
+CAMINHO PARA A
+coroa
+Vermelho: zona negativa. Com −5 você está fora; com 10 é o rei dos reis
+Vence quem chegar a 10
+ninguém
+SUA VEZ
+Recorde na paciência
+ECLIPSE
+Me resta uma faísca
+Quase em chamas
+Mais uma gota
+Já quase deságuo
+Um sopro e termino
+O vento me leva
+o mesmo baralho para todos
+Continuar desafio
+VOCÊ VENCEU
+empate
+você perdeu
+Caos rival
+Monte
+rodada
+Rodadas
+META
+Fim do jogo
+Troféu desbloqueado
+Mão
+Próxima rodada
+Sair
+pts
+pt
+Ver o campeão
+O verdadeiro vencedor
+Copiar
+Revanche
+Início
+Campeão
+Seu resultado
+Praticar
+não conta
+ANOTAR
+Como terminou
+Fechamento (ninguém)
+Salvar rodada
+Cancelar
+Com carta Caos
+Não
+Sim, com Caos (+5)
+Cartas que sobraram com cada um
+Rodada anotada
+Desfazer a última
+Continuar jogo
+jogos
+jogo
+Ainda não há jogos. Termine um jogo completo (Clássico, Família ou Combos) ou anote-o com o Anotador
+Encerrar temporada
+Temporadas passadas
+Últimos jogos
+carta
+Compartilhar tabela
+Tirar o último jogo
+Liga de amigos
+ANTES DE
+Vamos jogar
+São distribuídas 3 cartas
+Modos
+Extras
+Lenta
+Rápida
+Testando regras, pontuações e telas
+Fechar
+Criar sala Bluetooth
+anfitrião
+Entrar por Bluetooth
+celulares pareados
+Antes, pareie os celulares em Configurações do sistema → Bluetooth. Até 7 convidados por Bluetooth
++ Convidar Wi-Fi
+Abrir também por Bluetooth
+Sair da sala
+abrindo
+sala aberta
+os convidados pareados tocam «Entrar por Bluetooth»
+conectado
+Escolha o celular do anfitrião (ele deve ter tocado em «Criar sala Bluetooth»)
+Conectado. Esperando o anfitrião começar
+Você está travado
+e o monte está vazio
+Comprar
+Você tem CAOS
+Sua CAOS é um arremate: jogue-a com 2 cartas ou menos
+Toque em 1 ou 2 cartas e jogue
+O MONTE VENCE
+EMPATE
+Sem campeão
+Todos fora
+Ninguém pôde jogar nem comprar numa volta completa: não há vencedor e se castiga pelas cartas
+Uma carta Caos decidiu a batalha
+O monte rival acabou: vence quem gastou mais cartas
+Você gastou suas 3 cartas primeiro
+O monte gastou suas 3 cartas primeiro
+Passe o aparelho para
+Pausar
+Esperando o anfitrião
+Não é sua vez
+Espere sua vez
+Essa jogada não vence a mesa
+Não vence a mesa
+Você já comprou nesta vez
+Você tem jogada: não está travado
+Você tem jogada: deve jogar uma carta
+Você está travado: deve comprar
+A Caos é um arremate: jogue-a quando restarem 2 cartas ou menos
+Essa carta não está na sua mão
+Essa combinação não existe
+Não há um jogo salvo válido
+Dados exportados
+Dados importados
+Arquivo grande demais
+não é um arquivo do Nexus Caos
+Começar um jogo novo com os mesmos jogadores
+Tirar da liga o último jogo
+Resultado copiado
+Não foi possível copiar
+Código copiado
+Copiar código
+Escanear com a câmera
+Ou cole o código
+Conectar
+Convidado
+Erro de conexão
+A conexão com o anfitrião caiu
+Conectando
+Bluetooth só no app Android
+Conceda a permissão de Bluetooth e toque de novo
+Ative o Bluetooth e toque de novo
+Este dispositivo não tem Bluetooth
+Não foi possível conectar por Bluetooth
+Este navegador não permite conexões diretas (WebRTC). Tente com Chrome, Edge ou Firefox atualizados
+Este navegador não suporta Wi-Fi direto (WebRTC)
+Escaneie ou cole o código do anfitrião
+Peça ao anfitrião que toque em «+ Convidar» e mostre o código
+CONVIDAR
+Preparando código
+Passo 1: o convidado escaneia ou cola este código
+Passo 2: a resposta
+Cole ou escaneie o código
+Esperando o anfitrião ler sua resposta
+SUA RESPOSTA
+Mostre este código ao anfitrião para que ele o escaneie ou cole
+Pronto
+Cole ou escaneie a resposta
+Sem nome
+Não há celulares pareados. Pareie-os em Configurações do sistema → Bluetooth e volte aqui
+código longo demais
+código danificado
+não é um código do Nexus Caos
+essa resposta é de outro convite
+não é um convite de anfitrião
+O MONTE ACABOU
+POSTAS
+Separadas
+AUXILIAR
+RIVAL
+Data
+Tudo queima
+Cinzas para todos
+Ninguém apaga esta chama
+Que o universo queime
+Me apagaram
+A maré sempre volta
+Fluir é vencer
+Gota a gota
+Dilúvio cósmico
+Evaporei
+Nem me viu passar
+Leve como o vento
+Um sopro e pronto
+Me dissipei
+Firme como rocha
+Paciência de montanha
+Crio raízes no topo
+Terremoto
+Falta uma pedra
+Firme até o fim
+Desmoronei
+coroas
+{0}: {1}
+Desafio do dia #{0}
+Desafio #{0}
+sequência de {0} dias
+Próximo desafio em {0} h {1} min
+Para vencer {0}: {1}
+{0} joga Caos: final total!
+{0} vence
+{0} venceu
+Vez de {0}
+Campeão em {0} rodadas
+Desclassificado na rodada {0}
+Caos de {0}
+desde {0}
+{0} é o rei dos reis
+Celular de {0}
+Conectando por Bluetooth com {0}
+Jogar {0}
+Comprar {0}
+{0}, com a {1}ª carta da mesa
+O monte tira {0}: repetida, sai de lado
+O monte tira {0}: não cobre {1}, sai de lado
+Mesa limpa: sai {0}
+Sou {0}: ver minhas cartas
+Sou {0}
+Próxima rodada ({0})
+Somado à liga «{0}»
+Encerrar a temporada «{0}»? A tabela final fica em Temporadas passadas
+Salvo em {0}
+{0} se desconectou: um bot assume o lugar
+{0} de {1}
+Sua coleção
+Experiência
+Essência
+Sem Caos
+Combos Ataque
+O jardim em calma
+A fogueira
+A oficina
+O farol
+As regras do Clássico, sem as cartas Caos. Ninguém acaba a rodada de repente
+Para a casa e as crianças: sem Caos, ninguém sai e ninguém fica abaixo de zero
+Seis cartas na mão. Junte dois elementos numa só jogada
+Oito elementos. Misture duas ou três cartas, golpeie, congele e se proteja
+Você contra o monte. Vence quem colocar três cartas primeiro
+O original. Três cartas, duas Caos soltas no monte e um só rei
+Continue a história
+História
+Coleção
+Loja
+Mais
+FUUSH
+SPLASH
+BRUUM
+SUUSH
+KRAK
+CLANG
+CROC
+CRISS
+ZAP
+Brasa viva
+Pincelada
+Sangue
+Vulcão
+Sol de tinta
+Mão de brasa
+Raízes
+Raiz teimosa
+Campina
+Gravura
+Grega
+Argila fresca
+Marés
+Respingo
+Maré baixa
+Aquarela
+Abissal
+Abismo
+Escama de jade
+Brisa
+Véu
+Sopro
+Nuvens
+Lunário
+Veios
+Seiva velha
+Anéis
+Códice
+Selo
+Labirinto
+Pergaminho
+Vitral
+Prata
+Eco
+Ferreiro
+Forja
+Fio sem bainha
+Aço
+Runa
+Fenda
+Inverno longo
+Noturna
+Cosmos
+Aurora
+Mar de tinta
+Espinhos
+Trovão tardio
+Mil olhos
+Cor plena
+Néon
+Grande estouro
+Trigramas
+Régua quebrada
+Trama
+Compasso
+Arlequim
+Arquiteto
+Ouro
+Uróboro
+Filho do bocejo
+Papel rasgado
+Nexo
+Fenda branca
+Tinta
+Pedra
+Papel
+Estouro
+Sem título
+Brasa
+Lava
+Onda
+Céfiro
+Rajada
+Bruma
+Névoa
+Raíz
+Rocha
+Musgo
+Centella
+Bigorna
+Casca
+Iceberg
+Ordem
+Jogadores
+Trocar rival
+Menos rivais
+Mais rivais
+Jogar
+Do seu jeito
+Com vários humanos, o aparelho passa de mão em mão
+Caos como arremate
+só se joga com 2 cartas ou menos
+Fique sem cartas e você vence a rodada. Chegue a 10 pontos e vence o jogo
+Vence tudo e encerra a rodada
+Um elemento não vence a si mesmo
+Distribuem-se 3 cartas e vira-se uma do monte
+Jogue uma carta que vença a da mesa
+Nenhuma serve? Você está travado: compre 1 ou 2, mesmo que já tenha 3
+Se o que comprou serve, jogue. Se não, passe
+Se todos passam, sai uma carta nova do monte
+Se o monte acaba, as cartas da mesa são embaralhadas
+25 cartas de cada elemento e 2 de Caos: 102 no total
+Ou −3 para todos, conforme o ajuste. Em −5 você sai; com 10 é rei dos reis
+As regras do Clássico, sem as 2 cartas Caos. Ninguém acaba a rodada de repente
+Sem Caos, ninguém sai e o placar não desce de 0. Só perde 1 quem ficar com 3 cartas
+De 2 a 6 jogadores, 6 cartas e limite de 9. Junte dois elementos numa jogada
+De 2 a 6 jogadores, 8 cartas e limite de 12. Chegam Raio, Metal, Madeira e Gelo: oito elementos
+Raio
+Metal
+Madeira
+Gelo
+Funde
+Queima
+Derrete
+Aterra
+Oxida
+Derruba
+Eletriza
+Ioniza
+Magnetiza
+Lasca
+Corta o tronco de
+Quebra
+Corta
+Conduz
+Enraíza em
+Bebe
+Isola
+Congela
+Murcha
+Esfria
+Supercombo
+Fusão de 2
+Supercombo de 3
+Cobrir
+Junte 2 elementos diferentes. O próximo rival compra 1
+Junte 3 elementos diferentes. Todos os rivais compram 2
+Uma fusão só cai diante de outra igual ou maior que vença cada um dos seus elementos
+Numa fusão, o próximo rival compra mais 1
+Numa fusão, congela o próximo: na vez dele só pode jogar cartas soltas
+Se está na sua mão, protege você dos golpes e do gelo
+Numa fusão, devolve uma das suas cartas ao monte
+Fechamento
+Terminar com um supercombo vale +3. Com Caos, +5
+Você contra o monte. O baralho se divide em duas metades de 51 cartas (50 sem Caos). Da primeira saem a carta inicial e as que você compra. Da segunda saem suas 3 cartas e o monte rival. O monte rival vira sua carta: se cobre a mesa, ela entra; se não, sai de lado e você continua. Vence quem gastar primeiro suas 3 cartas
+Ritmo da mesa
+Tranquilo
+Real
+Ágil
+Toque na mesa para pular uma espera
+Som do lugar
+O jogo é seu: fica salvo neste aparelho e você pode levá-lo a outro
+Apagar tudo e começar do zero
+Privacidade: o jogo não tem contas nem análise de dados e não envia seu progresso a nenhum servidor. Nas lojas, os anúncios e as compras são geridos pela loja
+Política completa
+Edição livre
+O mesmo monte para todos
+Wi-Fi ou Bluetooth, sem internet
+Marque os pontos com cartas físicas
+A tabela dos seus amigos
+Metas para se exibir
+Tudo em uma página
+Ritmo, som e seus dados
+Passe adiante
+Baixar grátis
+Prólogo
+Ler e jogar
+{0} de 40 dados
+Mitos, ciência e Wu Xing. Cada capítulo resolvido abre um dado
+Por descobrir
+Rostos
+Versos
+Traços
+Mesas
+Tintas
+Golpes
+Arremates
+Títulos
+Em uso
+Usar
+Tudo se consegue jogando. Aqui você pode se adiantar
+Tudo aberto
+Os 100 itens, as 10 temporadas e a história inteira. Continue de onde estava ou pule para onde quiser
+Abrir tudo
+grátis na web
+Prefiro ganhar jogando
+ou no nível {0}
+Nível {0}
+Temporada {0}
+Vença uma rodada em Combos ou em Combos Ataque
+Três em um
+Encerre uma rodada com um supercombo de 3 elementos
+Virar a página
+Resolva um problema da história
+Chegue ao fim da história
+Sem pontos
+Continuar
+Problema
+Problema resolvido
+Enfrentar
+Vença uma rodada
+Vença {0} rodadas
+Vença {0} rodadas seguidas
+Vença com {0} como última carta
+Jogue {0} combos
+Jogue uma fusão
+Jogue {0} fusões
+Chegue a {0} pontos
+Tabela de combos
+Essa mistura não vence {0}
+{0} não vence {1}
+Você está travado: compre 1 carta
+Você está travado no limite de cartas: passe
+Você está congelado: nesta vez só pode jogar cartas soltas
+Para vencer {0} use {1} cartas ou mais que vençam cada elemento
+Ou misture 2 ou 3 diferentes que as cubram
+vence {0}
+{0}: {1} vence {2}
+A madeira recolhe uma carta
+Escudo de metal
+Congelado
+Travado, compra {0}
+Passa a vez
+Passa
+Reator
+Vulcão de ferro
+Mar de fogo
+Supercondutor
+Supercélula
+Descarga
+Pólen
+Granizo
+Machado
+Ferrugem
+Inverno
+Você subiu de nível
+Usar já
+Um respiro
+anúncio da casa
+Um anúncio por nível
+Assim o jogo se sustenta. Nunca no meio de uma rodada
+É melhor com alguém
+Passe por Wi-Fi ou Bluetooth. Não precisa de internet
+Nasceu numa mesa
+Nexus Caos foi inventado com cartas de verdade. As mesmas regras servem com 102 cartas e gente ao lado
+Toque uma carta que brilhe ou arraste-a à mesa. Se nenhuma servir, compre. Vence quem ficar sem cartas
+A saída, a {0}
+A coroa, a {0}
+Desclassificado
+Distribui
+Começa
+Link copiado
+Já é seu
+Obrigado
+A loja não respondeu
+Você nem ouviu o trovão
+Um piscar e pronto
+O céu se partiu
+Conte até um
+Cheira a ozônio
+Fiquei sem nuvem
+Bem temperado
+Um golpe justo
+O molde se quebrou
+Falta uma martelada
+Quase afiado
+Entortei
+Tudo cresce na sua hora
+Mais um anel
+A floresta caiu
+Resta-me uma folha
+Já cheira a primavera
+Volto como semente
+Sem pressa
+Tudo ficou quieto
+A geleira se partiu
+Mais uma gota e vou embora
+Silêncio
+Derreti
+Tudo no seu lugar
+Como devia ser
+Isso não estava previsto
+Falta uma. É exato
+Perco a conta
+De novo, desde o começo
+Não fui eu. Foi você
+Aqui estou
+O fim já começou
+Até antes
+Plasma
+Incêndio
+Choque térmico
+Fulgurito
+Mina
+Floresta
+Permafrost
+Manguezal
+Badalada
+Nevasca
+Eletroímã
+Lâmina gelada
+Gênesis
+Selva
+Era do gelo
+Iceberg
+Original
+Verso
+cartas físicas
+Sequência ×{0}
+Jogadores ({0} de {1}–{2})
+Vence tudo e termina a rodada: +5
+Aqui é um golpe final: só se joga com 2 cartas ou menos
+Os mesmos baralhos para todos hoje: você contra Ígnea, Marea e Céfiro, no modo clássico
+melhor {0}
+você {0} — baralho {1}
+A mesa é embaralhada
+Voltar à história
+Apagar todo o seu progresso e começar do zero
+Edição completa
+Sala fechada
+Abrir a mão
+Comunidade
+Compre para nos apoiar
+Doar
+É opcional e não muda o jogo
+Final
+Fogo, água, terra, ar e Caos. Grátis e sem internet
+Obrigado, já é seu
+Jogar de novo
+As compras são ativadas ao instalar o jogo pela loja
+Você tem
+Restaurar compras
+Resolvido
+Resolva o anterior
+Pular o problema
+A temporada {0} se abre
+Está gostando
+Uma pequena doação paga muito tempo de desenho e código
+Uma única compra de {0}: tudo do jogo e sem anúncios
+Ver a loja
+Voltar ao começo
+Tudo já é seu. O fim se parece muito com o começo
+Já é seu. Obrigado pelo apoio
+uma vez
+sem anúncios
+Jogador {0}
+Falta essência
+Você já tem

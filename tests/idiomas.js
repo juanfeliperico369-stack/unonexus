@@ -1,51 +1,47 @@
-// Prueba de 2.6: idiomas. Inglés y portugués en todas las vistas y en una partida corta, sin restos en español;
-// cambiar de idioma y volver al español deja el texto original. node tests/idiomas.js
+// Prueba de 3.0: los nueve idiomas además del español. Recorre todas las vistas y una partida corta de cada modo, y falla si algo
+// queda en español (I18N.FALTAN lo anota). También: volver al español devuelve el texto original. node tests/idiomas.js [idioma…]
 'use strict';
 const { chromium } = require('playwright');
 const path = require('path');
 const URL = 'file://' + path.join(__dirname, '..', 'index.html');
 const fallos = [];
 const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  ✗', m); } else console.log('  ✓', m); };
-// Palabras que solo deberían verse en español (los nombres de los bots y de la marca no cuentan)
-const COMUN = /\b(del|las|los|una|con|partida|partidas|mazo|jugador|ganó|eres|juego|reto|racha|turno|quién|cómo|más|robar|lanzar|reglas|nueva|nuevo)\b|[ñ¿¡]/i;
-const SOLO_EN = /\b(de|la|el|en|y|para|está|toca|ajustes|sin|que|por)\b/i; // en portugués también existen
-const ES = { en: t => COMUN.test(t) || SOLO_EN.test(t), pt: t => COMUN.test(t) };
-const limpio = t => t.replace(/^(ES|EN|PT)$/, '').replace(/Ígnea|Céfiro|Marea|Raíz|Nexus Caos|NEXUS CAOS|unonexus|privacidad\.html|Español|«[^»]*»/gi, '');
-(async () => {
-  const b = await chromium.launch();
-  for (const L of ['en', 'pt']) {
-    console.log('Idioma', L);
-    const p = await (await b.newContext({ viewport: { width: 412, height: 860 } })).newPage();
-    const err = []; p.on('pageerror', e => err.push(e.message));
-    await p.addInitScript(() => { try { localStorage.setItem('nexus.ajustes', JSON.stringify({ velocidad: 'rapida', quieto: true, sonido: false, musica: false, tutorial: true })); } catch (e) {} });
-    await p.goto(URL + '?lang=' + L);
-    await p.waitForFunction(() => window.NexusUI && document.querySelector('#app .btn'));
-    ok(await p.evaluate(L => document.documentElement.lang === L && I18N.idioma === L, L), 'la página queda en ' + L);
-    const restos = new Set();
-    const mirar = async () => (await p.evaluate(() => document.body.innerText.split('\n'))).forEach(s => { s = s.trim(); if (s && ES[L](limpio(s))) restos.add(s); });
-    for (const v of ['inicio', 'nueva', 'reglas', 'ajustes', 'lan', 'logros', 'reto', 'anotador', 'liga']) { await p.evaluate(v => NexusUI.ir(v), v); await mirar(); }
-    // Una partida corta contra 3 bots
-    await p.evaluate(() => NexusUI.ir('inicio')); await p.click('[data-a="rapida"]');
-    for (let k = 0; k < 300; k++) {
-      const r = await p.evaluate(() => {
-        const q = s => document.querySelector(s);
-        if (q('[data-a="campeon"]') || q('[data-a="siguiente"]')) return 'fin';
-        const c = document.querySelectorAll('.mano .c.ok'); if (c.length) { c[0].click(); if (q('[data-a="lanzar"]')) q('[data-a="lanzar"]').click(); return 'c'; }
-        const r = q('[data-a="robar"]'); if (r) { r.click(); return 'r'; }
-        const s = q('[data-a="pasar"]'); if (s) { s.click(); return 'p'; }
-        return '';
-      });
-      await mirar();
-      if (r === 'fin') break;
-      await p.waitForTimeout(60);
+// Marcas, direcciones y los nombres de «Caos» en otras lenguas que adornan la carta: no se traducen
+const IGUAL = /^(Nexus Caos|OneZero|Infinite Tree|Wi-Fi|Bluetooth|Windows|Google Play|App Store|Steam|Epic Games|Microsoft Store|Amazon)|unonexus|v\d+\.\d|KAOS|HAOS|ХАОС|XAOS|KAAOS|CAOSU/i;
+const IDIOMAS = process.argv.length > 2 ? process.argv.slice(2) : ['en', 'pt', 'fr', 'it', 'de', 'ru', 'ja', 'zh', 'hi'];
+async function revisar(b, L) {
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await ctx.newPage();
+  const err = []; p.on('pageerror', e => err.push(e.message));
+  await p.addInitScript(() => { try { localStorage.setItem('nexus.ajustes', JSON.stringify({ velocidad: 'prueba', quieto: true, sonido: false, musica: false, tutorial: true })); } catch (e) {} });
+  await p.goto(URL + '?lang=' + L);
+  await p.waitForFunction(() => window.NexusUI && document.querySelector('.rueda'));
+  ok(await p.evaluate(L => document.documentElement.lang === L && I18N.idioma === L, L), L + ': la página queda en el idioma');
+  const anchas = await p.evaluate(async () => {
+    const U = NexusUI, A = U.ACC, z = ms => new Promise(r => setTimeout(r, ms)), mal = [];
+    const ver = async s => { U.ir(s); await z(15); if (document.documentElement.scrollWidth > innerWidth) mal.push(s); };
+    for (const s of ['inicio', 'reglas', 'ajustes', 'mas', 'historia', 'codice', 'tienda', 'reto', 'anotador', 'logros', 'liga', 'lan']) await ver(s);
+    for (const t of Object.keys(Progreso.TIPOS)) { A.tipoC({ dataset: { v: t } }); await ver('coleccion'); }
+    Historia.textos().forEach(t => I18N.t(t));
+    for (const m of Object.keys(Motor.MODOS)) {
+      NexusJuego.abrirModo(m); await z(15); await ver('nueva');
+      const jug = m === 'solitario' ? [{ nombre: 'Tú', tipo: 'humano' }] : ['Tú', 'Ígnea', 'Marea'].map((n, i) => ({ nombre: n, tipo: i ? 'bot' : 'humano', nivel: 1 }));
+      U.iniciar({ modo: m, jugadores: jug, semilla: 11 }); clearTimeout(U.G.timer);
+      for (let k = 0; k < 60 && U.G && U.G.J.p.fase !== 'fin'; k++) { const r = Motor.aplicar(U.G.J, IA.elegir(U.G.J)); U.G.ultimo = r.ev; U.pintarMesaSegura(); await z(0); }
+      A.menuMesa(); await z(5); clearTimeout(U.G.timer); U.cerrarCapa();
     }
-    ok(!restos.size, 'sin restos en español' + (restos.size ? ': ' + [...restos].slice(0, 6).join(' | ') : ''));
-    // Volver al español devuelve el texto original
-    await p.evaluate(() => NexusUI.ir('ajustes')); await p.click('[data-a="idioma"][data-v="es"]');
-    ok(await p.evaluate(() => /Tu nombre/i.test(document.body.innerText) && document.documentElement.lang === 'es'), 'vuelve al español');
-    ok(!err.length, 'sin errores de página' + (err.length ? ': ' + err[0] : ''));
-    await p.context().close();
-  }
+    return mal;
+  });
+  ok(!anchas.length, L + ': nada se sale de la pantalla ' + anchas.join(' '));
+  const faltan = (await p.evaluate(() => [...I18N.FALTAN])).filter(t => !IGUAL.test(t.trim()));
+  ok(!faltan.length, L + ': sin restos en español' + (faltan.length ? ': ' + faltan.slice(0, 6).join(' | ') : ''));
+  await p.evaluate(() => { NexusUI.G && NexusUI.ACC.salir(); NexusUI.ir('ajustes'); }); await p.click('[data-a="idioma"][data-v="es"]');
+  ok(await p.evaluate(() => /Tu nombre/i.test(document.body.innerText) && document.documentElement.lang === 'es'), L + ': vuelve al español');
+  ok(!err.length, L + ': sin errores de página' + (err.length ? ': ' + err[0] : ''));
+  await ctx.close();
+}
+(async () => {
+  const b = await chromium.launch(), cola = IDIOMAS.slice();
+  await Promise.all([0, 1, 2].map(async () => { while (cola.length) await revisar(b, cola.shift()); }));
   await b.close();
   if (fallos.length) { console.log('FALLAS:', fallos.length); process.exit(1); }
   console.log('OK ✔');

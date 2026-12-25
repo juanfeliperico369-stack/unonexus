@@ -1,0 +1,98 @@
+The Hundred Mixtures
+Campaign
+A hundred levels, a hundred mixtures
+Region {0}
+Win 2 rounds against {0}
+Play 3 {0} cards
+Launch {0}
+Lose one round at most
+Do not lose any
+Win that same round
+Win without drawing on your own
+Win in {0} turns or fewer
+{0} of {1} stars
+Level {0} of 100
+The cards of the mixture are already in your hand. One star is enough to go on.
+Now win the round
+Level cleared
+Not yet
+Next level
+See the map
+Again
+Skip this level
+“Everything starts with something that burns. Show me haste does not burn you.”
+“Good. The fire knows your name now.”
+“Without air there is no fire, and with too much air there is none either. Find the point.”
+“You breathed in time. Hardly anyone does.”
+“Mix me with whatever you like. I always become water again.”
+“You beat me. Tomorrow the tide rises again.”
+“Put something on top of me and wait. That is my whole technique.”
+“Good soil. Something can grow here now.”
+“From here on the table has more than four sides. Grow slowly.”
+“You bent and did not break.”
+“Every metal was once stone, with patience and heat. Show me both.”
+“Good temper. I do not say that often.”
+“Do not run. What freezes is not lost: it waits its turn.”
+“You made the lake creak and did not fall in.”
+“You have seven now. With me everything happens at once.”
+“A hundred mixtures. You made them all. Caos smiles and shuffles again.”
+Short hand
+5 cards are dealt.
+Long hand
+10 cards are dealt.
+Double blow
+Each fusion makes them draw one more card.
+No shield
+Metal protects no one.
+Caos joins in
+There are 2 Caos cards in the deck.
+Guardian's gift
+Starts with 3 cards of their element.
+Ash Storm
+Eruption
+Coal
+Thaw
+Burning Cloud
+Monsoon
+Boiler
+Still
+Thick Fog
+Solar Storm
+Blowtorch
+Equinox
+Split Tree
+Shooting Star
+Locomotive
+Tempering
+Winter Bonfire
+Cyclone
+Deluge
+Aqueduct
+Glacier
+Sandstorm
+Meteorite
+Autumn
+Tundra
+Compass
+Mycelium
+Rock Crystal
+Plough
+Crypt
+Sleeping Seed
+Diving Bell
+Cloud Forest
+Battery
+Storm Root
+Comet
+Shipyard
+Icebreaker
+Dew
+Lightning Rod
+Spark in the Wind
+White Storm
+Flute
+Cutting Wind
+Snowy Pine
+Telegraph
+Crystal Branch
+Sled

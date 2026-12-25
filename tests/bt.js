@@ -5,6 +5,8 @@ const { chromium } = require('playwright');
 const path = require('path');
 const URL = 'file://' + path.join(__dirname, '..', 'index.html');
 const fallos = [];
+const premios = async p => { for (let k = 0; k < 8; k++) { const h = await p.evaluate(() => { const b = document.querySelector('[data-a="tomarPremio"], [data-a="cerrarAnuncio"]:not([disabled])'); if (b) b.click(); return !!document.querySelector('[data-a="tomarPremio"], [data-a="cerrarAnuncio"]') || !!b; }); if (!h) return; await p.waitForTimeout(60); } }; // cierra la subida de nivel y su anuncio
+const mas = async (p, a) => { await p.click('[data-a="mas"]'); await p.click('[data-a="' + a + '"]'); }; // en «Más» viven reto, sala, anotador, liga, logros, reglas y ajustes
 const ok = (c, m) => { if (!c) { fallos.push(m); console.log('  ✗', m); } else console.log('  ✓', m); };
 const SIMULADO = n => {
   window.AndroidBT = {
@@ -13,13 +15,13 @@ const SIMULADO = n => {
     abrirSala: () => { window.__bt('abrir'); }, unirse: mac => { window.__bt('unirse', mac); },
     enviar: (id, t) => { window.__bt('enviar', id, t); }, cerrar: id => { window.__bt('cerrar', id); }, salir: () => { window.__bt('salir'); }
   };
-  try { localStorage.setItem('nexus.ajustes', JSON.stringify({ velocidad: 'rapida', quieto: true, sonido: false, tutorial: true, nombre: n, toqueRapido: true })); } catch (e) {}
+  try { localStorage.setItem('nexus.ajustes', JSON.stringify({ velocidad: 'prueba', quieto: true, sonido: false, tutorial: true, nombre: n, toqueRapido: true })); } catch (e) {}
 };
 (async () => {
   const b = await chromium.launch();
   const errores = [];
   const pag = async nombre => {
-    const ctx = await b.newContext({ viewport: { width: 360, height: 740 } });
+    const ctx = await b.newContext({ locale: 'es-CO', viewport: { width: 360, height: 740 } });
     const p = await ctx.newPage();
     p.on('pageerror', e => errores.push(nombre + ': ' + e.message));
     p.on('console', m => { if (m.type() === 'error') errores.push(nombre + ': ' + m.text()); });
@@ -40,12 +42,12 @@ const SIMULADO = n => {
     else if (op === 'cerrar' || op === 'salir') ev(H, 'desconectado', 'b1', '');
   });
   await H.goto(URL); await I.goto(URL);
-  await H.click('[data-a="lan"]');
+  await mas(H, 'lan');
   ok(await H.isVisible('[data-a="crearSalaBT"]'), 'Con la app Android aparece "Crear sala Bluetooth"');
   await H.click('[data-a="crearSalaBT"]');
   await H.waitForTimeout(300);
   ok(await H.evaluate(() => document.body.textContent.includes('sala abierta')), 'Sala Bluetooth abierta');
-  await I.click('[data-a="lan"]'); await I.click('[data-a="unirmeBT"]');
+  await mas(I, 'lan'); await I.click('[data-a="unirmeBT"]');
   ok(await I.isVisible('text=Celular de Ana'), 'El invitado ve los celulares emparejados');
   await I.click('[data-a="btUnir"]');
   await H.waitForFunction(() => document.body.textContent.includes('Beto'), null, { timeout: 8000 }).catch(() => {});
@@ -55,6 +57,7 @@ const SIMULADO = n => {
   ok(await I.isVisible('.mesa'), 'La mesa aparece en el invitado');
   const tocar = p => p.evaluate(() => {
     const q = s => document.querySelector(s);
+    { const pr = q('[data-a=\"tomarPremio\"], [data-a=\"cerrarAnuncio\"]:not([disabled])'); if (pr) { pr.click(); return 'premio'; } }
     if (q('[data-a="campeon"]')) return 'campeon';
     if (q('[data-a="siguiente"]')) { q('[data-a="siguiente"]').click(); return 'sig'; }
     const c = document.querySelectorAll('.mano .c.ok'); if (c.length) { c[0].click(); return 'c'; }

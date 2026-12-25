@@ -1,10 +1,21 @@
-# NEXUS CAOS — Informe de relevo (2026-12-21 · 2.5.0 «Cartas vivas»)
+# NEXUS CAOS — Informe de relevo (2026-12-25 · 3.0.0 «El juego completo»)
 > **Primero:** `docs/REGLAS-DE-TRABAJO.md` (las reglas del autor, del 20‑dic) y `docs/PLAN-FASES.md` (los estados).
 > Para quien continúe el proyecto (persona o IA). Lee esto, luego `docs/BIBLIA.md` (qué es el juego),
 > `docs/GUIA.md` (cómo está hecho) y `docs/BITACORA.md` (qué pasó y cuándo). Las IA trabajan en relevo como una
 > sola: al terminar, deja tu entrada en la bitácora, actualiza este archivo y tu buzón en `docs/coordinacion/buzon/`.
 
-## Lo último (22‑dic · sesión `claude/optimistic-cerf-jtnb9w`, encargada de Nexus Caos)
+## Lo último (25‑dic · 3.0.0 «El juego completo»)
+- Todo lo que pidió el titular el 24 y el 25‑dic está hecho; los estados, en `docs/PLAN-FASES.md` (F4). Notas en `docs/versiones/v3.0.0.md`.
+- **Empieza por `docs/GUIA.md` § 0**, que dice qué hace cada archivo.
+- **Decisiones de esta versión:**
+  - Eclipse es una regla y una tinta. `/eclipse/` sigue publicada, pero ya no se hace su APK.
+  - La web abre todo gratis con un botón. No lleva red de anuncios: sale una página de descanso del propio juego.
+  - Los nombres de los guardianes no se traducen; en ruso, japonés, chino e hindi se escriben por su sonido.
+  - «Caos» se escribe igual en todos los idiomas con alfabeto latino.
+- **Sin comprobar:** celulares, Windows y Mac reales, cómo se oye la música y las traducciones con personas nativas.
+- **Lo que sigue:** AAB de Play con anuncios y compras, ventana propia para Steam y app de iPhone (`docs/LANZAMIENTO.md`).
+
+## Antes (22‑dic · sesión `claude/optimistic-cerf-jtnb9w`, encargada de Nexus Caos)
 - **2.6.0 «Tres idiomas»:**
   - el juego en español, inglés y portugués; se elige en la portada (ES · EN · PT), en Ajustes o con `?lang=`;
   - la capa está en `src/i18n.js`: un diccionario de frases y unos patrones. **Si agregas un texto nuevo en
@@ -23,13 +34,13 @@
 - **Reporte completo del estado, el valor y el lanzamiento (24‑dic): `docs/REPORTE-ESTADO.md`** (simulación: `node tools/simular-lanzamiento.js`).
 - **El reparto (titular, 21‑dic):** esta sesión lleva Nexus Caos y la otra sesión, HILVANA (Trivia-H).
 
-## Estado actual (22‑dic‑2026 · 2.6.0 «Tres idiomas»)
+## Estado actual (25‑dic‑2026 · 3.0.0)
 
 | Qué | Estado |
 |---|---|
-| Código en `main` | 2.6.0: tres idiomas (2.6.0), arte vivo de las cartas (2.5.0), música por elemento (2.4.0), Liga de amigos (2.3.0), privacidad, Dependabot |
-| Web en línea | 2.6.0, comprobada en vivo: raíz (Original), `/eclipse/`, `/privacidad.html` y `/historias/` |
-| Descargas (`/descargas/`) | **APK oficiales 2.5.0** (Original y Eclipse, llaves del titular), la web en .zip y en un archivo, `SHA256SUMS.txt` y `FIRMAS.txt` |
+| Código en `main` | 3.0.0 |
+| Web en línea | 3.0.0: raíz, `/eclipse/`, `/descargas/`, `/privacidad.html` y `/historias/` (de HILVANA, no se toca) |
+| Descargas (`/descargas/`) | APK 3.0.0 con la llave Original, Windows, Mac, Linux, la web en .zip y en un archivo, `SHA256SUMS.txt` y `FIRMAS.txt` |
 | Release en GitHub | 👤 Las sesiones de IA no pueden crearla (la API responde 403 y el proxy corta las etiquetas) |
 | HILVANA | Vive en `Trivia-H` y la lleva la otra sesión (reparto del titular, 21‑dic) |
 | Skills | Propias en `.claude/skills/` y `.agents/skills/`; kit para cualquier IA en `docs/SKILLS.md`, `docs/SKILLS-IA.md` y `skills-externas.json` |
@@ -39,7 +50,7 @@
 | Edición | Web | Android | Qué es |
 |---|---|---|---|
 | **Original** | https://juanfeliperico369-stack.github.io/unonexus/ | `com.infinitetree.nexuscaos` | La del creador |
-| **Eclipse** | https://juanfeliperico369-stack.github.io/unonexus/eclipse/ | `com.infinitetree.nexuscaos.eclipse` | Propuesta: la Caos solo remata, con 2 cartas o menos |
+| **Eclipse** | https://juanfeliperico369-stack.github.io/unonexus/eclipse/ | Sin APK desde la 3.0 | El mismo juego con la regla «Caos como remate» puesta |
 
 **APK de prueba** (`NEXUS_PRUEBA=1` en `tools/apk.sh`): solo para cuando una sesión no tenga las llaves del titular.
 Usa otro paquete (`….prueba`), el nombre «(prueba)» y una llave temporal; nunca reemplaza a la oficial. Desde la
@@ -118,11 +129,5 @@ node tests/pwa.js <url>                         # verificación de la web public
 3. La prueba en mesa: 5 grupos con las cartas impresas en casa, sin explicación del creador (ver
    `MERCADO-Y-LANZAMIENTO.md` § 7).
 4. Los registros de propiedad intelectual (DNDA y SIC): ver `docs/legal/`.
-5. Play Store:
-   - AAB con Capacitor y Gradle, firmado con la llave Original;
-   - la política de privacidad ✅ (`/privacidad.html`);
-   - la decisión sobre el público infantil (Familias).
-6. Decidir con el creador si alguna regla de Eclipse pasa a la Original.
-6b. Lo siguiente en código, por impacto: el arte de cartas más rico (F2), (detalle en `MERCADO-Y-LANZAMIENTO.md` § 8): inglés y portugués, AAB
-    para Play, temporadas oficiales mensuales y la repetición del «momento Caos» para compartir.
-7. HILVANA: sigue en `Trivia-H` (`docs/PLAN-FASES.md`, F1).
+5. Las tiendas, en orden: `docs/LANZAMIENTO.md`.
+6. HILVANA sigue en `Trivia-H` y la lleva otra sesión.
