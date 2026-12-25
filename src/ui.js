@@ -728,11 +728,17 @@
     const R = window.Red; if (!R || !G || !G.J) return;
     G.J.jug.forEach((j, i) => { if (j.tipo === 'red' && G.mapaRed && G.mapaRed[i]) R.enviarA(G.mapaRed[i], { t: 'vista', v: M.vista(G.J, i), ev: G.ultimo }); });
   }
+  // El primer mensaje puede perderse justo al abrirse el canal: el invitado repite su saludo hasta oír al anfitrión
+  let saludo = 0;
+  function saludar(k) {
+    clearTimeout(saludo); const R = window.Red; if (!R || R.rol !== 'invitado' || R.estado('h') !== 'conectado') return;
+    R.enviar({ t: 'hola', nombre: AJ.nombre }); if (k < 20) saludo = setTimeout(() => saludar(k + 1), 600);
+  }
   function redEventos() {
     const R = window.Red; if (!R || R._ui) return; R._ui = true;
     R.on('conectado', id => {
       if (R.rol === 'anfitrion') { if (pantalla === 'lan') { cerrarCapa(); pintar(); } }
-      else { if (SALA) SALA.estado = 'Conectado. Esperando a que el anfitrión empiece…'; cerrarCapa(); if (pantalla === 'lan') pintar(); R.enviar({ t: 'hola', nombre: AJ.nombre }); }
+      else { if (SALA) SALA.estado = 'Conectado. Esperando a que el anfitrión empiece…'; cerrarCapa(); if (pantalla === 'lan') pintar(); saludar(0); }
     });
     R.on('mensaje', (id, o) => {
       if (!o || typeof o !== 'object') return;
@@ -741,6 +747,7 @@
           const s = SALA.asientos.find(x => x.par === id);
           if (s) s.nombre = Seguro.nombre(o.nombre, 'Invitado');
           else if (SALA.asientos.length < M.MODOS[SALA.modo].max) SALA.asientos.push({ nombre: Seguro.nombre(o.nombre, 'Invitado'), tipo: 'red', par: id });
+          R.enviarA(id, { t: 'sala' });
           if (pantalla === 'lan') pintar();
         } else if (o.t === 'accion' && G && G.J) {
           const i = +Object.keys(G.mapaRed).find(k => G.mapaRed[k] === id);
@@ -748,6 +755,7 @@
           if (i >= 0 && a) { const r = hacer(a, i); if (!r.ok) R.enviarA(id, { t: 'error', e: r.error }); }
         }
       } else {
+        clearTimeout(saludo);
         if (o.t === 'vista') {
           // Seguridad: la vista del anfitrión se reconstruye con tipos y valores permitidos antes de pintarla
           const vv = Seguro.vista(o.v); if (!vv) return;

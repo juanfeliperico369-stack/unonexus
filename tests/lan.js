@@ -34,6 +34,8 @@ async function tocar(p) {
   const b = await chromium.launch();
   const errores = [];
   const H = await pagina(b, 'Ana', errores), I = await pagina(b, 'Beto', errores);
+  // Se pierde a propósito el primer mensaje del invitado (pasa de verdad al abrirse el canal): la sala debe armarse igual
+  await I.evaluate(() => { const P = RTCDataChannel.prototype, enviar = P.send; let k = 0; P.send = function (x) { if (k++) return enviar.call(this, x); }; });
   console.log('Conexión por códigos');
   await mas(H, 'lan'); await H.click('[data-a="crearSala"]'); await H.click('[data-a="invitar"]');
   await H.waitForSelector('#micod', { timeout: 15000 });
