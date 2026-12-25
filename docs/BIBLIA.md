@@ -15,7 +15,7 @@
 | Duración | Partidas de 1 a 3 minutos; un juego completo (hasta 10 puntos) de 10 a 25 minutos |
 | Formatos | Cartas físicas (gamas baja, media y alta) · Web/PWA · Android (APK) · Windows, Mac y Linux |
 | Creación | 20 al 23 de agosto de 2025 (juego físico) · noviembre–diciembre de 2026 (videojuego) |
-| Versión del videojuego | 3.0.1 (25‑dic‑2026), arreglos sobre la 3.0.0 «El juego completo» · notas en `docs/versiones/` |
+| Versión del videojuego | 3.1.0 «A mano» (25‑dic‑2026) · notas en `docs/versiones/` |
 | Créditos | Un juego de OneZero por Infinite Tree |
 | Referencias | Piedra, papel o tijera; UNO; los 4 elementos clásicos; el Tao |
 

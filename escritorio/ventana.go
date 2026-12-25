@@ -1,7 +1,8 @@
 package main
 
-// Lo común de la ventana propia: el puente con la página y la prueba automática.
+// Lo común de la ventana propia: el puente con la página, el seguro y la prueba automática.
 // La página solo puede pedir tres cosas: abrir una dirección https, guardar su copia de seguridad y la pantalla completa.
+// El seguro: la primera vez se anota que la ventana va a abrir. Si el sistema la tumba antes de cargar, la vez siguiente se usa el navegador.
 
 import (
 	"os"
@@ -15,12 +16,24 @@ import (
 
 const titulo = "Nexus Caos"
 
+var marca string // archivo del seguro: «0» intentó y no cargó, «1» ya funciona
+
+func segura(casa string) bool {
+	marca = filepath.Join(casa, "ventana")
+	b, err := os.ReadFile(marca)
+	if err != nil {
+		os.WriteFile(marca, []byte("0"), 0o600)
+	}
+	return err != nil || string(b) == "1"
+}
+
 // Se pone antes de que cargue la página; ENVIAR es la forma de hablar de cada sistema
 const puenteJS = `(function(){var p=function(m){try{ENVIAR}catch(e){}};
 window.NexusEscritorio={exportar:function(n,t){p('g'+n+'\n'+t);return 'Descargas'}};
 window.open=function(u){p('a'+u);return null};
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[target=_blank]');if(a){e.preventDefault();p('a'+a.href)}},true);
 document.addEventListener('keydown',function(e){if(e.key==='F11'){e.preventDefault();p('f')}},true);
+window.addEventListener('load',function(){p('l')});
 PRUEBA})()`
 
 const pruebaJS = `window.addEventListener('load',function(){setTimeout(function(){var n=+(localStorage.getItem('nexus.prueba')||0)+1;localStorage.setItem('nexus.prueba',n);
@@ -58,6 +71,8 @@ func atender(m string, completa, cerrar func()) {
 				os.WriteFile(filepath.Join(d, p[0]), []byte(p[1]), 0o600)
 			}
 		}
+	case 'l':
+		os.WriteFile(marca, []byte("1"), 0o600)
 	case 'f':
 		completa()
 	case 't':

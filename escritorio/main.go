@@ -82,7 +82,7 @@ func main() {
 	// Quien ya jugaba con el navegador en modo aplicación tiene allí su partida: sigue igual para no perderla
 	_, errPerfil := os.Stat(filepath.Join(casa, "perfil"))
 	antes := errPerfil == nil && buscar() != ""
-	if os.Getenv("NEXUS_NAVEGADOR") == "" && !antes && ventana(dir, casa) {
+	if os.Getenv("NEXUS_NAVEGADOR") == "" && !antes && segura(casa) && ventana(dir, casa) {
 		return
 	}
 	if n := buscar(); n != "" {
