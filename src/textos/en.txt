@@ -1,0 +1,702 @@
+Nexus Caos
+Turn on JavaScript to play NEXUS CAOS
+Multiplayer
+Scorekeeper
+League
+Awards
+Rules
+Settings
+A game by
+·
+Daily challenge
+Play the challenge
+With Caos
+Out
+Back
+Classic
+Family
+Family and kids
+COMBOS
+Solitaire
+Easy
+Normal
+Hard
+The Deck
+Table
+THE TABLE OPENS WITH
+Your turn
+you
+MENU
+Direction
+Fire
+Water
+Earth
+Air
+Caos
+Tao
+Burns
+Evaporates
+Ignites
+Absorbs
+Puts out
+Weakens
+Dries
+LAST CARD
+End of the round
+Player
+Total
+King of kings
+Share
+Mode
+Caos penalty
+by cards
+Caos by cards
+−3 to all
+Start scoring
+Name
+Score a round
+New game
+Other players
+Holds the other Caos
+Play
+tap again to play
+First flame
+Win your first round
+Total Caos
+Win a round with a Caos card
+Saved by Caos
+Save yourself with the second Caos card
+Win 3 rounds in a row
+Win 5 rounds in a row
+Four elements
+Win a round in which you played all 4 elements
+Win a full game
+Flawless
+Be champion without ever dropping below 0
+Cosmic comeback
+Be champion after being at −3 or lower
+Big table
+Be champion at a table of 8 or more players
+Alchemist
+Against the deck
+Beat the deck in Solitaire
+Online
+Finish a round over LAN or Bluetooth
+Challenge done
+Finish a Daily challenge
+Persistence
+Play the Daily challenge 3 days in a row
+Official scorekeeper
+Score a round played with the physical cards
+season
+A season among friends: every full game (to 10 points) adds to the table, in the app or scored with the physical cards
+everyone else 1
+disqualified 0
+League name
+Start season
+Cards
+Start
+No Caos, nobody is out and the score never drops below 0
+Human
+Bot
+Left → Right
+Right → Left
+Random
+With both Caos cards
+Penalty when someone wins with Caos
+By cards (−1/−2/−3)
+If everyone passes, a new card comes out
+Type
+Level
+Remove
+Who beats whom
+WHO BEATS
+Points
+At the end
+Winner (0 cards)
+4 cards or more
+LOCKED BY LOGIC
+If a full lap goes by with nobody able to play or draw, the round closes without a winner: 1 card loses nothing, 2 cards −1, 3 cards −2
+the original
+Wicked oxygen
+Mud
+Max bonfire
+Mass evaporation
+Gale
+Storm
+Your name
+Sound
+Music
+Vibration
+Reduce animations
+Automatic next round
+Play with a single tap
+TEST BOT
+Run the test bot
+Your data
+History
+no finished games yet
+Export
+Import
+Language
+no internet
+Create room
+I'm the host
+JOIN
+I have a code
+1 · The host creates the room and invites · 2 · The guest scans or pastes the code · 3 · The guest shows their reply · 4 · The host scans or pastes it · Done!
+Bluetooth mode works in the
+Android app (APK)
+Browsers can't connect two phones over Bluetooth
+Browser alternative
+on the host phone turn on Bluetooth tethering, connect the other phone to that network and use the Wi-Fi section
+A single card doesn't beat a combo. Tap 2 cards to combine them
+It fits! You must play a highlighted card
+You're blocked: draw 1 or 2 cards (more cards, more options… and a bigger penalty if you lose)
+It didn't fit: pass
+Pass
+Pass
++ Player
++ Bot
++ Human
+total ending
+Storm of Caos
+Scoreboard
+Paused
+Keep playing
+Save and quit
+ROAD TO THE
+crown
+Red: negative zone. At −5 you're out; at 10 you're the king of kings
+First to 10 wins
+nobody
+YOUR MOVE
+Solitaire record
+ECLIPSE
+One spark left
+Almost ablaze
+One more drop
+Almost at the sea
+One gust and I'm done
+The wind carries me off
+same deck for everyone
+Continue challenge
+YOU WON
+tie
+you lost
+rival Caos
+Deck
+round
+Rounds
+GOAL
+End of the game
+Award unlocked
+Hand
+Next round
+Quit
+pts
+pt
+See the champion
+The true winner
+Copy
+Rematch
+Home
+Champion
+Your result
+Practice
+doesn't count
+SCORE
+How did it end
+Locked (nobody)
+Save round
+Cancel
+With a Caos card
+No
+Yes, with Caos (+5)
+Cards left in each hand
+Round scored
+Undo the last one
+Continue game
+games
+game
+No games yet. Finish a full game (Classic, Family or Combos) or score it with the Scorekeeper
+Close season
+Past seasons
+Latest games
+card
+Share table
+Remove the last game
+Friends league
+BEFORE YOU
+Let's play
+3 cards are dealt
+Modes
+Extras
+Slow
+Fast
+Testing rules, scores and screens
+Close
+Create Bluetooth room
+host
+Join over Bluetooth
+paired phones
+First pair the phones in System settings → Bluetooth. Up to 7 guests over Bluetooth
++ Invite over Wi-Fi
+Also open over Bluetooth
+Leave the room
+opening
+room open
+paired guests tap «Join over Bluetooth»
+connected
+Pick the host's phone (they must have tapped «Create Bluetooth room»)
+Connected. Waiting for the host to start
+You're blocked
+and the deck is empty
+Draw
+You have CAOS
+Your CAOS is a finisher: play it with 2 cards or fewer
+Tap 1 or 2 cards and play
+THE DECK WINS
+TIE
+No champion
+Everyone's out
+Nobody could play or draw for a full lap: there's no winner and cards are penalized
+A Caos card decided the battle
+The rival deck ran out: whoever spent more cards wins
+You spent your 3 cards first
+The deck spent its 3 cards first
+Pass the device to
+Pause
+Waiting for the host
+It's not your turn
+Wait for your turn
+That play doesn't beat the table
+It doesn't beat the table
+You already drew this turn
+You have a play: you're not blocked
+You have a play: you must play a card
+You're blocked: you must draw
+The Caos is a finisher: play it when you have 2 cards or fewer
+That card isn't in your hand
+That combination doesn't exist
+There's no valid saved game
+Data exported
+Data imported
+File too large
+it's not a Nexus Caos file
+Start a new game with the same players
+Remove the last game from the league
+Result copied
+Couldn't copy
+Code copied
+Copy code
+Scan with the camera
+Or paste the code
+Connect
+Guest
+Connection error
+The connection to the host was lost
+Connecting
+Bluetooth only in the Android app
+Grant the Bluetooth permission and tap again
+Turn on Bluetooth and tap again
+This device has no Bluetooth
+Couldn't connect over Bluetooth
+This browser doesn't allow direct connections (WebRTC). Try an up-to-date Chrome, Edge or Firefox
+This browser doesn't support direct Wi-Fi (WebRTC)
+Scan or paste the host's code
+Ask the host to tap «+ Invite» and show you their code
+INVITE
+Preparing code
+Step 1: the guest scans or pastes this code
+Step 2: their reply
+Paste or scan the code
+Waiting for the host to read your reply
+YOUR REPLY
+Show this code to the host so they can scan or paste it
+Done
+Paste or scan the reply
+No name
+No paired phones. Pair them in System settings → Bluetooth and come back here
+code too long
+damaged code
+it's not a Nexus Caos code
+that reply belongs to another invitation
+it's not a host invitation
+THE DECK RAN OUT
+LAID
+Aside
+SPARE
+RIVAL
+Date
+Everything burns
+Ashes for everyone
+Nobody puts out this flame
+Let the universe burn
+They put me out
+The tide always returns
+To flow is to win
+Drop by drop
+Cosmic flood
+I evaporated
+You didn't even see me pass
+Light as the wind
+One gust and done
+I faded away
+Solid as rock
+A mountain's patience
+I take root at the top
+Earthquake
+One stone to go
+Steady to the end
+I crumbled
+crowns
+{0}: {1}
+Daily challenge #{0}
+Challenge #{0}
+{0}-day streak
+Next challenge in {0} h {1} min
+To beat {0}: {1}
+{0} throws Caos: total finale!
+{0} wins
+{0} won
+{0}'s turn
+Champion in {0} rounds
+Disqualified in round {0}
+{0}'s Caos
+since {0}
+{0} is the king of kings
+{0}'s phone
+Connecting to {0} over Bluetooth
+Play {0}
+Draw {0}
+{0}, with card no. {1} on the table
+The deck turns up {0}: a repeat, set aside
+The deck turns up {0}: it can't cover {1}, set aside
+Clean table: {0} comes out
+I'm {0}: show my cards
+I'm {0}
+Next round ({0})
+Added to the league «{0}»
+Close the season «{0}»? The final table stays in Past seasons
+Saved to {0}
+{0} disconnected: a bot takes the seat
+{0} of {1}
+Your collection
+Experience
+Essence
+No Caos
+Combo Attack
+The calm garden
+The campfire
+The workshop
+The lighthouse
+Classic rules without the Caos cards. Nobody ends the round out of the blue
+For home and kids: no Caos, nobody is knocked out and nobody drops below zero
+Six cards in hand. Join two elements in a single play
+Eight elements. Mix two or three cards, strike, freeze and shield yourself
+You against the deck. First to lay three cards wins
+The original. Three cards, two Caos loose in the deck and a single king
+Continue the story
+Story
+Collection
+Shop
+More
+FWOOSH
+SPLASH
+BROOM
+SWOOSH
+KRAK
+CLANG
+CRUNCH
+KRISH
+ZAP
+Live ember
+Brushstroke
+Blood
+Volcano
+Ink sun
+Ember hand
+Roots
+Stubborn root
+Meadow
+Engraving
+Fretwork
+Fresh clay
+Tides
+Splatter
+Low tide
+Watercolor
+Abyssal
+Abyss
+Jade scale
+Breeze
+Veil
+Breath
+Clouds
+Moon calendar
+Wood grain
+Old sap
+Tree rings
+Codex
+Seal
+Labyrinth
+Parchment
+Stained glass
+Silver
+Echo
+Blacksmith
+Forge
+Unsheathed edge
+Steel
+Rune
+Crack
+Long winter
+Nocturne
+Cosmos
+Aurora
+Sea of ink
+Spikes
+Late thunder
+A thousand eyes
+Full color
+Neon
+Great blast
+Trigrams
+Broken ruler
+Halftone
+Compass
+Harlequin
+Architect
+Gold
+Ouroboros
+Child of the yawn
+Torn paper
+Nexus
+White crack
+Ink
+Stone
+Paper
+Burst
+No title
+Ember
+Lava
+Wave
+Zephyr
+Gust
+Haze
+Mist
+Root
+Rock
+Moss
+Spark
+Anvil
+Bark
+Iceberg
+Order
+Players
+Change rival
+Fewer rivals
+More rivals
+Play
+Your way
+With several humans, the device goes from hand to hand
+Caos as a finisher
+only playable with 2 cards or fewer
+Run out of cards and you win the round. Reach 10 points and you win the game
+Beats everything and ends the round
+An element doesn't beat itself
+Deal 3 cards each and flip one from the deck
+Play a card that beats the one on the table
+Nothing fits? You're blocked: draw 1 or 2, even if you already hold 3
+If what you drew fits, play it. If not, pass
+If everyone passes, a new card comes from the deck
+If the deck runs out, the table cards are shuffled
+25 cards of each element and 2 Caos: 102 in all
+Or −3 for everyone, depending on the setting. At −5 you're out; at 10 you're king of kings
+Classic rules without the 2 Caos cards. Nobody ends the round out of the blue
+No Caos, nobody is knocked out and scores never drop below 0. Only a player left with 3 cards loses 1
+2 to 6 players, 6 cards and a limit of 9. Join two elements in one play
+2 to 6 players, 8 cards and a limit of 12. Lightning, Metal, Wood and Ice arrive: eight elements
+Lightning
+Metal
+Wood
+Ice
+Melts
+Burns
+Thaws
+Grounds
+Rusts
+Topples
+Electrifies
+Ionizes
+Magnetizes
+Splinters
+Fells
+Shatters
+Cuts
+Conducts
+Roots in
+Drinks
+Insulates
+Freezes
+Withers
+Chills
+Super combo
+Fusion of 2
+Super combo of 3
+Covering
+Join 2 different elements. The next rival draws 1
+Join 3 different elements. Every rival draws 2
+A fusion only falls to another of equal or greater size that beats each of its elements
+In a fusion, the next rival draws 1 more
+In a fusion, it freezes the next player: on their turn they can only play single cards
+While it's in your hand, it shields you from strikes and ice
+In a fusion, it returns one of your cards to the deck
+Finish
+Ending with a super combo is worth +3. With Caos, +5
+You against the deck. The deck is split into two halves of 51 cards (50 without Caos). The first gives the opening card and the ones you draw. The second gives your 3 cards and the rival deck. The rival deck flips its card: if it covers the table, it lands; if not, it's set aside and you go on. Whoever spends their 3 cards first wins
+Table pace
+Calm
+Real
+Brisk
+Tap the table to skip a wait
+Ambient sound
+This game is yours: it's saved on this device and you can take it to another
+Erase everything and start from zero
+Privacy: the game has no accounts or analytics and never sends your progress to any server. In the stores, ads and purchases are handled by the store
+Full policy
+Free edition
+The same deck for everyone
+Wi-Fi or Bluetooth, no internet
+Keep score with physical cards
+Your friends' table
+Goals to brag about
+Everything on one page
+Pace, sound and your data
+Pass it on
+Free download
+Prologue
+Read and play
+{0} of 40 facts
+Myths, science and Wu Xing. Each solved chapter unlocks a fact
+Undiscovered
+Faces
+Card backs
+Strokes
+Tables
+Inks
+Hits
+Finishers
+Titles
+Equipped
+Use
+Everything can be earned by playing. Here you can get ahead
+Everything open
+All 100 items, the 10 seasons and the whole story. Go on where you were or jump wherever you like
+Open everything
+free on the web
+I'd rather earn it
+or at level {0}
+Level {0}
+Season {0}
+Win a round in Combos or Combo Attack
+Three in one
+Finish a round with a super combo of 3 elements
+Turn the page
+Solve a problem from the story
+Reach the end of the story
+No points
+Continue
+Problem
+Problem solved
+Face it
+Win a round
+Win {0} rounds
+Win {0} rounds in a row
+Win with {0} as your last card
+Play {0} combos
+Play a fusion
+Play {0} fusions
+Reach {0} points
+Combo chart
+That mix doesn't beat {0}
+{0} doesn't beat {1}
+You're blocked: draw 1 card
+You're blocked at the card limit: pass
+You're frozen: this turn you can only play single cards
+To beat {0} use {1} or more cards that beat each element
+Or mix 2 or 3 different ones that cover them
+beats {0}
+{0}: {1} beats {2}
+Wood takes back a card
+Metal shield
+Frozen
+Blocked, draws {0}
+Passes the turn
+Passes
+Reactor
+Iron volcano
+Sea of fire
+Superconductor
+Supercell
+Discharge
+Pollen
+Hail
+Axe
+Rust
+Winter
+You leveled up
+Use it now
+A breather
+house ad
+One ad per level
+That's how the game keeps going. Never in the middle of a round
+Better with someone
+Share it over Wi-Fi or Bluetooth. No internet needed
+Born at a table
+Nexus Caos was invented with real cards. The same rules work with 102 cards and people beside you
+Tap a card that glows or drag it to the table. If none fits, draw. Whoever runs out of cards wins
+Knockout, {0} away
+The crown, {0} away
+Disqualified
+Deals
+Starts
+Link copied
+It's yours
+Thank you
+The store didn't answer
+You didn't even hear the thunder
+One blink and done
+The sky split open
+Count to one
+Smells like ozone
+I ran out of cloud
+Well tempered
+One fair blow
+The mold broke
+One more hammer blow
+Almost sharp
+I bent
+Everything grows in its time
+One more ring
+The forest fell
+One leaf left
+It smells like spring
+I'll be back as a seed
+No rush
+Everything went still
+The glacier cracked
+One more drop and I'm gone
+Silence
+I melted
+Everything in its place
+As it should be
+That was not foreseen
+One missing. It is exact
+I lose count
+Again, from the beginning
+It wasn't me. It was you
+Here I am
+The end already began
+See you earlier

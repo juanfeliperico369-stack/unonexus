@@ -98,10 +98,11 @@
   function ajustes(a) {
     if (!obj(a)) return null;
     const b = {};
-    ['sonido', 'musica', 'vibrar', 'quieto', 'tutorial', 'auto', 'toqueRapido'].forEach(k => { if (typeof a[k] === 'boolean') b[k] = a[k]; });
+    ['sonido', 'musica', 'ambiente', 'vibrar', 'quieto', 'tutorial', 'auto', 'toqueRapido'].forEach(k => { if (typeof a[k] === 'boolean') b[k] = a[k]; });
     if (['lenta', 'normal', 'rapida'].indexOf(a.velocidad) >= 0) b.velocidad = a.velocidad;
-    if (['baja', 'media', 'alta'].indexOf(a.reverso) >= 0) b.reverso = a.reverso;
-    if (['es', 'en', 'pt'].indexOf(a.idioma) >= 0) b.idioma = a.idioma;
+    if (typeof a.idioma === 'string' && /^(es|en|pt|fr|it|de|ru|ja|zh|hi)$/.test(a.idioma)) b.idioma = a.idioma;
+    if (a.rivales != null) b.rivales = rango(a.rivales, 1, 11, 3);
+    if (a.dif != null) b.dif = rango(a.dif, 1, 3, 2);
     if (a.nombre != null) b.nombre = nombre(a.nombre, 'Tú');
     return b;
   }
@@ -112,7 +113,7 @@
       s.J.jug.forEach(j => { j.nombre = nombre(j.nombre); if (TIPOS.indexOf(j.tipo) < 0) j.tipo = 'bot'; });
       if (M.verificar(s.J).length) return null;
     } catch (e) { return null; }
-    return { J: s.J, locales: (Array.isArray(s.locales) ? s.locales : [0]).map(x => num(x)).filter(x => x >= 0 && x < s.J.jug.length), viendo: rango(s.viendo, 0, s.J.jug.length - 1, 0), cfg: obj(s.cfg) ? s.cfg : {}, reto: typeof s.reto === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.reto) ? s.reto : null };
+    return { J: s.J, locales: (Array.isArray(s.locales) ? s.locales : [0]).map(x => num(x)).filter(x => x >= 0 && x < s.J.jug.length), viendo: rango(s.viendo, 0, s.J.jug.length - 1, 0), cfg: obj(s.cfg) ? s.cfg : {}, prob: obj(s.prob) && /^[0-9]\.[0-2]$/.test(s.prob.id) ? { id: s.prob.id, gan: rango(s.prob.gan, 0, 99, 0), logrado: !!s.prob.logrado, dado: !!s.prob.dado } : null, reto: typeof s.reto === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.reto) ? s.reto : null };
   }
   // Datos generales (récord, historial, anotador, logros, reto): estructura simple y textos acotados
   function plano(x, prof) {
@@ -132,6 +133,7 @@
     if (x == null) return null;
     if (k === 'ajustes') return ajustes(x);
     if (k === 'partida') return partida(x);
+    if (k === 'progreso') return obj(x) && raiz.Progreso ? raiz.Progreso.sanear(x) : null;
     if (k === 'stats') { if (!obj(x)) return null; const o = {}; ['partidas', 'ganadas', 'coronas', 'caos', 'soloG', 'soloP'].forEach(c => { o[c] = ent(x[c], 0, 1e7); }); return o; }
     if (k === 'historial') return Array.isArray(x) ? x.slice(0, 100).filter(obj).map(h => ({
       fecha: fechaOk(h.fecha) || '2026-01-01', modo: M.MODOS[h.modo] ? h.modo : 'clasico', partidas: ent(h.partidas, 0, 99999),
@@ -170,7 +172,7 @@
     if (k === 'config') {
       if (!obj(x)) return null;
       return { modo: M.MODOS[x.modo] ? x.modo : 'clasico', dir: [1, -1, 0].indexOf(x.dir) >= 0 ? x.dir : 1, castigoCaos: x.castigoCaos === 'fijo' ? 'fijo' : 'cartas',
-        mesaLimpia: x.mesaLimpia == null ? null : !!x.mesaLimpia, caos: x.caos !== false,
+        mesaLimpia: x.mesaLimpia == null ? null : !!x.mesaLimpia, caos: x.caos !== false, remate: !!x.remate,
         asientos: (Array.isArray(x.asientos) ? x.asientos : []).slice(0, 12).filter(obj).map(a => ({ nombre: nombre(a.nombre), tipo: a.tipo === 'humano' ? 'humano' : 'bot', nivel: rango(a.nivel, 1, 3, 2) })) };
     }
     return null;

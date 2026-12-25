@@ -2,7 +2,7 @@
  * Depende de: Motor, IA, Arte, Sonido, Pruebas, Red (opcional), QR (opcional). */
 (function () {
   'use strict';
-  const M = window.Motor, IA = window.IA, A = window.Arte, SND = window.Sonido, Seguro = window.Seguro;
+  const M = window.Motor, IA = window.IA, A = window.Arte, SND = window.Sonido, Seguro = window.Seguro, C = window.Comic, E = window.Escena, PR = window.Progreso;
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const LS = {
@@ -10,16 +10,18 @@
     set(k, v) { try { localStorage.setItem('nexus.' + k, JSON.stringify(v)); } catch (e) {} },
     del(k) { try { localStorage.removeItem('nexus.' + k); } catch (e) {} }
   };
-  const AJ = Object.assign({ sonido: true, musica: true, vibrar: true, velocidad: 'normal', reverso: 'baja', quieto: false, nombre: 'Tú', tutorial: false, auto: false, toqueRapido: false }, LS.get('ajustes', {}));
+  const AJ = Object.assign({ sonido: true, musica: true, ambiente: true, vibrar: true, velocidad: 'normal', quieto: false, nombre: 'Tú', tutorial: false, auto: false, toqueRapido: false }, LS.get('ajustes', {}));
   const ST = Object.assign({ partidas: 0, ganadas: 0, coronas: 0, caos: 0, soloG: 0, soloP: 0 }, window.Seguro.importar('stats', LS.get('stats', {})) || {});
-  const guardaAJ = () => { LS.set('ajustes', AJ); SND.activo = AJ.sonido; SND.musica.activa = AJ.musica !== false; SND.vibrar = AJ.vibrar; document.body.classList.toggle('quieto', !!AJ.quieto); };
+  const guardaAJ = () => { LS.set('ajustes', AJ); SND.activo = AJ.sonido; SND.musica.activa = AJ.musica !== false; SND.ambienteActivo = AJ.ambiente !== false; SND.vibrar = AJ.vibrar; document.body.classList.toggle('quieto', !!AJ.quieto); E.animar(); };
   const guardaST = () => LS.set('stats', ST);
-  const CLAVES_DATOS = ['ajustes', 'stats', 'config', 'partida', 'historial', 'anotador', 'logros', 'reto', 'retoRacha', 'liga', 'ligaPasadas'];
+  const CLAVES_DATOS = ['ajustes', 'stats', 'config', 'partida', 'historial', 'anotador', 'logros', 'reto', 'retoRacha', 'liga', 'ligaPasadas', 'progreso'];
   const NOM = e => (M.NOMBRE[e] || '').toUpperCase();
   const NIVEL = ['', 'Fácil', 'Normal', 'Difícil'];
-  const DEMORA = { lenta: 1250, normal: 760, rapida: 380 };
-  const ELEM = M.ELEM;
-  const VERSION = '2.6';
+  // 3.0 · Ritmo de mesa real: pensar, lanzar, que la carta caiga y leer lo que pasó. Un toque en la mesa salta la espera.
+  const RITMO = { lenta: 1.4, normal: 1, rapida: 0.52 };
+  const ritmo = ms => Math.round(ms * (RITMO[AJ.velocidad] || 1) * (AJ.quieto ? 0.3 : 1));
+  const T_VUELO = 780, T_LEER = 1050, T_CAOS = 3600;
+  const VERSION = '3.0';
   // Ganchos para src/extras.js (reto del día, anotador, logros, personalidades)
   const HOOKS = {};
   const on = (e, f) => { (HOOKS[e] = HOOKS[e] || []).push(f); };
@@ -29,22 +31,21 @@
   const EDICION = window.NEXUS_EDICION === 'pago' ? 'pago' : 'normal';
   // Variante: 'original' (dirección del creador) o 'eclipse' (propuesta: la Caos es un remate). Mismo juego, otra firma.
   const VARIANTE = window.NEXUS_VARIANTE === 'eclipse' ? 'eclipse' : 'original';
-  // Gancho de anuncios: offline no hace nada. Un envoltorio nativo (Capacitor/AdMob) puede reemplazar entrePartidas.
-  window.NexusAnuncios = window.NexusAnuncios || { edicion: EDICION, entrePartidas() {} };
-  const TEXTO_SOLO = 'Tú contra el mazo. Se parte la baraja en dos mitades de 25 (24 sin Caos). Mitad 1: tu mazo auxiliar, de ahí sale la carta inicial y las que robas. Mitad 2: sacas tus 3 cartas y el resto es el mazo rival (22, o 21 sin Caos). El mazo rival sale primero: voltea su carta; si se sobrepone a la mesa la pone, si es repetida (o no se sobrepone) la aparta y sigues tú. Gana quien gaste primero sus 3 cartas: la carta ganadora siempre es la 4ª, 5ª o 6ª de la mesa, contando la inicial.';
+  const TEXTO_SOLO = 'Tú contra el mazo. La baraja se parte en dos mitades de 51 cartas (50 sin Caos). De la primera salen la carta inicial y las que robas. De la segunda salen tus 3 cartas y el mazo rival. El mazo rival voltea su carta: si se sobrepone a la mesa, la pone; si no, la aparta y sigues tú. Gana quien gaste primero sus 3 cartas.';
 
   // ---------- estado ----------
   let pantalla = 'inicio';
   let G = null; // sesión de juego: { J, locales, viendo, cubierto, ultimo, sel, timer, red, asientoRed, vista, contado }
-  let NP = Object.assign({ modo: 'clasico', asientos: null, dir: 1, castigoCaos: 'cartas', mesaLimpia: null, caos: true }, LS.get('config', {}));
+  let NP = Object.assign({ modo: 'clasico', asientos: null, dir: 1, castigoCaos: 'cartas', mesaLimpia: null, caos: true, remate: false }, Seguro.importar('config', LS.get('config', {})) || {});
   if (!Array.isArray(NP.asientos) || !NP.asientos.length) NP.asientos = [{ nombre: AJ.nombre, tipo: 'humano', nivel: 2 }, { nombre: 'Ígnea', tipo: 'bot', nivel: 2 }, { nombre: 'Marea', tipo: 'bot', nivel: 2 }, { nombre: 'Céfiro', tipo: 'bot', nivel: 2 }];
-  const NOMBRES_BOT = ['Ígnea', 'Marea', 'Céfiro', 'Raíz', 'Brasa', 'Bruma', 'Roca', 'Ola', 'Ráfaga', 'Lava', 'Musgo', 'Niebla'];
+  const NOMBRES_BOT = ['Ígnea', 'Marea', 'Céfiro', 'Raíz', 'Brasa', 'Bruma', 'Roca', 'Ola', 'Ráfaga', 'Lava', 'Musgo', 'Niebla'], NOMBRES_8 = ['Centella', 'Filo', 'Savia', 'Escarcha', 'Trueno', 'Yunque', 'Corteza', 'Témpano'];
+  const misAsientos = () => G ? (G.red ? [G.J ? (G.asientoLocal || 0) : G.viendo] : G.locales) : [];
 
   // ---------- utilidades de UI ----------
   function aviso(t) {
     const a = $('#aviso'); if (!a) return;
     a.textContent = t; a.classList.add('on');
-    clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('on'), 2200);
+    clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('on'), 2600);
   }
   // fija = ventana obligatoria (fin de partida, campeón): Escape y el botón atrás no la cierran.
   function capa(html, cls, fija) {
@@ -53,7 +54,7 @@
     d.className = 'capa'; d.id = 'capa';
     if (fija) d.dataset.fija = '1';
     d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
-    d.innerHTML = '<div class="hoja ' + (cls || '') + '">' + html + '</div>';
+    d.innerHTML = '<div class="hoja ' + (cls || '') + '" style="--giro:' + (Math.random() * 1.2 - .6).toFixed(2) + 'deg">' + html + '</div>';
     document.body.appendChild(d);
     return d;
   }
@@ -62,80 +63,66 @@
   function franja(izq, der) { return '<div class="franja"><span>' + izq + '</span><span class="der">' + der + '</span></div>'; }
   // Barra superior de cada pantalla: volver + título (sin adornos de revista)
   function barra(titulo, extra) {
-    return '<div class="barra"><button class="atras" data-a="' + (pantalla === 'lan' ? 'lanSalir' : 'inicio') + '" aria-label="Volver">‹</button><span class="bt">' + titulo + '</span>' + (extra ? '<span class="bx">' + extra + '</span>' : '') + '</div>';
+    return '<div class="barra"><button class="atras" data-a="' + volverDe() + '" aria-label="Volver">‹</button><span class="bt">' + titulo + '</span>' + (extra ? '<span class="bx">' + extra + '</span>' : '') + '</div>';
   }
+  const PADRE = { lan: 'lanSalir', nueva: 'volverModo', capitulo: 'historia', codice: 'historia', reglas: 'mas', ajustes: 'mas', logros: 'mas', liga: 'mas', anotador: 'mas', reto: 'mas' };
+  const volverDe = () => ACC[PADRE[pantalla]] ? PADRE[pantalla] : 'inicio';
   function ir(p) { pantalla = p; cerrarCapa(); pintar(); window.scrollTo(0, 0); }
   function pintar() {
     const app = $('#app');
     const f = VISTAS[pantalla] || VISTAS.inicio;
+    document.body.dataset.p = pantalla;
+    if (pantalla !== 'mesa' && EXTRA.fondo) EXTRA.fondo(pantalla);
     try { app.innerHTML = f(); } catch (e) { console.error(e); app.innerHTML = '<div class="pag cuerpo"><h2 class="tit">Error</h2><p>' + esc(e.message) + '</p><button class="btn" data-a="inicio">Inicio</button></div>'; }
+    if (EXTRA.trasPintar) EXTRA.trasPintar(pantalla);
   }
   function quienVence(top, modo) {
     const r = [];
     if (top.k === 'carta') {
-      ELEM.forEach(a => { if (M.VENCE[a][top.e]) r.push(NOM(a)); });
+      M.elementos(modo).forEach(a => { if (M.VENCE[a][top.e]) r.push(NOM(a)); });
+      if (M.MODOS[modo].ataque) return r;
       if (M.MODOS[modo].combos) for (const c in M.COMBOS) if (M.COMBOS[c].vence.indexOf(top.e) >= 0) r.push(M.COMBOS[c].n);
     } else if (top.k === 'combo') {
       for (const c in M.COMBOS) if (M.COMBOS[c].vence.indexOf(top.c) >= 0) r.push(M.COMBOS[c].n);
     }
     return r;
   }
-  const elemsJugada = m => m.k === 'combo' ? M.COMBOS[m.c].e : [m.k === 'caos' ? 'caos' : m.e];
-  const nombreJugada = m => m.k === 'combo' ? M.COMBOS[m.c].n.toUpperCase() + ' (' + M.COMBOS[m.c].e.map(NOM).join('+') + ')' : NOM(m.k === 'caos' ? 'caos' : m.e);
+  const elemsJugada = m => m.k === 'fusion' ? m.es : m.k === 'combo' ? M.COMBOS[m.c].e : [m.k === 'caos' ? 'caos' : m.e];
+  const nombreJugada = m => m.k === 'fusion' ? M.nombreFusion(m.es).toUpperCase() + ' (' + m.es.map(NOM).join('+') + ')' : m.k === 'combo' ? M.COMBOS[m.c].n.toUpperCase() + ' (' + M.COMBOS[m.c].e.map(NOM).join('+') + ')' : NOM(m.k === 'caos' ? 'caos' : m.e);
 
   // ---------- tabla "quién vence a quién" ----------
-  function tablaVence() {
-    return '<div class="vence">' + ELEM.map(e => {
-      const v = Object.keys(M.VENCE[e]);
-      return '<div style="--c:' + A.COLOR[e] + '">' + A.simbolo(e) + '<b>' + A.alq(e) + ' ' + NOM(e) + '</b><div>' +
-        v.map(x => A.simbolo(x, 'mini-s')).join('') + '<br><span>' + v.map(x => M.VENCE[e][x] + ' ' + M.NOMBRE[x]).join(' · ') + '</span></div></div>';
-    }).join('') + '<div style="--c:#fff">' + A.simbolo('caos') + '<b>CAOS</b><div><span>Vence a todo. Victoria inmediata: +5. Final total, nada puede detenerlo.' + (VARIANTE === 'eclipse' ? ' Edición Eclipse: es un remate, solo se lanza cuando te quedan 2 cartas o menos.' : '') + '</span></div></div></div>';
+  function tablaVence(modo) {
+    const EL = M.elementos(modo || 'clasico');
+    return '<div class="vence">' + EL.map(e => {
+      const v = Object.keys(M.VENCE[e]).filter(x => EL.indexOf(x) >= 0);
+      return '<div style="--c:' + A.COLOR[e] + '">' + A.simbolo(e) + '<div><b>' + NOM(e) + '</b><div class="vv">' +
+        v.map(x => '<span>' + A.simbolo(x, 'mini-s') + '<i>' + M.VENCE[e][x] + '</i></span>').join('') + '</div></div></div>';
+    }).join('') + (modo === 'sincaos' || modo === 'familiar' ? '' : '<div class="ancha" style="--c:#efe6d0">' + A.simbolo('caos') + '<div><b>CAOS</b><p>Vence a todo y termina la partida: +5.' + (VARIANTE === 'eclipse' ? ' Aquí es un remate: solo se lanza cuando te quedan 2 cartas o menos.' : '') + '</p></div></div>') + '</div>';
   }
 
   // ======================================================================
   // VISTAS
   // ======================================================================
   const VISTAS = {};
-  VISTAS.inicio = () => {
-    const hay = !!LS.get('partida', null);
-    return '<div class="pag portada"><div class="cuerpo"><div class="hero">' + A.logo() + '<h1>NEXUS<b>CAOS</b></h1>' + (VARIANTE === 'eclipse' ? '<span class="sello">ECLIPSE</span>' : '') + A.alqs() + '<p class="lema">SOLO UN VERDADERO GANADOR</p></div>' +
-      (hay ? '<button class="btn ms" data-a="continuar">Continuar partida</button>' : '') +
-      '<button class="btn rj" data-a="rapida">Jugar ya <small>tú + 3 bots</small></button>' + EXTRA.inicio1() +
-      '<button class="btn pt" data-a="nueva">Nueva partida <small>modos y jugadores</small></button>' +
-      '<button class="btn ng" data-a="lan">Multijugador <small>Wi-Fi · Bluetooth</small></button>' +
-      EXTRA.inicio2() + '<div class="fila-btn"><button class="btn" data-a="reglas">Reglas</button><button class="btn" data-a="ajustes">Ajustes</button></div>' +
-      '<p class="maq record">★ ' + ST.ganadas + ' partidas · ♛ ' + ST.coronas + ' coronas · ☯ ' + ST.caos + ' caos</p>' +
-      '<p class="creditos">Un juego de <b>OneZero</b> por <b>Infinite Tree</b></p>' + '<div class="idiomas" role="group" aria-label="Idioma">' + [['es', 'ES', 'Español'], ['en', 'EN', 'English'], ['pt', 'PT', 'Português']].map(([v, c, n]) => '<button class="chip' + ((AJ.idioma || 'es') === v ? ' on' : '') + '" data-a="idioma" data-v="' + v + '" lang="' + v + '" aria-label="' + n + '" data-no-tr>' + c + '</button>').join('') + '</div>' + '</div></div>';
-  };
+  VISTAS.inicio = () => '<div class="pag"></div>'; // la portada vive en juego.js
   VISTAS.nueva = () => {
     const MD = M.MODOS[NP.modo];
     ajustarAsientos();
-    const modos = [['clasico', 'Clásico'], ['familiar', 'Familiar'], ['combos', 'Combos'], ['solitario', 'Solitario']];
-    const desc = {
-      clasico: 'El original: 3 cartas, ganar +2 (con Caos +5). A 10 eres campeón; en −5 quedas fuera.',
-      familiar: 'Sin Caos, nadie queda fuera y el marcador no baja de 0.',
-      combos: '2 a 6 jugadores, 6 cartas, tope 9. Combina dos elementos en una jugada.',
-      solitario: 'Tú contra el mazo: gana quien ponga primero 3 cartas.'
-    };
-    let h = '<div class="pag">' + barra('Nueva partida') + '<div class="cuerpo"><span class="campo">Modo</span>' +
-      modos.map(([k, n]) => '<button class="chip' + (NP.modo === k ? ' on' : '') + '" data-a="modo" data-v="' + k + '">' + n + '</button>').join('') +
-      '<p class="nota">' + desc[NP.modo] + '</p>';
+    let h = '<div class="pag">' + barra('A tu manera', MD.n) + '<div class="cuerpo">';
     if (NP.modo !== 'solitario') {
       h += '<span class="campo">Jugadores (' + NP.asientos.length + ' de ' + MD.min + '–' + MD.max + ')</span>';
-      h += NP.asientos.map((s, i) => '<div class="asiento"><input data-c="nombre" data-i="' + i + '" value="' + esc(s.nombre) + '" maxlength="16" aria-label="Nombre">' +
+      h += NP.asientos.map((s, i) => '<div class="asiento">' + C.cara(s.tipo === 'humano' && i === 0 ? PR.equipado('avatar') : s.nombre, 'calma') + '<input data-c="nombre" data-i="' + i + '" value="' + esc(s.nombre) + '" maxlength="16" aria-label="Nombre" data-no-tr>' +
         '<select data-c="tipo" data-i="' + i + '" aria-label="Tipo"><option value="humano"' + (s.tipo === 'humano' ? ' selected' : '') + '>Humano</option><option value="bot"' + (s.tipo === 'bot' ? ' selected' : '') + '>Bot</option></select>' +
         '<select data-c="nivel" data-i="' + i + '" aria-label="Nivel"' + (s.tipo === 'bot' ? '' : ' disabled') + '>' + [1, 2, 3].map(n => '<option value="' + n + '"' + (s.nivel === n ? ' selected' : '') + '>' + NIVEL[n] + '</option>').join('') + '</select>' +
         '<button class="mini-btn" data-a="quitar" data-i="' + i + '" aria-label="Quitar"' + (NP.asientos.length <= MD.min ? ' disabled' : '') + '>✕</button></div>').join('');
       h += '<div class="fila-btn"><button class="btn" data-a="mas" data-v="bot"' + (NP.asientos.length >= MD.max ? ' disabled' : '') + '>+ Bot</button><button class="btn" data-a="mas" data-v="humano"' + (NP.asientos.length >= MD.max ? ' disabled' : '') + '>+ Humano</button></div>';
+      h += '<p class="nota">Con varios humanos, el dispositivo pasa de mano en mano.</p>';
       h += '<span class="campo">Dirección</span>' + [[1, 'Izq → Der'], [-1, 'Der → Izq'], [0, 'Al azar']].map(([v, n]) => '<button class="chip' + (NP.dir === v ? ' on' : '') + '" data-a="dir" data-v="' + v + '">' + n + '</button>').join('');
       if (NP.modo === 'clasico') {
-        h += '<label class="tg">Con las 2 cartas Caos<input type="checkbox" data-c="caos"' + (NP.caos ? ' checked' : '') + '></label>';
-        if (NP.caos) h += '<span class="campo">Castigo cuando ganan con Caos</span>' +
-          [['cartas', 'Según cartas (−1/−2/−3)'], ['fijo', '−3 a todos']].map(([v, n]) => '<button class="chip' + (NP.castigoCaos === v ? ' on' : '') + '" data-a="castigo" data-v="' + v + '">' + n + '</button>').join('');
+        h += '<span class="campo">Castigo cuando ganan con Caos</span>' + [['cartas', 'Según cartas (−1/−2/−3)'], ['fijo', '−3 a todos']].map(([v, n]) => '<button class="chip' + (NP.castigoCaos === v ? ' on' : '') + '" data-a="castigo" data-v="' + v + '">' + n + '</button>').join('') +
+          '<label class="tg"><span>Caos como remate <small>solo se lanza con 2 cartas o menos</small></span><input type="checkbox" data-c="remate"' + (NP.remate ? ' checked' : '') + '></label>';
       }
-      const ml = NP.mesaLimpia == null ? true : NP.mesaLimpia;
-      h += '<label class="tg">Si todos pasan, sale carta nueva<input type="checkbox" data-c="mesaLimpia"' + (ml ? ' checked' : '') + '></label>' +
-''; 
+      h += '<label class="tg">Si todos pasan, sale carta nueva<input type="checkbox" data-c="mesaLimpia"' + (NP.mesaLimpia == null || NP.mesaLimpia ? ' checked' : '') + '></label>';
     } else {
       h += '<label class="tg">Con las 2 cartas Caos<input type="checkbox" data-c="caos"' + (NP.caos ? ' checked' : '') + '></label>' +
         '<p class="maq">Récord solitario · tú ' + ST.soloG + ' — mazo ' + ST.soloP + '</p>';
@@ -151,45 +138,47 @@
   }
   function nuevoBot() {
     const usados = NP.asientos.map(s => s.nombre);
-    return { nombre: NOMBRES_BOT.find(n => usados.indexOf(n) < 0) || ('Bot ' + (NP.asientos.length + 1)), tipo: 'bot', nivel: 2 };
+    return { nombre: (M.MODOS[NP.modo].ataque ? NOMBRES_8 : []).concat(NOMBRES_BOT, NOMBRES_8).find(n => usados.indexOf(n) < 0) || ('Bot ' + (NP.asientos.length + 1)), tipo: 'bot', nivel: 2 };
   }
 
   VISTAS.reglas = () => '<div class="pag">' + barra('Reglas') + '<div class="cuerpo">' +
-    '<h2 class="tit">CÓMO SE <span class="rojo">JUEGA</span></h2>' +
-    '<p class="lead">Gana la partida quien se queda sin cartas primero. Gana el juego quien llega a 10 puntos.</p>' +
-    '<h3 class="tit">Quién vence a quién</h3>' + tablaVence() + '<p class="lead">El mismo elemento no vence a sí mismo.</p>' +
-    '<h3 class="tit">Tu turno</h3><div class="pelicula">La partida abre con una carta del mazo · Lanza una carta que se sobreponga a la de la mesa · Se reparten 3 cartas · Si estás cerrado (ninguna te sirve) tomas 1 o 2 cartas del mazo, aunque ya tengas 3 · Si después de robar una carta te sirve, debes jugarla; si no, pasa el turno · Si todos pasan y vuelve a quien puso la carta, sale una carta nueva del mazo · Si se acaba el mazo, se barajan las cartas de la mesa</div>' +
+    '<p class="lead">Quédate sin cartas y ganas la partida. Llega a 10 puntos y ganas el juego.</p>' +
+    '<h3 class="tit">Quién vence a quién</h3>' + tablaVence() + '<p class="nota">Un elemento no se vence a sí mismo.</p>' +
+    '<h3 class="tit">Tu turno</h3><ol class="pasos"><li>Se reparten 3 cartas y se voltea una del mazo.</li><li>Lanza una carta que venza a la de la mesa.</li><li>¿Ninguna te sirve? Estás cerrado: roba 1 o 2, aunque ya tengas 3.</li><li>Si lo que robaste sirve, juégalo. Si no, pasa.</li><li>Si todos pasan, sale una carta nueva del mazo.</li><li>Si el mazo se acaba, se barajan las cartas de la mesa.</li></ol>' +
+    '<h3 class="tit">El mazo</h3><p>25 cartas de cada elemento y 2 de Caos: 102 en total.</p>' +
     '<h3 class="tit">Puntos</h3><table class="res"><tr><th>Al terminar</th><th>Normal</th><th>Con Caos</th></tr>' +
     '<tr><td>Ganador (0 cartas)</td><td class="d mas">+2</td><td class="d mas">+5</td></tr><tr><td>1 carta</td><td class="d">0</td><td class="d menos">−1*</td></tr>' +
     '<tr><td>2 cartas</td><td class="d menos">−1</td><td class="d menos">−2*</td></tr><tr><td>3 cartas</td><td class="d menos">−2</td><td class="d menos">−3*</td></tr><tr><td>4 cartas o más</td><td class="d menos">−3, −4…</td><td class="d menos">−3*</td></tr>' +
     '<tr><td>Tiene la otra Caos</td><td class="d">—</td><td class="d">0</td></tr></table>' +
-    '<p class="nota">* O −3 a todos, según el ajuste. Se resta aunque tengas 0: en −5 quedas descalificado; con 10 eres el campeón, el rey de reyes.</p>' +
+    '<p class="nota">* O −3 a todos, según el ajuste. En −5 quedas fuera; con 10 eres rey de reyes.</p>' +
     '<h3 class="tit">Cierre por lógica</h3><p>Si da una vuelta completa sin que nadie pueda jugar ni robar, la partida se cierra sin ganador: 1 carta no pierde, 2 cartas −1, 3 cartas −2.</p>' +
-    '<h3 class="tit">Modos</h3><p><b>Clásico</b>: el original. <b>Familiar y niños</b>: sin Caos, nadie queda fuera, no baja de 0, solo pierde 1 quien quede con 3. ' +
-    '<b>Combos</b> (2–6): 6 cartas, tope 9; con n cartas al final pierdes n (1 carta no pierde).</p><p><b>Solitario</b>: ' + TEXTO_SOLO + '</p>' +
-    '<div class="caja"><b class="fd">COMBOS</b><br>' + Object.keys(M.COMBOS).map(k => '<b>' + M.COMBOS[k].n + '</b> (' + M.COMBOS[k].e.map(x => M.NOMBRE[x]).join(' + ') + ') vence a ' + M.COMBOS[k].vence.map(v => M.COMBOS[v] ? M.COMBOS[v].n : M.NOMBRE[v]).join(', ')).join('<br>') + '<br><i>Mesa limpia: si todos pasan y el turno vuelve a quien puso la carta, sale una nueva del mazo.</i></div>' +
-    '<h3 class="tit">Extras</h3><p>El ganador tira primero la siguiente partida para mantener su racha; el que pierde reparte. Las partidas ganadas se cuentan para presumir.</p>' +
+    '<h3 class="tit">Sin Caos</h3><p>Las reglas del Clásico, sin las 2 cartas Caos. Nadie termina la partida de golpe.</p>' +
+    '<h3 class="tit">Familiar</h3><p>Sin Caos, nadie queda fuera y el marcador no baja de 0. Solo pierde 1 quien quede con 3 cartas.</p>' +
+    '<h3 class="tit">Combos</h3><p>De 2 a 6 jugadores, 6 cartas y tope de 9. Junta dos elementos en una jugada.</p>' + tablaCombos() +
+    '<h3 class="tit">Combos Ataque</h3><p>De 2 a 6 jugadores, 8 cartas y tope de 12. Llegan Rayo, Metal, Madera y Hielo: ocho elementos.</p>' + tablaVence('ataque') + reglasAtaque() +
+    '<h3 class="tit">Solitario</h3><p>' + TEXTO_SOLO + '</p>' +
     '</div></div>';
+  function tablaCombos() {
+    return '<div class="combos">' + Object.keys(M.COMBOS).map(k => '<div><span class="par">' + M.COMBOS[k].e.map(x => A.simbolo(x, 'mini-s')).join('') + '</span><b>' + M.COMBOS[k].n + '</b><small>' + M.COMBOS[k].vence.map(v => M.COMBOS[v] ? M.COMBOS[v].n : M.NOMBRE[v]).join(', ') + '</small></div>').join('') + '</div>';
+  }
+  const reglasAtaque = () => '<ul class="golpes">' + [['fuego', 'Fusión de 2', 'Junta 2 elementos distintos. El siguiente rival roba 1.'], ['caos', 'Súper combo de 3', 'Junta 3 elementos distintos. Todos los rivales roban 2.'],
+    ['tierra', 'Cubrir', 'Una fusión solo cae ante otra igual o mayor que venza cada uno de sus elementos.'], ['rayo', 'Rayo', 'En una fusión, el siguiente rival roba 1 más.'], ['hielo', 'Hielo', 'En una fusión, congela al siguiente: en su turno solo puede jugar cartas sueltas.'],
+    ['metal', 'Metal', 'Si lo tienes en la mano, te protege de los golpes y del hielo.'], ['madera', 'Madera', 'En una fusión, devuelve una de tus cartas al mazo.'], ['agua', 'Cierre', 'Terminar con un súper combo vale +3. Con Caos, +5.']].map(q => '<li>' + A.simbolo(q[0], 'mini-s') + '<span><b>' + q[1] + '</b> ' + q[2] + '</span></li>').join('') + '</ul>';
 
+  const interruptor = (c, t, on) => '<label class="tg"><span>' + t + '</span><input type="checkbox" data-c="' + c + '"' + (on ? ' checked' : '') + '></label>';
+  const idiomasHTML = () => '<div class="idiomas" role="group" aria-label="Idioma">' + window.I18N.IDIOMAS.map(([v, n]) => '<button class="chip' + ((AJ.idioma || 'es') === v ? ' on' : '') + '" data-a="idioma" data-v="' + v + '" lang="' + v + '" data-no-tr>' + n + '</button>').join('') + '</div>';
+  const ritmoHTML = () => '<span class="campo">Ritmo de la mesa</span>' + [['lenta', 'Tranquilo'], ['normal', 'Real'], ['rapida', 'Ágil']].map(([v, n]) => '<button class="chip' + (AJ.velocidad === v ? ' on' : '') + '" data-a="vel" data-v="' + v + '">' + n + '</button>').join('') + '<p class="nota">Toca la mesa para saltar una espera.</p>';
   VISTAS.ajustes = () => '<div class="pag">' + barra('Ajustes') + '<div class="cuerpo">' +
-    '<span class="campo">Tu nombre</span><div class="asiento" style="grid-template-columns:1fr"><input data-c="minombre" value="' + esc(AJ.nombre) + '" maxlength="16"></div>' +
-    '<span class="campo">Idioma</span><div>' + [['es', 'Español'], ['en', 'English'], ['pt', 'Português']].map(([v, n]) => '<button class="chip' + ((AJ.idioma || 'es') === v ? ' on' : '') + '" data-a="idioma" data-v="' + v + '" lang="' + v + '" data-no-tr>' + n + '</button>').join('') + '</div>' +
-    '<label class="tg">Sonido<input type="checkbox" data-c="sonido"' + (AJ.sonido ? ' checked' : '') + '></label>' +
-    '<label class="tg">Música<input type="checkbox" data-c="musica"' + (AJ.musica !== false ? ' checked' : '') + '></label>' +
-    '<label class="tg">Vibración<input type="checkbox" data-c="vibrar"' + (AJ.vibrar ? ' checked' : '') + '></label>' +
-    '<label class="tg">Reducir animaciones<input type="checkbox" data-c="quieto"' + (AJ.quieto ? ' checked' : '') + '></label>' +
-    '<label class="tg">Siguiente partida automática<input type="checkbox" data-c="auto"' + (AJ.auto ? ' checked' : '') + '></label>' +
-    '<label class="tg">Lanzar con un solo toque<input type="checkbox" data-c="toqueRapido"' + (AJ.toqueRapido ? ' checked' : '') + '></label>' +
-    '<span class="campo">Velocidad de los bots</span>' + [['lenta', 'Lenta'], ['normal', 'Normal'], ['rapida', 'Rápida']].map(([v, n]) => '<button class="chip' + (AJ.velocidad === v ? ' on' : '') + '" data-a="vel" data-v="' + v + '">' + n + '</button>').join('') +
-    '<span class="campo">Reverso de las cartas</span><div style="display:flex;gap:10px">' + [['baja', 'Gama baja'], ['media', 'Gama media'], ['alta', 'Gama alta']].map(([v, n]) =>
-      '<button class="chip' + (AJ.reverso === v ? ' on' : '') + '" data-a="reverso" data-v="' + v + '" style="flex-direction:column;padding:6px">' + A.reverso(v, '') .replace('class="carta-svg ', 'style="width:56px;height:80px" class="carta-svg ') + n + '</button>').join('') + '</div>' +
-    '<h3 class="tit">Bot de pruebas</h3>' +
-    '<button class="btn ms" data-a="autoprueba">Ejecutar bot de pruebas</button>' +
-    '<h3 class="tit">Tus datos</h3>' + historialHTML() +
+    '<span class="campo">Tu nombre</span><input class="texto" data-c="minombre" value="' + esc(AJ.nombre) + '" maxlength="16" aria-label="Tu nombre" data-no-tr>' +
+    '<span class="campo">Idioma</span>' + idiomasHTML() + ritmoHTML() +
+    interruptor('sonido', 'Sonido', AJ.sonido) + interruptor('musica', 'Música', AJ.musica !== false) + interruptor('ambiente', 'Sonido del lugar', AJ.ambiente !== false) + interruptor('vibrar', 'Vibración', AJ.vibrar) +
+    interruptor('quieto', 'Reducir animaciones', AJ.quieto) + interruptor('auto', 'Siguiente partida automática', AJ.auto) + interruptor('toqueRapido', 'Lanzar con un solo toque', AJ.toqueRapido) +
+    '<h3 class="tit">Tus datos</h3><p class="nota">La partida es tuya: se guarda en este dispositivo y puedes llevártela a otro.</p>' + historialHTML() +
     '<div class="fila-btn"><button class="btn" data-a="exportar">Exportar</button><button class="btn" data-a="importar">Importar</button></div><input type="file" id="archivo" accept=".json,application/json" class="oculto">' +
-    '<button class="btn" data-a="borrar">Borrar datos guardados</button>' +
-    '<p class="nota">Privacidad: tus datos se quedan en este dispositivo. El juego no tiene cuentas, publicidad ni analítica, y no envía nada a ningún servidor. Política completa: juanfeliperico369-stack.github.io/unonexus/privacidad.html</p>' +
-    '<p class="maq" style="margin-top:12px">Edición ' + (EDICION === 'pago' ? 'completa' : 'normal') + ' · ' + (VARIANTE === 'eclipse' ? 'Eclipse' : 'Original') + ' v' + VERSION + ' · OneZero por Infinite Tree</p></div></div>';
+    '<button class="btn" data-a="borrar">Borrar todo y empezar de cero</button>' +
+    '<h3 class="tit">Bot de pruebas</h3><button class="btn ms" data-a="autoprueba">Ejecutar bot de pruebas</button>' +
+    '<p class="nota">Privacidad: el juego no tiene cuentas ni analítica y no envía tu partida a ningún servidor. En las tiendas, los anuncios y las compras los maneja la tienda. Política completa: juanfeliperico369-stack.github.io/unonexus/privacidad.html</p>' +
+    '<p class="maq">' + (EDICION === 'pago' ? 'Edición completa' : 'Edición libre') + ' · v' + VERSION + '</p></div></div>';
 
   function historialHTML() {
     const h = Seguro.importar('historial', LS.get('historial', [])) || [];
@@ -202,7 +191,7 @@
   // ======================================================================
   function iniciar(cfg, red, extra) {
     if (G) clearTimeout(G.timer);
-    if (VARIANTE === 'eclipse' && cfg.caosRemate == null) cfg = Object.assign({}, cfg, { caosRemate: true });
+    cerrarNivel(); if (VARIANTE === 'eclipse' && cfg.caosRemate == null) cfg = Object.assign({}, cfg, { caosRemate: true });
     const J = M.crearJuego(cfg);
     const locales = []; J.jug.forEach((j, i) => { if (j.tipo === 'humano') locales.push(i); });
     G = Object.assign({ J, locales, viendo: locales.length ? locales[0] : 0, cubierto: false, ultimo: null, sel: [], timer: 0, red: red || null, contado: 0, cfg, mapaRed: {}, ritualPend: true }, extra || {});
@@ -213,13 +202,23 @@
     if (!AJ.tutorial) { AJ.tutorial = true; guardaAJ(); ciclo(); tutorial(); return; }
     ciclo();
   }
+  const cerrarNivel = () => document.querySelectorAll('.vuelo,.flash,.impacto').forEach(n => n.remove());
   function tutorial() {
-    capa('<div class="cuerpo"><h2 class="tit">ANTES DE <span class="rojo">EMPEZAR</span></h2>' + tablaVence() +
-      '<p class="ital">Toca una carta resaltada para lanzarla. Si no tienes ninguna, estás cerrado: roba 1 o 2 cartas, y si alguna te sirve, juégala. Quédate sin cartas para ganar.</p>' +
+    capa('<div class="cuerpo"><h2 class="tit">ANTES DE <span class="rojo">EMPEZAR</span></h2>' + tablaVence(vistaActual().modo) +
+      '<p class="ital">Toca una carta que brille o arrástrala a la mesa. Si ninguna te sirve, roba. Gana quien se quede sin cartas.</p>' +
       '<button class="btn rj" data-a="cerrar">¡A jugar!</button></div>');
   }
   function vistaActual() { return G.J ? M.vista(G.J, G.viendo) : G.vista; }
-  function demora() { return Math.round((DEMORA[AJ.velocidad] || 760) * (0.8 + Math.random() * 0.6)); }
+  // Cuánto tarda en decidir un rival: más si tiene varias salidas, menos si solo le queda una
+  function pensar(J) {
+    const ac = M.acciones(J), t = J.jug[J.p.turno];
+    if (t.tipo === 'mazo') return ritmo(1300);
+    return ritmo((J.p.fase === 'robado' ? 900 : ac.length > 3 ? 2100 : ac.length > 1 ? 1700 : 1250) + Math.random() * 1300);
+  }
+  // Reserva tiempo para que se vea lo que acaba de pasar; lo siguiente espera hasta entonces
+  function pausa(ms) { if (G) G.libre = Math.max(Date.now(), G.libre || 0) + ms; }
+  const faltan = () => G ? Math.max(0, (G.libre || 0) - Date.now()) : 0;
+  function luego(f, ms) { clearTimeout(G.timer); G.salta = () => { if (!G) return; clearTimeout(G.timer); G.salta = null; G.libre = 0; f(); }; G.timer = setTimeout(G.salta, ms); }
   // ---------- realismo: vuelos de cartas, reparto y volteo de la primera carta ----------
   function volar(desde, hacia, html, retraso, dur) {
     const d = document.createElement('div');
@@ -252,28 +251,28 @@
     }
     mias.forEach(el => el.classList.add('oculta'));
     const arriba = document.querySelector('.pila .arriba'); if (arriba) arriba.classList.add('tapada');
-    const paso = Math.max(24, Math.min(90, 1200 / Math.max(1, destinos.length))), dur = 360, rev = A.reverso(AJ.reverso);
+    const paso = ritmo(Math.max(70, Math.min(170, 3400 / Math.max(1, destinos.length)))), dur = ritmo(520), rev = A.reverso(PR.equipado('reverso'));
     destinos.forEach((d, k) => {
       const r = (d.el || d.chip).getBoundingClientRect();
       volar(o, d.el ? r : rectChico(r, o), rev, k * paso, dur);
       setTimeout(() => { if (d.el) d.el.classList.remove('oculta'); if (k % 2 === 0) SND.reparte(); }, k * paso + dur);
     });
     const total = destinos.length * paso + dur;
-    setTimeout(() => { const t = document.querySelector('.pila .arriba'); if (t) { t.classList.remove('tapada'); t.classList.add('volteo'); } SND.carta(); }, total + 60);
-    G.ritualHasta = Date.now() + total + 520;
+    setTimeout(() => { const t = document.querySelector('.pila .arriba'); if (t) { t.classList.remove('tapada'); t.classList.add('volteo'); } SND.carta(); }, total + ritmo(420));
+    G.libre = Date.now() + total + ritmo(1500);
   }
   // Cuando un rival roba, sus cartas viajan del mazo a su lugar.
   function vueloRobo(ev, v) {
     if (AJ.quieto || !ev || ev.t !== 'robar' || ev.p === v.yo) return;
     const mz = document.querySelector('.mazo .carta-svg') || document.querySelector('.mazo'), chip = document.querySelector('[data-j="' + ev.p + '"]');
     if (!mz || !chip) return;
-    const o = mz.getBoundingClientRect(), r = chip.getBoundingClientRect(), rev = A.reverso(AJ.reverso);
-    for (let k = 0; k < ev.n; k++) volar(o, rectChico(r, o), rev, k * 120, 340);
+    const o = mz.getBoundingClientRect(), r = chip.getBoundingClientRect(), rev = A.reverso(PR.equipado('reverso'));
+    for (let k = 0; k < ev.n; k++) volar(o, rectChico(r, o), rev, k * ritmo(380), ritmo(620));
   }
   function guardar() {
     if (!G || !G.J || G.red) return;
     if (G.J.terminado && G.J.p.fase === 'fin') LS.del('partida');
-    else LS.set('partida', { J: G.J, locales: G.locales, viendo: G.viendo, cfg: G.cfg, reto: G.reto || null });
+    else LS.set('partida', { J: G.J, locales: G.locales, viendo: G.viendo, cfg: G.cfg, reto: G.reto || null, prob: G.prob || null });
   }
   function ciclo() {
     if (!G) return;
@@ -285,24 +284,29 @@
     if (p.fase === 'fin') {
       pintarMesaSegura();
       contarStats();
-      G.timer = setTimeout(mostrarFin, AJ.quieto ? 300 : 1100);
+      luego(mostrarFin, faltan() + ritmo(1500));
       return;
     }
     const t = J.jug[p.turno];
     if (t.tipo === 'humano') {
       if (G.locales.length > 1 && G.viendo !== p.turno) { G.viendo = p.turno; G.cubierto = true; }
       pintarMesaSegura(); ritual();
-      if (!G.cubierto) SND.turno();
+      if (!G.cubierto) { const g = G; setTimeout(() => { if (G === g && G.J && !G.J.p.fin) SND.turno(); }, Math.max(0, faltan() - ritmo(500))); }
+      G.salta = null;
     } else {
       pintarMesaSegura(); ritual();
-      // Ritmo humano: cada bot piensa un tiempo variable (más si tiene varias opciones) y espera a que termine el reparto
-      const extra = M.acciones(J).length > 1 ? 260 : 0, espera = Math.max(0, (G.ritualHasta || 0) - Date.now());
-      if (t.tipo === 'bot' || t.tipo === 'mazo') G.timer = setTimeout(() => { if (!G || G.J !== J) return; const a = IA.elegir(J, G.rngIA); if (a) hacer(a, p.turno); }, demora() + extra + espera);
+      if (t.tipo === 'bot' || t.tipo === 'mazo') luego(() => { if (!G || G.J !== J || J.p.fase === 'fin') return; const a = IA.elegir(J, G.rngIA); if (a) hacer(a, p.turno); }, faltan() + pensar(J));
     }
+  }
+  // El lugar es el del modo (o el del capítulo) y el elemento de la mesa manda en el clima y en la tinta
+  function ambientar(v) {
+    const m = v.mesa[v.mesa.length - 1], e = elemsJugada(m)[0];
+    document.body.dataset.p = 'mesa'; document.body.dataset.e = e; document.body.style.setProperty('--ac', A.COLOR[e] === '#FFFFFF' ? '#efe6d0' : A.COLOR[e]);
+    E.poner(G && G.lugar || C.MODO_LUGAR[v.modo] || 'nexo', e);
   }
   function pintarMesaSegura() {
     if (pantalla !== 'mesa') return;
-    try { const v = vistaActual(); $('#app').innerHTML = mesaHTML(v); marcarNuevas(v); } catch (e) { console.error(e); aviso('Error al pintar: ' + e.message); }
+    try { const v = vistaActual(); ambientar(v); $('#app').innerHTML = mesaHTML(v); marcarNuevas(v); } catch (e) { console.error(e); aviso('Error al pintar: ' + e.message); }
   }
   // Animación de reparto/robo: las cartas nuevas de mi mano entran desde el mazo; el contador del rival que robó salta.
   function marcarNuevas(v) {
@@ -314,7 +318,7 @@
     G.nPrev = { np: v.np, n: v.jug.map(j => j.n) };
     if (AJ.quieto || G.cubierto) return;
     let k = 0;
-    nuevas.forEach(id => { const el = document.querySelector('.mano .c[data-id="' + id + '"]'); if (el) { el.classList.add('nueva'); el.style.animationDelay = (k++ * 90) + 'ms'; } });
+    nuevas.forEach(id => { const el = document.querySelector('.mano .c[data-id="' + id + '"]'); if (el) { el.classList.add('nueva'); el.style.animationDelay = (k++ * ritmo(200)) + 'ms'; } });
     if (nPrev) v.jug.forEach((j, i) => { if (j.n > nPrev[i]) { const el = document.querySelector('.rival[data-j="' + i + '"]'); if (el) el.classList.add('robo'); } });
   }
   function rectDe(sel) { const el = document.querySelector(sel); return el ? el.getBoundingClientRect() : null; }
@@ -331,26 +335,34 @@
     G.ultimo = r.ev; G.sel = [];
     if (r.ev.t === 'jugar' && (G.red ? quien === (G.asientoLocal || 0) : G.locales.indexOf(quien) >= 0)) { G.jugados = G.jugados || {}; elemsJugada(r.ev.jugada).forEach(e => { G.jugados[e] = 1; }); }
     disparar('evento', r.ev, M.vista(G.J, -1));
-    efectos(r.ev);
+    tiempos(r.ev);
     ciclo();
+    efectos(r.ev);
     animar(r.ev, r.ev.t === 'jugar' ? origen : null);
     vueloRobo(r.ev, vistaActual());
     return r;
   }
+  // Tiempo que necesita cada suceso para verse y leerse
+  function tiempos(ev) {
+    if (!ev) return; G.libre = 0;
+    if (ev.t === 'jugar') pausa(ev.jugada.k === 'caos' ? ritmo(T_VUELO) + (AJ.quieto ? 200 : T_CAOS) : ritmo(T_VUELO + T_LEER + (ev.golpes && ev.golpes.length ? 900 : 0)));
+    else if (ev.t === 'robar') pausa(ritmo(420 + ev.n * 400));
+    else pausa(ritmo(ev.limpia ? 1700 : 800));
+  }
+  const mio = p => misAsientos().indexOf(p) >= 0;
   function efectos(ev) {
     if (!ev) return;
     if (ev.t === 'jugar') {
-      if (ev.jugada.k === 'caos') {
-        SND.caos();
-        if (!AJ.quieto) {
-          // 2.5: el agujero negro y el blanco orbitan y se tragan las cartas de los 4 elementos (arte propio)
-          const f = document.createElement('div'); f.className = 'flash caos'; f.setAttribute('aria-hidden', 'true');
-          const cols = ['#C42222', '#257CA2', '#308936', '#A7B7BB'];
-          let part = ''; for (let k = 0; k < 16; k++) { const a = k / 16 * 6.283, d = 150 + (k % 3) * 40; part += '<i style="--x:' + Math.round(Math.cos(a) * d) + 'px;--y:' + Math.round(Math.sin(a) * d) + 'px;--c:' + cols[k % 4] + ';--d:' + (k % 5) * 0.05 + 's"></i>'; }
-          f.innerHTML = '<div class="vortice"><b class="anillo"></b><b class="anillo a2"></b><span class="orbita"><b class="hn"></b><b class="hb"></b></span>' + part + '</div><div class="grande">¡CAOS!</div>';
-          document.body.appendChild(f); setTimeout(() => f.remove(), 1700);
-        }
-      } else SND.carta(elemsJugada(ev.jugada)[0]);
+      const vuelo = ritmo(T_VUELO), e = elemsJugada(ev.jugada)[0];
+      SND.carta();
+      if (ev.jugada.k === 'caos') setTimeout(() => { if (pantalla !== 'mesa') return; SND.caos(); if (!AJ.quieto) E.remate(mio(ev.p) ? PR.equipado('remate') : 'vortice', T_CAOS); }, vuelo);
+      else setTimeout(() => {
+        if (pantalla !== 'mesa') return; SND.golpe(e); SND.carta(e);
+        if (AJ.quieto) return;
+        const m = document.querySelector('.mesa'); if (m) { m.classList.add('tiembla'); setTimeout(() => m.classList.remove('tiembla'), 260); }
+        const j = ev.jugada, txt = j.k === 'fusion' ? '¡' + M.nombreFusion(j.es).toUpperCase() + '!' : j.k === 'combo' ? '¡' + M.COMBOS[j.c].n.toUpperCase() + '!' : C.VOZ[e];
+        E.impacto(window.I18N ? I18N.t(txt) : txt, A.COLOR[e], mio(ev.p) ? PR.equipado('golpe') : (C.GENTE[(vistaActual().jug[ev.p] || {}).nombre] ? Object.keys(C.FORMAS)[ev.p % 8] : 'estallido'), ritmo(1150));
+      }, vuelo);
     } else if (ev.t === 'robar') SND.robar();
     else if (ev.t === 'pasar' || ev.t === 'apartar') SND.pasar();
   }
@@ -362,7 +374,7 @@
     const s = Math.max(0.25, Math.min(1.2, origen.width / d.width));
     el.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
     el.getBoundingClientRect();
-    el.classList.add('vuela');
+    el.style.setProperty('--tv', ritmo(T_VUELO) + 'ms'); el.classList.add('vuela');
     requestAnimationFrame(() => { el.style.transform = ''; });
   }
   // Acción del jugador de este dispositivo
@@ -405,17 +417,19 @@
     const n = i => i >= 0 && v.jug[i] ? esc(v.jug[i].nombre).toUpperCase() : 'MESA';
     if (!ev) {
       const top = v.mesa[v.mesa.length - 1];
-      return 'PARTIDA ' + v.np + (v.reparte >= 0 && v.jug[v.reparte] ? ' · REPARTE ' + n(v.reparte) : '') + ' · LA MESA ABRE CON <b>' + nombreJugada(top) + '</b> · INICIA ' + n(v.turno);
+      return 'PARTIDA ' + v.np + (v.reparte >= 0 && v.jug[v.reparte] ? ' · REPARTE: ' + n(v.reparte) : '') + ' · LA MESA ABRE CON <b>' + nombreJugada(top) + '</b> · INICIA: ' + n(v.turno);
     }
     if (ev.t === 'jugar') {
       const j = ev.jugada;
       if (j.k === 'caos') return n(ev.p) + ' LANZA <b>CAOS</b>: ¡FINAL TOTAL!';
       if (j.k === 'combo') return n(ev.p) + ': <b>' + nombreJugada(j) + '</b> VENCE A ' + nombreJugada(ev.sobre);
+      if (j.k === 'fusion') return n(ev.p) + ': <b>' + nombreJugada(j) + '</b> VENCE A ' + nombreJugada(ev.sobre) + (ev.golpes || []).filter(g => g.escudo || g.n > 0).map(g => ' · ' + n(g.p) + (g.escudo ? ': ESCUDO DE METAL' : ' +' + g.n)).join('') +
+        (ev.helado != null ? ' · ' + n(ev.helado) + ': CONGELADO' : '') + (ev.brota ? ' · LA MADERA RECOGE UNA CARTA' : '');
       const vb = ev.sobre && ev.sobre.k === 'carta' && M.VENCE[j.e] ? (M.VENCE[j.e][ev.sobre.e] || '') : ''; // verbo calculado aquí, nunca recibido
       return n(ev.p) + ': <b>' + NOM(j.e) + '</b> ' + vb.toUpperCase() + ' ' + nombreJugada(ev.sobre);
     }
-    if (ev.t === 'robar') return n(ev.p) + ' ESTÁ CERRADO Y ROBA ' + ev.n;
-    if (ev.t === 'pasar') return (ev.robo ? n(ev.p) + ' CEDE EL TURNO' : n(ev.p) + ' PASA (CERRADO)') + (ev.limpia ? ' · MESA LIMPIA: SALE <b>' + NOM(ev.limpia) + '</b>' : '');
+    if (ev.t === 'robar') return n(ev.p) + ': SIN SALIDA, ROBA ' + ev.n;
+    if (ev.t === 'pasar') return (ev.robo ? n(ev.p) + ': CEDE EL TURNO' : n(ev.p) + ': PASA') + (ev.limpia ? ' · MESA LIMPIA: SALE <b>' + NOM(ev.limpia) + '</b>' : '');
     if (ev.t === 'apartar') return 'EL MAZO SACA ' + NOM(ev.carta.e) + (ev.sobre && ev.sobre.e === ev.carta.e ? ': REPETIDA' : ': NO SE SOBREPONE A ' + nombreJugada(ev.sobre)) + ', SE APARTA · <b>SIGUES TÚ</b>';
     if (ev.t === 'agotado') return 'EL MAZO SE AGOTÓ';
     return '';
@@ -424,7 +438,7 @@
   // ---------- mesa ----------
   function mesaHTML(v) {
     const MD = M.MODOS[v.modo], yo = v.yo, top = v.mesa[v.mesa.length - 1], miTurno = v.turno === yo && v.fase !== 'fin';
-    const rev = AJ.reverso;
+    const rev = PR.equipado('reverso'), ocho = { ocho: !!MD.ataque };
     // rivales en orden de juego a partir de mí
     const orden = []; const n = v.jug.length;
     for (let k = 1; k < n; k++) orden.push((((yo + v.dir * k) % n) + n) % n);
@@ -435,8 +449,10 @@
       const racha = v.racha && v.racha.j === i && v.racha.n >= 2 ? ' · RACHA ×' + v.racha.n : '';
       const est = esMazo ? 'PUESTAS ' + v.rival.puestas + '/3 · APARTADAS ' + v.rival.apartadas : (j.fuera ? 'FUERA' : '★' + j.ganadas + racha + (j.tipo === 'bot' ? ' · ' + NIVEL[j.nivel] : j.tipo === 'red' ? ' · LAN' : ''));
       const ultima = !esMazo && !j.fuera && j.n === 1 && v.fase !== 'fin';
-      return '<div class="rival' + (v.turno === i && v.fase !== 'fin' ? ' turno' : '') + (j.fuera ? ' fuera' : '') + (ultima ? ' ultima' : '') + '" data-j="' + i + '">' + (ultima ? '<span class="aviso1">¡ÚLTIMA!</span>' : '') + '<span class="n">' + cnt + '</span><div class="abanico">' + fan + '</div>' +
-        '<div class="nm">' + esc(j.nombre) + '</div>' + (esMazo ? '' : '<div class="pt' + (j.puntos < 0 ? ' neg' : '') + '">' + j.puntos + '</div>') + '<div class="est">' + est + '</div>' +
+      const animo = j.fuera ? 'derrota' : v.fase === 'fin' ? (v.fin && v.fin.ganador === i ? 'alegre' : 'derrota') : ultima ? 'alegre' : v.turno === i ? 'pensar' : j.n > 5 ? 'furia' : 'calma';
+      return '<div class="rival' + (v.turno === i && v.fase !== 'fin' ? ' turno' : '') + (j.fuera ? ' fuera' : '') + (ultima ? ' ultima' : '') + (v.helado === i ? ' helado' : '') + '" data-j="' + i + '" style="--gi:' + (((i * 37) % 5) - 2) * .6 + 'deg">' + (ultima ? '<span class="aviso1">¡ÚLTIMA!</span>' : '') +
+        '<div class="retrato">' + C.cara(j.nombre, animo) + (esMazo ? '' : '<span class="pt' + (j.puntos < 0 ? ' neg' : '') + '">' + j.puntos + '</span>') + '</div><span class="n">' + cnt + '</span>' +
+        '<div class="nm" data-no-tr>' + esc(j.nombre) + '</div><div class="abanico">' + fan + '</div><div class="est">' + est + '</div>' +
         (G && G.globos && G.globos[i] && G.globos[i].hasta > Date.now() ? '<span class="globo">' + esc(G.globos[i].t) + '</span>' : '') + '</div>';
     }).join('');
     // pila realista: las últimas jugadas apiladas, cada carta con su propio giro
@@ -445,10 +461,10 @@
     ult.forEach((m, k) => {
       const es = elemsJugada(m), id0 = (m.ids && m.ids[0]) || 0, arriba = k === ult.length - 1;
       const giro = arriba ? ((id0 * 37) % 9) - 4 : ((id0 * 37) % 23) - 11, dx = ((id0 * 13) % 11) - 5, dy = ((id0 * 7) % 9) - 4;
-      pila += '<div class="pc' + (arriba ? ' arriba' : '') + '"><div class="gi" style="transform:translate(' + dx + 'px,' + dy + 'px) rotate(' + giro + 'deg)">' + A.carta(es[0]) + (es.length === 2 ? A.carta(es[1], 'combo2') : '') + '</div></div>';
+      pila += '<div class="pc' + (arriba ? ' arriba' : '') + '"><div class="gi" style="transform:translate(' + dx + 'px,' + dy + 'px) rotate(' + giro + 'deg)">' + A.carta(es[0], '', ocho) + (es[1] ? A.carta(es[1], 'combo2', ocho) : '') + (es[2] ? A.carta(es[2], 'combo3', ocho) : '') + '</div></div>';
     });
     const mazoN = v.mazo, solo = v.modo === 'solitario';
-    const mazo = (mazoN ? Array.from({ length: Math.min(4, Math.ceil(mazoN / 10)) }, () => A.reverso(rev)).join('') : '<div class="vacio"></div>') + '<span class="cnt">' + (solo ? 'AUXILIAR ' : 'MAZO ') + mazoN + '</span>';
+    const mazo = (mazoN ? Array.from({ length: Math.min(4, Math.ceil(mazoN / 20)) }, () => A.reverso(rev)).join('') : '<div class="vacio"></div>') + '<span class="cnt">' + (solo ? 'AUXILIAR ' : 'MAZO ') + mazoN + '</span>';
     let zonaRival = rivales;
     if (solo) { // Solitario: el mazo rival, sus 3 casillas y las cartas apartadas
       const R = v.rival, cas = k => [0, 1, 2].map(x => '<i class="casilla' + (x < k ? ' on' : '') + '"></i>').join('');
@@ -458,19 +474,19 @@
         '<div class="sr-pila">' + (R.ultApartada ? A.carta(R.ultApartada) : '<div class="vacio"></div>') + '<span class="cnt">APARTADAS ' + R.apartadas + '</span></div></div>';
     }
     // mano
-    const jugables = {}, combos = [];
+    const jugables = {}, enCombo = {};
     (v.acciones || []).forEach(a => {
       if (a.t !== 'jugar') return;
       const es = a.ids.map(id => (v.mano.find(c => c.id === id) || {}).e);
-      if (es.length === 1) jugables[es[0]] = 1; else combos.push(es.slice().sort().join('+'));
+      if (es.length === 1) jugables[es[0]] = 1; else es.forEach(e => { enCombo[e] = 1; });
     });
     const cubierta = G && G.cubierto;
-    const ORD = { fuego: 0, tierra: 1, agua: 2, aire: 3, caos: 4 };
+    const ORD = { fuego: 0, tierra: 1, agua: 2, aire: 3, rayo: 4, metal: 5, madera: 6, hielo: 7, caos: 8 };
     const manoOrd = v.mano.slice().sort((a, b) => ORD[a.e] - ORD[b.e] || a.id - b.id);
     const mano = cubierta ? v.mano.map(() => '<div class="c">' + A.reverso(rev) + '</div>').join('') : manoOrd.map(c => {
-      const ok = miTurno && (jugables[c.e] || combos.some(k => k.split('+').indexOf(c.e) >= 0));
+      const ok = miTurno && (jugables[c.e] || enCombo[c.e]);
       const sel = G && G.sel.indexOf(c.id) >= 0;
-      return '<button class="c ' + (miTurno ? (ok ? 'ok' : 'no') : '') + (sel ? ' sel' : '') + '" data-a="carta" data-id="' + c.id + '" aria-label="' + M.NOMBRE[c.e] + '">' + A.carta(c.e) + '</button>';
+      return '<button class="c ' + (miTurno ? (ok ? 'ok' : 'no') : '') + (sel ? ' sel' : '') + '" data-a="carta" data-id="' + c.id + '" aria-label="' + M.NOMBRE[c.e] + '">' + A.carta(c.e, '', ocho) + '</button>';
     }).join('');
     // acciones
     let acc = '', pista = '';
@@ -485,8 +501,11 @@
       if (pasa) acc += '<button class="btn" data-a="pasar">' + (v.fase === 'robado' ? 'Pasar turno' : 'Pasar') + '</button>';
       if (unaSel) pista = '<b>' + NOM(unaSel.e) + '</b> ' + (unaSel.e === 'caos' ? '— ¡final total! +5' : (M.VENCE[unaSel.e][top.e] || '').toLowerCase() + ' ' + nombreJugada(top)) + ' · toca otra vez para lanzar';
       else if (MD.combos && G.sel.length && seleccionValida(v)) pista = 'Lanzar <b>' + esc(seleccionValida(v)) + '</b> · vence a ' + nombreJugada(top);
+      else if (MD.combos && G.sel.length) pista = 'Esa mezcla no vence a ' + nombreJugada(top) + '.';
+      else if (v.helado === yo) pista = 'Estás congelado: este turno solo puedes jugar cartas sueltas.';
+      else if (MD.ataque && hayJ && top.k !== 'carta') pista = 'Para vencer a ' + nombreJugada(top) + ' usa ' + elemsJugada(top).length + ' cartas o más que venzan a cada elemento.';
       else if (v.fase === 'robado') pista = hayJ ? '¡Te sirve! Debes jugar una carta resaltada.' : 'No te sirvió: pasa el turno.';
-      else if (hayJ) pista = (v.mano.some(c => c.e === 'caos') ? (v.caosRemate && !v.caosDespierta ? 'Tu CAOS es un remate: lánzala con 2 cartas o menos. ' : '¡Tienes CAOS! ') : '') + 'Para vencer a ' + nombreJugada(top) + ': ' + quienVence(top, v.modo).join(', ') + (MD.combos ? '. Toca 1 o 2 cartas y lanza.' : '.');
+      else if (hayJ) pista = (v.mano.some(c => c.e === 'caos') ? (v.caosRemate && !v.caosDespierta ? 'Tu CAOS es un remate: lánzala con 2 cartas o menos. ' : '¡Tienes CAOS! ') : '') + 'Para vencer a ' + nombreJugada(top) + ': ' + quienVence(top, v.modo).join(', ') + (MD.ataque ? '. O mezcla 2 o 3 distintas que las cubran.' : MD.combos ? '. Toca 1 o 2 cartas y lanza.' : '.');
       else if (robos.length) pista = 'Estás cerrado: roba ' + (robos.length > 1 ? '1 o 2 cartas (más cartas, más opciones… y más castigo si pierdes).' : '1 carta.');
       else pista = 'Estás cerrado' + (v.mazo ? ' con el tope de cartas' : ' y el mazo está vacío') + ': pasa.';
     } else if (nt) pista = 'Turno de ' + esc(nt.nombre) + '…';
@@ -495,12 +514,14 @@
     const miRacha = v.racha && v.racha.j === yo && v.racha.n >= 2 ? ' · RACHA ×' + v.racha.n : '';
     const dirTxt = v.dir === 1 ? '↻' : '↺';
     const muchas = v.mano.length > 3;
-    return '<div class="mesa">' +
-      '<div class="msup"><button data-a="menuMesa" aria-label="Menú">☰</button><span class="t">PARTIDA ' + v.np + ' · ' + MD.n + (v.modo === 'solitario' ? '' : ' · META 10') + (G && G.red ? ' · LAN' : '') + '</span>' + (MD.combos ? '<button data-a="verCombos" aria-label="Tabla de combos">⁂</button>' : '') + '<span aria-label="Dirección">' + dirTxt + '</span></div>' +
-      '<div class="rivales' + (solo ? ' solo' : '') + '">' + zonaRival + '</div>' +
-      '<div class="centro"><div class="tablero"><div class="mazo">' + mazo + '</div><div class="pila">' + pila + '<span class="cnt">' + (solo ? 'MESA · ' + v.mesaN + 'ª' : 'MESA') + '</span></div></div>' +
-      '<div class="cartel">' + textoEvento(G ? G.ultimo : null, v) + '</div><div class="pista">' + pista + '</div></div>' +
-      '<div class="abajo"><div class="yo' + (miTurno ? ' turno' : '') + '"><span>' + esc(yoJ.nombre) + (v.modo === 'solitario' ? '' : ' · ★' + yoJ.ganadas + miRacha) + (miTurno ? ' · TU TURNO' : '') + '</span><span class="pts">' + info + '</span></div>' +
+    const animoYo = v.fase === 'fin' ? (v.fin && v.fin.ganador === yo ? 'alegre' : 'derrota') : v.mano.length === 1 ? 'alegre' : 'calma';
+    return '<div class="mesa m-' + v.modo + '">' +
+      '<div class="msup"><button data-a="menuMesa" aria-label="Menú">☰</button><span class="t">PARTIDA ' + v.np + ' · ' + MD.n + (v.modo === 'solitario' ? '' : ' · META 10') + (G && G.red ? ' · LAN' : '') + '</span>' + (MD.combos ? '<button data-a="verCombos" aria-label="Tabla de combos">⁂</button>' : '<button data-a="verVence" aria-label="Quién vence a quién">?</button>') + '<span class="dir" aria-label="Dirección">' + dirTxt + '</span></div>' +
+      '<div class="rivales' + (solo ? ' solo' : '') + (n > 5 ? ' muchos' : '') + '">' + zonaRival + '</div>' +
+      (G && G.prob && EXTRA.meta ? EXTRA.meta(v) : '') +
+      '<div class="centro"><div class="tablero">' + E.tapete(PR.equipado('tapete')) + '<div class="mazo">' + mazo + '</div><div class="pila">' + pila + '<span class="cnt">' + (solo ? 'MESA · ' + v.mesaN + 'ª' : 'MESA') + '</span></div></div>' +
+      '<div class="cartel">' + textoEvento(G ? G.ultimo : null, v) + '</div></div>' +
+      '<div class="abajo"><div class="pista">' + pista + '</div><div class="yo' + (miTurno ? ' turno' : '') + '">' + C.cara(PR.equipado('avatar'), animoYo) + '<span class="quien"><b data-no-tr>' + esc(yoJ.nombre) + '</b><small>' + (v.modo === 'solitario' ? '' : '★' + yoJ.ganadas + miRacha) + (miTurno ? ' TU TURNO' : '') + '</small></span><span class="pts">' + info + '</span></div>' +
       '<div class="mano' + (muchas ? ' muchas' : '') + (miTurno ? '' : ' espera') + '" style="--n:' + Math.min(v.mano.length, 7) + '">' + mano + '</div>' +
       '<div class="acc">' + acc + '</div></div></div>' +
       (cubierta ? '<div class="cubre">' + A.logo() + '<p class="maq">Pasa el dispositivo a</p><h2>' + esc(yoJ.nombre) + '</h2><button class="btn ms" style="max-width:320px" data-a="destapar">Soy ' + esc(yoJ.nombre) + ': ver mis cartas</button></div>' : '');
@@ -511,6 +532,7 @@
     const a = v.acciones.find(x => x.t === 'jugar' && x.ids.length === cartas.length && x.ids.map(id => (v.mano.find(c => c.id === id) || {}).e).sort().join('+') === cartas.map(c => c.e).sort().join('+'));
     if (!a) return '';
     if (cartas.length === 1) return NOM(cartas[0].e);
+    if (M.MODOS[v.modo].ataque) return M.nombreFusion(cartas.map(c => c.e));
     const k = M.COMBO_DE[cartas.map(c => c.e).sort().join('+')];
     return k ? M.COMBOS[k].n : '';
   }
@@ -522,15 +544,16 @@
     const f = v.fin, gn = f.ganador >= 0 ? v.jug[f.ganador] : null, MD = M.MODOS[v.modo];
     let tit;
     if (v.modo === 'solitario') tit = f.ganador === 0 ? '¡GANASTE!' : f.ganador === 1 ? 'GANA EL MAZO' : 'EMPATE';
+    else if (f.tipo === 'super') tit = '¡SÚPER COMBO! ' + esc(gn.nombre).toUpperCase() + ' +3';
     else if (f.tipo === 'caos') tit = '¡CAOS! ' + esc(gn.nombre).toUpperCase() + ' +5';
     else if (f.tipo === 'cierre') tit = 'CIERRE POR LÓGICA';
     else tit = 'GANA ' + esc(gn.nombre).toUpperCase();
     const localGana = G.J ? (G.red ? f.ganador === 0 : G.locales.indexOf(f.ganador) >= 0) : f.ganador === v.yo;
     if (localGana) SND.ganar(); else SND.perder();
     let h = '<div class="franja"><span>Partida ' + v.np + '</span><span class="der">' + MD.n + '</span></div><div class="cuerpo">';
-    h += '<h2 class="tit">' + tit + '</h2>';
-    h += EXTRA.frase(v);
-    if (f.racha >= 2 && gn) h += '<p class="maq rojo">Racha ×' + f.racha + ': ' + esc(gn.nombre) + ' gana ' + f.racha + ' partidas seguidas</p>';
+    h += (gn ? '<div class="vineta-fin">' + C.lugar(E.lugar || 'nexo') + C.cara(localGana ? PR.equipado('avatar') : gn.nombre, 'alegre') + '</div>' : '') + '<h2 class="tit">' + tit + '</h2>';
+    h += EXTRA.frase(v) + (EXTRA.premio ? EXTRA.premio(v) : '');
+    if (f.racha >= 2 && gn) h += '<p class="maq rojo">Racha ×' + f.racha + ' · ' + esc(gn.nombre) + '</p>';
     if (f.tipo === 'cierre') h += '<p class="nota">Nadie pudo jugar ni robar en una vuelta completa: no hay ganador y se castiga por cartas.</p>';
     if (v.modo === 'solitario') {
       const mazoP = v.rival ? v.rival.puestas : 0;
@@ -551,25 +574,26 @@
       h += '</table>';
       // Suspenso: quién está cerca de la corona o de quedar fuera
       const notas = [];
-      f.fuera.forEach(i => notas.push('<b>' + esc(v.jug[i].nombre) + '</b> queda descalificado (' + v.jug[i].puntos + ')'));
+      f.fuera.forEach(i => notas.push('<b>' + esc(v.jug[i].nombre) + '</b>: descalificado (' + v.jug[i].puntos + ')'));
       if (!v.terminado) v.jug.forEach(j => {
         if (j.fuera) return;
-        if (j.puntos >= M.META - 3) notas.push('<b>' + esc(j.nombre) + '</b> está a ' + (M.META - j.puntos) + ' de la corona');
-        else if (MD.desc && j.puntos <= M.DESCALIFICA + 2) notas.push('<b>' + esc(j.nombre) + '</b> está a ' + (j.puntos - M.DESCALIFICA) + ' de quedar fuera');
+        if (j.puntos >= M.META - 3) notas.push('<b>' + esc(j.nombre) + '</b>: la corona, a ' + (M.META - j.puntos));
+        else if (MD.desc && j.puntos <= M.DESCALIFICA + 2) notas.push('<b>' + esc(j.nombre) + '</b>: la salida, a ' + (j.puntos - M.DESCALIFICA));
       });
       if (notas.length) h += '<div class="caja roja">' + notas.join('<br>') + '</div>';
       const rp = f.reparte >= 0 ? v.jug[f.reparte].nombre : '—', ini = v.inicia >= 0 && v.jug[v.inicia] ? v.jug[v.inicia].nombre : '—';
       if (!v.terminado) h += '<p class="maq">Reparte: ' + esc(rp) + ' · Inicia: ' + esc(ini) + '</p>';
     }
     const manda = !!G.J;
-    if (v.terminado) h += '<button class="btn rj" data-a="campeon">Ver campeón</button>';
+    if (G.prob && G.prob.logrado) h += '<button class="btn rj" data-a="probListo">Volver a la historia</button>' + (v.terminado ? '' : '<button class="btn" data-a="siguiente" id="btnSig">Seguir jugando</button>');
+    else if (v.terminado) h += '<button class="btn rj" data-a="campeon">Ver campeón</button>';
     else if (manda) h += '<button class="btn rj" data-a="siguiente" id="btnSig">Siguiente partida</button>' + (AJ.auto ? '<button class="btn" data-a="pausaAuto" id="btnPausa">Pausar</button>' : '');
     else h += '<p class="nota">Esperando al anfitrión…</p>';
     h += '<button class="btn" data-a="salir">Salir</button></div>';
     capa(h, '', true);
     // Partida rápida: avanza sola tras una cuenta regresiva (se puede pausar)
-    if (manda && !v.terminado && AJ.auto) {
-      let t = 6;
+    if (manda && !v.terminado && AJ.auto && !(G.prob && G.prob.logrado)) {
+      let t = 9;
       const tick = () => {
         const b = $('#btnSig'); if (!b || !G || G.np0 !== v.np) return;
         if (--t <= 0) { ACC.siguiente(); return; }
@@ -583,9 +607,9 @@
     const v = vistaActual();
     const c = v.campeon >= 0 ? v.jug[v.campeon] : null;
     SND.corona();
-    if (!AJ.quieto && c) { const f = document.createElement('div'); f.className = 'flash corona-f'; f.innerHTML = '<div class="grande">¡REY DE REYES!</div>'; document.body.appendChild(f); setTimeout(() => f.remove(), 1700); }
+    if (!AJ.quieto && c) { const f = document.createElement('div'); f.className = 'flash corona-f'; f.innerHTML = '<div class="grande">¡REY DE REYES!</div>'; document.body.appendChild(f); setTimeout(() => f.remove(), 2400); }
     const orden = v.jug.map((j, i) => ({ j, i })).sort((a, b) => b.j.puntos - a.j.puntos);
-    let h = '<div class="franja"><span>Fin del juego</span><span class="der">' + v.np + ' partidas</span></div><div class="cuerpo" style="text-align:center">' + A.logo() .replace('class="logo', 'style="width:110px;height:110px" class="logo') +
+    let h = '<div class="franja"><span>Fin del juego</span><span class="der">' + v.np + ' partidas</span></div><div class="cuerpo" style="text-align:center">' + '<div class="vineta-fin alta">' + C.lugar(E.lugar || 'nexo') + (c ? C.cara(mio(v.campeon) ? PR.equipado('avatar') : c.nombre, 'alegre') : '') + '</div>' +
       '<p class="maq">El verdadero ganador</p><div class="corona">' + (c ? 'REY DE REYES' : 'SIN CAMPEÓN') + '</div><h2 class="tit">' + (c ? esc(c.nombre) : 'Todos fuera') + '</h2>' +
       '<table class="res">' + orden.map(o => '<tr class="' + (o.i === v.campeon ? 'gana' : '') + (o.j.fuera ? ' fuera' : '') + '"><td>' + esc(o.j.nombre) + '</td><td>★' + o.j.ganadas + '</td><td class="tot">' + o.j.puntos + '</td></tr>').join('') + '</table>';
     h += EXTRA.campeon(v);
@@ -600,15 +624,15 @@
       (v.modo === 'solitario' ? '' : '<button class="btn" data-a="marcador">Marcador</button>') +
       '<button class="btn" data-a="verVence">Quién vence a quién</button>' +
       '<label class="tg">Sonido<input type="checkbox" data-c="sonido"' + (AJ.sonido ? ' checked' : '') + '></label>' +
-      '<span class="campo">Velocidad de los bots</span>' + [['lenta', 'Lenta'], ['normal', 'Normal'], ['rapida', 'Rápida']].map(([x, n]) => '<button class="chip' + (AJ.velocidad === x ? ' on' : '') + '" data-a="vel" data-v="' + x + '">' + n + '</button>').join('') +
+      '<label class="tg">Música<input type="checkbox" data-c="musica"' + (AJ.musica !== false ? ' checked' : '') + '></label>' + ritmoHTML() +
       '<button class="btn rj" data-a="salir">' + (G && G.red ? 'Salir de la sala' : 'Guardar y salir') + '</button></div>');
   }
   function salir() {
     if (G) { clearTimeout(G.timer); clearTimeout(G.auto); clearTimeout(G.tGlobo); G.np0 = -1; }
-    document.querySelectorAll('.vuelo, .flash').forEach(n => n.remove());
+    cerrarNivel(); const prob = G && G.prob;
     if (G && G.red && window.Red) window.Red.salir();
     if (G && G.J && G.J.terminado) LS.del('partida');
-    G = null; ir('inicio');
+    G = null; if (prob && VISTAS.historia) ir('historia'); else ir('inicio');
   }
 
   // ======================================================================
@@ -623,8 +647,8 @@
       // pantallas
       const errUI = [];
       const guardaP = pantalla, guardaG = G;
-      ['inicio', 'nueva', 'reglas', 'ajustes', 'lan', 'reto', 'anotador', 'logros'].filter(p => VISTAS[p]).forEach(p => { try { const h = VISTAS[p](); if (!h || h.length < 100) errUI.push('Pantalla vacía: ' + p); } catch (e) { errUI.push(p + ': ' + e.message); } });
-      ['clasico', 'familiar', 'combos', 'solitario'].forEach(modo => {
+      ['inicio', 'modo', 'nueva', 'reglas', 'ajustes', 'mas', 'historia', 'capitulo', 'codice', 'coleccion', 'tienda', 'lan', 'reto', 'anotador', 'logros', 'liga'].filter(p => VISTAS[p]).forEach(p => { try { const h = VISTAS[p](); if (!h || h.length < 100) errUI.push('Pantalla vacía: ' + p); } catch (e) { errUI.push(p + ': ' + e.message); } });
+      Object.keys(M.MODOS).forEach(modo => {
         try {
           const MD = M.MODOS[modo], js = [{ nombre: 'Yo', tipo: 'humano' }];
           for (let i = 1; i < Math.min(MD.max, 5); i++) js.push({ nombre: 'B' + i, tipo: 'bot', nivel: 1 });
@@ -668,7 +692,7 @@
       else h += '<div class="caja">El modo Bluetooth funciona en la <b>app Android (APK)</b>. Los navegadores no permiten conectar dos celulares por Bluetooth.<br><i>Alternativa en el navegador:</i> en el celular anfitrión activa «Compartir Internet por Bluetooth» (anclaje Bluetooth), conecta el otro celular a esa red y usa la sección Wi-Fi.</div>';
     } else if (SALA.rol === 'anfitrion') {
       const MD = M.MODOS[SALA.modo];
-      h += '<span class="campo">Modo</span>' + [['clasico', 'Clásico'], ['familiar', 'Familiar'], ['combos', 'Combos']].map(([k, n]) => '<button class="chip' + (SALA.modo === k ? ' on' : '') + '" data-a="salaModo" data-v="' + k + '">' + n + '</button>').join('');
+      h += '<span class="campo">Modo</span>' + [['clasico', 'Clásico'], ['sincaos', 'Sin Caos'], ['familiar', 'Familiar'], ['combos', 'Combos'], ['ataque', 'Combos Ataque']].map(([k, n]) => '<button class="chip' + (SALA.modo === k ? ' on' : '') + '" data-a="salaModo" data-v="' + k + '">' + n + '</button>').join('');
       h += '<span class="campo">Asientos (' + SALA.asientos.length + ' de ' + MD.min + '–' + MD.max + ')</span>';
       h += SALA.asientos.map((s, i) => '<div class="asiento" style="grid-template-columns:1fr auto"><span><b>' + esc(s.nombre) + '</b> <small class="maq">' + (i === 0 ? 'anfitrión' : s.tipo === 'red' ? (R.estado(s.par) || 'conectado') : 'bot ' + NIVEL[s.nivel]) + '</small></span>' +
         (i === 0 ? '<span></span>' : '<button class="mini-btn" data-a="salaQuitar" data-i="' + i + '">✕</button>') + '</div>').join('');
@@ -734,15 +758,16 @@
           if (o.ev && o.ev.t === 'jugar' && o.ev.p === o.v.yo) { G.jugados = G.jugados || {}; elemsJugada(o.ev.jugada).forEach(e => { G.jugados[e] = 1; }); }
           if (o.ev && (!antes || JSON.stringify(antes.mesa) !== JSON.stringify(o.v.mesa) || antes.fase !== o.v.fase)) disparar('evento', o.ev, o.v);
           const nuevo = !antes || antes.np !== o.v.np || JSON.stringify(antes.mesa) !== JSON.stringify(o.v.mesa) || antes.turno !== o.v.turno || antes.fase !== o.v.fase;
-          if (nuevo && o.ev && (!antes || antes.fase !== 'fin' || o.v.fase !== 'fin')) efectos(o.ev);
+          const eco = nuevo && o.ev && (!antes || antes.fase !== 'fin' || o.v.fase !== 'fin'); if (eco) tiempos(o.ev);
           const origen = o.ev && o.ev.t === 'jugar' ? (o.ev.p === o.v.yo ? G.rectPend : rectDe('[data-j="' + o.ev.p + '"]')) : null;
           if (!antes || antes.np !== o.v.np) { cerrarCapa(); G.ritualPend = true; }
           pintarMesaSegura();
           ritual();
+          if (eco) efectos(o.ev);
           if (nuevo) { animar(o.ev, origen); vueloRobo(o.ev, o.v); }
           if (o.v.turno === o.v.yo && o.v.fase !== 'fin' && nuevo) SND.turno();
           if (o.v.fase === 'fin' && (!antes || antes.fase !== 'fin' || antes.np !== o.v.np)) {
-            setTimeout(mostrarFin, 1000);
+            setTimeout(mostrarFin, faltan() + ritmo(1500));
             const f = o.v.fin; ST.partidas++;
             if (f.ganador === o.v.yo) { ST.ganadas++; if (f.tipo === 'caos') ST.caos++; }
             if (o.v.terminado && o.v.campeon === o.v.yo) ST.coronas++;
@@ -778,15 +803,16 @@
   const ACC = {
     inicio: () => ir('inicio'),
     nueva: () => ir('nueva'),
+    volverModo: () => { if (EXTRA.modo) EXTRA.modo(NP.modo); else ir('inicio'); },
     reglas: () => ir('reglas'),
     ajustes: () => ir('ajustes'),
     lan: () => { redEventos(); ir('lan'); },
     cerrar: () => cerrarCapa(),
-    rapida: () => iniciar({ modo: 'clasico', jugadores: [{ nombre: AJ.nombre, tipo: 'humano' }, { nombre: 'Ígnea', tipo: 'bot', nivel: 2 }, { nombre: 'Marea', tipo: 'bot', nivel: 2 }, { nombre: 'Céfiro', tipo: 'bot', nivel: 2 }], dir: 0 }),
+    rapida: () => EXTRA.rapida ? EXTRA.rapida() : iniciar({ modo: 'clasico', jugadores: [{ nombre: AJ.nombre, tipo: 'humano' }, { nombre: 'Ígnea', tipo: 'bot', nivel: 2 }], dir: 0 }),
     continuar: () => {
       const s = Seguro.partida(LS.get('partida', null));
       if (!s) { LS.del('partida'); aviso('No hay una partida guardada válida'); pintar(); return; }
-      G = { J: s.J, locales: s.locales || [0], viendo: s.viendo || 0, cubierto: false, ultimo: null, sel: [], timer: 0, red: null, contado: s.J.p.fase === 'fin' ? s.J.np : 0, cfg: s.cfg, reto: s.reto || null, jugados: {} };
+      G = { J: s.J, locales: s.locales || [0], viendo: s.viendo || 0, cubierto: false, ultimo: null, sel: [], timer: 0, red: null, contado: s.J.p.fase === 'fin' ? s.J.np : 0, cfg: s.cfg, reto: s.reto || null, prob: s.prob || null, lugar: s.prob && EXTRA.lugarDe ? EXTRA.lugarDe(s.prob) : null, jugados: {} };
       disparar('continuar', G);
       G.cubierto = G.locales.length > 1 && G.J.jug[G.J.p.turno].tipo === 'humano';
       if (G.cubierto) G.viendo = G.J.p.turno;
@@ -801,7 +827,7 @@
       LS.set('config', NP);
       const ml = NP.mesaLimpia == null ? true : NP.mesaLimpia;
       const jug = NP.modo === 'solitario' ? [{ nombre: AJ.nombre, tipo: 'humano' }] : NP.asientos.map(s => ({ nombre: s.nombre || 'Jugador', tipo: s.tipo, nivel: s.nivel }));
-      try { iniciar({ modo: NP.modo, jugadores: jug, dir: NP.dir, castigoCaos: NP.castigoCaos, mesaLimpia: ml, caos: NP.caos }); } catch (e) { aviso(e.message); }
+      try { iniciar({ modo: NP.modo, jugadores: jug, dir: NP.dir, castigoCaos: NP.castigoCaos, mesaLimpia: ml, caos: NP.modo === 'solitario' ? NP.caos : true, caosRemate: NP.modo === 'clasico' && !!NP.remate }); } catch (e) { aviso(e.message); }
     },
     carta: b => {
       if (!G || G.cubierto) return;
@@ -811,7 +837,7 @@
       const MD = M.MODOS[v.modo];
       if (MD.combos) {
         const k = G.sel.indexOf(id);
-        if (k >= 0) G.sel.splice(k, 1); else { if (G.sel.length >= 2) G.sel.shift(); G.sel.push(id); }
+        if (k >= 0) G.sel.splice(k, 1); else { if (G.sel.length >= (MD.ataque ? 3 : 2)) G.sel.shift(); G.sel.push(id); }
         SND.toque(); pintarMesaSegura(); return;
       }
       const ok = v.acciones.some(a => a.t === 'jugar' && a.ids.length === 1 && (v.mano.find(x => x.id === a.ids[0]) || {}).e === c.e);
@@ -838,28 +864,27 @@
           return '<tr class="' + (o.j.fuera ? 'fuera' : '') + (o.i === v.turno ? ' gana' : '') + '"><td>' + esc(o.j.nombre) + ' <small>★' + o.j.ganadas + racha + '</small><div class="camino' + (MD.desc ? '' : ' sin-desc') + '"><i style="left:' + pos.toFixed(1) + '%"></i></div></td><td>' + (o.j.fuera ? 'FUERA' : o.j.n) + '</td><td class="tot">' + o.j.puntos + '</td></tr>';
         }).join('') + '</table><p class="nota">' + (MD.desc ? 'Rojo: zona negativa. En −5 quedas fuera; con 10 eres el rey de reyes.' : 'Gana quien llegue a 10.') + '</p><button class="btn" data-a="menuMesa">Volver</button></div>');
     },
-    verCombos: () => capa('<div class="cuerpo"><h2 class="tit">COMBOS</h2><div class="caja">' + Object.keys(M.COMBOS).map(k => '<b>' + M.COMBOS[k].n + '</b> (' + M.COMBOS[k].e.map(x => M.NOMBRE[x]).join(' + ') + ') vence a ' + M.COMBOS[k].vence.map(x => M.COMBOS[x] ? M.COMBOS[x].n : M.NOMBRE[x]).join(', ')).join('<br>') + '</div><p class="lead">Una carta suelta no vence a un combo. Toca 2 cartas para combinarlas.</p><button class="btn" data-a="cerrar">Volver</button></div>'),
-    verVence: () => capa('<div class="cuerpo"><h2 class="tit">QUIÉN VENCE</h2>' + tablaVence() + '<button class="btn" data-a="cerrar">Volver</button></div>'),
+    verCombos: () => { const at = M.MODOS[vistaActual().modo].ataque; capa('<div class="cuerpo"><h2 class="tit">' + (at ? 'COMBOS ATAQUE' : 'COMBOS') + '</h2>' + (at ? reglasAtaque() + tablaVence('ataque') : tablaCombos() + '<p class="lead">Una carta suelta no vence a un combo. Toca 2 cartas para combinarlas.</p>' + tablaVence()) + '<button class="btn" data-a="cerrar">Volver</button></div>'); },
+    verVence: () => capa('<div class="cuerpo"><h2 class="tit">QUIÉN VENCE</h2>' + tablaVence(G ? vistaActual().modo : 'clasico') + '<button class="btn" data-a="cerrar">Volver</button></div>'),
     pausaAuto: () => { if (G) { clearTimeout(G.auto); G.np0 = -1; } const b = $('#btnSig'); if (b) b.textContent = 'Siguiente partida'; const pz = $('#btnPausa'); if (pz) pz.remove(); },
     siguiente: () => {
       if (!G || !G.J || G.J.p.fase !== 'fin' || G.J.terminado) return;
       clearTimeout(G.auto); G.np0 = -1;
+      if (EXTRA.nivel && EXTRA.nivel(() => ACC.siguiente())) return;
       cerrarCapa(); M.nuevaPartida(G.J); G.ultimo = null; G.sel = []; G.jugados = {}; G.ritualPend = true;
       SND.robar(); setTimeout(() => SND.robar(), 120);
-      if (EDICION === 'normal' && G.J.np % 4 === 0) { try { window.NexusAnuncios.entrePartidas(G.J.np); } catch (e) {} }
       if (G.locales.length > 1 && G.J.jug[G.J.p.turno].tipo === 'humano') { G.viendo = G.J.p.turno; G.cubierto = true; }
       ciclo();
     },
-    campeon: () => mostrarCampeon(),
+    campeon: () => { if (EXTRA.nivel && EXTRA.nivel(() => ACC.campeon())) return; mostrarCampeon(); },
     revancha: () => {
       if (!G || !G.J) return;
       const cfg = Object.assign({}, G.cfg, { jugadores: G.J.jug.map(j => ({ nombre: j.nombre, tipo: j.tipo, nivel: j.nivel })), semilla: 0 });
-      if (G.red) iniciar(cfg, 'anfitrion', { mapaRed: G.mapaRed, asientoLocal: 0 }); else iniciar(cfg);
+      if (G.red) iniciar(cfg, 'anfitrion', { mapaRed: G.mapaRed, asientoLocal: 0 }); else if (G.prob && EXTRA.repetir) EXTRA.repetir(G.prob); else iniciar(cfg);
     },
-    salir: () => salir(),
+    salir: () => { if (EXTRA.nivel && EXTRA.nivel(() => ACC.salir())) return; salir(); },
     idioma: b => { AJ.idioma = b.dataset.v; guardaAJ(); if (window.I18N) I18N.poner(AJ.idioma); pintar(); },
     vel: b => { AJ.velocidad = b.dataset.v; guardaAJ(); if (pantalla === 'ajustes') pintar(); else menuMesa(); },
-    reverso: b => { AJ.reverso = b.dataset.v; guardaAJ(); pintar(); },
     autoprueba: () => autoprueba(),
     exportar: () => {
       const d = { juego: 'nexus-caos', v: VERSION, fecha: new Date().toISOString(), datos: {} };
@@ -895,7 +920,7 @@
       };
       inp.click();
     },
-    borrar: () => { if (!confirm('¿Borrar partida guardada, ajustes y récord?')) return; CLAVES_DATOS.forEach(LS.del); location.reload(); },
+    borrar: () => { if (!confirm(window.I18N ? I18N.t('¿Borrar todo tu progreso y empezar de cero?') : '¿Borrar todo?')) return; CLAVES_DATOS.forEach(LS.del); location.reload(); },
     // LAN
     crearSala: () => { window.Red.anfitrion(); SALA = { rol: 'anfitrion', modo: 'clasico', asientos: [{ nombre: AJ.nombre, tipo: 'humano' }] }; pintar(); },
     unirme: () => { SALA = { rol: 'invitado', estado: 'Escanea o pega el código del anfitrión' }; pintar(); capa('<div class="cuerpo"><h2 class="tit">UNIRME</h2><p class="nota">Pide al anfitrión que toque «+ Invitar» y te muestre su código.</p>' + lectorHTML('responder') + '<button class="btn" data-a="cerrar">Cancelar</button></div>'); },
@@ -957,6 +982,8 @@
   };
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-a]');
+    if (arrastre.hubo) { arrastre.hubo = false; e.preventDefault(); return; }
+    if (!b && e.target.closest('.mesa') && G && G.salta) { G.salta(); return; }
     if (b && !b.disabled && ACC[b.dataset.a]) { e.preventDefault(); try { ACC[b.dataset.a](b, null); } catch (er) { console.error(er); aviso('Error: ' + er.message); } return; }
     if (e.target.id === 'capa' && !document.querySelector('#capa [data-a="siguiente"],#capa [data-a="campeon"],#capa [data-a="revancha"]')) cerrarCapa();
   });
@@ -967,22 +994,52 @@
     else if (c === 'tipo') { NP.asientos[i].tipo = t.value; LS.set('config', NP); pintar(); }
     else if (c === 'nivel') { NP.asientos[i].nivel = +t.value; LS.set('config', NP); }
     else if (c === 'mesaLimpia') { NP.mesaLimpia = t.checked; LS.set('config', NP); }
+    else if (c === 'remate') { NP.remate = t.checked; LS.set('config', NP); }
     else if (c === 'caos') { NP.caos = t.checked; LS.set('config', NP); pintar(); }
     else if (c === 'minombre') { AJ.nombre = t.value.slice(0, 16) || 'Tú'; if (NP.asientos[0] && NP.asientos[0].tipo === 'humano') NP.asientos[0].nombre = AJ.nombre; guardaAJ(); LS.set('config', NP); }
-    else if (c === 'sonido' || c === 'musica' || c === 'vibrar' || c === 'quieto' || c === 'auto' || c === 'toqueRapido') { AJ[c] = t.checked; guardaAJ(); }
+    else if (c === 'sonido' || c === 'musica' || c === 'ambiente' || c === 'vibrar' || c === 'quieto' || c === 'auto' || c === 'toqueRapido') { AJ[c] = t.checked; guardaAJ(); }
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !capaFija()) cerrarCapa(); });
+  // 3.0 · Arrastrar una carta a la mesa
+  const arrastre = { id: null, el: null, x: 0, y: 0, hubo: false };
+  document.addEventListener('pointerdown', e => { arrastre.hubo = false; const c = e.target.closest && e.target.closest('.mano .c.ok'); if (c && G && !G.cubierto) { arrastre.el = c; arrastre.id = e.pointerId; arrastre.x = e.clientX; arrastre.y = e.clientY; } });
+  document.addEventListener('pointermove', e => {
+    const a = arrastre; if (!a.el || e.pointerId !== a.id) return;
+    const dx = e.clientX - a.x, dy = e.clientY - a.y; if (!a.hubo && Math.hypot(dx, dy) < 14) return;
+    if (!a.el.isConnected) { a.el = null; return; }
+    a.hubo = true; a.el.classList.add('lleva'); a.el.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(' + Math.max(-9, Math.min(9, dx / 14)) + 'deg) scale(1.05)';
+  });
+  function soltar(e) {
+    const a = arrastre, el = a.el; if (!el || (e.pointerId !== a.id)) return; a.el = null; if (!a.hubo) return;
+    setTimeout(() => { a.hubo = false; }, 60);
+    const p = document.querySelector('.tablero'), r = p && p.getBoundingClientRect(), dentro = r && e.type === 'pointerup' && e.clientY < r.bottom + 30 && a.y - e.clientY > 30;
+    const id = +el.dataset.id, rect = el.getBoundingClientRect(); el.classList.remove('lleva'); el.style.transform = '';
+    if (!dentro || !G) return;
+    const v = vistaActual(), MD = M.MODOS[v.modo];
+    if (G.sel.indexOf(id) < 0) { if (!MD.combos) G.sel = []; else if (G.sel.length >= (MD.ataque ? 3 : 2)) G.sel.shift(); G.sel.push(id); }
+    if (seleccionValida(v)) jugadorActua({ t: 'jugar', ids: G.sel.slice() }, rect); else { SND.toque(); pintarMesaSegura(); }
+  }
+  document.addEventListener('pointerup', soltar); document.addEventListener('pointercancel', soltar);
+  // Teclado (computador): 1–9 elige carta, Enter lanza, R roba, P pasa, Espacio salta la espera
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { if (!$('#capa')) window.NexusAtras(); else if (!capaFija()) cerrarCapa(); return; }
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || pantalla !== 'mesa' || !G || $('#capa')) return;
+    const toca = q => { const b = document.querySelector(q); if (b && !b.disabled) { b.click(); e.preventDefault(); } };
+    if (/^[1-9]$/.test(e.key)) toca('.mano .c:nth-child(' + e.key + ')');
+    else if (e.key === 'Enter' && !e.target.closest('button')) toca('.acc [data-a="lanzar"]');
+    else if (/^r$/i.test(e.key)) toca('.acc [data-a="robar"]'); else if (/^p$/i.test(e.key)) toca('.acc [data-a="pasar"]');
+    else if (e.key === ' ' && !e.target.closest('button') && G.salta) { G.salta(); e.preventDefault(); }
+  });
   window.addEventListener('pagehide', guardar);
 
   // ---------- arranque ----------
   function arrancar() {
     A.instalar();
-    // 2.6: idioma (es, en, pt). También por la dirección: ?lang=en
-    const qi = (location.search.match(/[?&](?:lang|idioma)=(es|en|pt)\b/) || [])[1];
+    // Idioma: el elegido, el de la dirección (?lang=en) o el del dispositivo la primera vez
+    const hay = I18N.IDIOMAS.map(x => x[0]), qi = (location.search.match(/[?&](?:lang|idioma)=([a-z]{2})\b/) || []).slice(1).filter(x => hay.indexOf(x) >= 0)[0] || (!AJ.idioma && [String(navigator.language || 'es').slice(0, 2).toLowerCase()].filter(x => hay.indexOf(x) >= 0)[0]) || (AJ.idioma ? '' : 'en');
     if (qi) { AJ.idioma = qi; LS.set('ajustes', AJ); }
     if (window.I18N) I18N.poner(AJ.idioma || 'es');
     if (VARIANTE === 'eclipse') document.body.classList.add('eclipse');
-    guardaAJ();
+    guardaAJ(); if (EXTRA.arrancar) EXTRA.arrancar();
     if (!$('#aviso')) { const a = document.createElement('div'); a.id = 'aviso'; a.setAttribute('role', 'status'); document.body.appendChild(a); }
     pintar();
   }
@@ -990,10 +1047,11 @@
   window.NexusAtras = () => {
     if ($('#capa')) { if (!capaFija()) cerrarCapa(); return true; }
     if (pantalla === 'mesa') { menuMesa(); return true; }
-    if (pantalla !== 'inicio') { ACC[pantalla === 'lan' ? 'lanSalir' : 'inicio'](); return true; }
+    if (pantalla !== 'inicio') { ACC[volverDe()](); return true; }
     return false;
   };
   window.NexusUI = { ir, iniciar, vistaActual, get G() { return G; }, get pantalla() { return pantalla; }, ACC, autoprueba, VISTAS,
-    LS, AJ, ST, guardaST, capa, cerrarCapa, aviso, esc, pintar, franja, barra, on, disparar, pintarMesaSegura, EXTRA, SND, URL_JUEGO: 'https://juanfeliperico369-stack.github.io/unonexus/' };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrancar); else arrancar();
+    LS, AJ, ST, NP, VERSION, EDICION, VARIANTE, HOOKS, guardaAJ, guardaST, mio, ritmo, tablaVence, idiomasHTML, NOMBRES_BOT, NOMBRES_8, nivelTxt: NIVEL, capa, cerrarCapa, aviso, esc, pintar, franja, barra, on, disparar, pintarMesaSegura, EXTRA, SND, URL_JUEGO: 'https://juanfeliperico369-stack.github.io/unonexus/' };
+  // Arranca cuando ya cargaron los módulos que cuelgan de este (juego.js, extras.js)
+  window.NexusUI.arrancar = arrancar;
 })();
