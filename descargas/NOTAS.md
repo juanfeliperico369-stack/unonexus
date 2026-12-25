@@ -1,8 +1,10 @@
-# Nexus Caos 3.0.1
+# Nexus Caos 3.1.0 «A mano»
 25 de diciembre de 2026
 
-- **Celulares bajitos:** los botones del inicio ya no quedan cortados y el letrero de la jugada ya no tapa la pista.
-- **Tabletas y portátiles:** la mesa va a la izquierda y tu mano a la derecha, con cartas mucho más grandes.
-- **Google Play:** el juego queda listo para la tienda, con compras y un anuncio al subir de nivel. La web y las descargas directas siguen sin anuncios de terceros.
+- **Dibujos con mano propia:** personajes, lugares y cartas se ven tallados, como un grabado. Cada personaje tiene su ropa, su nariz y su joya, y cada elemento, su manera de tallar.
+- **Letras nuevas:** Piedra en los títulos, Macondo en la historia y Alegreya Sans en la lectura.
+- **La mesa habla claro:** lo que pasa se cuenta en frases cortas y ya no en mayúsculas.
+- **Ventana propia en Windows, Mac y Linux:** el juego abre sin navegador. F11 pone la pantalla completa. Si ya jugabas en el computador, sigue donde está tu partida.
+- **Más liviano:** pesa 74 KB menos.
 
-Se instala encima de la anterior y conserva tus datos. Lo nuevo de la 3.0 está en `v3.0.0.md`.
+Se instala encima de la anterior y conserva tus datos.
