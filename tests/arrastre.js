@@ -31,6 +31,10 @@ const VER = () => { const J = NexusUI.G && NexusUI.G.J, v = J && NexusUI.vistaAc
     await T.poner('clasico', ['fuego', 'tierra', 'agua'], 'aire'); c = await T.carta(1); m = await T.caja('.tablero'); const u = { x: c.x + (m.x - c.x) * .3, y: c.y + (m.y - c.y) * .3 };
     await D.baja(c.x, c.y); await T.ruta(c, u, 3, 0); await D.sube(); await p.waitForTimeout(500); v = await T.ver();
     ok(v.mano.length === 2 && v.mesa.e === 'fuego', q('tirarla hacia la mesa la juega'), v);
+    // Celular atascado: la página se congela mientras el dedo va y suelta
+    await T.poner('clasico', ['fuego', 'tierra', 'agua'], 'aire'); c = await T.carta(1); m = await T.caja('.tablero'); await D.baja(c.x, c.y); await p.waitForTimeout(60); const atasco = p.evaluate(() => { const f = performance.now() + 500; while (performance.now() < f); });
+    await Promise.all([D.va(c.x + 14, c.y - 14), D.va((c.x + m.x) / 2, (c.y + m.y) / 2), D.va(m.x, m.y), D.sube(), atasco]); await p.waitForTimeout(600); v = await T.ver();
+    ok(v.mano.length === 2 && v.mesa.e === 'fuego' && !v.copias, q('si el celular se atasca, vale donde se soltó'), v);
     // Llevarla despacio a medio camino y soltar: no se juega
     await T.poner('clasico', ['fuego', 'tierra', 'agua'], 'aire'); c = await T.carta(1); await D.baja(c.x, c.y); await T.ruta(c, { x: c.x, y: c.y - 24 }, 6, 20); await p.waitForTimeout(160); await D.sube(); await p.waitForTimeout(450); v = await T.ver();
     ok(v.mano.length === 3 && !v.copias && !v.huecos, q('soltarla sin querer la devuelve a la mano'), v);

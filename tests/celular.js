@@ -13,8 +13,11 @@ const VER = () => { const G = NexusUI.G, v = G && NexusUI.vistaActual(), q = s =
 (async () => {
   const [d] = await _android.devices(); if (!d) throw new Error('No hay ningún Android conectado'); const api = +sh('getprop', 'ro.build.version.sdk'); console.log('Android API ' + api + ' ' + d.model());
   execFileSync('adb', ['install', '-r', apk]); sh('settings', 'put', 'system', 'accelerometer_rotation', '0'); sh('settings', 'put', 'secure', 'immersive_mode_confirmations', 'confirmed');
+  // Gira de verdad y espera a que la página lo note (cada Android lo pide de una forma)
+  const girar = async (k, p) => { sh('settings', 'put', 'system', 'user_rotation', String(k)); for (const c of [['cmd', 'window', 'user-rotation', 'lock', String(k)], ['cmd', 'window', 'set-user-rotation', 'lock', String(k)]]) try { sh(...c); } catch (e) {} await p.waitForFunction(k => (innerWidth > innerHeight) === !!k, k, { timeout: 20000 }).catch(() => {}); await z(1200); };
   const foto = n => d.screenshot({ path: path.join(FOTOS, 'api' + api + '-' + n + '.png') }).catch(() => {});
-  for (const nav of api >= 29 ? ['threebutton', 'gestural'] : ['botones']) {
+  await z(20000); // recién encendido, Android actualiza sus servicios y cierra apps
+  const vuelta = async nav => {
     if (api >= 29) { sh('cmd', 'overlay', 'enable-exclusive', '--category', 'com.android.internal.systemui.navbar.' + nav); await z(5000); }
     sh('am', 'force-stop', pkg); sh('am', 'start', '-n', pkg + '/com.infinitetree.nexuscaos.MainActivity'); await z(6000);
     const vista = await d.webView({ pkg }, { timeout: 90000 }), p = await vista.page(), errores = []; p.on('pageerror', e => errores.push(e.message)); await p.waitForFunction(() => window.NexusUI && document.querySelector('.rueda'), null, { timeout: 60000 });
@@ -28,12 +31,17 @@ const VER = () => { const G = NexusUI.G, v = G && NexusUI.vistaActual(), q = s =
     await poner('clasico', ['tierra', 'fuego', 'agua'], 'aire'); v = await ver(); const c0 = v.cartas.join(); desliza([6, v.carta[1]], [v.w * .55, v.carta[1]], 220, v); await z(900); v = await ver(); ok(v.pantalla === 'mesa' && !v.capa, n + 'deslizar desde el borde en la mano no sale del juego', v);
     desliza([v.w / 2, v.h * .3], [v.w / 2, v.h * .62], 200, v); await z(500); v = await ver(); ok(v.corre.join() === '0,0', n + 'la mesa no se corre como una página', v.corre);
     sh('input', 'keyevent', '4'); await z(900); v = await ver(); ok(v.capa && v.pantalla === 'mesa', n + '«atrás» abre el menú de la mesa', v);
-    await p.evaluate(() => { document.getElementById('capa').remove(); }); sh('settings', 'put', 'system', 'user_rotation', '1'); await z(3500); await p.evaluate(() => NexusUI.pintarMesaSegura()); v = await ver(); ok(v.w > v.h && !v.fuera, n + 'acostado, dentro de los bordes', v); await foto(nav + '-acostado');
+    await p.evaluate(() => { document.getElementById('capa').remove(); }); await girar(1, p); await p.evaluate(() => NexusUI.pintarMesaSegura()); v = await ver(); ok(v.w > v.h && !v.fuera, n + 'acostado, dentro de los bordes', v); await foto(nav + '-acostado');
     await poner('clasico', ['fuego', 'tierra', 'agua'], 'aire'); v = await ver(); desliza(v.carta, v.tablero, 500, v); await z(1200); v = await ver(); ok(v.mano === 2, n + 'acostado, colocar una carta', v);
-    sh('settings', 'put', 'system', 'user_rotation', '0'); await z(3000); await p.evaluate(() => NexusUI.ir('ajustes')); await z(600); const campo = await p.evaluate(() => { const i = document.querySelector('[data-c=minombre]'); i.scrollIntoView({ block: 'end' }); const r = i.getBoundingClientRect(); return [r.left + 30, r.top + r.height / 2]; });
+    await girar(0, p); await p.evaluate(() => NexusUI.ir('ajustes')); await z(600); const campo = await p.evaluate(() => { const i = document.querySelector('[data-c=minombre]'); i.scrollIntoView({ block: 'end' }); const r = i.getBoundingClientRect(); return [r.left + 30, r.top + r.height / 2]; });
     v = await ver(); const alto = v.h; sh('input', 'tap', String(Math.round(campo[0] * v.dpr)), String(Math.round(campo[1] * v.dpr))); await z(3000); await foto(nav + '-teclado');
     const tecl = await p.evaluate(() => { const r = document.querySelector('[data-c=minombre]').getBoundingClientRect(); return { alto: innerHeight, abajo: r.bottom, foco: document.activeElement.dataset.c }; }); ok(tecl.foco === 'minombre' && tecl.abajo <= tecl.alto, n + 'el teclado no tapa lo que se escribe', [alto, tecl]); if (tecl.alto < alto - 80) sh('input', 'keyevent', '4');
     ok(!errores.length, n + 'sin errores', errores);
+  };
+  for (const nav of api >= 29 ? ['threebutton', 'gestural'] : ['botones']) {
+    const antes = fallos; try { await vuelta(nav); } catch (e) {
+      const muerte = execFileSync('sh', ['-c', 'adb logcat -d | grep -E "Killing .*' + pkg + '|FATAL EXCEPTION|Fatal signal" | tail -3'], { encoding: 'utf8' }); console.log('  … ' + nav + ' se cortó: ' + String(e.message).split('\n')[0] + '\n' + muerte);
+      if (/FATAL|Fatal signal/.test(muerte) || !/dying proc/.test(muerte)) throw e; fallos = antes; await z(15000); await vuelta(nav); } // solo se repite si el sistema cerró la app por un servicio suyo
   }
   await d.close(); console.log(fallos ? 'FALLAS: ' + fallos : 'OK ✔'); process.exit(fallos ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
