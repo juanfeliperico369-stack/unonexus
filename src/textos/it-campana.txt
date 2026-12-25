@@ -1,0 +1,98 @@
+Le cento miscele
+Campagna
+Cento livelli, cento miscele
+Regione {0}
+Vinci 2 round contro {0}
+Gioca 3 carte {0}
+Lancia {0}
+Perdi al massimo un round
+Non perderne nessuno
+Vinci quello stesso round
+Vinci senza pescare di tua mano
+Vinci in {0} turni o meno
+{0} stelle su {1}
+Livello {0} di 100
+Le carte della miscela sono già nella tua mano. Con una stella vai avanti.
+Ora vinci il round
+Livello superato
+Non ancora
+Livello successivo
+Vedi la mappa
+Ancora
+Salta questo livello
+«Tutto comincia con qualcosa che arde. Fammi vedere che la fretta non ti scotta.»
+«Bene. Il fuoco ora sa il tuo nome.»
+«Senza aria non c'è fuoco, e con troppa nemmeno. Trova il punto.»
+«Hai respirato in tempo. Quasi nessuno lo fa.»
+«Mescolami con quello che vuoi. Torno sempre a essere acqua.»
+«Mi hai battuta. Domani la marea risale.»
+«Metti qualcosa sopra di me e aspetta. È tutta la mia tecnica.»
+«Buon suolo. Qui ormai può crescere qualcosa.»
+«Da qui in poi il tavolo ha più di quattro lati. Cresci piano.»
+«Ti sei piegato senza spezzarti.»
+«Ogni metallo fu pietra, con pazienza e calore. Mostrami entrambe le cose.»
+«Buona tempra. Lo dico di rado.»
+«Non correre. Ciò che si congela non si perde: aspetta il suo turno.»
+«Hai fatto scricchiolare il lago senza cadere.»
+«Ne hai già sette. Con me succede tutto insieme.»
+«Cento miscele. Le hai fatte tutte. Caos sorride e rimescola.»
+Mano corta
+Si distribuiscono 5 carte.
+Mano lunga
+Si distribuiscono 10 carte.
+Colpo doppio
+Ogni fusione fa pescare una carta in più.
+Senza scudo
+Il Metallo non protegge nessuno.
+Entra Caos
+Ci sono 2 carte Caos nel mazzo.
+Dono del guardiano
+Comincia con 3 carte del suo elemento.
+Tempesta di cenere
+Eruzione
+Carbone
+Disgelo
+Nube ardente
+Monsone
+Caldaia
+Alambicco
+Nebbia fitta
+Tempesta solare
+Cannello
+Equinozio
+Albero spaccato
+Stella cadente
+Locomotiva
+Tempra
+Falò d'inverno
+Ciclone
+Diluvio
+Acquedotto
+Ghiacciaio
+Tempesta di sabbia
+Meteorite
+Autunno
+Tundra
+Bussola
+Micelio
+Cristallo di rocca
+Aratro
+Cripta
+Seme dormiente
+Campana subacquea
+Foresta di nebbia
+Batteria
+Radice di tempesta
+Cometa
+Cantiere navale
+Rompighiaccio
+Rugiada
+Parafulmine
+Scintilla al vento
+Tempesta bianca
+Flauto
+Vento tagliente
+Pino innevato
+Telegrafo
+Ramo di cristallo
+Slitta

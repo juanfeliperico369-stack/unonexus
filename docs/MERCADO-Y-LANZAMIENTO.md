@@ -1,4 +1,6 @@
 # NEXUS CAOS — Mercado, futuro y plan de lanzamiento
+
+> **Historia.** Desde la 3.0 mandan [`NEGOCIO.md`](NEGOCIO.md), [`LANZAMIENTO.md`](LANZAMIENTO.md) y [`COMUNIDAD.md`](COMUNIDAD.md). Aquí queda el estudio de mercado de la 2.x.
 *Investigación de escritorio y simulación propia (diciembre de 2026). Los números de mercado son **estimaciones**
 para decidir estrategia; verifica tarifas y políticas vigentes de cada tienda antes de lanzar.*
 
@@ -27,7 +29,7 @@ frente a juegos con estudio, y el mercado de cartas casuales está dominado por 
 5. **Producto físico**: la app como anotador y tutorial del mazo físico; un código QR en la caja que abre la web.
 6. **Accesibilidad e idiomas**: inglés y portugués; modo de alto contraste; textos más grandes.
 
-## 3. Simulación de 12 meses (`node tools/simular-mercado.js`)
+## 3. Simulación de 12 meses (`node tools/simular-lanzamiento.js`)
 Monte Carlo de 3.000 corridas por escenario. Supuestos (rangos): usuarios nuevos orgánicos al mes, factor de
 difusión por WhatsApp (reto del día), retención a 30 días del 2–8 %, eCPM de anuncios intersticiales de 0,8 a
 4,5 USD (Latinoamérica más bajo que EE. UU.), 3 anuncios por jugador al día con 80 % de relleno, compra de la

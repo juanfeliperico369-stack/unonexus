@@ -1,0 +1,98 @@
+As Cem Misturas
+Campanha
+Cem níveis, cem misturas
+Região {0}
+Vença 2 rodadas contra {0}
+Jogue 3 cartas de {0}
+Lance {0}
+Perca no máximo uma rodada
+Não perca nenhuma
+Vença essa mesma rodada
+Vença sem comprar por conta própria
+Vença em {0} turnos ou menos
+{0} de {1} estrelas
+Nível {0} de 100
+As cartas da mistura já vêm na sua mão. Com uma estrela você segue.
+Agora vença a rodada
+Nível superado
+Ainda não
+Próximo nível
+Ver o mapa
+Outra vez
+Pular este nível
+“Tudo começa com algo que arde. Mostre que a pressa não queima você.”
+“Bom. O fogo já sabe o seu nome.”
+“Sem ar não há fogo, e com ar demais também não. Ache o ponto.”
+“Você respirou na hora certa. Quase ninguém faz isso.”
+“Misture-me com o que quiser. Sempre volto a ser água.”
+“Você me venceu. Amanhã a maré sobe de novo.”
+“Ponha algo em cima de mim e espere. Essa é toda a minha técnica.”
+“Bom solo. Aqui já pode crescer alguma coisa.”
+“Daqui em diante a mesa tem mais de quatro lados. Cresça devagar.”
+“Você se dobrou e não se partiu.”
+“Todo metal foi pedra com paciência e calor. Mostre-me as duas coisas.”
+“Boa têmpera. Não digo isso muito.”
+“Não corra. O que congela não se perde: espera a sua vez.”
+“Você fez o lago estalar sem cair.”
+“Você já tem sete. Comigo tudo acontece ao mesmo tempo.”
+“Cem misturas. Você fez todas. O Caos sorri e volta a embaralhar.”
+Mão curta
+São distribuídas 5 cartas.
+Mão longa
+São distribuídas 10 cartas.
+Golpe duplo
+Cada fusão faz comprar uma carta a mais.
+Sem escudo
+O Metal não protege ninguém.
+O Caos entra
+Há 2 cartas Caos no monte.
+Dom do guardião
+Começa com 3 cartas do seu elemento.
+Tempestade de cinzas
+Erupção
+Carvão
+Degelo
+Nuvem ardente
+Monção
+Caldeira
+Alambique
+Névoa densa
+Tempestade solar
+Maçarico
+Equinócio
+Árvore partida
+Estrela cadente
+Locomotiva
+Têmpera
+Fogueira de inverno
+Ciclone
+Dilúvio
+Aqueduto
+Geleira
+Tempestade de areia
+Meteorito
+Outono
+Tundra
+Bússola
+Micélio
+Cristal de rocha
+Arado
+Cripta
+Semente adormecida
+Sino de mergulho
+Floresta de névoa
+Bateria
+Raiz de tempestade
+Cometa
+Estaleiro
+Quebra-gelo
+Orvalho
+Para-raios
+Faísca ao vento
+Tempestade branca
+Flauta
+Vento cortante
+Pinheiro nevado
+Telégrafo
+Galho de cristal
+Trenó

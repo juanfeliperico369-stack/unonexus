@@ -5,11 +5,12 @@
   "description": "NEXUS CAOS: juego de cartas elementales offline en un solo HTML, con modo LAN",
   "scripts": {
     "build": "node tools/build.js",
-    "test": "node tools/build.js && node tests/simular.js 400 1 && node tests/seguridad.js && node tests/ui.js && node tests/lan.js && node tests/bt.js && node tests/extras.js && node tests/idiomas.js",
+    "test": "node tools/build.js && node tests/simular.js 400 1 && node tests/seguridad.js && node tests/ui.js && node tests/lan.js && node tests/bt.js && node tests/extras.js && node tests/idiomas.js && node tests/campana.js 40",
     "test:reglas": "node tests/simular.js 1500 1",
     "test:ui": "node tests/ui.js",
     "test:lan": "node tests/lan.js",
     "test:bt": "node tests/bt.js",
+    "test:campana": "node tests/campana.js 80",
     "test:extras": "node tests/extras.js",
     "web": "node tools/build.js --web",
     "test:pwa": "node tests/pwa.js https://juanfeliperico369-stack.github.io/unonexus/",

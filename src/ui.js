@@ -65,7 +65,7 @@
   function barra(titulo, extra) {
     return '<div class="barra"><button class="atras" data-a="' + volverDe() + '" aria-label="Volver">‹</button><span class="bt">' + titulo + '</span>' + (extra ? '<span class="bx">' + extra + '</span>' : '') + '</div>';
   }
-  const PADRE = { lan: 'lanSalir', nueva: 'volverModo', capitulo: 'historia', codice: 'historia', reglas: 'mas', ajustes: 'mas', logros: 'mas', liga: 'mas', anotador: 'mas', reto: 'mas' };
+  const PADRE = { lan: 'lanSalir', nueva: 'volverModo', campana: 'volverModo', capitulo: 'historia', codice: 'historia', reglas: 'mas', ajustes: 'mas', logros: 'mas', liga: 'mas', anotador: 'mas', reto: 'mas' };
   const volverDe = () => ACC[PADRE[pantalla]] ? PADRE[pantalla] : 'inicio';
   function ir(p) { pantalla = p; cerrarCapa(); pintar(); window.scrollTo(0, 0); }
   function pintar() {
@@ -573,26 +573,27 @@
       });
       h += '</table>';
       // Suspenso: quién está cerca de la corona o de quedar fuera
-      const notas = [];
+      const notas = [], suelta = G.prob && G.prob.camp && G.prob.listo; // un nivel de la campaña termina con su partida
       f.fuera.forEach(i => notas.push('<b>' + esc(v.jug[i].nombre) + '</b>: descalificado (' + v.jug[i].puntos + ')'));
       if (!v.terminado) v.jug.forEach(j => {
         if (j.fuera) return;
         if (j.puntos >= M.META - 3) notas.push('<b>' + esc(j.nombre) + '</b>: la corona, a ' + (M.META - j.puntos));
         else if (MD.desc && j.puntos <= M.DESCALIFICA + 2) notas.push('<b>' + esc(j.nombre) + '</b>: la salida, a ' + (j.puntos - M.DESCALIFICA));
       });
-      if (notas.length) h += '<div class="caja roja">' + notas.join('<br>') + '</div>';
+      if (notas.length && !suelta) h += '<div class="caja roja">' + notas.join('<br>') + '</div>';
       const rp = f.reparte >= 0 ? v.jug[f.reparte].nombre : '—', ini = v.inicia >= 0 && v.jug[v.inicia] ? v.jug[v.inicia].nombre : '—';
-      if (!v.terminado) h += '<p class="maq">Reparte: ' + esc(rp) + ' · Inicia: ' + esc(ini) + '</p>';
+      if (!v.terminado && !suelta) h += '<p class="maq">Reparte: ' + esc(rp) + ' · Inicia: ' + esc(ini) + '</p>';
     }
     const manda = !!G.J;
-    if (G.prob && G.prob.logrado) h += '<button class="btn rj" data-a="probListo">Volver a la historia</button>' + (v.terminado ? '' : '<button class="btn" data-a="siguiente" id="btnSig">Seguir jugando</button>');
+    if (G.prob && G.prob.camp && (G.prob.listo || v.terminado)) h += EXTRA.finNivel(v);
+    else if (G.prob && G.prob.logrado) h += '<button class="btn rj" data-a="probListo">Volver a la historia</button>' + (v.terminado ? '' : '<button class="btn" data-a="siguiente" id="btnSig">Seguir jugando</button>');
     else if (v.terminado) h += '<button class="btn rj" data-a="campeon">Ver campeón</button>';
     else if (manda) h += '<button class="btn rj" data-a="siguiente" id="btnSig">Siguiente partida</button>' + (AJ.auto ? '<button class="btn" data-a="pausaAuto" id="btnPausa">Pausar</button>' : '');
     else h += '<p class="nota">Esperando al anfitrión…</p>';
     h += '<button class="btn" data-a="salir">Salir</button></div>';
     capa(h, '', true);
     // Partida rápida: avanza sola tras una cuenta regresiva (se puede pausar)
-    if (manda && !v.terminado && AJ.auto && !(G.prob && G.prob.logrado)) {
+    if (manda && !v.terminado && AJ.auto && !(G.prob && (G.prob.logrado || G.prob.listo))) {
       let t = 9;
       const tick = () => {
         const b = $('#btnSig'); if (!b || !G || G.np0 !== v.np) return;
@@ -631,8 +632,8 @@
     if (G) { clearTimeout(G.timer); clearTimeout(G.auto); clearTimeout(G.tGlobo); G.np0 = -1; }
     cerrarNivel(); const prob = G && G.prob;
     if (G && G.red && window.Red) window.Red.salir();
-    if (G && G.J && G.J.terminado) LS.del('partida');
-    G = null; if (prob && VISTAS.historia) ir('historia'); else ir('inicio');
+    if (G && G.J && (G.J.terminado || prob && prob.listo)) LS.del('partida');
+    G = null; if (prob && prob.camp && VISTAS.campana) ir('campana'); else if (prob && VISTAS.historia) ir('historia'); else ir('inicio');
   }
 
   // ======================================================================
@@ -647,7 +648,7 @@
       // pantallas
       const errUI = [];
       const guardaP = pantalla, guardaG = G;
-      ['inicio', 'modo', 'nueva', 'reglas', 'ajustes', 'mas', 'historia', 'capitulo', 'codice', 'coleccion', 'tienda', 'lan', 'reto', 'anotador', 'logros', 'liga'].filter(p => VISTAS[p]).forEach(p => { try { const h = VISTAS[p](); if (!h || h.length < 100) errUI.push('Pantalla vacía: ' + p); } catch (e) { errUI.push(p + ': ' + e.message); } });
+      ['inicio', 'modo', 'nueva', 'reglas', 'ajustes', 'mas', 'historia', 'campana', 'capitulo', 'codice', 'coleccion', 'tienda', 'lan', 'reto', 'anotador', 'logros', 'liga'].filter(p => VISTAS[p]).forEach(p => { try { const h = VISTAS[p](); if (!h || h.length < 100) errUI.push('Pantalla vacía: ' + p); } catch (e) { errUI.push(p + ': ' + e.message); } });
       Object.keys(M.MODOS).forEach(modo => {
         try {
           const MD = M.MODOS[modo], js = [{ nombre: 'Yo', tipo: 'humano' }];

@@ -1,0 +1,98 @@
+Les cent mélanges
+Campagne
+Cent niveaux, cent mélanges
+Région {0}
+Gagne 2 manches contre {0}
+Joue 3 cartes {0}
+Lance {0}
+Perds une manche au plus
+N'en perds aucune
+Gagne cette même manche
+Gagne sans piocher de toi-même
+Gagne en {0} tours ou moins
+{0} étoiles sur {1}
+Niveau {0} sur 100
+Les cartes du mélange sont déjà dans ta main. Une étoile suffit pour continuer.
+Maintenant, gagne la manche
+Niveau réussi
+Pas encore
+Niveau suivant
+Voir la carte
+Encore
+Passer ce niveau
+« Tout commence par quelque chose qui brûle. Montre-moi que la hâte ne te brûle pas. »
+« Bien. Le feu connaît ton nom. »
+« Sans air, pas de feu ; avec trop d'air non plus. Trouve le point juste. »
+« Tu as respiré à temps. Presque personne n'y arrive. »
+« Mélange-moi à ce que tu veux. Je redeviens toujours de l'eau. »
+« Tu m'as battue. Demain la marée remontera. »
+« Pose quelque chose sur moi et attends. C'est toute ma technique. »
+« Bonne terre. Quelque chose peut enfin pousser ici. »
+« À partir d'ici, la table a plus de quatre côtés. Pousse lentement. »
+« Tu as plié sans rompre. »
+« Tout métal fut une pierre, avec patience et chaleur. Montre-moi les deux. »
+« Bonne trempe. Je le dis rarement. »
+« Ne cours pas. Ce qui gèle n'est pas perdu : il attend son tour. »
+« Tu as fait craquer le lac sans tomber. »
+« Tu en as sept. Avec moi, tout arrive en même temps. »
+« Cent mélanges. Tu les as tous faits. Caos sourit et mélange à nouveau. »
+Main courte
+On distribue 5 cartes.
+Main longue
+On distribue 10 cartes.
+Double coup
+Chaque fusion fait piocher une carte de plus.
+Sans bouclier
+Le Métal ne protège personne.
+Caos s'invite
+Il y a 2 cartes Caos dans la pioche.
+Don du gardien
+Commence avec 3 cartes de son élément.
+Tempête de cendres
+Éruption
+Charbon
+Dégel
+Nuée ardente
+Mousson
+Chaudière
+Alambic
+Brouillard épais
+Tempête solaire
+Chalumeau
+Équinoxe
+Arbre fendu
+Étoile filante
+Locomotive
+Trempe
+Feu d'hiver
+Cyclone
+Déluge
+Aqueduc
+Glacier
+Tempête de sable
+Météorite
+Automne
+Toundra
+Boussole
+Mycélium
+Cristal de roche
+Charrue
+Crypte
+Graine endormie
+Cloche de plongée
+Forêt de brume
+Batterie
+Racine d'orage
+Comète
+Chantier naval
+Brise-glace
+Rosée
+Paratonnerre
+Étincelle au vent
+Tempête blanche
+Flûte
+Vent tranchant
+Sapin enneigé
+Télégraphe
+Branche de cristal
+Luge

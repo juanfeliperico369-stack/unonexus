@@ -181,5 +181,5 @@ Ver `docs/SUGERENCIAS.md` (juego, reglas del libro físico, lanzamiento, anuncio
   Paquete, nombre, llave, web (`/eclipse/`) y caché propios.
 - **Repositorio**: `LICENSE` (todos los derechos reservados), `SECURITY.md`, `docs/LICENCIAS-TERCEROS.md` (fuentes:
   TeX Gyre Heros Cn = Titulos, Inter = Cuerpo, Courier Prime = Maquina, Playfair Display = Revista).
-- **Documentos**: `docs/BIBLIA.md`, `docs/legal/*`, `docs/MERCADO-Y-LANZAMIENTO.md` (+ `tools/simular-mercado.js`), `docs/RELEVO.md`.
+- **Documentos**: `docs/BIBLIA.md`, `docs/legal/*`, `docs/MERCADO-Y-LANZAMIENTO.md` (+ `tools/simular-lanzamiento.js`), `docs/RELEVO.md`.
 - **Nueva idea**: `ideas/cartas-para-historias/` (diseño, 50 cartas, 100 propósitos y prototipo).

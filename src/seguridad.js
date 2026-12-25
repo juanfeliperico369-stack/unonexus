@@ -111,9 +111,10 @@
     if (!obj(s) || !obj(s.J) || !M.MODOS[s.J.modo] || !obj(s.J.p) || !Array.isArray(s.J.jug)) return null;
     try {
       s.J.jug.forEach(j => { j.nombre = nombre(j.nombre); if (TIPOS.indexOf(j.tipo) < 0) j.tipo = 'bot'; });
+      if (s.J.cfg && s.J.cfg.reto) s.J.cfg.reto = M.sanearReto(s.J.cfg.reto);
       if (M.verificar(s.J).length) return null;
     } catch (e) { return null; }
-    return { J: s.J, locales: (Array.isArray(s.locales) ? s.locales : [0]).map(x => num(x)).filter(x => x >= 0 && x < s.J.jug.length), viendo: rango(s.viendo, 0, s.J.jug.length - 1, 0), cfg: obj(s.cfg) ? s.cfg : {}, prob: obj(s.prob) && /^[0-9]\.[0-2]$/.test(s.prob.id) ? { id: s.prob.id, gan: rango(s.prob.gan, 0, 99, 0), logrado: !!s.prob.logrado, dado: !!s.prob.dado } : null, reto: typeof s.reto === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.reto) ? s.reto : null };
+    return { J: s.J, locales: (Array.isArray(s.locales) ? s.locales : [0]).map(x => num(x)).filter(x => x >= 0 && x < s.J.jug.length), viendo: rango(s.viendo, 0, s.J.jug.length - 1, 0), cfg: obj(s.cfg) ? s.cfg : {}, prob: obj(s.prob) && Number.isInteger(s.prob.camp) && s.prob.camp > 0 && s.prob.camp <= 100 && obj(s.prob.m) ? { camp: s.prob.camp, logrado: !!s.prob.logrado, listo: !!s.prob.listo, m: { hecho: !!s.prob.m.hecho, puestas: rango(s.prob.m.puestas, 0, 99, 0), robos: rango(s.prob.m.robos, 0, 9999, 0), turnos: rango(s.prob.m.turnos, 0, 9999, 0), yo: rango(s.prob.m.yo, 0, 9, 0), rival: rango(s.prob.m.rival, 0, 9, 0) } } : obj(s.prob) && /^[0-9]\.[0-2]$/.test(s.prob.id) ? { id: s.prob.id, gan: rango(s.prob.gan, 0, 99, 0), logrado: !!s.prob.logrado, dado: !!s.prob.dado } : null, reto: typeof s.reto === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.reto) ? s.reto : null };
   }
   // Datos generales (récord, historial, anotador, logros, reto): estructura simple y textos acotados
   function plano(x, prof) {

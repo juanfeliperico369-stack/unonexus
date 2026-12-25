@@ -42,7 +42,7 @@
   // Experiencia para pasar del nivel n al n+1: empieza corta y crece despacio
   const cuesta = n => 50 + 5 * n;
   const entero = (x, a, b, d) => { x = Math.floor(Number(x)); return Number.isFinite(x) ? Math.max(a, Math.min(b, x)) : d; };
-  function vacio() { return { v: 1, xp: 0, nivel: 0, esencia: 0, items: {}, equipo: {}, caps: {}, completo: '', anuncios: 0, donante: 0, prologo: 0, fin: 0 }; }
+  function vacio() { return { v: 1, xp: 0, nivel: 0, esencia: 0, items: {}, equipo: {}, caps: {}, completo: '', anuncios: 0, donante: 0, prologo: 0, fin: 0, camp: {} }; }
   // Reconstruye el progreso con tipos y valores permitidos (sirve también para lo importado)
   function sanear(x) {
     const o = vacio(); if (!x || typeof x !== 'object') return o;
@@ -50,6 +50,7 @@
     Object.keys(x.items || {}).forEach(k => { if (POR_CLAVE[k]) o.items[k] = 1; });
     Object.keys(TIPOS).forEach(t => { const id = x.equipo && x.equipo[t]; if (typeof id === 'string' && (GRATIS.indexOf(t + ':' + id) >= 0 || POR_CLAVE[t + ':' + id])) o.equipo[t] = id; });
     Object.keys(x.caps || {}).slice(0, 60).forEach(k => { const c = x.caps[k]; if (/^\d{1,2}\.\d$/.test(k) && c) o.caps[k] = { h: c.h ? 1 : 0, o: c.o === 0 || c.o === 1 ? c.o : -1, r: c.r ? 1 : 0 }; });
+    Object.keys(x.camp || {}).slice(0, 120).forEach(k => { if (/^[1-9]\d?$|^100$/.test(k)) o.camp[k] = entero(x.camp[k], 0, 3, 0); }); // campaña: estrellas por nivel
     o.completo = x.completo === 'compra' || x.completo === 'web' ? x.completo : '';
     o.anuncios = entero(x.anuncios, 0, TOPE, 0); o.prologo = x.prologo ? 1 : 0; o.fin = x.fin ? 1 : 0; o.donante = entero(x.donante, 0, 1e4, 0);
     return o;

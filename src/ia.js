@@ -6,7 +6,7 @@
 
   // Cartas desconocidas para el jugador i (nivel 3 cuenta las vistas en mesa y las propias).
   function desconocidas(J, i, nivel) {
-    const pool = { caos: J.cfg.caos ? 2 : 0 }, els = M.elementos(J.modo);
+    const pool = { caos: J.cfg.caos ? 2 : 0 }, els = M.elemsDe(J);
     els.forEach(e => { pool[e] = M.POR_ELEMENTO; });
     if (nivel >= 3) {
       const resta = e => { if (pool[e] > 0) pool[e]--; };
@@ -28,7 +28,7 @@
     let q = f('caos');
     if (M.MODOS[J.modo].ataque) { // cuanto más grande la fusión, más difícil de cubrir
       const es = jg.k === 'fusion' ? jg.es : [jg.e];
-      return Math.min(0.99, es.reduce((s, t) => s * M.TODOS.reduce((a, x) => a + (M.VENCE[x][t] ? f(x) : 0), 0) * (es.length > 1 ? 1.1 : 1), 1));
+      return Math.min(0.99, es.reduce((s, t) => s * M.TODOS.reduce((a, x) => a + (M.VENCE[x][t] && pool[x] ? f(x) : 0), 0) * (es.length > 1 ? 1.1 : 1), 1));
     }
     if (jg.k === 'carta') {
       for (const a of M.ELEM) if (M.VENCE[a][jg.e]) q += f(a);

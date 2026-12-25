@@ -147,6 +147,12 @@
     const antes = JSON.stringify(J);
     M.aplicar(J, { t: 'jugar', ids: [0] }); M.aplicar(J, { t: 'jugar', ids: [99] }); M.aplicar(J, { t: 'xx' }); M.aplicar(J, null);
     ok(JSON.stringify(J) === antes, 'Acciones inválidas no cambian nada');
+    // Campaña: la mesa de un nivel (elementos, reparto, siembra y don)
+    J = M.crearJuego({ modo: 'ataque', semilla: 5, reto: { elems: ['fuego', 'agua', 'tierra', 'aire', 'madera'], mano: 5, siembra: ['fuego', 'madera'], don: ['aire', 'aire', 'aire'], sinEscudo: true }, jugadores: [{ nombre: 'A', tipo: 'humano' }, { nombre: 'B', tipo: 'bot', nivel: 1 }] });
+    ok(J.jug[0].mano.length === 5 && J.jug[0].mano.some(c => c.e === 'fuego') && J.jug[0].mano.some(c => c.e === 'madera'), 'Campaña: la mezcla debe venir en la mano');
+    ok(J.jug[1].mano.filter(c => c.e === 'aire').length >= 3, 'Campaña: el don del guardián');
+    ok(!M.verificar(J).length && !J.p.mazo.some(c => c.e === 'metal'), 'Campaña: solo los elementos del nivel');
+    if (raiz.Campana) { const K = raiz.Campana, x = K.nivel(100); ok(K.TOTAL === 100 && x.tipo === 'guardian', 'Campaña: cien niveles'); ok(K.cierra(x, { yo: 1, rival: 0 }, true, false).estrellas === 3, 'Campaña: tres estrellas al guardián'); }
     casos.total = total;
     return f;
   }

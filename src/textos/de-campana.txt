@@ -1,0 +1,98 @@
+Die hundert Mischungen
+Kampagne
+Hundert Level, hundert Mischungen
+Region {0}
+Gewinne 2 Runden gegen {0}
+Spiele 3-mal {0}
+Wirf {0}
+Verliere höchstens eine Runde
+Verliere keine
+Gewinne dieselbe Runde
+Gewinne, ohne selbst zu ziehen
+Gewinne in höchstens {0} Zügen
+{0} von {1} Sternen
+Level {0} von 100
+Die Karten der Mischung hast du schon auf der Hand. Ein Stern genügt zum Weitergehen.
+Jetzt gewinne die Runde
+Level geschafft
+Noch nicht
+Nächstes Level
+Zur Karte
+Noch einmal
+Level überspringen
+„Alles beginnt mit etwas, das brennt. Zeig mir, dass dich die Eile nicht verbrennt.“
+„Gut. Das Feuer kennt jetzt deinen Namen.“
+„Ohne Luft kein Feuer, und mit zu viel Luft auch keines. Finde das Maß.“
+„Du hast rechtzeitig geatmet. Das tut fast niemand.“
+„Misch mich, womit du willst. Ich werde immer wieder Wasser.“
+„Du hast mich besiegt. Morgen steigt die Flut wieder.“
+„Leg etwas auf mich und warte. Das ist meine ganze Technik.“
+„Guter Boden. Hier kann jetzt etwas wachsen.“
+„Ab hier hat der Tisch mehr als vier Seiten. Wachse langsam.“
+„Du hast dich gebogen und bist nicht gebrochen.“
+„Jedes Metall war einmal Stein, mit Geduld und Hitze. Zeig mir beides.“
+„Gute Härtung. Das sage ich selten.“
+„Nicht rennen. Was gefriert, ist nicht verloren: Es wartet, bis es dran ist.“
+„Du hast den See knacken lassen und bist nicht eingebrochen.“
+„Sieben hast du schon. Mit mir passiert alles auf einmal.“
+„Hundert Mischungen. Du hast sie alle geschafft. Caos lächelt und mischt von Neuem.“
+Kleine Hand
+Es werden 5 Karten verteilt.
+Große Hand
+Es werden 10 Karten verteilt.
+Doppelschlag
+Jede Fusion lässt eine Karte mehr ziehen.
+Kein Schild
+Metall schützt niemanden.
+Caos mischt mit
+Im Stapel sind 2 Caos-Karten.
+Gabe des Wächters
+Beginnt mit 3 Karten des eigenen Elements.
+Aschesturm
+Eruption
+Kohle
+Tauwetter
+Glutwolke
+Monsun
+Dampfkessel
+Destille
+Dichter Nebel
+Sonnensturm
+Schweißbrenner
+Tagundnachtgleiche
+Gespaltener Baum
+Sternschnuppe
+Lokomotive
+Härtung
+Winterfeuer
+Zyklon
+Sintflut
+Aquädukt
+Gletscher
+Sandsturm
+Meteorit
+Herbst
+Tundra
+Kompass
+Myzel
+Bergkristall
+Pflug
+Krypta
+Schlafender Samen
+Taucherglocke
+Nebelwald
+Batterie
+Sturmwurzel
+Komet
+Werft
+Eisbrecher
+Tau
+Blitzableiter
+Funke im Wind
+Weißer Sturm
+Flöte
+Schneidender Wind
+Verschneite Kiefer
+Telegraf
+Kristallzweig
+Schlitten

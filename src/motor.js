@@ -27,7 +27,13 @@
     'fuego+rayo': 'Plasma', 'fuego+metal': 'Forja', 'fuego+madera': 'Incendio', 'fuego+hielo': 'Choque térmico', 'rayo+tierra': 'Fulgurita', 'metal+tierra': 'Mina', 'madera+tierra': 'Bosque', 'hielo+tierra': 'Permafrost',
     'agua+rayo': 'Descarga', 'agua+metal': 'Óxido', 'agua+madera': 'Manglar', 'agua+hielo': 'Iceberg', 'aire+rayo': 'Aurora', 'aire+metal': 'Campanada', 'aire+madera': 'Polen', 'aire+hielo': 'Ventisca',
     'metal+rayo': 'Electroimán', 'madera+rayo': 'Astilla', 'hielo+rayo': 'Granizo', 'madera+metal': 'Hacha', 'hielo+metal': 'Filo helado', 'hielo+madera': 'Invierno' };
-  const TRIOS = { 'agua+fuego+tierra': 'Génesis', 'agua+aire+rayo': 'Supercelda', 'fuego+metal+rayo': 'Reactor', 'agua+madera+tierra': 'Selva', 'agua+aire+hielo': 'Era de hielo', 'aire+fuego+madera': 'Mar de fuego', 'fuego+metal+tierra': 'Volcán de hierro', 'hielo+metal+rayo': 'Superconductor' };
+  const TRIOS = { 'agua+fuego+tierra': 'Génesis', 'agua+aire+rayo': 'Supercelda', 'fuego+metal+rayo': 'Reactor', 'agua+madera+tierra': 'Selva', 'agua+aire+hielo': 'Era de hielo', 'aire+fuego+madera': 'Mar de fuego', 'fuego+metal+tierra': 'Volcán de hierro', 'hielo+metal+rayo': 'Superconductor',
+    'aire+fuego+tierra': 'Tormenta de ceniza', 'fuego+rayo+tierra': 'Erupción', 'fuego+madera+tierra': 'Carbón', 'fuego+hielo+tierra': 'Deshielo', 'agua+aire+fuego': 'Nube ardiente', 'agua+fuego+rayo': 'Monzón', 'agua+fuego+metal': 'Caldera', 'agua+fuego+madera': 'Alambique', 'agua+fuego+hielo': 'Niebla espesa',
+    'aire+fuego+rayo': 'Tormenta solar', 'aire+fuego+metal': 'Soplete', 'aire+fuego+hielo': 'Equinoccio', 'fuego+madera+rayo': 'Árbol partido', 'fuego+hielo+rayo': 'Estrella fugaz', 'fuego+madera+metal': 'Locomotora', 'fuego+hielo+metal': 'Temple', 'fuego+hielo+madera': 'Hoguera de invierno',
+    'agua+aire+tierra': 'Ciclón', 'agua+rayo+tierra': 'Diluvio', 'agua+metal+tierra': 'Acueducto', 'agua+hielo+tierra': 'Glaciar', 'aire+rayo+tierra': 'Tormenta de arena', 'aire+metal+tierra': 'Meteorito', 'aire+madera+tierra': 'Otoño', 'aire+hielo+tierra': 'Tundra', 'metal+rayo+tierra': 'Brújula', 'madera+rayo+tierra': 'Micelio',
+    'hielo+rayo+tierra': 'Cristal de roca', 'madera+metal+tierra': 'Arado', 'hielo+metal+tierra': 'Cripta', 'hielo+madera+tierra': 'Semilla dormida', 'agua+aire+metal': 'Campana de buzo', 'agua+aire+madera': 'Bosque de niebla', 'agua+metal+rayo': 'Batería', 'agua+madera+rayo': 'Raíz de tormenta', 'agua+hielo+rayo': 'Cometa',
+    'agua+madera+metal': 'Astillero', 'agua+hielo+metal': 'Rompehielos', 'agua+hielo+madera': 'Rocío', 'aire+metal+rayo': 'Pararrayos', 'aire+madera+rayo': 'Chispa al viento', 'aire+hielo+rayo': 'Tormenta blanca', 'aire+madera+metal': 'Flauta', 'aire+hielo+metal': 'Viento cortante', 'aire+hielo+madera': 'Pino nevado',
+    'madera+metal+rayo': 'Telégrafo', 'hielo+madera+rayo': 'Rama de cristal', 'hielo+madera+metal': 'Trineo' };
   const claveDe = es => es.slice().sort().join('+');
   const nombreFusion = es => es.length === 3 ? (TRIOS[claveDe(es)] || 'Súper combo') : (PARES[claveDe(es)] || 'Combo');
   // MODO COMBOS (documento, tabla literal). "vence" mezcla ids de combo y elementos sueltos.
@@ -52,7 +58,7 @@
     ataque: { n: 'Combos Ataque', min: 2, max: 6, mano: 8, tope: 12, caos: false, combos: true, ataque: true, desc: true, piso: false },
     solitario: { n: 'Solitario', min: 1, max: 1, mano: 3, tope: Infinity, caos: true, combos: false, desc: false, piso: false }
   };
-  const META = 10, DESCALIFICA = -5;
+  const META = 10, DESCALIFICA = -5, CANSA = 6;
 
   // ---------- azar reproducible (mulberry32, estado en J.rs) ----------
   function rnd(J) {
@@ -66,9 +72,16 @@
     return a;
   }
   const elementos = modo => (MODOS[modo] || {}).ataque ? TODOS : ELEM;
-  function crearMazo(conCaos, modo) {
+  // Campaña «Las cien mezclas»: cada nivel puede cambiar algo de la mesa de Combos Ataque (cfg.reto, ya saneado en crearJuego)
+  const elemsDe = J => (J.cfg.reto && J.cfg.reto.elems) || elementos(J.modo);
+  function sanearReto(x) {
+    if (!x || typeof x !== 'object') return null;
+    const lista = (a, n) => (Array.isArray(a) ? a.filter(e => TODOS.indexOf(e) >= 0).slice(0, n) : []), el = TODOS.filter(e => ELEM.indexOf(e) >= 0 || lista(x.elems, 8).indexOf(e) >= 0);
+    return { elems: el, mano: Math.max(4, Math.min(10, x.mano | 0 || 8)), golpe: x.golpe ? 1 : 0, sinEscudo: !!x.sinEscudo, siembra: lista(x.siembra, 4).filter(e => el.indexOf(e) >= 0), don: lista(x.don, 4).filter(e => el.indexOf(e) >= 0) };
+  }
+  function crearMazo(conCaos, modo, elems) {
     const m = []; let id = 0;
-    for (const e of elementos(modo)) for (let i = 0; i < POR_ELEMENTO; i++) m.push({ id: id++, e });
+    for (const e of elems || elementos(modo)) for (let i = 0; i < POR_ELEMENTO; i++) m.push({ id: id++, e });
     if (conCaos) { m.push({ id: id++, e: 'caos' }); m.push({ id: id++, e: 'caos' }); }
     return m;
   }
@@ -183,7 +196,8 @@
         // de la mesa, se saca una carta nueva del mazo. Por defecto solo en Combos (sin ella nadie gana en Combos).
         mesaLimpia: cfg.mesaLimpia != null ? !!cfg.mesaLimpia : true, // si todos pasan y vuelve a quien puso la carta: sale carta nueva
         // Cartas Caos: el Clásico y el Solitario permiten elegir jugar con ellas o sin ellas; Familiar y Combos no las usan.
-        caos: modo === 'solitario' || modo === 'clasico' ? cfg.caos !== false : M.caos,
+        caos: modo === 'solitario' || modo === 'clasico' ? cfg.caos !== false : M.caos || !!(M.ataque && cfg.reto && cfg.reto.caos),
+        reto: M.ataque ? sanearReto(cfg.reto) : null,
         caosRemate: !!cfg.caosRemate,                                   // Eclipse: Caos solo con 2 cartas o menos
         topeMano: cfg.topeMano > 0 ? Math.max(3, Math.min(9, cfg.topeMano | 0)) : 0   // Eclipse: tope de cartas en mano (0 = sin tope)
       },
@@ -226,12 +240,18 @@
       return J;
     }
     const act = activos(J);
-    p.mazo = barajar(J, crearMazo(J.cfg.caos, J.modo));
+    p.mazo = barajar(J, crearMazo(J.cfg.caos, J.modo, elemsDe(J)));
+    const reto = J.cfg.reto;
     if (J.inicia < 0) J.inicia = act[Math.floor(rnd(J) * act.length)];
     else if (J.jug[J.inicia].fuera) J.inicia = siguiente(J, J.inicia);
     const orden = []; let x = J.inicia;
     for (let k = 0; k < act.length; k++) { orden.push(x); x = siguiente(J, x); }
-    for (let r = 0; r < M.mano; r++) for (const i of orden) J.jug[i].mano.push(p.mazo.pop());
+    if (reto) { // la campaña siembra: tú recibes las cartas de la mezcla; el guardián, las de su don
+      const sembrar = (i, es) => es.forEach(e => { let k = p.mazo.length - 1; while (k >= 0 && p.mazo[k].e !== e) k--; if (k >= 0 && J.jug[i]) J.jug[i].mano.push(p.mazo.splice(k, 1)[0]); });
+      sembrar(0, reto.siembra); sembrar(1, reto.don);
+    }
+    const cuantas = reto ? reto.mano : M.mano;
+    for (let r = 0; r < cuantas; r++) for (const i of orden) if (J.jug[i].mano.length < cuantas) J.jug[i].mano.push(p.mazo.pop());
     p.mesa.push(voltearInicial(J, p.mazo));
     p.turno = J.inicia;
     return J;
@@ -347,15 +367,17 @@
   function atacar(J, i, jg, ev) {
     const p = J.p, sig = siguiente(J, i), hay = e => jg.es.indexOf(e) >= 0;
     const blancos = jg.es.length === 3 ? activos(J).filter(x => x !== i) : [sig];
+    const escudo = x => !(J.cfg.reto && J.cfg.reto.sinEscudo) && J.jug[x].mano.some(c => c.e === 'metal');
     ev.golpes = blancos.filter(x => x !== i).map(x => {
-      const r = J.jug[x], g = { p: x, n: 0, escudo: r.mano.some(c => c.e === 'metal') };
+      const r = J.jug[x], g = { p: x, n: 0, escudo: escudo(x) };
       if (g.escudo) return g;
-      const n = Math.max(0, Math.min((jg.es.length - 1) + (x === sig && hay('rayo') ? 1 : 0), tope(J) - r.mano.length, p.mazo.length));
+      if (J.cfg.reto && (p.turnos || 0) >= CANSA * activos(J).length) return g; // campaña: a las seis vueltas la mesa se cansa y los golpes ya no hacen robar
+      const n = Math.max(0, Math.min((jg.es.length - 1) + (J.cfg.reto ? J.cfg.reto.golpe : 0) + (x === sig && hay('rayo') ? 1 : 0), tope(J) - r.mano.length, p.mazo.length));
       for (let k = 0; k < n; k++) r.mano.push(p.mazo.pop());
       g.n = n;
       return g;
     });
-    if (hay('hielo') && sig !== i && !J.jug[sig].mano.some(c => c.e === 'metal')) { p.helado = sig; ev.helado = sig; }
+    if (hay('hielo') && sig !== i && !escudo(sig)) { p.helado = sig; ev.helado = sig; }
     const mano = J.jug[i].mano;
     if (hay('madera') && mano.length > 1) {
       const cuenta = {}; mano.forEach(c => { cuenta[c.e] = (cuenta[c.e] || 0) + 1; });
@@ -493,14 +515,14 @@
     p.mazo.forEach(c => ids.push(c.id));
     p.mesa.forEach(m => (m.ids || []).forEach(id => ids.push(id)));
     if (p.rival) { p.rival.mazo.forEach(c => ids.push(c.id)); p.rival.apartadas.forEach(c => ids.push(c.id)); }
-    const total = totalMazo(J.cfg.caos, J.modo);
+    const total = elemsDe(J).length * POR_ELEMENTO + (J.cfg.caos ? 2 : 0);
     if (ids.length !== total) e.push('Cartas totales ' + ids.length + ' ≠ ' + total);
     if (new Set(ids).size !== ids.length) e.push('Carta duplicada');
     J.jug.forEach((j, i) => {
       if (Number.isFinite(M.tope) && j.mano.length > M.tope) e.push(j.nombre + ' supera el tope: ' + j.mano.length);
       if (j.fuera && p.fase !== 'fin' && j.mano.length) e.push(j.nombre + ' está fuera y tiene cartas');
       if (M.piso && j.puntos < 0) e.push(j.nombre + ' bajo 0 en Familiar');
-      if (!M.caos && J.modo !== 'solitario' && j.mano.some(c => c.e === 'caos')) e.push('Caos en modo sin Caos');
+      if (!J.cfg.caos && J.modo !== 'solitario' && j.mano.some(c => c.e === 'caos')) e.push('Caos en modo sin Caos');
       if (!Number.isFinite(j.puntos)) e.push('Puntos no numéricos');
       if (i === p.turno && j.fuera && p.fase !== 'fin') e.push('Turno de un descalificado');
     });
@@ -513,7 +535,7 @@
   }
 
   const Motor = {
-    ELEM, NUEVOS, TODOS, POR_ELEMENTO, elementos, totalMazo, PARES, TRIOS, nombreFusion, NOMBRE, VENCE, COMBOS, COMBO_DE, MODOS, META, DESCALIFICA,
+    ELEM, NUEVOS, TODOS, POR_ELEMENTO, elementos, elemsDe, sanearReto, totalMazo, PARES, TRIOS, nombreFusion, NOMBRE, VENCE, COMBOS, COMBO_DE, MODOS, META, DESCALIFICA,
     crearJuego, nuevaPartida, acciones, esValida, aplicar, vista, verificar,
     cima, siguiente, activos, formarJugada, vence, jugadasValidas, castigo, puntuarPartida, crearMazo, rnd
   };

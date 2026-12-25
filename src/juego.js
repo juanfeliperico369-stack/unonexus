@@ -89,7 +89,7 @@
       (solo ? '<div class="datos"><span>1 jugador</span><span>3 cartas</span><span>Sin puntos</span></div>' + '<label class="tg"><span>Con las 2 cartas Caos</span><input type="checkbox" data-c="caos"' + (U.NP.caos ? ' checked' : '') + '></label>'
         : '<div class="rivs">' + fila.map((n, i) => '<button data-a="otroRival" data-i="' + i + '" aria-label="Cambiar rival">' + C.cara(n, 'calma') + '<small>' + esc(n) + '</small></button>').join('') + '</div><div class="paso-r"><button class="mini-btn" data-a="menosR" aria-label="Menos rivales"' + (fila.length <= Math.max(1, MD.min - 1) ? ' disabled' : '') + '>−</button><b>' + (fila.length + 1) + ' jugadores</b><button class="mini-btn" data-a="masR" aria-label="Más rivales"' + (fila.length >= MD.max - 1 ? ' disabled' : '') + '>+</button></div>' +
         '<div class="chips">' + [1, 2, 3].map(n => '<button class="chip' + ((AJ.dif || 2) === n ? ' on' : '') + '" data-a="dif" data-v="' + n + '">' + U.nivelTxt[n] + '</button>').join('') + '</div>') +
-      '<button class="btn rj grande" data-a="rapida">Jugar</button><div class="fila-btn"><button class="btn" data-a="nueva">A tu manera</button><button class="btn" data-a="reglas">Reglas</button></div></div></div></div>';
+      (modo === 'ataque' && EXTRA.campana ? EXTRA.campana() : '') + '<button class="btn rj grande" data-a="rapida">Jugar</button><div class="fila-btn"><button class="btn" data-a="nueva">A tu manera</button><button class="btn" data-a="reglas">Reglas</button></div></div></div></div>';
   };
   EXTRA.rapida = () => {
     const caos = modo !== 'solitario' || U.NP.caos;
@@ -118,7 +118,7 @@
       H.TIERRAS.map((x, k) => '<button role="tab" aria-selected="' + (k === verT) + '" class="' + (k === verT ? 'on' : '') + (PR.todoAbierto() || PR.P.nivel >= k * 10 ? '' : ' cerrada') + ([0, 1, 2].every(c => resuelto(k, c)) ? ' hecha' : '') + '" style="--mc:' + colorT(k) + '" data-a="verTemp" data-v="' + k + '" aria-label="' + x[0] + '">' + (k + 1) + '</button>').join('') + '</div>' +
       (verT === 0 ? '<button class="fila-cap" data-a="capitulo" data-v="pro"><span class="num">0</span><b>' + H.PROLOGO[0] + '</b><small>Prólogo</small></button>' : '') +
       [0, 1, 2].map(c => { const x = H.cap(verT, c), ok = abierto(verT, c), r = resuelto(verT, c); return '<button class="fila-cap' + (r ? ' hecho' : '') + '" data-a="capitulo" data-v="' + x.id + '"' + (ok ? '' : ' disabled') + '><span class="num">' + (r ? '✓' : c + 1) + '</span><b>' + (ok || abre ? x.titulo : '···') + '</b><small>' + (ok ? r ? 'Resuelto' : 'Leer y jugar' : PR.P.nivel < H.nivelDe(verT, c) ? 'Nivel ' + H.nivelDe(verT, c) : 'Resuelve el anterior') + '</small></button>'; }).join('') +
-      (verT === 9 && (PR.P.fin || PR.todoAbierto()) ? '<button class="fila-cap" data-a="capitulo" data-v="fin"><span class="num">∞</span><b>' + H.FINALES[H.final(PR.P.caps)][0] + '</b><small>Final</small></button>' : '') + taoHTML() + '<button class="btn" data-a="codice">Códice <small>' + cuantos() + ' de 40 datos</small></button></div></div></div>';
+      (verT === 9 && (PR.P.fin || PR.todoAbierto()) ? '<button class="fila-cap" data-a="capitulo" data-v="fin"><span class="num">∞</span><b>' + H.FINALES[H.final(PR.P.caps)][0] + '</b><small>Final</small></button>' : '') + taoHTML() + (EXTRA.campana ? EXTRA.campana() : '') + '<button class="btn" data-a="codice">Códice <small>' + cuantos() + ' de 40 datos</small></button></div></div></div>';
   };
   const dato = (t, k) => PR.todoAbierto() || (k < 3 ? resuelto(t, k) : [0, 1, 2].every(c => resuelto(t, c)));
   const cuantos = () => H.DATOS.reduce((s, d, t) => s + d.filter((_, k) => dato(t, k)).length, 0);
@@ -145,7 +145,7 @@
   function empezarProblema(id) { const [t, c] = id.split('.').map(Number), x = H.cap(t, c); U.iniciar({ modo: x.p.modo, jugadores: [{ nombre: AJ.nombre, tipo: 'humano' }].concat(x.p.rivales.map(n => ({ nombre: n, tipo: 'bot', nivel: x.p.dif }))), dir: 0 }, null, { prob: { id, gan: 0, logrado: false }, lugar: x.lugar }); }
   EXTRA.repetir = pr => empezarProblema(pr.id);
   EXTRA.lugarDe = pr => { const [t, c] = pr.id.split('.').map(Number); return H.cap(t, c).lugar; };
-  const deProb = () => { const G = U.G; if (!G || !G.prob) return null; const [t, c] = G.prob.id.split('.').map(Number); return { G, pr: G.prob, x: H.cap(t, c), t, c }; };
+  const deProb = () => { const G = U.G; if (!G || !G.prob || !G.prob.id) return null; const [t, c] = G.prob.id.split('.').map(Number); return { G, pr: G.prob, x: H.cap(t, c), t, c }; };
   EXTRA.meta = () => { const d = deProb(); if (!d) return ''; const n = d.x.p.meta === 'cierra' || d.x.p.meta === 'campeon' ? '' : ' ' + Math.min(d.pr.gan, d.x.p.dato) + '/' + d.x.p.dato; return '<div class="meta' + (d.pr.logrado ? ' si' : '') + '"><span>' + metaTxt(d.x.p) + '</span><b>' + (d.pr.logrado ? '✓' : n) + '</b></div>'; };
   on('evento', (ev, v) => {
     const d = deProb(); if (!d || !ev || ev.t !== 'jugar' || !U.mio(ev.p) || d.pr.logrado) return;
