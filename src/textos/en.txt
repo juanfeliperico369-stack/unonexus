@@ -482,14 +482,14 @@ No title
 Ember
 Lava
 Wave
-Zephyr
+Céfiro
 Gust
 Haze
 Mist
-Root
+Raíz
 Rock
 Moss
-Spark
+Centella
 Anvil
 Bark
 Iceberg
@@ -700,3 +700,62 @@ It wasn't me. It was you
 Here I am
 The end already began
 See you earlier
+Plasma
+Wildfire
+Thermal shock
+Fulgurite
+Mine
+Forest
+Permafrost
+Mangrove
+Bell toll
+Blizzard
+Electromagnet
+Frozen edge
+Genesis
+Jungle
+Ice age
+Iceberg
+Original
+Card back
+real cards
+Streak ×{0}
+Players ({0} of {1}–{2})
+Beats everything and ends the round: +5
+Here it is a finisher: only play it with 2 cards or fewer
+Same decks for everyone today: you against Ígnea, Marea and Céfiro, in Classic mode
+best {0}
+you {0} — deck {1}
+The table is reshuffled
+Back to the story
+Erase all your progress and start over
+Complete edition
+Room closed
+Open your hand
+Community
+Buy it to support us
+Donate
+It's optional and doesn't change the game
+Ending
+Fire, water, earth, air and Caos. Free and offline
+Thank you, it's yours
+Play it again
+Purchases work once you install the game from the store
+You have it
+Restore purchases
+Solved
+Solve the previous one
+Skip the problem
+Season {0} opens
+Do you like it
+A small donation pays for a lot of drawing and code
+One single purchase of {0}: everything in the game and no ads
+See the shop
+Back to the beginning
+Everything is yours now. The end looks a lot like the beginning
+It's yours. Thank you for the support
+one time
+no ads
+Player {0}
+Not enough essence
+You already have it

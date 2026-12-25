@@ -24,7 +24,7 @@
   };
   // FUSIONES de Combos Ataque: cualquier par de elementos distintos es un combo; tres distintos, un súper combo.
   const PARES = { 'aire+fuego': 'Oxígeno maligno', 'agua+tierra': 'Lodo', 'fuego+tierra': 'Fogata máxima', 'agua+fuego': 'Evaporación masiva', 'aire+tierra': 'Vendaval', 'agua+aire': 'Tormenta',
-    'fuego+rayo': 'Plasma', 'fuego+metal': 'Forja', 'fuego+madera': 'Incendio', 'fuego+hielo': 'Choque térmico', 'rayo+tierra': 'Fulgurita', 'metal+tierra': 'Veta', 'madera+tierra': 'Bosque', 'hielo+tierra': 'Permafrost',
+    'fuego+rayo': 'Plasma', 'fuego+metal': 'Forja', 'fuego+madera': 'Incendio', 'fuego+hielo': 'Choque térmico', 'rayo+tierra': 'Fulgurita', 'metal+tierra': 'Mina', 'madera+tierra': 'Bosque', 'hielo+tierra': 'Permafrost',
     'agua+rayo': 'Descarga', 'agua+metal': 'Óxido', 'agua+madera': 'Manglar', 'agua+hielo': 'Iceberg', 'aire+rayo': 'Aurora', 'aire+metal': 'Campanada', 'aire+madera': 'Polen', 'aire+hielo': 'Ventisca',
     'metal+rayo': 'Electroimán', 'madera+rayo': 'Astilla', 'hielo+rayo': 'Granizo', 'madera+metal': 'Hacha', 'hielo+metal': 'Filo helado', 'hielo+madera': 'Invierno' };
   const TRIOS = { 'agua+fuego+tierra': 'Génesis', 'agua+aire+rayo': 'Supercelda', 'fuego+metal+rayo': 'Reactor', 'agua+madera+tierra': 'Selva', 'agua+aire+hielo': 'Era de hielo', 'aire+fuego+madera': 'Mar de fuego', 'fuego+metal+tierra': 'Volcán de hierro', 'hielo+metal+rayo': 'Superconductor' };

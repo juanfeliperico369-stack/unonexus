@@ -14,7 +14,7 @@
       ES = (TXT.es || '').split('\n');
       ES.forEach((t, k) => {
         if (t.indexOf('{0}') < 0) { if (!DIC.has(t.toLowerCase())) DIC.set(t.toLowerCase(), k); return; }
-        PLANTILLAS.push({ k, n: t.replace(/\{\d\}/g, '').length, re: new RegExp('^' + t.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{\d\}(?=\S|$)|\{\d\}/g, '(.+?)') + '$', 'i') });
+        PLANTILLAS.push({ k, n: t === '{0} de {1}' ? 0 : t.replace(/\{\d\}/g, '').length, re: new RegExp('^' + t.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{\d\}(?=\S|$)|\{\d\}/g, '(.+?)') + '$', 'i') });
       });
       PLANTILLAS.sort((a, b) => b.n - a.n);
     }
@@ -58,7 +58,8 @@
     if (prof > 8 || !LETRAS.test(s)) return s;
     const sub = x => traducir(x, prof + 1);
     if (s.indexOf('\n') >= 0) return s.split('\n').map(sub).join('\n');
-    const d = DIC.get(s.toLowerCase()); if (d != null && SAL[d] && I18N.U.add(d)) return caso(s, ES[d], SAL[d]);
+    const d = DIC.get(s.toLowerCase()); if (d != null && SAL[d]) return caso(s, ES[d], SAL[d]);
+    let q = s.match(/^(.+?) \(([^()]+)\)$/); if (q && DIC.has(q[1].toLowerCase())) return sub(q[1]) + ' (' + sub(q[2]) + ')';
     if (s[0] === '«') { const pp = patron(s, sub); if (pp != null) return pp; }
     const b = s.match(BORDE);
     if (b && (b[1] || b[3]) && b[2]) {
@@ -70,7 +71,7 @@
     const p2 = patron(s2, sub);
     if (p2 != null) return (b ? b[1].replace(/[¡¿]/g, '') : '') + p2 + (b ? b[3] : '');
     const borde = x => (b ? b[1].replace(/[¡¿]/g, '') : '') + x + (b ? b[3] : '');
-    let q = s2.match(VERBO);
+    q = s2.match(VERBO);
     if (q) { const f = ORDEN_VO[CODIGOS[L]], v = sub(q[1]), o = sub(q[2]); return borde(f ? f(v, o) : v + ' ' + o); }
     if (/^\p{L}+(\+\p{L}+)+$/u.test(s2)) return borde(s2.split('+').map(sub).join('+'));
     if ((q = s2.match(/^(.+?) \(([^()]+)\)$/))) return borde(sub(q[1]) + ' (' + sub(q[2]) + ')');
@@ -133,7 +134,7 @@
     obs.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATRS });
   }
   const I18N = {
-    CODIGOS, IDIOMAS, FALTAN, U: new Set(),
+    CODIGOS, IDIOMAS, FALTAN,
     get idioma() { return CODIGOS[L]; },
     t: s => T(s),
     poner(c) {
@@ -144,7 +145,7 @@
       document.documentElement.lang = CODIGOS[L];
       if (document.body) { vigilar(); retraducir(); }
     },
-    traducir: (s, c) => { const a = L; L = Math.max(0, CODIGOS.indexOf(c)); const r = L ? traducir(s, 0) : s; L = a; return r; }
+    traducir: (s, c) => { const a = L; L = Math.max(0, CODIGOS.indexOf(c)); preparar(CODIGOS[L]); const r = L ? traducir(s, 0) : s; L = a; preparar(CODIGOS[L]); return r; }
   };
   // Los diálogos del sistema también
   if (typeof window !== 'undefined' && window.confirm) {

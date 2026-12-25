@@ -177,7 +177,7 @@
     '<div class="fila-btn"><button class="btn" data-a="exportar">Exportar</button><button class="btn" data-a="importar">Importar</button></div><input type="file" id="archivo" accept=".json,application/json" class="oculto">' +
     '<button class="btn" data-a="borrar">Borrar todo y empezar de cero</button>' +
     '<h3 class="tit">Bot de pruebas</h3><button class="btn ms" data-a="autoprueba">Ejecutar bot de pruebas</button>' +
-    '<p class="nota">Privacidad: el juego no tiene cuentas ni analítica y no envía tu partida a ningún servidor. En las tiendas, los anuncios y las compras los maneja la tienda. Política completa: juanfeliperico369-stack.github.io/unonexus/privacidad.html</p>' +
+    '<p class="nota">Privacidad: el juego no tiene cuentas ni analítica y no envía tu partida a ningún servidor. En las tiendas, los anuncios y las compras los maneja la tienda.</p><p class="nota">Política completa: juanfeliperico369-stack.github.io/unonexus/privacidad.html</p>' +
     '<p class="maq">' + (EDICION === 'pago' ? 'Edición completa' : 'Edición libre') + ' · v' + VERSION + '</p></div></div>';
 
   function historialHTML() {
@@ -411,7 +411,7 @@
   // ---------- texto del cartel ----------
   function textoEvento(ev, v) {
     const t = textoEvento0(ev, v);
-    return ev && ev.rebarajado ? t + ' · <b>SE BARAJA LA MESA</b> (' + ev.rebarajado + ' CARTAS AL MAZO)' : t;
+    return ev && ev.rebarajado ? t + ' · <b>SE BARAJA LA MESA</b> (+' + ev.rebarajado + ')' : t;
   }
   function textoEvento0(ev, v) {
     const n = i => i >= 0 && v.jug[i] ? esc(v.jug[i].nombre).toUpperCase() : 'MESA';
@@ -421,7 +421,7 @@
     }
     if (ev.t === 'jugar') {
       const j = ev.jugada;
-      if (j.k === 'caos') return n(ev.p) + ' LANZA <b>CAOS</b>: ¡FINAL TOTAL!';
+      if (j.k === 'caos') return n(ev.p) + ': <b>CAOS</b> · ¡FINAL TOTAL!';
       if (j.k === 'combo') return n(ev.p) + ': <b>' + nombreJugada(j) + '</b> VENCE A ' + nombreJugada(ev.sobre);
       if (j.k === 'fusion') return n(ev.p) + ': <b>' + nombreJugada(j) + '</b> VENCE A ' + nombreJugada(ev.sobre) + (ev.golpes || []).filter(g => g.escudo || g.n > 0).map(g => ' · ' + n(g.p) + (g.escudo ? ': ESCUDO DE METAL' : ' +' + g.n)).join('') +
         (ev.helado != null ? ' · ' + n(ev.helado) + ': CONGELADO' : '') + (ev.brota ? ' · LA MADERA RECOGE UNA CARTA' : '');
@@ -429,7 +429,7 @@
       return n(ev.p) + ': <b>' + NOM(j.e) + '</b> ' + vb.toUpperCase() + ' ' + nombreJugada(ev.sobre);
     }
     if (ev.t === 'robar') return n(ev.p) + ': SIN SALIDA, ROBA ' + ev.n;
-    if (ev.t === 'pasar') return (ev.robo ? n(ev.p) + ': CEDE EL TURNO' : n(ev.p) + ': PASA') + (ev.limpia ? ' · MESA LIMPIA: SALE <b>' + NOM(ev.limpia) + '</b>' : '');
+    if (ev.t === 'pasar') return (ev.robo ? n(ev.p) + ': CEDE EL TURNO' : n(ev.p) + ': PASA') + (ev.limpia ? ' · MESA LIMPIA: SALE ' + NOM(ev.limpia) : '');
     if (ev.t === 'apartar') return 'EL MAZO SACA ' + NOM(ev.carta.e) + (ev.sobre && ev.sobre.e === ev.carta.e ? ': REPETIDA' : ': NO SE SOBREPONE A ' + nombreJugada(ev.sobre)) + ', SE APARTA · <b>SIGUES TÚ</b>';
     if (ev.t === 'agotado') return 'EL MAZO SE AGOTÓ';
     return '';
@@ -519,7 +519,7 @@
       '<div class="msup"><button data-a="menuMesa" aria-label="Menú">☰</button><span class="t">PARTIDA ' + v.np + ' · ' + MD.n + (v.modo === 'solitario' ? '' : ' · META 10') + (G && G.red ? ' · LAN' : '') + '</span>' + (MD.combos ? '<button data-a="verCombos" aria-label="Tabla de combos">⁂</button>' : '<button data-a="verVence" aria-label="Quién vence a quién">?</button>') + '<span class="dir" aria-label="Dirección">' + dirTxt + '</span></div>' +
       '<div class="rivales' + (solo ? ' solo' : '') + (n > 5 ? ' muchos' : '') + '">' + zonaRival + '</div>' +
       (G && G.prob && EXTRA.meta ? EXTRA.meta(v) : '') +
-      '<div class="centro"><div class="tablero">' + E.tapete(PR.equipado('tapete')) + '<div class="mazo">' + mazo + '</div><div class="pila">' + pila + '<span class="cnt">' + (solo ? 'MESA · ' + v.mesaN + 'ª' : 'MESA') + '</span></div></div>' +
+      '<div class="centro"><div class="tablero">' + E.tapete(PR.equipado('tapete')) + '<div class="mazo">' + mazo + '</div><div class="pila">' + pila + '<span class="cnt">' + (solo ? 'MESA · ' + v.mesaN : 'MESA') + '</span></div></div>' +
       '<div class="cartel">' + textoEvento(G ? G.ultimo : null, v) + '</div></div>' +
       '<div class="abajo"><div class="pista">' + pista + '</div><div class="yo' + (miTurno ? ' turno' : '') + '">' + C.cara(PR.equipado('avatar'), animoYo) + '<span class="quien"><b data-no-tr>' + esc(yoJ.nombre) + '</b><small>' + (v.modo === 'solitario' ? '' : '★' + yoJ.ganadas + miRacha) + (miTurno ? ' TU TURNO' : '') + '</small></span><span class="pts">' + info + '</span></div>' +
       '<div class="mano' + (muchas ? ' muchas' : '') + (miTurno ? '' : ' espera') + '" style="--n:' + Math.min(v.mano.length, 7) + '">' + mano + '</div>' +

@@ -700,3 +700,62 @@ No fui yo. Fuiste tú
 Aquí estoy
 El final ya empezó
 Nos vemos antes
+Plasma
+Incendio
+Choque térmico
+Fulgurita
+Mina
+Bosque
+Permafrost
+Manglar
+Campanada
+Ventisca
+Electroimán
+Filo helado
+Génesis
+Selva
+Era de hielo
+Iceberg
+Original
+Reverso
+cartas físicas
+Racha ×{0}
+Jugadores ({0} de {1}–{2})
+Vence a todo y termina la partida: +5
+Aquí es un remate: solo se lanza cuando te quedan 2 cartas o menos
+Las mismas barajas para todos hoy: tú contra Ígnea, Marea y Céfiro, en modo clásico
+mejor {0}
+tú {0} — mazo {1}
+Se baraja la mesa
+Volver a la historia
+Borrar todo tu progreso y empezar de cero
+Edición completa
+Sala cerrada
+Abrir la mano
+Comunidad
+Cómpralo para apoyarnos
+Donar
+Es opcional y no cambia el juego
+Final
+Fuego, agua, tierra, aire y Caos. Gratis y sin internet
+Gracias, ya es tuyo
+Jugarlo otra vez
+Las compras se activan al instalar el juego desde la tienda
+Lo tienes
+Restaurar compras
+Resuelto
+Resuelve el anterior
+Saltar el problema
+Se abre la temporada {0}
+Te gusta
+Una donación pequeña paga mucho tiempo de dibujo y código
+Una sola compra de {0}: todo lo del juego y sin anuncios
+Ver la tienda
+Volver al principio
+Ya es tuyo todo. El final se parece mucho al principio
+Ya es tuyo. Gracias por apoyar
+una vez
+sin anuncios
+Jugador {0}
+Te falta esencia
+Ya lo tienes

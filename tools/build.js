@@ -17,18 +17,26 @@ const edicion = opt('edicion') === 'pago' ? 'pago' : 'normal';
 const variante = opt('variante') === 'eclipse' ? 'eclipse' : 'original';
 const ECL = variante === 'eclipse';
 const canal = ['web', 'play', 'ios', 'pago'].includes(opt('canal')) ? opt('canal') : edicion === 'pago' ? 'pago' : 'web';
-// Textos: src/textos/es.txt manda; cada idioma debe tener los mismos renglones y las mismas plantillas
+// Textos: cada idioma tiene dos archivos en src/textos/, xx.txt (la interfaz) y xx-historia.txt (la historia).
+// Los de «es» mandan: los demás llevan los mismos renglones, en el mismo orden, y las mismas plantillas {0}
 const TEXTOS = {};
-fs.readdirSync(src('textos')).filter(f => /^[a-z]{2}\.txt$/.test(f)).forEach(f => { TEXTOS[f.slice(0, 2)] = leer('textos/' + f).replace(/\n+$/, ''); });
 {
-  const es = TEXTOS.es.split('\n');
-  Object.keys(TEXTOS).forEach(c => { const l = TEXTOS[c].split('\n'); if (l.length !== es.length) throw new Error('textos/' + c + '.txt tiene ' + l.length + ' renglones y es.txt ' + es.length);
-    l.forEach((t, k) => { const q = x => (x.match(/\{\d\}/g) || []).sort().join(); if (!t.trim() || q(t) !== q(es[k])) throw new Error('textos/' + c + '.txt:' + (k + 1) + ' no corresponde a «' + es[k] + '»: ' + t); }); });
+  const PARTES = ['', '-historia'], partir = f => leer('textos/' + f + '.txt').replace(/\n+$/, '').split('\n');
+  const plantillas = x => (x.match(/\{\d\}/g) || []).sort().join();
+  fs.readdirSync(src('textos')).filter(f => /^[a-z]{2}\.txt$/.test(f)).forEach(f => {
+    const c = f.slice(0, 2);
+    TEXTOS[c] = PARTES.map(p => {
+      const es = partir('es' + p), l = partir(c + p);
+      if (l.length !== es.length) throw new Error('textos/' + c + p + '.txt tiene ' + l.length + ' renglones y es' + p + '.txt ' + es.length);
+      l.forEach((t, k) => { if (!t.trim() || plantillas(t) !== plantillas(es[k])) throw new Error('textos/' + c + p + '.txt:' + (k + 1) + ' no corresponde a «' + es[k] + '»: ' + t); });
+      return l.join('\n');
+    }).join('\n');
+  });
 }
 const js = 'window.NEXUS_TEXTOS = ' + JSON.stringify(TEXTOS) + ';\n' + ORDEN.map(f => '/* ===== ' + f + ' ===== */\n' + leer(f)).join('\n');
 if (/<\/script/i.test(js)) throw new Error('El JS contiene </script>');
 const ICONO_DATA = '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Ccircle cx=\'50\' cy=\'50\' r=\'46\' fill=\'%23efe9d6\' stroke=\'%23000\' stroke-width=\'6\'/%3E%3Ccircle cx=\'62\' cy=\'38\' r=\'16\' fill=\'%23000\'/%3E%3Ccircle cx=\'38\' cy=\'60\' r=\'11\' fill=\'%23fff\' stroke=\'%23000\' stroke-width=\'4\'/%3E%3C/svg%3E">';
-const DESC = 'Piedra, papel o tijera a nivel elemental y cósmico. Juego de cartas rápido y adictivo: Fuego, Tierra, Agua, Aire y Caos. Gratis, sin internet.';
+const DESC = 'Un duelo de elementos en tinta y papel: Fuego, Agua, Tierra, Aire y Caos. Seis modos, una historia jugable y todo se gana jugando. Gratis y sin internet.';
 const HEAD_WEB = [
   '<link rel="manifest" href="manifest.webmanifest">',
   '<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">',
@@ -72,7 +80,7 @@ if (web) {
   fs.writeFileSync(path.join(D, 'manifest.webmanifest'), JSON.stringify({
     id: './', name: ECL ? 'NEXUS CAOS ECLIPSE' : 'NEXUS CAOS', short_name: ECL ? 'Caos Eclipse' : 'Nexus Caos', description: DESC, lang: 'es', dir: 'ltr',
     start_url: './', scope: './', display: 'standalone', orientation: 'any',
-    background_color: '#efe9d6', theme_color: '#164a64', categories: ['games', 'entertainment'],
+    background_color: '#0d0b0a', theme_color: '#0d0b0a', categories: ['games', 'entertainment'],
     icons: [
       { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
       { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },

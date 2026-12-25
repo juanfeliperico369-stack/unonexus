@@ -482,14 +482,14 @@ Sem título
 Brasa
 Lava
 Onda
-Zéfiro
+Céfiro
 Rajada
 Bruma
 Névoa
-Raiz
+Raíz
 Rocha
 Musgo
-Centelha
+Centella
 Bigorna
 Casca
 Iceberg
@@ -700,3 +700,62 @@ Não fui eu. Foi você
 Aqui estou
 O fim já começou
 Até antes
+Plasma
+Incêndio
+Choque térmico
+Fulgurito
+Mina
+Floresta
+Permafrost
+Manguezal
+Badalada
+Nevasca
+Eletroímã
+Lâmina gelada
+Gênesis
+Selva
+Era do gelo
+Iceberg
+Original
+Verso
+cartas físicas
+Sequência ×{0}
+Jogadores ({0} de {1}–{2})
+Vence tudo e termina a rodada: +5
+Aqui é um golpe final: só se joga com 2 cartas ou menos
+Os mesmos baralhos para todos hoje: você contra Ígnea, Marea e Céfiro, no modo clássico
+melhor {0}
+você {0} — baralho {1}
+A mesa é embaralhada
+Voltar à história
+Apagar todo o seu progresso e começar do zero
+Edição completa
+Sala fechada
+Abrir a mão
+Comunidade
+Compre para nos apoiar
+Doar
+É opcional e não muda o jogo
+Final
+Fogo, água, terra, ar e Caos. Grátis e sem internet
+Obrigado, já é seu
+Jogar de novo
+As compras são ativadas ao instalar o jogo pela loja
+Você tem
+Restaurar compras
+Resolvido
+Resolva o anterior
+Pular o problema
+A temporada {0} se abre
+Está gostando
+Uma pequena doação paga muito tempo de desenho e código
+Uma única compra de {0}: tudo do jogo e sem anúncios
+Ver a loja
+Voltar ao começo
+Tudo já é seu. O fim se parece muito com o começo
+Já é seu. Obrigado pelo apoio
+uma vez
+sem anúncios
+Jogador {0}
+Falta essência
+Você já tem

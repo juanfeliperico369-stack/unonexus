@@ -166,7 +166,7 @@
     const x = r.resultado, R = window.Seguro.importar('retoRacha', LS.get('retoRacha', null)) || { dias: 0 };
     const linea = x.campeon ? '👑 Campeón en ' + x.partidas + ' partidas · ' + x.puntos + ' pts'
       : x.fuera ? '💀 Descalificado en la partida ' + x.partidas
-      : (x.puesto === 2 ? '🥈' : x.puesto === 3 ? '🥉' : '✦') + ' ' + x.puesto + '.º lugar · ' + x.puntos + (Math.abs(x.puntos) === 1 ? ' pt' : ' pts') + ' · ganó ' + (x.ganador || 'nadie');
+      : (x.puesto === 2 ? '🥈' : x.puesto === 3 ? '🥉' : '✦') + ' ' + x.puesto + ' · ' + x.puntos + (Math.abs(x.puntos) === 1 ? ' pt' : ' pts') + ' · ganó ' + (x.ganador || 'nadie');
     return 'NEXUS CAOS · Reto #' + r.num + ' ✦\n' + linea + '\n' + r.hist.join('') + (R.dias > 1 ? '\nRacha: ' + R.dias + ' días 🔥' : '') + '\n' + U.URL_JUEGO;
   }
   function compartir(t) {
@@ -191,7 +191,7 @@
     const guard = LS.get('partida', null), enCurso = guard && guard.reto === r.fecha && !r.resultado;
     const fin = new Date(); fin.setHours(24, 0, 0, 0);
     const faltan = Math.max(0, fin - new Date()), hh = Math.floor(faltan / 3600000), mm = Math.floor(faltan % 3600000 / 60000);
-    let h = '<div class="pag">' + U.barra('Reto del día', '#' + r.num) + '<div class="cuerpo"><p class="lead">Las mismas barajas para todos hoy: tú contra Ígnea, Marea y Céfiro, modo clásico.</p>' +
+    let h = '<div class="pag">' + U.barra('Reto del día', '#' + r.num) + '<div class="cuerpo"><p class="lead">Las mismas barajas para todos hoy: tú contra Ígnea, Marea y Céfiro, en modo clásico.</p>' +
       '<div class="pelicula">Reto #' + r.num + ' · ' + r.fecha + ' · racha ' + racha + ' día' + (racha === 1 ? '' : 's') + ' · mejor ' + (R.mejor || 0) + '</div>';
     if (r.resultado) h += '<h3 class="tit">Tu resultado</h3>' + resultadoHTML(r) + '<p class="maq">Próximo reto en ' + hh + ' h ' + mm + ' min</p><button class="btn" data-a="retoPractica">Practicar <small>no cuenta</small></button>';
     else if (enCurso) h += '<button class="btn ms" data-a="continuar">Continuar reto</button>';
@@ -367,7 +367,7 @@
     let h = '<div class="pag">' + U.barra('Liga', L ? L.juegos.length + ' juegos' : 'temporada') + '<div class="cuerpo">';
     if (!L) {
       h += '<p class="lead">Una temporada entre amigos: cada juego completo (de 10 puntos) suma a la tabla, en la app o anotado con las cartas físicas.</p>' +
-        '<p class="maq">Campeón 5 · 2.º 3 · 3.º 2 · los demás 1 · descalificado 0</p>' +
+        '<p class="maq">Campeón 5 · #2: 3 · #3: 2 · los demás 1 · descalificado 0</p>' +
         '<span class="campo">Nombre de la liga</span><div class="asiento" style="grid-template-columns:1fr"><input data-c="ligaNombre" value="' + esc(NUEVA_LIGA) + '" maxlength="24" aria-label="Nombre de la liga"></div>' +
         '<button class="btn rj" data-a="ligaEmpezar">Empezar temporada</button>';
       const P = window.Seguro.importar('ligaPasadas', LS.get('ligaPasadas', null)) || [];

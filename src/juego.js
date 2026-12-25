@@ -243,7 +243,7 @@
   ACC.gastar = b => { const e = PR.comprarEsencia(b.dataset.v); if (e) { U.aviso(e); SND.error(); return; } SND.moneda(); U.aviso('Ya es tuyo'); const y = window.scrollY; U.pintar(); window.scrollTo(0, y); };
   ACC.comprar = b => { try { PR.puente().comprar(b.dataset.v); } catch (e) { U.aviso('La tienda no respondió'); } };
   ACC.restaurar = () => { try { PR.puente().restaurar(); } catch (e) { U.aviso('La tienda no respondió'); } };
-  window.NexusTienda.alEntregar = () => { SND.nivel(); U.aviso('¡Gracias! Ya es tuyo'); aplicar(); if (U.pantalla !== 'mesa') U.pintar(); };
+  window.NexusTienda.alEntregar = () => { SND.nivel(); U.aviso('Gracias, ya es tuyo'); aplicar(); if (U.pantalla !== 'mesa') U.pintar(); };
   ACC.abrirTodo = () => { PR.abrirTodoWeb(); SND.nivel(); aplicar(); U.pintar(); };
   ACC.cerrarTodo = () => { PR.P.completo = ''; PR.guardar(); aplicar(); U.pintar(); };
   ACC.compartir = () => { const d = { title: 'Nexus Caos', text: tr('Fuego, agua, tierra, aire y Caos. Gratis y sin internet.'), url: CFG.web }; const copiar = () => { try { navigator.clipboard.writeText(CFG.web).then(() => U.aviso('Enlace copiado')); } catch (e) { U.aviso(CFG.web); } }; if (navigator.share) navigator.share(d).catch(() => {}); else copiar(); };
