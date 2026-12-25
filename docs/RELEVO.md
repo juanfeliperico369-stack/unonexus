@@ -1,4 +1,4 @@
-# NEXUS CAOS — Informe de relevo (2026-12-25 · 3.0.0 «El juego completo»)
+# NEXUS CAOS — Informe de relevo (2026-12-25 · 3.0.1)
 > **Primero:** `docs/REGLAS-DE-TRABAJO.md` (las reglas del autor, del 20‑dic) y `docs/PLAN-FASES.md` (los estados).
 > Para quien continúe el proyecto (persona o IA). Lee esto, luego `docs/BIBLIA.md` (qué es el juego),
 > `docs/GUIA.md` (cómo está hecho) y `docs/BITACORA.md` (qué pasó y cuándo). Las IA trabajan en relevo como una
@@ -14,7 +14,9 @@
   - «Caos» se escribe igual en todos los idiomas con alfabeto latino.
 - **Sin comprobar:** celulares, Windows y Mac reales, cómo se oye la música y las traducciones con personas nativas.
 - **Google Play (25‑dic):** el AAB está hecho en `android/play/` y se arma con `tools/aab.sh`. Todo en `docs/PLAY.md`. Lleva anuncios de prueba hasta que el titular pase sus códigos de AdMob. No se ha abierto en un celular.
-- **Lo que sigue:** la ficha de la tienda, la ventana propia para Steam y la app de iPhone (`docs/LANZAMIENTO.md`).
+- **Ficha de Google Play:** textos en `tienda/textos.js`, imágenes con `node tools/ficha.js` (salen en `dist/tienda/`, con partidas reales).
+- **3.0.1:** la mesa y el inicio ya no enciman textos en celulares bajitos, y en tabletas y portátiles la mesa va a dos columnas.
+- **Lo que sigue:** la ventana propia para Steam y la app de iPhone (`docs/LANZAMIENTO.md`).
 
 ## Antes (22‑dic · sesión `claude/optimistic-cerf-jtnb9w`, encargada de Nexus Caos)
 - **2.6.0 «Tres idiomas»:**
@@ -35,13 +37,13 @@
 - **Reporte completo del estado, el valor y el lanzamiento (24‑dic): `docs/REPORTE-ESTADO.md`** (simulación: `node tools/simular-lanzamiento.js`).
 - **El reparto (titular, 21‑dic):** esta sesión lleva Nexus Caos y la otra sesión, HILVANA (Trivia-H).
 
-## Estado actual (25‑dic‑2026 · 3.0.0)
+## Estado actual (25‑dic‑2026 · 3.0.1)
 
 | Qué | Estado |
 |---|---|
-| Código en `main` | 3.0.0 |
-| Web en línea | 3.0.0: raíz, `/eclipse/`, `/descargas/`, `/privacidad.html` y `/historias/` (de HILVANA, no se toca) |
-| Descargas (`/descargas/`) | APK 3.0.0 con la llave Original, Windows, Mac, Linux, la web en .zip y en un archivo, `SHA256SUMS.txt` y `FIRMAS.txt` |
+| Código en `main` | 3.0.1 |
+| Web en línea | 3.0.1: raíz, `/eclipse/`, `/descargas/`, `/privacidad.html` y `/historias/` (de HILVANA, no se toca) |
+| Descargas (`/descargas/`) | APK 3.0.1 con la llave Original, Windows, Mac, Linux, la web en .zip y en un archivo, `SHA256SUMS.txt` y `FIRMAS.txt` |
 | Release en GitHub | 👤 Las sesiones de IA no pueden crearla (la API responde 403 y el proxy corta las etiquetas) |
 | HILVANA | Vive en `Trivia-H` y la lleva la otra sesión (reparto del titular, 21‑dic) |
 | Skills | Propias en `.claude/skills/` y `.agents/skills/`; kit para cualquier IA en `docs/SKILLS.md`, `docs/SKILLS-IA.md` y `skills-externas.json` |

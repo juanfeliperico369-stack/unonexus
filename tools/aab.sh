@@ -3,7 +3,7 @@
 # Variables: ANDROID_HOME (con platforms/android-36 y build-tools/36.0.0), NEXUS_KS y NEXUS_KS_PASS (la llave Original).
 set -euo pipefail
 R=$(cd "$(dirname "$0")/.." && pwd); P=$R/android/play
-export NEXUS_VERSION=3.0.0 NEXUS_CODE=14   # cada envío a Play necesita un CODE más alto que el anterior
+export NEXUS_VERSION=3.0.1 NEXUS_CODE=16   # cada envío a Play necesita un CODE más alto que el anterior
 : "${ANDROID_HOME:?Falta ANDROID_HOME}"; : "${NEXUS_KS:?Falta NEXUS_KS}"; : "${NEXUS_KS_PASS:?Falta NEXUS_KS_PASS}"
 B=$R/dist/play; mkdir -p "$B/juego"; export NEXUS_ASSETS=$B/juego
 node "$R/tools/build.js" --android --canal=play --salida="$B/juego/index.html"

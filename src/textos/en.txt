@@ -16,7 +16,7 @@ Back
 Classic
 Family
 Family and kids
-COMBOS
+Combos
 Solitaire
 Easy
 Normal
@@ -186,7 +186,7 @@ tie
 you lost
 rival Caos
 Deck
-round
+ROUND
 Rounds
 GOAL
 End of the game

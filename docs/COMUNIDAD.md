@@ -1,6 +1,6 @@
 # Nexus Caos · Plan para empezar la comunidad
 
-*Versión 3.0.0 · 25 de diciembre de 2026.*
+*Versión 3.0.1 · 25 de diciembre de 2026.*
 
 ## Lo esencial
 

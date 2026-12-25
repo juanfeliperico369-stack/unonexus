@@ -5,7 +5,7 @@
 set -euo pipefail
 R=$(cd "$(dirname "$0")/.." && pwd)
 BT=${ANDROID_BT:?Falta ANDROID_BT}; JAR=${ANDROID_JAR:?Falta ANDROID_JAR}; KS=${NEXUS_KS:?Falta NEXUS_KS}
-VERSION=3.0.0; CODE=13
+VERSION=3.0.1; CODE=15
 # Variante: original (com.infinitetree.nexuscaos) o eclipse (com.infinitetree.nexuscaos.eclipse): mismo juego, otra firma
 VARIANTE=${NEXUS_VARIANTE:-original}
 PKG=com.infinitetree.nexuscaos; ETIQUETA="Nexus Caos"; SUF=""

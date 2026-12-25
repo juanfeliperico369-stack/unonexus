@@ -111,6 +111,7 @@ label.tg input:checked{background:var(--ac)}label.tg input:checked::after{transf
 .golpes{list-style:none;padding:0;margin:8px 0;display:grid;gap:7px}.golpes li{display:flex;gap:10px;align-items:center;background:#17120f;color:#efe6d0;padding:8px 10px;border-radius:var(--tr)}.golpes .sim{flex:none;width:32px;height:32px}.golpes b{color:#f0c419;margin-right:4px}
 /* ---------- portada y rueda ---------- */
 .portada{min-height:100dvh;display:grid;grid-template-rows:auto auto 1fr auto;justify-items:center;align-items:center;padding:calc(8px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));color:#efe6d0;gap:4px;max-width:1500px;margin:0 auto;--W:min(94vw,53dvh,620px)}
+@media (orientation:portrait) and (max-height:800px){.portada{--W:max(250px,min(94vw,calc(100dvh - 392px)))}}
 .cab{width:100%;display:flex;align-items:center;gap:10px}
 .yo-ficha{flex:1;min-width:0;max-width:330px;display:flex;gap:9px;align-items:center;background:none;border:0;color:inherit;text-align:left;padding:0}
 .yo-ficha .cara{width:50px;height:50px;flex:none;border-color:#efe6d0}.yo-ficha>span{flex:1;min-width:0}.yo-ficha b{font-family:var(--fd);font-size:1.1rem;line-height:1.1;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.yo-ficha small{font-size:.8rem;opacity:.9;display:block}
@@ -119,6 +120,7 @@ label.tg input:checked{background:var(--ac)}label.tg input:checked::after{transf
 body[data-p=inicio] #fondo .lugar{opacity:.5}
 .redondo{width:46px;height:46px;border:3px solid #efe6d0;background:#0d0b0a;color:#efe6d0;font-size:1.3rem;border-radius:var(--tr)}
 .marca{margin:0;line-height:0}.marca .rotulo{height:clamp(84px,15dvh,150px);width:auto;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
+@media (orientation:portrait) and (max-height:700px){.portada{--W:max(250px,min(94vw,calc(100dvh - 352px)))}.marca .rotulo{height:64px}}
 .rueda{position:relative;width:var(--W);height:var(--W);touch-action:none;cursor:grab;--R:calc(var(--W)*.366)}
 .rueda:active{cursor:grabbing}
 .aro{position:absolute;inset:0;width:100%;height:100%}
@@ -229,6 +231,10 @@ body[data-p=inicio] #fondo .lugar{opacity:.5}
 .vacio{position:absolute;inset:0;border:3px dashed rgba(239,230,208,.45);border-radius:10px}
 .cartel{flex:none;max-width:560px;text-align:center;background:var(--papel);color:var(--tinta);border:3px solid var(--negro);border-radius:var(--tr2);padding:7px 14px;font:.92rem/1.3 var(--fb);min-height:2.6em;display:flow-root;transform:rotate(-.5deg)}
 .cartel b{font-family:var(--fd);font-weight:400;letter-spacing:.02em}
+/* En vertical y en pantallas altas la mesa se encoge a lo que quede libre: el cartel nunca tapa la pista ni a los rivales */
+@supports (width:1cqh){@media (orientation:portrait),(min-height:561px){.centro{container-type:size;--res:78px}.m-combos .centro{--res:98px}.m-ataque .centro{--res:116px}.tablero{--cj:max(46px,min(var(--cw),calc((100cqh - var(--res))/2.07)));padding:calc(var(--cj)*.28) calc(var(--cj)*.62) calc(var(--cj)*.36)}.mazo,.pila{width:var(--cj);height:calc(var(--cj)*1.4286)}}}
+@media (orientation:portrait) and (max-height:760px){.cartel{font-size:.8rem;padding:4px 10px;min-height:0;line-height:1.22}.centro{--res:58px;gap:6px;padding:2px 10px}.m-combos .centro{--res:62px}.m-ataque .centro{--res:92px}.rivales{padding:4px 10px 6px}.retrato{height:42px}.rival .est{display:none}.mesa .pista{font-size:.84rem;min-height:2.6em}.acc{min-height:56px;padding-top:4px}}
+@media (orientation:portrait) and (max-height:700px){.retrato{height:34px}.mano{padding-top:10px}.mano,.mano.muchas{--mw:min(12.5dvh,calc((100vw - 36px)/var(--n)))}}
 .abajo{flex:none;background:linear-gradient(transparent,rgba(13,11,10,.6) 30%)}
 .pista{text-align:center;font-size:.92rem;line-height:1.3;min-height:2.6em;padding:0 14px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 .3em;text-shadow:0 1px 3px #000,0 0 6px #000}
 .yo{display:flex;align-items:center;gap:9px;padding:2px 14px;max-width:760px;margin:0 auto;width:100%}.yo .cara{width:42px;height:42px;flex:none;border-color:#efe6d0}
@@ -267,6 +273,15 @@ body[data-p=inicio] #fondo .lugar{opacity:.5}
   .centro{grid-column:1;grid-row:4;gap:6px;padding:2px 6px 6px}.tablero{padding:8px calc(var(--cw)*.7) 16px}.cartel{font-size:.78rem;padding:4px 10px;min-height:0}
   .abajo{grid-column:2;grid-row:2/5;display:flex;flex-direction:column;justify-content:center;min-height:0;background:none}
   .mano,.mano.muchas{--mw:min(27dvh,calc((47vw - 36px)/var(--n)),100px);padding-top:14px}.pista{font-size:.8rem;min-height:2.2em}.acc{min-height:52px;padding:5px 8px max(6px,env(safe-area-inset-bottom))}.acc .btn{min-height:44px;font-size:1.05rem}
+}
+/* Tabletas acostadas y portátiles: dos columnas con cartas grandes (mesa a la izquierda, mano a la derecha) */
+@media (orientation:landscape) and (min-width:900px) and (min-height:561px) and (max-height:900px){
+  :root{--cw:min(24dvh,160px)}
+  .mesa{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto auto auto minmax(0,1fr)}
+  .msup,.meta{grid-column:1/3}.meta{justify-self:center}.rivales{grid-column:1;grid-row:3}.centro{grid-column:1;grid-row:4;padding-bottom:14px}
+  .rival{flex-basis:108px}.retrato{height:56px}.retrato .cara{height:98px}
+  .abajo{grid-column:2;grid-row:2/5;display:flex;flex-direction:column;justify-content:center;min-height:0;background:none}
+  .mano,.mano.muchas{--mw:min(26dvh,calc((47vw - 50px)/var(--n)),160px);padding-top:26px}.pista{font-size:1.02rem;margin-bottom:10px}
 }
 /* ---------- capas ---------- */
 .capa{position:fixed;inset:0;z-index:20;background:rgba(13,11,10,.74);display:grid;place-items:center;padding:16px;animation:aparece .25s}

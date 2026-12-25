@@ -1,6 +1,6 @@
 {
   "name": "nexus-caos",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "private": true,
   "description": "NEXUS CAOS: juego de cartas elementales con historia, offline y en un solo HTML",
   "scripts": {

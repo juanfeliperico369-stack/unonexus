@@ -6,7 +6,9 @@ const R = path.join(__dirname, '..'), H = path.join(fs.mkdtempSync(path.join(os.
 const ok = (c, t) => { if (!c) mal++; console.log('  ' + (c ? '✓ ' : '✗ ') + t); };
 (async () => {
   execFileSync('node', [path.join(R, 'tools/build.js'), '--android', '--canal=play', '--salida=' + H]);
-  const b = await chromium.launch(), errores = [];
+  // Por http y no file://: con el equipo cargado, Chromium pierde el guardado al recargar un archivo suelto (también en una página vacía)
+  const srv = require('http').createServer((q, a) => { a.setHeader('Content-Type', 'text/html; charset=utf-8'); a.end(fs.readFileSync(H)); }); await new Promise(z => srv.listen(0, '127.0.0.1', z));
+  const URL = 'http://127.0.0.1:' + srv.address().port + '/', b = await chromium.launch(), errores = [];
   const abrir = async (idioma, sin) => {
     const c = await b.newContext({ viewport: { width: 390, height: 800 } }), p = await c.newPage(); p.on('pageerror', e => errores.push(e.message));
     await p.addInitScript(([idioma, sin]) => {
@@ -14,7 +16,7 @@ const ok = (c, t) => { if (!c) mal++; console.log('  ' + (c ? '✓ ' : '✗ ') +
       window.PEDIDO = []; window.LISTO = true; window.PRIV = true; const anota = k => x => { PEDIDO.push(k + (x == null ? '' : ':' + x)); };
       if (!sin) window.NexusPuente = { comprar: anota('comprar'), restaurar: anota('restaurar'), preparar: anota('preparar'), privacidad: anota('privacidad'), pidePrivacidad: () => PRIV, anuncio: n => { PEDIDO.push('anuncio:' + n); return LISTO; } };
     }, [idioma, sin]);
-    await p.goto('file://' + H); await p.waitForTimeout(300); return p;
+    await p.goto(URL); await p.waitForTimeout(300); return p;
   };
   const toca = (p, s) => p.evaluate(s => { const e = document.querySelector(s); if (!e) return false; e.click(); return true; }, s), texto = p => p.evaluate(() => document.body.innerText), pedido = p => p.evaluate(() => PEDIDO.join(' '));
   const p = await abrir('es');
@@ -43,6 +45,8 @@ const ok = (c, t) => { if (!c) mal++; console.log('  ' + (c ? '✓ ' : '✗ ') +
   await p.reload(); await p.waitForTimeout(300); ok(await p.evaluate(() => Progreso.P.completo === 'compra'), 'La compra queda guardada');
   await p.evaluate(() => NexusTienda.vigentes(['completo', 'item_1'])); ok(await p.evaluate(() => Progreso.todoAbierto()), 'Sigue abierto mientras la tienda diga que está pagado');
   await p.evaluate(() => NexusTienda.vigentes(['item_1'])); ok(await p.evaluate(() => !Progreso.todoAbierto() && Progreso.tiene(Progreso.CAMINO[0].tipo, Progreso.CAMINO[0].id)), 'Si lo devolvieron, se cierra, y lo demás queda');
+  await p.evaluate(() => localStorage.removeItem('nexus.progreso')); await p.reload(); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => { const antes = Progreso.todoAbierto(); return !antes && NexusTienda.entregar('completo') && NexusTienda.entregar('completo') && Progreso.todoAbierto(); }), 'Si el celular pierde el guardado, la tienda devuelve la compra al abrir');
   console.log('Idiomas y sin tienda');
   for (const l of ['en', 'pt', 'fr', 'it', 'de', 'ru', 'ja', 'zh', 'hi']) {
     const q = await abrir(l); await q.evaluate(() => { NexusTienda.precios({ completo: '$ 3', donar_1: '$ 1', donar_3: '$ 3', donar_5: '$ 5', donar_10: '$ 10' }); });
@@ -51,5 +55,5 @@ const ok = (c, t) => { if (!c) mal++; console.log('  ' + (c ? '✓ ' : '✗ ') +
   }
   const z = await abrir('es', true); await z.evaluate(() => NexusUI.ir('tienda')); ok((await texto(z)).includes('Las compras se activan'), 'Sin puente lo explica y no ofrece cobros');
   ok(!errores.length, 'Sin errores de consola ' + errores.slice(0, 3).join(' | '));
-  await b.close(); fs.rmSync(path.dirname(H), { recursive: true }); console.log(mal ? 'FALLÓ ✘ ' + mal : 'OK ✔'); process.exit(mal ? 1 : 0);
+  await b.close(); srv.close(); fs.rmSync(path.dirname(H), { recursive: true }); console.log(mal ? 'FALLÓ ✘ ' + mal : 'OK ✔'); process.exit(mal ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
