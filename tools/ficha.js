@@ -60,10 +60,10 @@ async function idioma(b, k) {
       q.querySelector('svg').setAttribute('preserveAspectRatio', 'xMidYMid slice'); const e = q.querySelector('.r span'), i = q.querySelector('img'); document.documentElement.lang = k; e.textContent = t; i.src = s; document.body.appendChild(q); await i.decode(); await document.fonts.ready;
       let f = 88; const R = q.querySelector('.r'); while (f > 40) { R.style.fontSize = f + 'px'; if (e.scrollWidth <= 900 && e.offsetHeight <= 200) break; f -= 2; }
     }, [s, x.v[n], LUGAR[n], COLOR[n], k]);
-    await (await m.$('#q')).screenshot({ path: img('phoneScreenshots/' + (n + 1) + '.png') });
+    await (await m.$('#q')).screenshot({ path: img('phoneScreenshots/' + (n + 1) + '.jpg'), type: 'jpeg', quality: 88 });
   }
   await cel.context().close();
-  const tab = await juego(1280, 720, 1.5); for (const [i, n] of [0, 2, 4].entries()) { await escena(tab, n); await tab.screenshot({ path: img('tenInchScreenshots/' + (i + 1) + '.png') }); } await tab.context().close();
+  const tab = await juego(1280, 720, 1.5); for (const [i, n] of [0, 2, 4].entries()) { await escena(tab, n); await tab.screenshot({ path: img('tenInchScreenshots/' + (i + 1) + '.jpg'), type: 'jpeg', quality: 88 }); } await tab.context().close();
   // Portada 1024×500
   await m.setViewportSize({ width: 1080, height: 600 });
   const linea = i => leer('textos/' + k + '.txt').split('\n')[i], es = leer('textos/es.txt').split('\n'), nom = {}; ['Fuego', 'Agua', 'Caos', 'Tierra', 'Aire'].forEach(q => { nom[q.toUpperCase()] = linea(es.indexOf(q)).toUpperCase(); });
