@@ -1,6 +1,6 @@
 # Mudanza a un repositorio privado
 
-*26 de diciembre de 2026. Pendiente: empieza cuando el titular haga el paso 1.*
+*26 de diciembre de 2026. Pendiente: va después de la auditoría (decisión del titular) y empieza con el paso 1.*
 
 **La idea:** el repositorio de hoy se vuelve privado con todo adentro (código, planes, historial y PR). Después se crea uno nuevo, público y con el nombre de siempre, solo para la página. Así no se borra ni se reescribe nada, y **la dirección del juego no cambia**: la usan los videos, los afiches, la app y la política de privacidad.
 
