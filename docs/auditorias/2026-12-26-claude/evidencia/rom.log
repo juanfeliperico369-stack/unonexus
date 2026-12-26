@@ -1,0 +1,17 @@
+tam 320x568 {"inicio":{"desbordaX":0,"app":0,"fuera":0},"mesa12":{"desbordaX":0,"app":0,"fuera":0},"err":[]}
+tam 360x640 {"inicio":{"desbordaX":0,"app":0,"fuera":4},"mesa12":{"desbordaX":0,"app":0,"fuera":0},"err":[]}
+tam 2560x1440 {"inicio":{"desbordaX":0,"app":0,"fuera":0},"mesa12":{"desbordaX":0,"app":0,"fuera":0},"err":[]}
+tam 3840x2160 {"inicio":{"desbordaX":0,"app":0,"fuera":0},"mesa12":{"desbordaX":0,"app":0,"fuera":0},"err":[]}
+tam 860x412 {"inicio":{"desbordaX":0,"app":0,"fuera":0},"mesa12":{"desbordaX":0,"app":0,"fuera":0},"err":[]}
+nombres {"xss":false,"chips":["0 3 \"><script>window ★0 Fácil","0 3 ‮abc‬ ★0 Fácil","0 3 👨‍👩‍👧‍👦👨‍👩 ★0 Fácil","0 3 Menú ★0 Fácil","0 3 Caos ★0 Fácil","0 3 Fuego ★0 Fácil","0 3 {0} ★0 Fácil","0 3 Salir ★0 Fácil","0 3 Jugar ★0 Fácil","0 3 WWWWWWWWWWWWWWWW ★0 Fácil","0 3 ★0 Fácil"],"err":[]}
+nombres en ingles ["0 3 \"><script>window ★0 Easy","0 3 ‮abc‬ ★0 Easy","0 3 👨‍👩‍👧‍👦👨‍👩 ★0 Easy","0 3 Menú ★0 Easy","0 3 Caos ★0 Easy","0 3 Fuego ★0 Easy","0 3 {0} ★0 Easy","0 3 Salir ★0 Easy","0 3 Jugar ★0 Easy","0 3 WWWWWWWWWWWWWWWW ★0 Easy","0 3 ★0 Easy"]
+triple toque {"mano":2,"inval":[],"turno":0}
+atras+idioma {"pantalla":"mesa","capa":true,"vuelos":0,"inval":["Cartas totales 103 ≠ 102","Carta duplicada"]}
+girar {"sueltas":0,"huecos":0,"mano":3,"inval":["Cartas totales 104 ≠ 102","Carta duplicada"]}
+errores []
+cerrar al ganar {"antes":{"fase":"fin","pts":[2,-2],"xp":40,"niv":0,"pend":0,"stats":{"partidas":1,"ganadas":1,"coronas":0,"caos":0,"soloG":0,"soloP":0}},"hayContinuar":true,"despues":{"fase":null,"xp":40,"niv":0,"stats":{"partidas":1,"ganadas":1,"coronas":0,"caos":0,"soloG":0,"soloP":0}},"err":[]}
+dañado basura {"rueda":true,"err":[]}
+dañado null {"rueda":true,"err":[]}
+dañado numeros {"rueda":true,"err":[]}
+dañado partida rara {"rueda":true,"err":[]}
+memoria llena {"err":[],"mesa":"mesa","aviso":""}
