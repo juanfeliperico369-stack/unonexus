@@ -47,12 +47,17 @@ async function jugar(p, max) {
   console.log('Reto del día');
   await p.evaluate(() => window.NexusUI.ir('inicio')); await mas(p, 'reto');
   ok(await p.isVisible('text=RETO DEL'), 'Pantalla del reto');
-  await p.click('[data-a="retoJugar"]');
-  const mano1 = await p.evaluate(() => { const v = window.NexusUI.vistaActual(); return JSON.stringify([v.mesa, v.mano.map(c => c.e).sort(), v.turno]); });
+  // Se mira en el mismo instante en que se reparte: si empieza un rival, un momento después ya jugó
+  const repartir = () => { document.querySelector('[data-a="retoJugar"]').click(); const v = window.NexusUI.vistaActual(); return JSON.stringify([v.mesa, v.mano.map(c => c.e).sort(), v.turno]); };
+  const mano1 = await p.evaluate(repartir);
   const otro = await nueva();
-  await mas(otro.p, 'reto'); await otro.p.click('[data-a="retoJugar"]');
-  const mano2 = await otro.p.evaluate(() => { const v = window.NexusUI.vistaActual(); return JSON.stringify([v.mesa, v.mano.map(c => c.e).sort(), v.turno]); });
+  await mas(otro.p, 'reto');
+  const mano2 = await otro.p.evaluate(repartir);
   ok(mano1 === mano2, 'Mismas barajas para todos hoy (misma mesa, mano y turno inicial)');
+  { // Lo mismo en otros días, empiece quien empiece
+    const dias = ['2026-12-25', '2026-12-26', '2027-02-28', '2028-02-29', '2027-12-31'], un = async () => { const c = await b.newContext({ viewport: { width: 360, height: 740 } }), q = await c.newPage(), L = []; await q.clock.install({ time: new Date(dias[0] + 'T15:00:00Z') }); await q.goto(URL); await q.waitForFunction(() => window.NexusUI);
+      for (const d of dias) { await q.clock.setSystemTime(new Date(d + 'T15:00:00Z')); await q.evaluate(() => { localStorage.removeItem('nexus.reto'); window.NexusUI.ir('reto'); }); L.push(await q.evaluate(repartir)); } await c.close(); return L; };
+    const [x, y] = await Promise.all([un(), un()]); ok(x.join() === y.join() && new Set(x).size === dias.length, 'Cada día trae un reparto distinto, y es el mismo para todos'); }
   await otro.ctx.close();
   ok(await jugar(p, 2000), 'Reto jugado hasta el final');
   await p.click('[data-a="campeon"]'); await premios(p);

@@ -24,6 +24,8 @@
   - **Bordes:** `--st --sr --sb --sl`. En Android los manda `MainActivity.medirBordes` con `NexusBordes(arriba, derecha, abajo, izquierda)`.
   - `node tests/arrastre.js` prueba el arrastre y ocho pantallas. `tests/celular.js` prueba la APK en un Android de verdad (Actions → «Celular Android»).
   - La APK de Amazon sale con `NEXUS_CANAL=pago bash tools/apk.sh`.
+- **Auditoría independiente (pedida el 26‑dic):** el prompt está en `docs/PROMPT-AUDITORIA.md` y los resultados van en `docs/auditorias/`. De ahí salen el plan de negocios y la simulación definitivos.
+- **Mudanza a un repositorio privado (pedida el 26‑dic):** el plan está en `docs/MUDANZA.md`. Falta que el titular cambie el nombre y la visibilidad.
 - **Lo que sigue:** lo del titular en `docs/LANZAMIENTO.md` y la app de iPhone, que necesita una Mac.
 
 ## Antes (22‑dic · sesión `claude/optimistic-cerf-jtnb9w`, encargada de Nexus Caos)
