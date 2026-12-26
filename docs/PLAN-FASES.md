@@ -67,6 +67,9 @@ están en `docs/REGLAS-DE-TRABAJO.md`.
 | Arrastrar, tirar y acomodar cartas; pantalla completa con botones o gestos; mitad de procesador (3.2.0) | ✅ |
 | Plan para conseguir a los 12 probadores, con afiches (`tools/convocatoria.js`) y enlace en el juego | ✅ · 👤 crear los grupos y publicar |
 | APK completa para Amazon | ✅ |
+| Prompt para la auditoría independiente (`docs/PROMPT-AUDITORIA.md`) | ✅ · 👤 pasárselo a la otra IA |
+| Mudanza a un repositorio privado (`docs/MUDANZA.md`) | ⏳ 👤 empieza el titular |
+| Plan de negocios y simulación definitivos | ⏳ después de la auditoría |
 | Primeros seis videos verticales (`tools/videos.js`) | ✅ · 👤 publicarlos |
 | App de iPhone (necesita una Mac y la cuenta de Apple, 99 USD al año) | ⏳ |
 
