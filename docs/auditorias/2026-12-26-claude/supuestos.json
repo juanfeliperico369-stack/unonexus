@@ -1,0 +1,19 @@
+{
+ "nota": "Supuestos propios de la auditoría (2026-12-26). Claves iguales a ESC de tools/simular-lanzamiento.js. Cada rango es [bajo, alto]; el medio es el punto medio. Probabilidades: juicio del auditor, no dato.",
+ "probabilidad": {"fracaso": 0.60, "modesto": 0.30, "bueno": 0.09, "excepcional": 0.01},
+ "horas_de_trabajo_24_meses": {"fracaso": [100, 250], "modesto": [250, 500], "bueno": [700, 1400], "excepcional": [2000, 4000]},
+ "casos": {
+  "fracaso":     {"movil":[20,100],"partidas":[2,4],"sigma":1.3,"relleno":[0.6,0.85],"ecpm":[0.8,1.5],"completo":[0.0005,0.002],"cosm":[0,0.001],"dona":[0,0.0001],"steam":[0,4],"otras":[0.05,0.15],"promo":0,"viral":[0,0.02]},
+  "modesto":     {"movil":[100,600],"partidas":[3,7],"sigma":1.35,"relleno":[0.7,0.9],"ecpm":[1,3],"completo":[0.002,0.006],"cosm":[0.001,0.003],"dona":[0.0001,0.0003],"steam":[3,15],"otras":[0.1,0.25],"promo":10,"viral":[0,0.04]},
+  "bueno":       {"movil":[1500,5000],"partidas":[6,12],"sigma":1.45,"relleno":[0.8,0.95],"ecpm":[2,5],"completo":[0.006,0.015],"cosm":[0.003,0.01],"dona":[0.0003,0.001],"steam":[40,150],"otras":[0.15,0.35],"promo":80,"viral":[0.03,0.1]},
+  "excepcional": {"movil":[15000,50000],"partidas":[12,25],"sigma":1.5,"relleno":[0.85,0.97],"ecpm":[4,9],"completo":[0.012,0.03],"cosm":[0.008,0.02],"dona":[0.0006,0.002],"steam":[400,1500],"otras":[0.2,0.4],"promo":300,"viral":[0.1,0.25]}
+ },
+ "fuentes": {
+  "partidas": {"confianza":"baja","fuente":"GameAnalytics 2026: mediana D1≈22 %, D7<4 %, D30≈0,7-0,8 %","url":"https://www.gameanalytics.com/reports/2026-mobile-pc-gaming-benchmarks","consultado":"2026-12-26"},
+  "ecpm": {"confianza":"media","fuente":"Intersticial Android en Latinoamérica: entre ~1,07 y ~3,1 USD según el agregador","url":"https://adsondrama.com/guides/video-ad-cpm-benchmarks ; https://blog.playio.co/mobile-game-ecpm-benchmarks-2026 ; https://www.appadrevenue.com/guides/mobile-ad-ecpm-by-country","consultado":"2026-12-26"},
+  "completo": {"confianza":"baja","fuente":"No hay dato público comparable para un desbloqueo único cuando la web lo abre gratis. AppsFlyer (primera compra LATAM 6,51 %) mide otra cosa y se descarta como techo","url":"https://gamedevreports.substack.com/p/appsflyer-app-monetization-in-2026","consultado":"2026-12-26"},
+  "steam": {"confianza":"media","fuente":"Gamalytic 2025: mediana de ingreso ≈250-350 USD por juego; ~40 % no llega a 100 USD","url":"https://intheindie.com/articles/gamalytic-2026-steam-indie-revenue-report","consultado":"2026-12-26"},
+  "movil": {"confianza":"baja","fuente":"Juicio del auditor: sin audiencia, sin presupuesto y sin editor","url":null},
+  "relleno, sigma, cosm, dona, otras, viral, promo": {"confianza":"baja","fuente":"Juicio del auditor, cerca de los rangos de docs/NEGOCIO.md","url":null}
+ }
+}
