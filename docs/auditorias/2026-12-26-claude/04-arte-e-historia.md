@@ -23,6 +23,8 @@
 - Mejora: que una decisión cambie algo en la mesa (una carta, un rival).
 
 ## Códice: los 40 datos · 7/10
+**Actualizado:** la tabla de abajo es la primera revisión. La revisión completa de los 40, que la reemplaza, está en `11-complemento.md`.
+
 Comprobé con búsqueda los dudosos; el resto lo contrasté **con mi conocimiento**, sin fuente en línea.
 
 | Dato | Veredicto |
@@ -34,7 +36,7 @@ Comprobé con búsqueda los dudosos; el resto lo contrasté **con mi conocimient
 | 5.2 Pinos anteriores a las pirámides | Bien ([Matusalén](https://en.wikipedia.org/wiki/Methuselah_(pine_tree))) |
 | Los otros 35 | Sin error que yo vea |
 
-Encabezar la sección como «datos ciertos» obliga a corregir esos cuatro. Todas las fuentes: consultadas 26‑dic‑2026.
+Encabezar la sección como «datos ciertos» obliga a corregir los datos señalados en `11-complemento.md`. Todas las fuentes: consultadas 26‑dic‑2026.
 
 ## Nota, tres razones y mejora
 | Punto | Nota | Tres razones | Lo que más la subiría |
@@ -43,4 +45,4 @@ Encabezar la sección como «datos ciertos» obliga a corregir esos cuatro. Toda
 | Originalidad | 6 | mundo propio; base conocida; «unonexus» en la dirección | cambiar la dirección |
 | Sonido | 5 (no lo oí) | variado por elemento; con limitador; nadie lo ha escuchado | escucharlo en un celular |
 | Historia | 6 | buenas voces; decisiones de poco peso; contradice una regla | decisiones que toquen la mesa |
-| Códice | 7 | 35 sin error visible; 1 mal; 3 dudosos | corregir los cuatro |
+| Códice | 7 | 13 ciertos; 24 con matiz; 2 discutidos; 1 falso | corregir los seis prioritarios |
