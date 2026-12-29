@@ -136,7 +136,8 @@
     }
   };
   // Avisar al otro lado al cerrar la pestaña/app (si no, WebRTC tarda varios segundos en notarlo).
-  if (raiz.addEventListener) raiz.addEventListener('pagehide', () => { Object.keys(Red.pares).forEach(id => mandar(Red.pares[id], { t: 'chao' })); });
+  if (raiz.addEventListener) raiz.addEventListener('pagehide', e => { if (!e.isTrusted) return; // la app de Android avisa así cuando solo pasa a segundo plano: no es una despedida
+    Object.keys(Red.pares).forEach(id => mandar(Red.pares[id], { t: 'chao' })); });
   Red._abrir = abrir; Red._comprimir = comprimir;
   raiz.Red = Red;
 })(typeof window !== 'undefined' ? window : globalThis);

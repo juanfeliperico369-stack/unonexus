@@ -227,7 +227,7 @@ carta
 Condividi classifica
 Togli l'ultima partita
 Lega di amici
-PRIMA DI
+Prima di iniziare
 Si gioca
 Si danno 3 carte
 Modalità di gioco
@@ -657,8 +657,8 @@ Passalo via Wi-Fi o Bluetooth. Non serve internet
 Nato su un tavolo
 Nexus Caos è stato inventato con carte vere. Le stesse regole valgono con 102 carte e gente accanto
 Trascina sul tavolo una carta che brilla, lanciala o toccala due volte. Se nessuna va bene, tocca il mazzo per pescare. Vince chi resta senza carte
-L'uscita, a {0}
-La corona, a {0}
+Gli mancano {0} per restare fuori
+Gli mancano {0} per vincere il gioco
 Squalificato
 Dà le carte
 Inizia
@@ -765,3 +765,30 @@ Nessun acquisto trovato su questo account
 Privacy degli annunci
 Aiutami a provarlo
 Google Play, 14 giorni
+Grafica
+Automatica
+Alta
+Media
+Leggera
+Luce, ombre, riflessi e meteo dal vivo. Se il gioco rallenta o il dispositivo si scalda, usa quella leggera.
+Questo dispositivo non permette di salvare: chiudendo perdi i progressi. Libera spazio.
+Ti serve! Lanciala.
+Non ti serve. Passa: ne arriverà un'altra.
+Nessuna delle tue batte {0}. Tocca il mazzo per pescare
+È l'ultima! Se la lanci, vinci la partita.
+Vince chi resta senza carte. Quella che brilla batte {0}: trascinala sul tavolo
+Fuoco e Acqua si battono a vicenda: comanda chi arriva dopo.
+Bene! Lancia un'altra di quelle che brillano. Il pulsante ? mostra chi batte chi.
+Tocca l'altra uguale per lanciarle entrambe
+Due carte in meno in mano
+Doppio: {0}
+Doppie
+Lancia due carte uguali insieme: più scelte
+{0}: segnale debole, aspettiamo
+Segnale debole: aspettiamo che torni
+Il segnale è tornato
+Alcune coppie si battono a vicenda, come Fuoco e Acqua: comanda chi arriva dopo. L'Aria è sfuggente: solo il Fuoco la raggiunge.
+Regola della casa per Classico, Senza Caos e Familiare: lancia due carte uguali in una sola giocata. Si attiva prima di giocare.
+Uno nuovo ogni giorno
+{0} giorni di fila
+{0} giorno finora

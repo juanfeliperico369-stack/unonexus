@@ -21,47 +21,50 @@ const VER = () => { const J = NexusUI.G && NexusUI.G.J, v = J && NexusUI.vistaAc
     const tiro = (a, z) => { const t0 = Date.now() / 1000, L = [], manda = (q, x, y, dt) => L.push(tactil ? cdp.send('Input.dispatchTouchEvent', { type: q, touchPoints: q === 'touchEnd' ? [] : [{ x, y }], timestamp: t0 + dt })
       : cdp.send('Input.dispatchMouseEvent', { type: { touchStart: 'mousePressed', touchMove: 'mouseMoved', touchEnd: 'mouseReleased' }[q], x, y, button: 'left', buttons: q === 'touchEnd' ? 0 : 1, clickCount: 1, timestamp: t0 + dt }));
       manda('touchStart', a.x, a.y, 0); for (let k = 1; k <= 6; k++) manda('touchMove', a.x + (z.x - a.x) * k / 6, a.y + (z.y - a.y) * k / 6, k * .016); manda('touchEnd', z.x, z.y, .106); return Promise.all(L); };
-    return { p, D, caja, carta, ruta, tiro, ver: () => p.evaluate(VER), poner: (...a) => p.evaluate('(' + MESA + ')(...' + JSON.stringify(a) + ')').then(() => p.waitForTimeout(700)), foto: n => FOTOS ? p.screenshot({ path: path.join(FOTOS, n + '.png') }) : 0, cierra: () => c.close() };
+    // Se espera por estado, no por reloj: hasta que la carta soltada llegó o volvió a su puesto
+    const quieta = async () => { await p.waitForTimeout(140); await p.waitForFunction(() => !document.querySelector('.lleva,.mano .hueco'), null, { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(120); };
+    const hay = s => p.waitForSelector(s, { state: 'attached', timeout: 6000 }).then(() => true, () => false);
+    return { quieta, hay, p, D, caja, carta, ruta, tiro, ver: () => p.evaluate(VER), poner: (...a) => p.evaluate('(' + MESA + ')(...' + JSON.stringify(a) + ')').then(() => p.waitForTimeout(700)), foto: n => FOTOS ? p.screenshot({ path: path.join(FOTOS, n + '.png') }) : 0, cierra: () => c.close() };
   }
   async function lote(nombre, w, h, tactil) {
     const T = await abrir(w, h, tactil), { p, D } = T, q = n => nombre + ': ' + n; let v, c, m;
     // Colocar
     await T.poner('clasico', ['fuego', 'tierra', 'agua'], 'aire'); c = await T.carta(1); m = await T.caja('.tablero');
     await D.baja(c.x, c.y); await T.ruta(c, { x: m.x, y: m.y + (tactil ? c.h * .3 : 0) }, 12, 12); await p.waitForTimeout(350);
-    ok(await p.evaluate(() => !!document.querySelector('.tablero.recibe')), q('la mesa se enciende al acercar una carta que sirve')); await T.foto(nombre + '-lleva');
-    await D.sube(); await p.waitForTimeout(500); v = await T.ver();
+    ok(await T.hay('.tablero.recibe'), q('la mesa se enciende al acercar una carta que sirve')); await T.foto(nombre + '-lleva');
+    await D.sube(); await T.quieta(); v = await T.ver();
     ok(v.mano.length === 2 && v.mesa.e === 'fuego' && !v.copias && !v.huecos, q('soltarla en la mesa la juega'), v);
     // Tirar: el dedo suelta antes de llegar
     await T.poner('clasico', ['fuego', 'tierra', 'agua'], 'aire'); c = await T.carta(1); m = await T.caja('.tablero'); const u = { x: c.x + (m.x - c.x) * .3, y: c.y + (m.y - c.y) * .3 };
-    await T.tiro(c, u); await p.waitForTimeout(500); v = await T.ver();
+    await T.tiro(c, u); await T.quieta(); v = await T.ver();
     ok(v.mano.length === 2 && v.mesa.e === 'fuego', q('tirarla hacia la mesa la juega'), v);
     // Soltarla a medio camino, sin apuntar ni tirar: si sirve, se juega; si no, vuelve callada
     for (const [e, n] of [['fuego', 2], ['tierra', 3]]) { await T.poner('clasico', [e, 'agua', 'aire'], 'aire'); c = await T.carta(1); m = await T.caja('.tablero'); const h = await T.caja('.mano'), k = { x: c.x + (m.x - c.x) * .5, y: Math.min(c.y + (m.y - c.y) * .5, w > h.w * 1.6 ? 1e4 : h.t - 12) };
-      await D.baja(c.x, c.y); await T.ruta(c, k, 8, 14); await p.waitForTimeout(220); await D.sube(); await p.waitForTimeout(500); v = await T.ver(); ok(v.mano.length === n && !v.copias && !v.huecos, q('a medio camino, ' + (n === 2 ? 'la que sirve se juega' : 'la que no sirve vuelve')), v); }
+      await D.baja(c.x, c.y); await T.ruta(c, k, 8, 14); await p.waitForTimeout(220); await D.sube(); await T.quieta(); v = await T.ver(); ok(v.mano.length === n && !v.copias && !v.huecos, q('a medio camino, ' + (n === 2 ? 'la que sirve se juega' : 'la que no sirve vuelve')), v); }
     // Celular atascado: la página se congela mientras el dedo va y suelta
     await T.poner('clasico', ['fuego', 'tierra', 'agua'], 'aire'); c = await T.carta(1); m = await T.caja('.tablero'); await D.baja(c.x, c.y); await p.waitForTimeout(60); const atasco = p.evaluate(() => { const f = performance.now() + 500; while (performance.now() < f); });
-    await Promise.all([D.va(c.x + 14, c.y - 14), D.va((c.x + m.x) / 2, (c.y + m.y) / 2), D.va(m.x, m.y), D.sube(), atasco]); await p.waitForTimeout(600); v = await T.ver();
+    await Promise.all([D.va(c.x + 14, c.y - 14), D.va((c.x + m.x) / 2, (c.y + m.y) / 2), D.va(m.x, m.y), D.sube(), atasco]); await T.quieta(); v = await T.ver();
     ok(v.mano.length === 2 && v.mesa.e === 'fuego' && !v.copias, q('si el celular se atasca, vale donde se soltó'), v);
     // Llevarla despacio a medio camino y soltar: no se juega
-    await T.poner('clasico', ['fuego', 'tierra', 'agua'], 'aire'); c = await T.carta(1); await D.baja(c.x, c.y); await T.ruta(c, { x: c.x, y: c.y - 24 }, 6, 20); await p.waitForTimeout(160); await D.sube(); await p.waitForTimeout(450); v = await T.ver();
+    await T.poner('clasico', ['fuego', 'tierra', 'agua'], 'aire'); c = await T.carta(1); await D.baja(c.x, c.y); await T.ruta(c, { x: c.x, y: c.y - 24 }, 6, 20); await p.waitForTimeout(160); await D.sube(); await T.quieta(); v = await T.ver();
     ok(v.mano.length === 3 && !v.copias && !v.huecos, q('soltarla sin querer la devuelve a la mano'), v);
     // Carta que no sirve
     c = await T.carta(2); m = await T.caja('.tablero'); await D.baja(c.x, c.y); await T.ruta(c, { x: m.x, y: m.y + 20 }, 10, 12); await p.waitForTimeout(300);
-    ok(await p.evaluate(() => !!document.querySelector('.tablero.niega')), q('la mesa avisa si no sirve')); await D.sube(); await p.waitForTimeout(500); v = await T.ver();
+    ok(await T.hay('.tablero.niega'), q('la mesa avisa si no sirve')); await D.sube(); await T.quieta(); v = await T.ver();
     ok(v.mano.length === 3 && !v.copias && !v.huecos && /no vence/.test(v.aviso), q('la que no sirve vuelve y dice por qué'), v);
     // Acomodar la mano, y que siga así después de repintar
-    const antes = (await T.ver()).orden; c = await T.carta(1); const z = await T.carta(3); await D.baja(c.x, c.y); await T.ruta(c, { x: z.x + 6, y: z.y }, 16, 24); await p.waitForTimeout(250); await D.sube(); await p.waitForTimeout(450); v = await T.ver();
+    const antes = (await T.ver()).orden; c = await T.carta(1); const z = await T.carta(3); await D.baja(c.x, c.y); await T.ruta(c, { x: z.x + 6, y: z.y }, 16, 24); await p.waitForTimeout(250); await D.sube(); await T.quieta(); v = await T.ver();
     ok(v.orden.join() === [antes[1], antes[2], antes[0]].join(), q('se puede cambiar una carta de lugar'), [antes, v.orden]);
     await p.evaluate(() => NexusUI.pintarMesaSegura()); ok((await T.ver()).orden.join() === v.orden.join() && v.mano.length === 3, q('la mano recuerda el orden'));
     // Robar del mazo
-    await T.poner('clasico', ['tierra', 'agua'], 'aire'); m = await T.caja('.mazo .toma'); c = await T.caja('.mano'); await D.baja(m.x, m.y); await T.ruta(m, { x: c.x, y: c.y }, 10, 12); await T.foto(nombre + '-robar'); await D.sube(); await p.waitForTimeout(600); v = await T.ver();
+    await T.poner('clasico', ['tierra', 'agua'], 'aire'); m = await T.caja('.mazo .toma'); c = await T.caja('.mano'); await D.baja(m.x, m.y); await T.ruta(m, { x: c.x, y: c.y }, 10, 12); await T.foto(nombre + '-robar'); await D.sube(); await T.quieta(); v = await T.ver();
     ok(v.mano.length === 3 && !v.copias, q('del mazo a la mano roba una'), v);
     // Fuera de turno
     await T.poner('clasico', ['fuego', 'tierra', 'agua'], 'aire', 1); c = await T.carta(1); m = await T.caja('.tablero'); await D.baja(c.x, c.y); await T.ruta(c, m, 10, 12); await p.evaluate(() => { NexusUI.G.globos = { 1: { t: 'Hola', hasta: Date.now() + 9e3 } }; NexusUI.pintarMesaSegura(); });
-    ok((await T.ver()).copias === 1, q('la mesa se repinta sin quitar la carta del dedo')); await D.sube(); await p.waitForTimeout(500); v = await T.ver(); ok(v.mano.length === 3 && /turno/.test(v.aviso) && !v.copias, q('fuera de turno vuelve a la mano'), v);
+    ok((await T.ver()).copias === 1, q('la mesa se repinta sin quitar la carta del dedo')); await D.sube(); await T.quieta(); v = await T.ver(); ok(v.mano.length === 3 && /turno/.test(v.aviso) && !v.copias, q('fuera de turno vuelve a la mano'), v);
     // Mezcla: elegir una y arrastrar la otra
     await T.poner('ataque', ['fuego', 'agua', 'metal', 'madera'], 'aire'); const par = await p.evaluate(() => { const v = NexusUI.vistaActual(), a = v.acciones.find(a => a.t === 'jugar' && a.ids.length === 2); return a && a.ids; });
-    if (par) { const de = id => T.caja('.mano .c[data-id="' + id + '"]'); await p.click('.mano .c[data-id="' + par[0] + '"]'); await p.waitForTimeout(250); c = await de(par[1]); m = await T.caja('.tablero'); await D.baja(c.x, c.y); await T.ruta(c, { x: m.x, y: m.y + 20 }, 10, 12); await p.waitForTimeout(200); await D.sube(); await p.waitForTimeout(600); v = await T.ver(); ok(v.mano.length === 2 && v.mesa.k !== 'carta', q('elegir una y arrastrar la otra lanza la mezcla'), v); } else ok(false, q('hay mezcla de prueba'));
+    if (par) { const de = id => T.caja('.mano .c[data-id="' + id + '"]'); await p.click('.mano .c[data-id="' + par[0] + '"]'); await p.waitForTimeout(250); c = await de(par[1]); m = await T.caja('.tablero'); await D.baja(c.x, c.y); await T.ruta(c, { x: m.x, y: m.y + 20 }, 10, 12); await p.waitForTimeout(200); await D.sube(); await T.quieta(); v = await T.ver(); ok(v.mano.length === 2 && v.mesa.k !== 'carta', q('elegir una y arrastrar la otra lanza la mezcla'), v); } else ok(false, q('hay mezcla de prueba'));
     // Salir con una carta en el dedo
     await T.poner('clasico', ['fuego', 'tierra'], 'aire'); c = await T.carta(1); await D.baja(c.x, c.y); await T.ruta(c, { x: c.x, y: c.y - 60 }, 6, 10); await p.evaluate(() => NexusUI.ir('inicio')); await p.waitForTimeout(80); ok(!(await T.ver()).copias, q('al salir no queda ninguna carta suelta')); await D.sube();
     if (D.corta) { await T.poner('clasico', ['fuego', 'tierra'], 'aire'); c = await T.carta(1); m = await T.caja('.tablero'); await D.baja(c.x, c.y); await T.ruta(c, m, 6, 10); await D.corta(); await p.waitForTimeout(400); v = await T.ver(); ok(v.mano.length === 2 && !v.copias && !v.huecos, q('si el sistema corta el gesto, la carta vuelve'), v); }

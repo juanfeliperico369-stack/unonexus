@@ -6,7 +6,8 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '..'), src = f => path.join(R, 'src', f);
-const leer = f => fs.readFileSync(src(f), 'utf8');
+// La interfaz (ui.js) vive en src/ui/, un archivo por tema, y aquí se pega en orden: por dentro sigue siendo una sola pieza
+const leer = f => f === 'ui.js' ? fs.readdirSync(src('ui')).filter(x => x.endsWith('.js')).sort().map(x => fs.readFileSync(src('ui/' + x), 'utf8')).join('') : fs.readFileSync(src(f), 'utf8');
 const VERSION = '3.2.0';
 const URL_BASE = 'https://juanfeliperico369-stack.github.io/unonexus/';
 const URL_WEB = URL_BASE + (process.argv.includes('--variante=eclipse') ? 'eclipse/' : '');

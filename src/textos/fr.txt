@@ -64,7 +64,7 @@ Première flamme
 Gagne ta première manche
 Caos total
 Gagne une manche avec une carte Caos
-Sauvé par le chaos
+Sauvé par le Caos
 Sauve-toi grâce à la seconde carte Caos
 Gagne 3 manches de suite
 Gagne 5 manches de suite
@@ -227,7 +227,7 @@ carte
 Partager le classement
 Retirer la dernière partie
 Ligue d'amis
-AVANT DE
+Avant de commencer
 C'est parti
 On distribue 3 cartes
 Modes
@@ -657,8 +657,8 @@ Partage-le en Wi-Fi ou Bluetooth. Pas besoin d'internet
 Né sur une table
 Nexus Caos a été inventé avec de vraies cartes. Les mêmes règles marchent avec 102 cartes et du monde à côté
 Glisse sur la table une carte qui brille, lance-la ou touche-la deux fois. Si aucune ne va, touche la pioche pour piocher. Gagne qui vide sa main
-L'élimination, à {0}
-La couronne, à {0}
+Plus que {0} avant d'être éliminé
+Plus que {0} pour gagner la partie entière
 Disqualifié
 Distribue
 Commence
@@ -765,3 +765,30 @@ Aucun achat trouvé sur ce compte
 Confidentialité des publicités
 Aide-moi à le tester
 Google Play, 14 jours
+Graphismes
+Automatiques
+Élevés
+Moyens
+Légers
+Lumière, ombres, reflets et météo en direct. Si le jeu rame ou si l'appareil chauffe, choisis les légers.
+Cet appareil empêche la sauvegarde : ta progression sera perdue en fermant. Libère de l'espace.
+Elle te sert ! Lance-la.
+Elle ne te sert pas. Passe : une autre viendra.
+Aucune des tiennes ne bat {0}. Touche la pioche pour piocher
+C'est la dernière ! Si tu la lances, tu gagnes la manche.
+Gagne qui n'a plus de cartes. Celle qui brille bat {0} : fais-la glisser sur la table
+Le Feu et l'Eau se battent l'un l'autre : la dernière posée l'emporte.
+Bien ! Lance une autre carte qui brille. Le bouton ? montre qui bat qui.
+Touche l'autre identique pour lancer les deux
+Deux cartes de moins dans ta main
+{0} en double
+Doubles
+Lance deux cartes identiques d'un coup : plus de choix
+{0} : signal faible, on attend
+Signal faible : on attend son retour
+Le signal est revenu
+Certaines paires se battent l'une l'autre, comme le Feu et l'Eau : la dernière posée l'emporte. L'Air est insaisissable : seul le Feu l'attrape.
+Règle maison pour Classique, Sans Caos et Familial : lance deux cartes identiques en un seul coup. À activer avant de jouer.
+Un nouveau chaque jour
+{0} jours d'affilée
+{0} jour pour l'instant

@@ -22,6 +22,8 @@ async function revisar(b, L) {
     for (const s of ['inicio', 'reglas', 'ajustes', 'mas', 'historia', 'codice', 'tienda', 'reto', 'anotador', 'logros', 'liga', 'lan']) await ver(s);
     for (const t of Object.keys(Progreso.TIPOS)) { A.tipoC({ dataset: { v: t } }); await ver('coleccion'); }
     Historia.textos().forEach(t => I18N.t(t));
+    // La guía de la primera partida, los dobles y los avisos de señal
+    ['ANTES DE EMPEZAR', 'Ninguna tuya vence a Agua. Toca el mazo para robar.', 'Gana quien se quede sin cartas. La que brilla vence a Fuego: arrástrala a la mesa.', '¡Es la última! Si la lanzas, ganas la partida.', '¡Te sirvió! Lánzala.', 'No te sirvió. Pasa: ya vendrá otra.', 'Fuego y Agua se vencen entre sí: manda la que llega después.', '¡Bien! Lanza otra de las que brillan. Con el botón ? ves quién vence a quién.', 'Lanzar Doble Fuego', 'Doble Tierra', ': dos cartas menos en tu mano', 'Toca la otra igual para lanzar las dos', 'Marea: señal débil, lo esperamos', 'Señal débil: esperando que vuelva', 'Volvió la señal', 'Llevas 3 días seguidos', 'Llevas 1 día', ': le faltan 2 para ganar el juego', ': le faltan 1 para quedar fuera', 'Este aparato no deja guardar: tu avance se pierde al cerrar. Libera espacio.'].forEach(t => I18N.t(t));
     for (const m of Object.keys(Motor.MODOS)) {
       NexusJuego.abrirModo(m); await z(15); await ver('nueva');
       const jug = m === 'solitario' ? [{ nombre: 'Tú', tipo: 'humano' }] : ['Tú', 'Ígnea', 'Marea'].map((n, i) => ({ nombre: n, tipo: i ? 'bot' : 'humano', nivel: 1 }));

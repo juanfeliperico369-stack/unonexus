@@ -246,19 +246,25 @@
     if (a - revisado > 260) { revisado = a; if (!visible()) { antes = a; vio = false; return; } vio = true; if (medir()) preparar(lugar).then(pedirCuadro).catch(rendirse); sitio(); } if (!vio) { antes = a; return; }
     antes = a; if (espera) espera--;
     // Si el equipo se queda corto, baja un nivel; en el último, vuelve al fondo de siempre
-    if (dt < 600 && !quieto()) { lento = lento * .94 + (dt > NIV[nivel].ms * 1.75 ? .06 : 0); if (lento > .6 && !Luz.fijo) { lento = 0; if (nivel > 1) { cambiarNivel(nivel - 1); } else return rendirse(); } }
+    if (dt < 600 && !quieto()) { vistos++; if (vistos > 6) lento = lento * .94 + (dt > NIV[nivel].ms * 1.75 ? Math.min(.25, .06 * Math.max(1, dt / NIV[nivel].ms / 2)) : 0); if (lento > .6 && !Luz.fijo) { lento = 0; vistos = 0; if (nivel > 1 && dt < 150) { cambiarNivel(nivel - 1); } else { descansar(); return rendirse(); } } }
     if (!listo || !capas.length) return; if (gl.isContextLost()) return rendirse();
     const s = Math.min(.1, dt / 1000); t0 += quieto() ? 0 : s; brillo = lim(brillo + (alCaer ? -s * 4 : s * 2.4), 0, 1); if (quieto()) brillo = 1; if (alCaer && (brillo <= 0 || quieto())) { const f = alCaer; alCaer = null; f(); }
     try { if (!mesa && !centro) sitio(); cuadro(t0, s); } catch (e) { rendirse(e); }
   }
   let vio = true, vuelta = 0;
   const pedirCuadro = () => { espera = Math.max(espera, 6); };
+  // Un equipo que no puede ni con lo más ligero vuelve al fondo de siempre, y no se le vuelve a pedir en una semana
+  const NO = 'nexus.luz.no', descansar = () => { try { localStorage.setItem(NO, String(Date.now())); } catch (e) { } };
+  const SIN_TARJETA = /swiftshader|llvmpipe|softpipe|software|basic render/i;
+  let vistos = 0;
   function cambiarNivel(n) { nivel = n; Luz.nivel = n; try { localStorage.setItem('nexus.luz', String(n)); } catch (e) { } pano.forEach(soltar); pano = [0, 1].map(() => destino(NIV[n].pano[0], NIV[n].pano[1], [hdr ? gl.RGBA16F : gl.RGBA8], true, false, 1)); horaPano = -9; G0 && medir() && lugar && preparar(lugar).then(pedirCuadro).catch(rendirse); }
   // Soltar todo y dejar el fondo dibujado, sin que se note
   function rendirse(e) { if (e && raiz.NEXUS_LUZ_AVISA) console.log('luz', e && e.message); if (!activo && !lz) return; activo = false; listo = false; document.body.classList.remove('gl'); if (lz) { lz.remove(); const x = gl && gl.getExtension('WEBGL_lose_context'); if (x && !gl.isContextLost()) x.loseContext(); } lz = null; gl = null; Luz.activa = false; Luz.nivel = 0; if (Luz.alRendirse) Luz.alRendirse(); }
   function iniciar(donde, pedidoN) {
-    if (pedidoN === 0) return false; caja = donde; lz = document.createElement('canvas'); lz.id = 'luz';
+    if (pedidoN === 0) return false; if (!pedidoN) try { if (Date.now() - (+localStorage.getItem(NO) || 0) < 6048e5) return false; } catch (e) { } caja = donde; lz = document.createElement('canvas'); lz.id = 'luz';
     const forzar = Luz.fijo; gl = lz.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: !forzar }); if (!gl) { lz = null; return false; }
+    // Sin tarjeta gráfica (todo por el procesador) no vale la pena: se queda el fondo dibujado
+    if (!forzar) { const x = gl.getExtension('WEBGL_debug_renderer_info'), n = String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); if (SIN_TARJETA.test(n)) { const y = gl.getExtension('WEBGL_lose_context'); if (y) y.loseContext(); gl = lz = null; return false; } }
     try {
       hdr = !!(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float')); gl.getExtension('OES_texture_float_linear');
       vacio = gl.createVertexArray(); ruido = textura(256, 256, gl.RGBA8, true, 2); const d = new Uint8Array(262144), r = azar(41); for (let k = 0; k < d.length; k++) d[k] = Math.floor(r() * 256); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 256, 256, gl.RGBA, gl.UNSIGNED_BYTE, d); gl.generateMipmap(gl.TEXTURE_2D);

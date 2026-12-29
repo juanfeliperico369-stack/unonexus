@@ -22,6 +22,7 @@ import android.webkit.WebView;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import android.window.OnBackInvokedDispatcher;
 import java.util.Collections;
 
 /** NEXUS CAOS — contenedor Android: WebView con el juego (assets/index.html) + puentes nativos (Bluetooth y archivos). */
@@ -58,6 +59,7 @@ public class MainActivity extends Activity {
         }
         if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);
         setContentView(raiz);
+        escucharAtras();
         raiz.setOnApplyWindowInsetsListener((v, in) -> { medirBordes(in); return Build.VERSION.SDK_INT >= 30 ? WindowInsets.CONSUMED : in.consumeSystemWindowInsets(); });
         raiz.addOnLayoutChangeListener((v, l, t, r, bo, ol, ot, or, ob) -> zonaDeCartas());
         pantallaCompleta();
@@ -184,8 +186,15 @@ public class MainActivity extends Activity {
         super.onRequestPermissionsResult(req, perms, res);
     }
 
+    // Desde Android 13 el gesto de atrás se avisa por aquí (y Android 16 ya no llama a onBackPressed)
+    void escucharAtras() {
+        if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::atras);
+    }
+
     @Override
-    public void onBackPressed() {
+    public void onBackPressed() { atras(); }
+
+    void atras() {
         web.evaluateJavascript("window.NexusAtras ? NexusAtras() : false", v -> { if (!"true".equals(v)) finish(); });
     }
 
