@@ -83,7 +83,7 @@ descalificado**; con **10 puntos eres el campeón, el rey de reyes**; si queda u
 **Extras**: el ganador tira primero la siguiente partida (mantiene su racha); el que más perdió reparte; se cuentan
 las partidas ganadas para presumir. El Clásico se puede jugar **con o sin las 2 cartas Caos** ✔.
 
-**Dobles** (opcional, apagada; falta que el creador decida): si tienes dos cartas iguales que sirven, puedes tirarlas juntas.
+**Dobles** (opcional y apagada: así lo decidió el creador ✔, 29‑dic‑2026): si tienes dos cartas iguales que sirven, puedes tirarlas juntas.
 Vale en Clásico, Sin Caos y Familiar. Da más que pensar: en el Clásico de cuatro, los turnos en que hay que escoger carta
 pasan del 28 % al 45 %, y jugar bien gana más seguido (de 36 % a 51 % contra tres que juegan al azar). La duración no cambia.
 
