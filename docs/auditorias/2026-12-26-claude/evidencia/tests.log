@@ -1,0 +1,169 @@
+=== idiomas
+  ✓ de: la página queda en el idioma
+  ✓ ru: la página queda en el idioma
+  ✓ de: nada se sale de la pantalla 
+  ✓ de: sin restos en español
+  ✓ ru: nada se sale de la pantalla 
+  ✓ ru: sin restos en español
+  ✓ de: vuelve al español
+  ✓ de: sin errores de página
+  ✓ it: nada se sale de la pantalla 
+  ✓ it: sin restos en español
+  ✓ ru: vuelve al español
+  ✓ ru: sin errores de página
+  ✓ it: vuelve al español
+  ✓ it: sin errores de página
+  ✓ ja: la página queda en el idioma
+  ✓ zh: la página queda en el idioma
+  ✓ hi: la página queda en el idioma
+  ✓ ja: nada se sale de la pantalla 
+  ✓ ja: sin restos en español
+  ✓ ja: vuelve al español
+  ✓ ja: sin errores de página
+  ✓ hi: nada se sale de la pantalla 
+  ✓ hi: sin restos en español
+  ✓ zh: nada se sale de la pantalla 
+  ✓ zh: sin restos en español
+  ✓ hi: vuelve al español
+  ✓ hi: sin errores de página
+  ✓ zh: vuelve al español
+  ✓ zh: sin errores de página
+OK ✔
+=== campana 40
+  fuego    2 niveles · ★ 85 % · ★★ 60 % · ★★★ 34 %
+  aire     3 niveles · ★ 92 % · ★★ 66 % · ★★★ 38 %
+  agua     5 niveles · ★ 94 % · ★★ 64 % · ★★★ 26 %
+  tierra   8 niveles · ★ 92 % · ★★ 53 % · ★★★ 23 %
+  madera  12 niveles · ★ 75 % · ★★ 42 % · ★★★ 18 %
+  metal   17 niveles · ★ 73 % · ★★ 37 % · ★★★ 28 %
+  hielo   23 niveles · ★ 73 % · ★★ 37 % · ★★★ 23 %
+  rayo    30 niveles · ★ 74 % · ★★ 28 % · ★★★ 20 %
+  partidas de más de 900 turnos: 0
+OK ✔
+=== play
+  ✓ Pedir no entrega nada: falta que la tienda confirme
+  ✓ Avisa si el pago queda pendiente
+  ✓ Un objeto suelto llega
+  ✓ Donar no abre nada
+  ✓ Rechaza códigos que no existen
+Anuncios
+  ✓ Quien apenas abre el juego no ve permisos de anuncios
+  ✓ Se preparan después de la primera partida
+  ✓ El juego espera a que se cierre el anuncio y sigue una sola vez
+  ✓ Sin anuncio listo sale la página de descanso
+  ✓ Ajustes deja cambiar la privacidad de los anuncios
+Todo abierto
+  ✓ Comprar «Todo abierto» abre todo y quita los anuncios
+  ✓ La compra queda guardada
+  ✓ Sigue abierto mientras la tienda diga que está pagado
+  ✓ Si lo devolvieron, se cierra, y lo demás queda
+  ✓ Si el celular pierde el guardado, la tienda devuelve la compra al abrir
+Idiomas y sin tienda
+  ✓ en sin textos en español
+  ✓ pt sin textos en español
+  ✓ fr sin textos en español
+  ✓ it sin textos en español
+  ✓ de sin textos en español
+  ✓ ru sin textos en español
+  ✓ ja sin textos en español
+  ✓ zh sin textos en español
+  ✓ hi sin textos en español
+  ✓ Sin puente lo explica y no ofrece cobros
+  ✓ Sin errores de consola 
+OK ✔
+=== arrastre
+  ✓ acostado: la mesa avisa si no sirve
+  ✓ dedo: la mesa avisa si no sirve
+  ✓ raton: del mazo a la mano roba una
+  ✓ dedo: la que no sirve vuelve y dice por qué
+  ✓ acostado: la que no sirve vuelve y dice por qué
+  ✓ 320×568 [0,0,0,0]: clasico dentro de los bordes
+  ✓ 320×568 [0,0,0,0]: ataque dentro de los bordes
+  ✓ raton: la mesa se repinta sin quitar la carta del dedo
+  ✓ 320×568 [0,0,0,0]: la mesa no se mueve como una página
+  ✓ raton: fuera de turno vuelve a la mano
+  ✓ dedo: se puede cambiar una carta de lugar
+  ✓ dedo: la mano recuerda el orden
+  ✓ acostado: se puede cambiar una carta de lugar
+  ✓ acostado: la mano recuerda el orden
+  ✓ dedo: del mazo a la mano roba una
+  ✓ acostado: del mazo a la mano roba una
+  ✓ raton: elegir una y arrastrar la otra lanza la mezcla
+  ✓ raton: al salir no queda ninguna carta suelta
+  ✓ dedo: la mesa se repinta sin quitar la carta del dedo
+  ✓ acostado: la mesa se repinta sin quitar la carta del dedo
+  ✓ dedo: fuera de turno vuelve a la mano
+  ✓ acostado: fuera de turno vuelve a la mano
+  ✓ dedo: elegir una y arrastrar la otra lanza la mezcla
+  ✓ acostado: elegir una y arrastrar la otra lanza la mezcla
+  ✓ acostado: al salir no queda ninguna carta suelta
+  ✓ dedo: al salir no queda ninguna carta suelta
+  ✓ acostado: si el sistema corta el gesto, la carta vuelve
+  ✓ dedo: si el sistema corta el gesto, la carta vuelve
+  ✓ Sin errores de consola
+FALLAS: 2
+=== simular 1500 1
+Casos de reglas: 48 fallos: 0
+Juegos 1500/1500 · partidas 16076 · acciones 314721 · fuzz 47172 · 505087 ms
+Modos {"combos":202,"ataque":205,"solitario":216,"familiar":241,"clasico":435,"sincaos":201} · Fines {"normal":13633,"super":1105,"caos":986,"cierre":3}
+Victorias por nivel IA [_,fácil,normal,difícil] [0,3890,5170,5379] · Solitario [tú,mazo,empate] [896,389,0]
+OK ✔
+=== campana 80
+  fuego    2 niveles · ★ 85 % · ★★ 60 % · ★★★ 34 %
+  aire     3 niveles · ★ 92 % · ★★ 66 % · ★★★ 38 %
+  agua     5 niveles · ★ 94 % · ★★ 64 % · ★★★ 26 %
+  tierra   8 niveles · ★ 92 % · ★★ 53 % · ★★★ 23 %
+  madera  12 niveles · ★ 75 % · ★★ 42 % · ★★★ 18 %
+  metal   17 niveles · ★ 73 % · ★★ 37 % · ★★★ 28 %
+  hielo   23 niveles · ★ 73 % · ★★ 37 % · ★★★ 23 %
+  rayo    30 niveles · ★ 74 % · ★★ 28 % · ★★★ 20 %
+  partidas de más de 900 turnos: 0
+OK ✔
+=== lanz
+USD en 24 meses · P10 / P50 / P90 · 2000 corridas por escenario
+
+PESIMISTA
+  jugadores    9.654 / 15.744 / 21.350
+  anunciosPers 3,1 / 3,8 / 4,6
+  anuncios     35,7 / 62,1 / 101
+  completo     37,6 / 63,7 / 106
+  cosmeticos   12,6 / 24,7 / 45,0
+  donaciones   4,8 / 9,4 / 16,8
+  computador   255 / 508 / 754
+  copias       176 / 353 / 523
+  ano1         212 / 335 / 456
+  ingresos     426 / 676 / 927
+  costos       843 / 843 / 843
+  neto         -417,1 / -167,0 / 83,9
+  mes24        16,0 / 25,7 / 35,6
+
+BASE
+  jugadores    59.853 / 93.196 / 127.704
+  anunciosPers 5,4 / 6,8 / 8,0
+  anuncios     703 / 1.194 / 1.947
+  completo     652 / 1.069 / 1.729
+  cosmeticos   250 / 420 / 668
+  donaciones   82,1 / 147 / 252
+  computador   2.158 / 3.819 / 5.524
+  copias       1.472 / 2.614 / 3.788
+  ano1         2.323 / 3.375 / 4.365
+  ingresos     4.725 / 6.903 / 8.973
+  costos       3.243 / 3.243 / 3.243
+  neto         1.482 / 3.660 / 5.730
+  mes24        180 / 263 / 346
+
+OPTIMISTA
+  jugadores    327.071 / 501.707 / 675.010
+  anunciosPers 7,9 / 9,6 / 11,1
+  anuncios     9.884 / 16.532 / 26.356
+  completo     6.711 / 10.597 / 16.335
+  cosmeticos   2.651 / 4.324 / 6.940
+  donaciones   886 / 1.615 / 2.749
+  computador   15.795 / 28.217 / 40.693
+  copias       10.722 / 19.207 / 27.642
+  ano1         21.888 / 30.414 / 39.809
+  ingresos     45.148 / 62.437 / 82.045
+  costos       8.043 / 8.043 / 8.043
+  neto         37.105 / 54.394 / 74.002
+  mes24        1.725 / 2.406 / 3.159
+FIN

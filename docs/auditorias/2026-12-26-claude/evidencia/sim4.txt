@@ -1,0 +1,15 @@
+fracaso      prob 0.6 | jugadores 921/1993/2994 | ingresos 18/68/116 | costos 843 | neto -825/-775/-727 | USD por hora (mediana) -4.43
+modesto      prob 0.3 | jugadores 4974/11440/17975 | ingresos 245/424/597 | costos 1083 | neto -838/-659/-486 | USD por hora (mediana) -1.76
+bueno        prob 0.09 | jugadores 62122/109702/158442 | ingresos 4676/6889/9315 | costos 2763 | neto 1913/4126/6552 | USD por hora (mediana) 3.93
+excepcional  prob 0.01 | jugadores 695253/1217853/1736900 | ingresos 86919/132062/186851 | costos 8043 | neto 78876/124019/178808 | USD por hora (mediana) 41.34
+TODOS (ponderado) neto P10/P50/P90/P99 -826 / -752 / -325 / 8509 | probabilidad de perder plata 0.90
+Sensibilidad (ingresos medianos, caso modesto):
+   steam     de 190 a 3178
+   movil     de 314 a 1417
+   completo  de 374 a 515
+   ecpm      de 397 a 452
+   partidas  de 407 a 460
+   cosm      de 410 a 453
+   dona      de 412 a 434
+   viral     de 420 a 431
+   relleno   de 417 a 427

@@ -186,3 +186,4 @@ Formato: fecha · etapa · qué cambió · qué se probó · qué falta.
 - 2026-12-26 · Prompt para una auditoría independiente (`docs/PROMPT-AUDITORIA.md`), carpeta `docs/auditorias/` y plan de mudanza a un repositorio privado (`docs/MUDANZA.md`). ✅
 - 2026-12-26 · La prueba del Reto del día fallaba solo los días en que empieza un rival: miraba la mesa un instante tarde. Ahora mira al repartir y revisa cinco fechas. El juego estaba bien. ✅
 - 2026-12-26 · El titular decidió auditar primero y mudarse después. El prompt ahora cubre también videos, ficha, afiches, instaladores y PDF. ✅
+- 2026-12-26 · Auditoría independiente (Claude) en `docs/auditorias/2026-12-26-claude/`: empieza por `RESUMEN.md`. No se cambió el juego. Lo grave: la primera partida avanza detrás de la hoja de reglas, y la ficha e historia dicen que el aire aviva el fuego cuando en la mesa lo apaga. Falta: decidir qué arreglar y probar en celulares reales.

@@ -1,0 +1,10 @@
+{"rate":1,"cargaMs":[220,149,157,143,147]}
+{"rate":1,"nombre":"inicio quieto","hiloOcupadoPct":5.3,"jsPct":0.4,"fps":60,"peorMs":17,"heapMB":15.5,"nodos":3913,"oyentes":265}
+{"rate":1,"nombre":"mesa esperando tu turno","hiloOcupadoPct":5.1,"jsPct":0.5,"fps":60,"peorMs":17,"heapMB":8.7,"nodos":2493,"oyentes":55}
+{"rate":1,"nombre":"6 bots jugando Combos Ataque","hiloOcupadoPct":10.3,"jsPct":2.9,"fps":58.2,"peorMs":283,"heapMB":10.9,"nodos":4150,"oyentes":54}
+{"rate":1,"nombre":"inicio con «reducir animaciones»","hiloOcupadoPct":5.8,"jsPct":1.3,"fps":59.9,"peorMs":33,"heapMB":9.1,"nodos":4759,"oyentes":54}
+{"rate":4,"cargaMs":[800,651,654,580,597]}
+{"rate":4,"nombre":"inicio quieto","hiloOcupadoPct":19.9,"jsPct":1.7,"fps":60,"peorMs":17,"heapMB":15.7,"nodos":3908,"oyentes":265}
+{"rate":4,"nombre":"mesa esperando tu turno","hiloOcupadoPct":18.3,"jsPct":1.8,"fps":59.4,"peorMs":117,"heapMB":8.1,"nodos":2525,"oyentes":78}
+{"rate":4,"nombre":"6 bots jugando Combos Ataque","hiloOcupadoPct":37.7,"jsPct":12.4,"fps":51.3,"peorMs":1300,"heapMB":11.2,"nodos":5891,"oyentes":59}
+{"rate":4,"nombre":"inicio con «reducir animaciones»","hiloOcupadoPct":27.1,"jsPct":10.6,"fps":55.2,"peorMs":417,"heapMB":11.5,"nodos":6500,"oyentes":59}
