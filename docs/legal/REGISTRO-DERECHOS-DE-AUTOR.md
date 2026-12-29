@@ -4,17 +4,17 @@ personales solo en el formulario oficial (no en archivos públicos).*
 
 ## Datos de los autores (llenar en el formulario)
 - Autor 1: **[Nombre completo]** · [tipo y número de documento] · [nacionalidad] · [dirección] · [correo] · seudónimo: **OneZero**
-- Autor 2 (coautor según el documento original): **[Nombre completo]** · [documento] · [nacionalidad] · [dirección] · [correo]
+- Autor 2 (**solo si de verdad hubo coautoría**: el documento original menciona a otra persona y el titular debe aclararlo antes de registrar): **[Nombre completo]** · [documento] · [nacionalidad] · [dirección] · [correo]
 - Titular de derechos patrimoniales: [los mismos autores en partes iguales / según su acuerdo / la empresa titular]
 
 ## Obra 1 — Obra literaria
 - **Título**: NEXUS CAOS — Reglamento del juego de cartas
 - **Clase**: obra literaria inédita o publicada (marca "publicada" si ya está en la web: diciembre de 2026)
 - **Fecha de creación**: 20 de agosto de 2025 a 23 de agosto de 2025 (versión original); actualizaciones hasta diciembre de 2026
-- **Descripción para el formulario**: *Reglamento original del juego de cartas "Nexus Caos": mazo de 50 cartas
-  (12 de Fuego, 12 de Tierra, 12 de Agua, 12 de Aire y 2 cartas Caos), sistema de dominancia entre los cuatro
+- **Descripción para el formulario**: *Reglamento original del juego de cartas "Nexus Caos": mazo de 102 cartas
+  (25 de Fuego, 25 de Tierra, 25 de Agua, 25 de Aire y 2 cartas Caos; la edición de 2025 era de 50), sistema de dominancia entre los cuatro
   elementos, regla de la carta Caos con victoria inmediata, sistema de puntuación hasta 10 puntos con
-  descalificación en −5, y los modos Clásico, Familiar y niños, Combos (con seis combinaciones con nombre propio:
+  descalificación en −5, y los modos Clásico, Sin Caos, Familiar y niños, Combos Ataque (con 28 pares y 56 tríos con nombre), Combos (con seis combinaciones con nombre propio:
   Oxígeno maligno, Lodo, Fogata máxima, Evaporación masiva, Vendaval y Tormenta) y Solitario.*
 - **Adjunto**: PDF del reglamento (puedes exportar `docs/BIBLIA.md` secciones 3 y 4, o el documento original sin datos de identidad).
 

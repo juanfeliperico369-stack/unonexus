@@ -43,27 +43,29 @@ async function escena(p, n, ancho) {
     await z(500); document.getElementById('app').scrollTop = 0; document.querySelectorAll('.aviso,.toast').forEach(x => x.remove());
   }, [n, ancho]);
 }
+// La imagen espera a que el lugar esté dibujado con la luz del juego (4.0)
+const luz = p => p.waitForFunction(() => window.Luz && Luz.activa && Luz.lista === Escena.lugar, null, { timeout: 30000 }).then(() => p.evaluate(() => new Promise(r => { Luz.pedir(); setTimeout(r, 900); })));
 async function idioma(b, k) {
   const x = T[k], img = f => path.join(D, x.play[0], 'images', f); ['phoneScreenshots', 'tenInchScreenshots'].forEach(d => fs.mkdirSync(img(d), { recursive: true }));
   const juego = async (w, h, e) => {
     const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: e }), p = await c.newPage(); p.on('pageerror', er => { mal++; console.log('✗ ' + k + ': ' + er.message); });
     await p.addInitScript(l => { try { if (!localStorage.getItem('nexus.ajustes')) localStorage.setItem('nexus.ajustes', JSON.stringify({ idioma: l, velocidad: 'normal', quieto: true, sonido: false, musica: false, tutorial: true })); } catch (er) {} }, k);
-    await p.goto('file://' + HTML + '?lang=' + k); await p.waitForFunction(() => window.NexusUI && document.querySelector('.rueda')); await p.evaluate(() => { const P = Progreso.P; P.nivel = 24; P.prologo = 1; Progreso.CAMINO.slice(0, 24).forEach(o => { P.items[o.clave] = 1; }); NexusUI.ir('inicio'); }); return p;
+    await p.goto('file://' + HTML + '?lang=' + k + '&graficos=medios&hora=0.42'); await p.waitForFunction(() => window.NexusUI && document.querySelector('.rueda')); await p.evaluate(() => { const P = Progreso.P; P.nivel = 24; P.prologo = 1; Progreso.CAMINO.slice(0, 24).forEach(o => { P.items[o.clave] = 1; }); NexusUI.ir('inicio'); }); return p;
   };
   const m = await (await b.newContext({ viewport: { width: 1080, height: 1920 } })).newPage(); await m.setContent(MARCO); await m.evaluate(() => { window.Arte.instalar(); window.Arte.estilo = 'tinta'; return document.fonts.ready; });
   const cel = await juego(412, 736, 2.13);
   for (let n = 0; n < 7; n++) {
-    await escena(cel, n); const s = 'data:image/png;base64,' + (await cel.screenshot()).toString('base64');
-    await m.evaluate(async ([s, t, lugar, col, k]) => {
+    await escena(cel, n); await luz(cel); const s = 'data:image/png;base64,' + (await cel.screenshot()).toString('base64');
+    await m.evaluate(async ([s, t, lugar, col, k, caos]) => {
       document.querySelectorAll('#q').forEach(e => e.remove()); const q = document.createElement('div'); q.id = 'q'; q.style.cssText = 'width:1080px;height:1920px';
       q.innerHTML = '<div class="f">' + Comic.lugar(lugar) + '</div><div class="r" style="left:50px;top:46px;width:980px;height:238px;box-shadow:12px 12px 0 ' + col + '"><span></span></div><img class="s" style="left:101px;top:326px;width:878px;height:1568px;box-shadow:16px 16px 0 #1c1230">';
-      q.querySelector('svg').setAttribute('preserveAspectRatio', 'xMidYMid slice'); const e = q.querySelector('.r span'), i = q.querySelector('img'); document.documentElement.lang = k; e.textContent = t; i.src = s; document.body.appendChild(q); await i.decode(); await document.fonts.ready;
+      q.querySelector('svg').setAttribute('preserveAspectRatio', 'xMidYMid slice'); const e = q.querySelector('.r span'), i = q.querySelector('img'); document.documentElement.lang = k; e.textContent = t; i.src = s; if (caos) q.insertAdjacentHTML('beforeend', '<div style="position:absolute;left:40px;top:1010px;width:430px;height:430px;border:9px solid #1c1230;border-radius:10px 34px 12px 28px;overflow:hidden;background:#e4ead9;box-shadow:0 0 0 7px #e4ead9,18px 18px 0 7px #1c1230;transform:rotate(-5deg)">' + Comic.cara('Caos', 'alegre') + '</div><div style="position:absolute;left:400px;top:1040px;width:660px;transform:rotate(4deg)">' + Comic.golpe(caos, '#c42222', 'estallido') + '</div>'); document.body.appendChild(q); await i.decode(); await document.fonts.ready;
       let f = 88; const R = q.querySelector('.r'); while (f > 40) { R.style.fontSize = f + 'px'; if (e.scrollWidth <= 900 && e.offsetHeight <= 200) break; f -= 2; }
-    }, [s, x.v[n], LUGAR[n], COLOR[n], k]);
+    }, [s, x.v[n], LUGAR[n], COLOR[n], k, n ? '' : (k === 'es' ? '¡' : '') + leer('textos/' + k + '.txt').split('\n')[leer('textos/es.txt').split('\n').indexOf('Caos')].toUpperCase() + '!']);
     await (await m.$('#q')).screenshot({ path: img('phoneScreenshots/' + (n + 1) + '.jpg'), type: 'jpeg', quality: 88 });
   }
   await cel.context().close();
-  const tab = await juego(1280, 720, 1.5); for (const [i, n] of [0, 2, 4].entries()) { await escena(tab, n); await tab.screenshot({ path: img('tenInchScreenshots/' + (i + 1) + '.jpg'), type: 'jpeg', quality: 88 }); } await tab.context().close();
+  const tab = await juego(1280, 720, 1.5); for (const [i, n] of [0, 2, 4].entries()) { await escena(tab, n); await luz(tab); await tab.screenshot({ path: img('tenInchScreenshots/' + (i + 1) + '.jpg'), type: 'jpeg', quality: 88 }); } await tab.context().close();
   // Portada 1024×500
   await m.setViewportSize({ width: 1080, height: 600 });
   const linea = i => leer('textos/' + k + '.txt').split('\n')[i], es = leer('textos/es.txt').split('\n'), nom = {}; ['Fuego', 'Agua', 'Caos', 'Tierra', 'Aire'].forEach(q => { nom[q.toUpperCase()] = linea(es.indexOf(q)).toUpperCase(); });
@@ -81,7 +83,7 @@ async function idioma(b, k) {
   console.log('  ✓ ' + k + ' → ' + x.play.join(', '));
 }
 (async () => {
-  const b = await require('playwright').chromium.launch(), cola = L.slice();
+  const b = await require('playwright').chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), cola = L.slice();
   await Promise.all([0, 1, 2].map(async () => { while (cola.length) await idioma(b, cola.shift()); })); await b.close(); fs.rmSync(HTML);
   console.log(mal ? 'FALLÓ ✘' : 'ficha lista en dist/tienda/'); process.exit(mal ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

@@ -4,7 +4,7 @@
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), { spawn } = require('child_process');
 const R = path.join(__dirname, '..'), D = path.join(R, 'dist', 'videos'), leer = f => fs.readFileSync(path.join(R, 'src', f), 'utf8');
 fs.mkdirSync(D, { recursive: true });
-const FPS = 30, WEB = 'juanfeliperico369-stack.github.io/unonexus';
+const FPS = 30;
 const MARCO = '<!doctype html><html lang="es"><meta charset="utf-8"><style>' + leer('fuentes.css') + `
 body{margin:0;background:#1c1230;overflow:hidden;font:22px/1.25 Cuerpo;color:#1c1230}#v{position:relative;width:540px;height:960px;overflow:hidden}
 .fondo,.fondo svg{position:absolute;inset:0;width:100%;height:100%}iframe{position:absolute;left:58px;top:176px;width:412px;height:690px;border:6px solid #1c1230;border-radius:9px 26px 10px 22px;background:#1c1230;box-shadow:0 0 0 5px #e4ead9}
@@ -14,7 +14,7 @@ body{margin:0;background:#1c1230;overflow:hidden;font:22px/1.25 Cuerpo;color:#1c
 .fin b{position:relative;font:38px/1 Titulos;background:#c42222;color:#f7faee;border:5px solid #e4ead9;border-radius:5px 20px 7px 17px;padding:15px 26px 10px;animation:sube .4s .25s backwards}.fin i{position:relative;font:700 20px Cuerpo;color:#e4ead9;animation:sube .4s .4s backwards}
 .num{position:absolute;left:0;right:0;top:420px;text-align:center;font:230px/1 Titulos;color:#f0b323;-webkit-text-stroke:16px #1c1230;paint-order:stroke;animation:crece .25s}
 .carta{position:absolute;width:210px;filter:drop-shadow(8px 9px 0 #1c1230)}.carta svg{width:100%;display:block}.voz{position:absolute;left:34px;right:34px;background:#e4ead9;border:5px solid #1c1230;border-radius:18px 6px 20px 7px;padding:18px 22px;font:33px/1.25 Voz;animation:sube .4s}
-.ret{position:absolute;border:7px solid #1c1230;border-radius:8px 24px 9px 20px;overflow:hidden;background:#e4ead9;box-shadow:9px 10px 0 #1c1230}.ret svg{display:block;width:100%;height:100%}.gol{position:absolute;left:20px;width:500px;animation:crece .3s cubic-bezier(.2,1.6,.4,1)}.gol svg{width:100%}
+.ret{position:absolute;border:7px solid #1c1230;border-radius:8px 24px 9px 20px;overflow:hidden;background:#e4ead9;box-shadow:9px 10px 0 #1c1230}.ret svg{display:block;width:100%;height:100%}@keyframes tiembla{0%,100%{translate:0 0}20%{translate:-13px 8px}40%{translate:11px -9px}60%{translate:-8px -6px}80%{translate:6px 7px}}.todo{position:absolute;inset:0;z-index:8;animation:tiembla .32s 3}.todo .cz{position:absolute;left:20px;top:110px;width:500px;border:9px solid #1c1230;border-radius:9px 30px 11px 24px;overflow:hidden;background:#e4ead9;box-shadow:0 0 0 7px #e4ead9;animation:crece .22s}.cz svg{display:block;width:100%}.gol{position:absolute;left:20px;width:500px;animation:crece .3s cubic-bezier(.2,1.6,.4,1)}.gol svg{width:100%}
 </style><body><div id="v"></div><script>` + leer('comic.js') + '</script><script>' + leer('arte.js') + '</script></body></html>';
 
 // Lo que cada video hace en la página de afuera
@@ -23,7 +23,7 @@ window.fondo = id => { const d = document.createElement('div'); d.className = 'f
 window.quita = s => document.querySelectorAll(s).forEach(x => x.remove());
 window.pon = h => { const d = document.createElement('div'); d.innerHTML = h; const e = d.firstElementChild; $v.appendChild(e); return e; };
 window.di = (t, c) => { quita('.di'); pon('<div class="di" style="--c:' + (c || '#c42222') + '">' + t + '</div>'); };
-window.fin = () => { quita('#v>*'); pon('<div class="fin"><div class="fondo">' + Comic.lugar('nexo') + '</div>' + Comic.rotulo() + '<b>Juega gratis</b><i>${WEB}</i></div>'); };
+window.fin = () => { quita('#v>*'); pon('<div class="fin"><div class="fondo">' + Comic.lugar('nexo') + '</div>' + Comic.rotulo() + '<b>Juega gratis</b><i>Búscalo: Nexus Caos. Sin internet y en diez idiomas</i></div>'); };
 window.carta = (e, x, y, r, w, s) => pon('<div class="carta" style="left:' + x + 'px;top:' + y + 'px;rotate:' + r + 'deg;width:' + (w || 210) + 'px;animation:sube .35s ' + (s || 0) + 's backwards"><svg viewBox="0 0 140 200">' + Arte.frente(e, 'tinta') + '</svg></div>');`;
 
 // En la mesa: Tú y dos rivales, con las manos puestas a dedo pero jugadas por el motor
@@ -32,8 +32,8 @@ const MESA = (tu, mesa, ig, ma) => `(() => { const U = NexusUI; U.iniciar({ modo
 const JUEGA = e => `(() => { const b = document.querySelector('.mano .c[data-id="' + J.jug[0].mano.find(c => c.e === '${e}').id + '"]'); (b.querySelector('button') || b).click(); setTimeout(() => { const l = document.querySelector('[data-a="lanzar"]'); if (l) l.click(); }, 420); })()`;
 // [segundo, 'f' (afuera) o 'j' (juego), código]
 const V = {
-  1: { n: 'El-momento-Caos', seg: 14, tema: 'rayo', juego: 1, guion: [[0, 'f', "fondo('caos');di('Te quedan dos cartas')"], [0, 'j', MESA(['fuego', 'tierra'], 'aire', ['caos', 'agua'], ['tierra', 'aire', 'agua'])], [0, 'j', "IA.elegir=((o)=>(J,r)=>{const c=J.jug[J.p.turno].mano.find(x=>x.e==='caos'),a=c&&Motor.acciones(J).find(a=>a.t==='jugar'&&a.ids[0]===c.id);return a||o(J,r)})(IA.elegir)"],
-    [1.6, 'j', JUEGA('fuego')], [2.4, 'f', "di('Te queda una')"], [3.9, 'f', "di('Y entonces…','#5a5254')"], [8.2, 'f', "di('Caos vence a todo')"], [11, 'f', 'fin()']] },
+  1: { n: 'El-momento-Caos', seg: 15, tema: 'rayo', juego: 1, guion: [[0, 'f', "fondo('caos');di('Te quedan dos cartas')"], [0, 'j', MESA(['fuego', 'tierra'], 'aire', ['caos', 'agua'], ['tierra', 'aire', 'agua'])], [0, 'j', "IA.elegir=((o)=>(J,r)=>{const c=J.jug[J.p.turno].mano.find(x=>x.e==='caos'),a=c&&Motor.acciones(J).find(a=>a.t==='jugar'&&a.ids[0]===c.id);return a||o(J,r)})(IA.elegir)"],
+    [0, 'f', "pon('<div class=\"todo\"><div class=\"fondo\">'+Comic.lugar('caos')+'</div><div class=\"cz\">'+Comic.cara('Caos','alegre')+'</div></div>')", 'caos'], [.3, 'f', "const g=pon('<div class=\"gol\" style=\"top:560px;z-index:9\">'+Comic.golpe('¡CAOS!','#c42222','estallido')+'</div>')", 'golpe:caos'], [1.7, 'f', "quita('.todo,.gol');di('Diez segundos antes…','#5a5254')", 'pagina'], [2.8, 'f', "di('Te quedan dos cartas')"], [3.3, 'j', JUEGA('fuego')], [4.2, 'f', "di('Te queda una')"], [5.6, 'f', "di('Y entonces…','#5a5254')"], [9.6, 'f', "di('Caos vence a todo')"], [12.2, 'f', 'fin()']] },
   2: { n: 'Cual-juegas', seg: 14, tema: 'metal', juego: 1, guion: [[0, 'f', "fondo('nexo');di('¿Cuál juegas?','#257ca2')"], [0, 'j', MESA(['tierra', 'aire', 'fuego'], 'agua', ['agua', 'aire', 'tierra'], ['fuego', 'aire'])], [0, 'j', 'clearTimeout(NexusUI.G.timer)'],
     [2, 'f', "di('En la mesa hay Agua','#257ca2')"], ...[5, 4, 3, 2, 1].map((n, k) => [3.6 + k, 'f', "quita('.num');pon('<div class=\"num\">" + n + "</div>')", 'toque']), [8.6, 'f', "quita('.num');di('Servían dos. ¿Cuál era la tuya?','#308936')"], [8.7, 'j', JUEGA('tierra')], [11.3, 'f', 'fin()']] },
   3: { n: 'Un-dato-del-codice', seg: 13, tema: 'nexo', guion: [[0, 'f', "fondo('caos');di('¿De dónde salió la palabra gas?')"], [2.2, 'f', "pon('<div class=\"ret\" style=\"left:120px;top:210px;width:300px;height:300px;animation:crece .35s\">'+Comic.cara('Caos','alegre')+'</div>')", 'pagina'], [3.2, 'f', "pon('<div class=\"voz\" style=\"top:560px\">En el siglo XVII, Van Helmont buscaba nombre para lo que no cabía en ningún frasco.</div>')", 'pagina'], [6.6, 'f', "quita('.voz');pon('<div class=\"voz\" style=\"top:560px\">Pensó en la palabra griega «caos» y la escribió como le sonaba: gas.</div>')", 'pagina'], [9.8, 'f', 'fin()', 'nivel']] },
@@ -52,11 +52,12 @@ async function hacer(b, k) {
   const marco = path.join(D, '.marco-' + k + '.html'); fs.writeFileSync(marco, MARCO); await p.goto('file://' + marco); await p.evaluate(AYUDA); await p.evaluate(() => document.fonts.ready);
   let t = 0, j = null; await p.exposeFunction('nxSuena', (n, a) => sonidos.push([t, n, a]));
   if (v.juego) {
-    await p.evaluate(u => { const f = document.createElement('iframe'); f.src = u; document.getElementById('v').appendChild(f); }, 'file://' + path.join(R, 'index.html'));
+    await p.evaluate(u => { const f = document.createElement('iframe'); f.src = u; document.getElementById('v').appendChild(f); }, 'file://' + path.join(R, 'index.html') + (process.env.GRAFICOS ? '?graficos=' + process.env.GRAFICOS : ''));
     for (let q = 0; q < 200 && !(j && await j.evaluate(() => !!(window.NexusUI && document.querySelector('.rueda'))).catch(() => 0)); q++) { await p.clock.runFor(50); j = p.frames().find(f => /index\.html/.test(f.url())); }
     await j.evaluate(() => { ['carta', 'golpe', 'robar', 'pasar', 'turno', 'caos', 'ganar', 'perder', 'reparte'].forEach(n => { window.Sonido[n] = a => window.nxSuena(n, a || ''); }); });
   }
-  await p.clock.pauseAt(new Date(await p.evaluate(() => Date.now()) + 50)); // desde aquí el tiempo solo pasa cuadro a cuadro
+  // Desde aquí el tiempo solo pasa cuadro a cuadro. En un equipo ocupado el reloj se adelanta mientras se le pide parar: se intenta con más margen
+  for (let ms = 3000; ; ms *= 3) try { await p.clock.pauseAt(new Date(await p.evaluate(() => Date.now()) + ms)); break; } catch (e) { if (ms > 2e5) throw e; }
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', path.join(D, '.' + k + '.mp4')], { stdio: ['pipe', 'inherit', 'inherit'] }), listo = new Promise(r => ff.on('close', r));
   const cola = v.guion.slice().sort((x, y) => x[0] - y[0]);
   for (let n = 0; n < N; n++) {
@@ -85,6 +86,6 @@ async function hacer(b, k) {
   console.log('✓ ' + path.basename(sal) + ' ' + v.seg + ' s, ' + (fs.statSync(sal).size / 1048576).toFixed(1) + ' MB, ' + sonidos.length + ' sonidos');
 }
 (async () => {
-  const b = await chromium.launch(), cola = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(V);
+  const b = await chromium.launch(process.env.GRAFICOS ? { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] } : {}), cola = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(V);
   await Promise.all([0, 1, 2].map(async () => { while (cola.length) await hacer(b, cola.shift()); })); await b.close();
 })().catch(e => { console.error(e); process.exit(1); });

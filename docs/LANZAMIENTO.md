@@ -1,13 +1,13 @@
 # Nexus Caos · Plan de lanzamiento por etapas
 
-*Versión 3.2.0 · 25 de diciembre de 2026. Quién hace qué: 👤 tú · 🤖 la IA. Cada etapa empieza cuando la anterior cumple su señal, no por fecha.*
+*Versión 4.0.0 · 29 de diciembre de 2026. Quién hace qué: 👤 tú · 🤖 la IA. Cada etapa empieza cuando la anterior cumple su señal, no por fecha.*
 
 ## Lo esencial
 
-1. Primero la página oficial y las descargas, que ya están listas.
-2. Al mismo tiempo, la prueba cerrada de Google Play: es lo que más tarda. El plan para conseguir a las doce personas está en `docs/COMUNIDAD.md`.
-3. Luego Steam, con la página abierta dos o tres meses antes.
-4. Epic, Microsoft y iPhone cuando ya haya gente jugando.
+1. **Primero la mesa de verdad:** cinco grupos con la baraja impresa en casa. Es gratis y es lo que más enseña.
+2. Luego la prueba cerrada de Google Play, con doce personas. El plan para conseguirlas está en `docs/COMUNIDAD.md`.
+3. **El 31 de marzo de 2027 se decide** con lo que hayan hecho esas doce personas.
+4. Steam, Epic, Microsoft y iPhone **no se pagan** hasta que Google Play dé 1.500 instalaciones en un mes. Abrirlas todas de una vez pierde plata en 9 de cada 10 simulaciones (`docs/NEGOCIO.md`).
 
 **Dos cosas cambian tu plan original:**
 
@@ -18,12 +18,14 @@
 
 | Qué | Quién |
 |---|---|
+| **Imprimir la baraja y jugar con cinco grupos sin explicarles nada.** Anotar dónde se aburren | 👤 |
+| Probar la regla «Dobles» en la mesa y decidir si entra al Clásico | 👤 |
 | Leer la historia y los diseños, y decir qué cambiar | 👤 |
 | Probar en 3 o 4 celulares reales: Bluetooth, Wi‑Fi, código QR y sonido | 👤 |
 | Probar en un Windows, un Mac y un Linux de verdad | 👤 |
 | Registrar el juego, la historia y el arte en la DNDA (gratis, en línea) | 👤 |
-| Radicar la marca «Nexus Caos» en la SIC, clases 9, 28 y 41 | 👤 |
-| Guardar las llaves de firma como secretos de GitHub y crear la versión `v3.2.0` | 👤 |
+| Radicar la marca «Nexus Caos» en la SIC, clases 9, 28 y 41 (unos 300 USD; puede esperar a la señal de Google Play) | 👤 |
+| Guardar las llaves de firma como secretos de GitHub y crear la versión `v4.0.0` | 👤 |
 | Que una persona nativa revise inglés, y ojalá chino, ruso y japonés | 👤 |
 | Arreglar lo que salga de las pruebas | 🤖 |
 
@@ -51,17 +53,18 @@
 
 **Decisión tuya:** declarar el juego para mayores de 13 años, o también para niños. Mi recomendación es **13 en adelante**: con niños, solo se permiten redes de anuncios certificadas y se gana menos.
 
-**Señal:** 4,3 de calificación y 30 % de regreso al día siguiente.
+**Señal para decidir (31 de marzo):** 4 de los 12 vuelven al día siguiente sin que se lo pidas, y 2 siguen a la semana.
+**Señal para pagar más tiendas:** 1.500 instalaciones en el primer mes abierto.
 
-## Etapa 3 · Steam (página en el mes 3 o 4, venta en el mes 6)
+## Etapa 3 · Steam (solo si se cumplió la señal)
 
-- Abrir la página «Próximamente» apenas haya video. Cuesta 100 USD.
+- Abrir la página «Próximamente». Cuesta 100 USD. Contar los deseos durante 60 días: con menos de 500, no se paga ninguna otra tienda.
 - Presentarlo a un Steam Next Fest con una demo: Clásico, Sin Caos, la primera temporada y las tres primeras regiones de la campaña.
 - Salir con 10 % de descuento la primera semana.
 
 **Señal:** 2.000 personas en la lista de deseos. Si hay menos, se aplaza un mes.
 
-## Etapa 4 · Epic, Microsoft y iPhone (meses 8 y 9)
+## Etapa 4 · Epic, Microsoft y iPhone (solo si Steam vendió)
 
 - **Epic Games:** 100 USD por juego, que se recuperan con las ventas. No cobra comisión hasta el primer millón al año.
 - **Microsoft Store:** el mismo programa de Windows, empaquetado para la tienda.

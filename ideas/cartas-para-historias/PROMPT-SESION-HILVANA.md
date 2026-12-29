@@ -121,7 +121,7 @@ Está en el repositorio `juanfeliperico369-stack/unonexus`, carpeta `ideas/carta
 | **F5 · Juez asistido (opcional)** | Una ayuda que dice si la historia mencionó las cartas, a partir del texto que el grupo escribe o dicta. El grupo siempre decide | Apagado por defecto y sin enviar nada a internet sin permiso explícito |
 | **F6 · Caja física** | 50 cartas, 100 papelitos y 2 relojes de arena (10 s y 60 s), en una caja como la de Nexus Caos | Cotización de 2 imprentas; reglamento de 1 página que se entiende sin el autor |
 
-**Mercado y lanzamiento** (mismo plan que Nexus Caos, `docs/MERCADO-Y-LANZAMIENTO.md`):
+**Mercado y lanzamiento** (mismo plan que Nexus Caos, `docs/historia/MERCADO-Y-LANZAMIENTO.md`):
 - **Su nicho:** juegos de fiesta y de aula.
   - Docentes de lenguaje (narrativa, coherencia, oralidad), talleres de escritura, familias y amigos.
   - Es **muy compartible**: el final de cada partida produce «la historia más loca de la noche».

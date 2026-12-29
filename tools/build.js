@@ -8,7 +8,7 @@ const fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '..'), src = f => path.join(R, 'src', f);
 // La interfaz (ui.js) vive en src/ui/, un archivo por tema, y aquí se pega en orden: por dentro sigue siendo una sola pieza
 const leer = f => f === 'ui.js' ? fs.readdirSync(src('ui')).filter(x => x.endsWith('.js')).sort().map(x => fs.readFileSync(src('ui/' + x), 'utf8')).join('') : fs.readFileSync(src(f), 'utf8');
-const VERSION = '3.2.0';
+const VERSION = '4.0.0';
 const URL_BASE = 'https://juanfeliperico369-stack.github.io/unonexus/';
 const URL_WEB = URL_BASE + (process.argv.includes('--variante=eclipse') ? 'eclipse/' : '');
 const ORDEN = ['i18n.js', 'config.js', 'motor.js', 'ia.js', 'prueba.js', 'seguridad.js', 'comic.js', 'relieve.js', 'arte.js', 'progreso.js', 'historia.js', 'campana.js', 'sonido.js', 'musica.js', 'qr.js', 'red.js', 'luz.glsl.js', 'luz.js', 'escena.js', 'ui.js', 'juego.js', 'camino.js', 'extras.js', 'arranque.js'];

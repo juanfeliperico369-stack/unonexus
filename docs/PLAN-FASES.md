@@ -69,10 +69,26 @@ están en `docs/REGLAS-DE-TRABAJO.md`.
 | APK completa para Amazon | ✅ |
 | Prompt para la auditoría independiente (`docs/PROMPT-AUDITORIA.md`) | ✅ · 👤 pasárselo a la otra IA |
 | Mudanza a un repositorio privado (`docs/MUDANZA.md`) | ⏳ 👤 empieza el titular |
-| Plan de negocios y simulación definitivos | ⏳ después de la auditoría |
+| Plan de negocios y simulación definitivos | ✅ 4.0.0 |
 | Primeros seis videos verticales (`tools/videos.js`) | ✅ · 👤 publicarlos |
 | App de iPhone (necesita una Mac y la cuenta de Apple, 99 USD al año) | ⏳ |
 
+## F6 · 4.0 «Luz propia» (26 al 29‑dic‑2026)
+
+| Pedido | Estado |
+|---|---|
+| Las técnicas de luz y render, sin perder el arte (lista en `docs/versiones/v4.0.0.md`) | ✅ · 👤 verla en celulares reales |
+| Auditoría: «Jugar» directo y primera partida guiada | ✅ |
+| Auditoría: más decisión por turno | ✅ «Dobles», opcional · 👤 decidir si entra al Clásico |
+| Auditoría: rivales sin trabar la pantalla, Wi‑Fi paciente, aviso de memoria llena, atrás de Android | ✅ |
+| Auditoría: Códice y textos corregidos en diez idiomas | ✅ · 👤 lectura de personas nativas |
+| Auditoría: ícono, videos y ficha | ✅ |
+| Auditoría: interfaz en archivos por tema, documentos al día y uno por tema | ✅ |
+| Auditoría: plan de negocios prudente, por pasos | ✅ |
+| Auditoría: jugar con cinco grupos y con doce personas | 👤 |
+| Aclarar si hubo coautoría antes de registrar | 👤 |
+| Mudanza al repositorio privado (`docs/MUDANZA.md`) | 👤 empieza el titular |
+
 ## Al final (cuando todo esté por quedar completo)
-- La auditoría y la prueba completa de documentos, HTML, APK y enlaces. ✅ (3.2.0, 25‑dic) · 👤 falta en equipos reales
+- La auditoría y la prueba completa de documentos, HTML, APK y enlaces. ✅ (4.0.0, 29‑dic) · 👤 falta en equipos reales
 - Después, la publicación, que es un punto aparte.
