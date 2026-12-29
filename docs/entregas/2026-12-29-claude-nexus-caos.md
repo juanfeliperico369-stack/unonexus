@@ -7,7 +7,7 @@ El titular pidió parar, entregar lo hecho y cerrar las IA de apoyo. Esta sesió
 ## 1. Lo primero que hay que saber
 
 1. **El juego 4.0.0 está publicado y unido a `main`.** No queda trabajo a medias ni cambios sin subir.
-2. **Hay una prueba inestable, sin arreglar.** En la última corrida de `main` (commit `114e40c`), «pruebas (red)» falló una vez y pasó en la corrida gemela del mismo commit. Detalle en el § 5.
+2. **Hay una prueba inestable, sin arreglar.** «pruebas (red)» falló en dos corridas del 29 de diciembre, siempre en la misma comprobación, y en los dos casos el mismo código también pasó. Detalle en el § 5.
 3. **Nadie ha probado la 4.0.0 en un celular, un Windows o un Mac reales.** Los gráficos nuevos solo se vieron dibujados por el procesador, sin tarjeta gráfica.
 4. **Las llaves de firma las tiene el titular.** No están en el repositorio y no hay que generar otras.
 
@@ -82,15 +82,16 @@ No son de esta sesión: la 2.3.0, la 2.4.0 y la 2.4.1 (PR 6, 11, 13, 15 y 16), l
 
 **Pruebas**
 - `tests/extras.js`, «Se probó el lanzamiento en dos toques», falla a veces. **Sospecha, sin comprobar:** la prueba espera un número fijo de vueltas a que salga una carta que sirva, y en una máquina lenta no alcanza. Arreglo probable: poner la mano a dedo, como hace `tests/arrastre.js`.
-- Fallo: https://github.com/juanfeliperico369-stack/unonexus/actions/runs/52459265889
-- Corrida gemela, bien: https://github.com/juanfeliperico369-stack/unonexus/actions/runs/52459298648
+- Primer fallo, en `main`: https://github.com/juanfeliperico369-stack/unonexus/actions/runs/52459265889 (la corrida gemela pasó: https://github.com/juanfeliperico369-stack/unonexus/actions/runs/52459298648).
+- Segundo fallo, al entregar este archivo, que no toca código: https://github.com/juanfeliperico369-stack/unonexus/actions/runs/52602503194. Se repitió una vez y pasó.
+- **Si la ves en rojo, mira primero si es esta.** Conviene arreglarla antes de seguir: tapa fallos de verdad.
 
 **Gráficos**
 - Rendimiento y aspecto en tarjetas gráficas reales. Los límites que bajan la calidad (`NIV` y `lento` en `src/luz.js`) se escogieron sin medir en un celular.
-- Quedó sin revisar por qué «reducir animaciones» parecía gastar más de lo esperado.
+- La auditoría midió que «reducir animaciones» gastaba más que sin él (`01-tecnica.md`). No se volvió a medir después de la 4.0.0.
 
 **Negocio**
-- La puerta de **1.500 instalaciones** la puso esta sesión; la auditoría hablaba de 500. Con 500, el caso modesto abre tiendas que no recupera.
+- La puerta de **1.500 instalaciones** la puso esta sesión; la auditoría decía no abrir más tiendas con menos de 500 y pocos que vuelvan. Con 500, el caso modesto abre tiendas que no recupera.
 - Las probabilidades de cada caso son un juicio de la auditoría. La columna «Bien» de las metas es un juicio de esta sesión.
 
 **Documentos atrasados**
