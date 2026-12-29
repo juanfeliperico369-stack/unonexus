@@ -48,7 +48,7 @@ const luz = p => p.waitForFunction(() => window.Luz && Luz.activa && Luz.lista =
 async function idioma(b, k) {
   const x = T[k], img = f => path.join(D, x.play[0], 'images', f); ['phoneScreenshots', 'tenInchScreenshots'].forEach(d => fs.mkdirSync(img(d), { recursive: true }));
   const juego = async (w, h, e) => {
-    const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: e }), p = await c.newPage(); p.on('pageerror', er => { mal++; console.log('✗ ' + k + ': ' + er.message); });
+    const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: e }), p = await c.newPage(); p.setDefaultTimeout(12e4); p.on('pageerror', er => { mal++; console.log('✗ ' + k + ': ' + er.message); });
     await p.addInitScript(l => { try { if (!localStorage.getItem('nexus.ajustes')) localStorage.setItem('nexus.ajustes', JSON.stringify({ idioma: l, velocidad: 'normal', quieto: true, sonido: false, musica: false, tutorial: true })); } catch (er) {} }, k);
     await p.goto('file://' + HTML + '?lang=' + k + '&graficos=medios&hora=0.42'); await p.waitForFunction(() => window.NexusUI && document.querySelector('.rueda')); await p.evaluate(() => { const P = Progreso.P; P.nivel = 24; P.prologo = 1; Progreso.CAMINO.slice(0, 24).forEach(o => { P.items[o.clave] = 1; }); NexusUI.ir('inicio'); }); return p;
   };
