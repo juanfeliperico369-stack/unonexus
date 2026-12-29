@@ -10,7 +10,7 @@ const leer = f => fs.readFileSync(src(f), 'utf8');
 const VERSION = '3.2.0';
 const URL_BASE = 'https://juanfeliperico369-stack.github.io/unonexus/';
 const URL_WEB = URL_BASE + (process.argv.includes('--variante=eclipse') ? 'eclipse/' : '');
-const ORDEN = ['i18n.js', 'config.js', 'motor.js', 'ia.js', 'prueba.js', 'seguridad.js', 'comic.js', 'arte.js', 'progreso.js', 'historia.js', 'campana.js', 'sonido.js', 'musica.js', 'qr.js', 'red.js', 'escena.js', 'ui.js', 'juego.js', 'camino.js', 'extras.js', 'arranque.js'];
+const ORDEN = ['i18n.js', 'config.js', 'motor.js', 'ia.js', 'prueba.js', 'seguridad.js', 'comic.js', 'relieve.js', 'arte.js', 'progreso.js', 'historia.js', 'campana.js', 'sonido.js', 'musica.js', 'qr.js', 'red.js', 'luz.glsl.js', 'luz.js', 'escena.js', 'ui.js', 'juego.js', 'camino.js', 'extras.js', 'arranque.js'];
 const opt = k => { const a = process.argv.find(x => x.startsWith('--' + k + '=')); return a ? a.split('=').slice(1).join('=') : null; };
 const web = process.argv.includes('--web'), android = process.argv.includes('--android');
 const edicion = opt('edicion') === 'pago' ? 'pago' : 'normal';

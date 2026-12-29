@@ -219,14 +219,14 @@
     madera: '<path d="M50 92 V44"/><path d="M50 58 C26 56 16 40 16 16 C40 18 50 34 50 58 Z"/><path d="M50 44 C52 26 64 14 84 12 C84 34 72 44 50 44 Z"/>', hielo: '<path d="M50 8 V92 M14 29 L86 71 M14 71 L86 29"/><path d="M36 14 L50 28 L64 14 M36 86 L50 72 L64 86"/>'
   };
   const TAO = '<circle cx="50" cy="50" r="44" fill="#fff" stroke="#000" stroke-width="5"/><path d="M50 6 A44 44 0 0 1 50 94 A22 22 0 0 1 50 50 A22 22 0 0 0 50 6 Z" fill="#000"/><circle cx="50" cy="28" r="7" fill="#fff"/><circle cx="50" cy="72" r="7" fill="#000"/>';
-  let caja = null;
+  let caja = null, DEFS = '';
   const hechos = {};
   // Los símbolos se dibujan la primera vez que se usan (así caben cien cosméticos sin pesar al arrancar)
   function def(id, vb, hacer) {
     if (hechos[id] || !caja) return;
     hechos[id] = 1;
-    const t = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); t.innerHTML = '<symbol id="' + id + '" viewBox="' + vb + '">' + hacer() + '</symbol>';
-    caja.appendChild(t.firstChild);
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); const h = hacer(); t.innerHTML = '<symbol id="' + id + '" viewBox="' + vb + '">' + h + '</symbol>';
+    const s = caja.appendChild(t.firstChild); if (raiz.Relieve && /^nx-[cr]-/.test(id)) raiz.Relieve.poner(s, h, DEFS);
   }
   function instalar() {
     if (caja || typeof document === 'undefined') return;
@@ -236,8 +236,8 @@
       '<stop offset="0" stop-color="' + COLOR[e] + '" stop-opacity="' + (e === 'caos' ? '.16' : '.24') + '"/><stop offset=".55" stop-color="' + COLOR[e] + '" stop-opacity=".05"/>' +
       '<stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient>' +
       '<radialGradient id="nx-aura-' + e + '"><stop offset=".55" stop-color="#3D3939" stop-opacity=".85"/><stop offset=".72" stop-color="' + COLOR[e] + '" stop-opacity="' + (e === 'caos' ? '.18' : '.28') + '"/><stop offset="1" stop-color="' + COLOR[e] + '" stop-opacity="0"/></radialGradient>').join('');
-    defs += '<clipPath id="nx-plancha"><path d="M12 38L71 34 129 39 127 96 130 145 66 148 11 144 14 92Z"/></clipPath><clipPath id="nx-clip"><rect x="7" y="7" width="126" height="186" rx="8"/></clipPath>' + (raiz.Comic ? raiz.Comic.DEFS : '');
-    const div = document.createElement('div');
+    defs += '<clipPath id="nx-plancha"><path d="M12 38L71 34 129 39 127 96 130 145 66 148 11 144 14 92Z"/></clipPath><clipPath id="nx-carta"><rect x="1" y="1" width="138" height="198" rx="11"/></clipPath><clipPath id="nx-clip"><rect x="7" y="7" width="126" height="186" rx="8"/></clipPath>' + (raiz.Comic ? raiz.Comic.DEFS : '');
+    DEFS = defs; const div = document.createElement('div');
     div.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
     div.setAttribute('aria-hidden', 'true');
     div.innerHTML = '<svg xmlns="' + ns + '" width="0" height="0"><defs>' + defs + '</defs></svg>';

@@ -7,9 +7,11 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const LS = {
     get(k, d) { try { const v = localStorage.getItem('nexus.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem('nexus.' + k, JSON.stringify(v)); } catch (e) {} },
+    set(k, v) { try { localStorage.setItem('nexus.' + k, JSON.stringify(v)); } catch (e) { sinEspacio(); } },
     del(k) { try { localStorage.removeItem('nexus.' + k); } catch (e) {} }
   };
+  // Aparato lleno o guardado bloqueado: se dice una sola vez
+  function sinEspacio() { if (sinEspacio.dicho) return; sinEspacio.dicho = true; setTimeout(() => aviso('Este aparato no deja guardar: tu avance se pierde al cerrar. Libera espacio.'), 900); }
   const AJ = Object.assign({ sonido: true, musica: true, ambiente: true, vibrar: true, velocidad: 'normal', quieto: false, nombre: 'Tú', tutorial: false, auto: false, toqueRapido: false }, LS.get('ajustes', {}));
   const ST = Object.assign({ partidas: 0, ganadas: 0, coronas: 0, caos: 0, soloG: 0, soloP: 0 }, window.Seguro.importar('stats', LS.get('stats', {})) || {});
   const guardaAJ = () => { LS.set('ajustes', AJ); SND.activo = AJ.sonido; SND.musica.activa = AJ.musica !== false; SND.ambienteActivo = AJ.ambiente !== false; SND.vibrar = AJ.vibrar; document.body.classList.toggle('quieto', !!AJ.quieto); E.animar(); };
@@ -37,7 +39,7 @@
   let pantalla = 'inicio';
   let lleva = null; // la carta que va en el dedo
   let G = null; // sesión de juego: { J, locales, viendo, cubierto, ultimo, sel, timer, red, asientoRed, vista, contado }
-  let NP = Object.assign({ modo: 'clasico', asientos: null, dir: 1, castigoCaos: 'cartas', mesaLimpia: null, caos: true, remate: false }, Seguro.importar('config', LS.get('config', {})) || {});
+  let NP = Object.assign({ modo: 'clasico', asientos: null, dir: 1, castigoCaos: 'cartas', mesaLimpia: null, caos: true, remate: false, dobles: false }, Seguro.importar('config', LS.get('config', {})) || {});
   if (!Array.isArray(NP.asientos) || !NP.asientos.length) NP.asientos = [{ nombre: AJ.nombre, tipo: 'humano', nivel: 2 }, { nombre: 'Ígnea', tipo: 'bot', nivel: 2 }, { nombre: 'Marea', tipo: 'bot', nivel: 2 }, { nombre: 'Céfiro', tipo: 'bot', nivel: 2 }];
   const NOMBRES_BOT = ['Ígnea', 'Marea', 'Céfiro', 'Raíz', 'Brasa', 'Bruma', 'Roca', 'Ola', 'Ráfaga', 'Lava', 'Musgo', 'Niebla'], NOMBRES_8 = ['Centella', 'Filo', 'Savia', 'Escarcha', 'Trueno', 'Yunque', 'Corteza', 'Témpano'];
   const misAsientos = () => G ? (G.red ? [G.J ? (G.asientoLocal || 0) : G.viendo] : G.locales) : [];
@@ -59,7 +61,7 @@
     document.body.appendChild(d);
     return d;
   }
-  function cerrarCapa() { const c = $('#capa'); if (c) c.remove(); if (window.QRScan) window.QRScan.parar(); }
+  function cerrarCapa() { const c = $('#capa'); if (c) c.remove(); if (c && G && G.espera) { G.espera = false; setTimeout(ciclo, 0); } if (window.QRScan) window.QRScan.parar(); }
   function capaFija() { const c = $('#capa'); return !!(c && c.dataset.fija); }
   function franja(izq, der) { return '<div class="franja"><span>' + izq + '</span><span class="der">' + der + '</span></div>'; }
   // Barra superior de cada pantalla: volver + título (sin adornos de revista)
@@ -123,6 +125,7 @@
         h += '<span class="campo">Castigo cuando ganan con Caos</span>' + [['cartas', 'Según cartas (−1/−2/−3)'], ['fijo', '−3 a todos']].map(([v, n]) => '<button class="chip' + (NP.castigoCaos === v ? ' on' : '') + '" data-a="castigo" data-v="' + v + '">' + n + '</button>').join('') +
           '<label class="tg"><span>Caos como remate <small>solo se lanza con 2 cartas o menos</small></span><input type="checkbox" data-c="remate"' + (NP.remate ? ' checked' : '') + '></label>';
       }
+      if (!MD.combos) h += doblesHTML();
       h += '<label class="tg">Si todos pasan, sale carta nueva<input type="checkbox" data-c="mesaLimpia"' + (NP.mesaLimpia == null || NP.mesaLimpia ? ' checked' : '') + '></label>';
     } else {
       h += '<label class="tg">Con las 2 cartas Caos<input type="checkbox" data-c="caos"' + (NP.caos ? ' checked' : '') + '></label>' +
@@ -131,6 +134,7 @@
     h += '<button class="btn rj" data-a="empezar">Empezar <small>' + MD.n + '</small></button></div></div>';
     return h;
   };
+  const doblesHTML = () => '<label class="tg"><span>Dobles <small>lanza dos cartas iguales juntas: más para decidir</small></span><input type="checkbox" data-c="dobles"' + (NP.dobles ? ' checked' : '') + '></label>';
   function ajustarAsientos() {
     const MD = M.MODOS[NP.modo];
     if (NP.modo === 'solitario') return;
@@ -145,7 +149,7 @@
   VISTAS.reglas = () => '<div class="pag">' + barra('Reglas') + '<div class="cuerpo">' +
     '<p class="lead">Quédate sin cartas y ganas la partida. Llega a 10 puntos y ganas el juego.</p>' +
     '<h3 class="tit">Quién vence a quién</h3>' + tablaVence() + '<p class="nota">Un elemento no se vence a sí mismo.</p>' +
-    '<h3 class="tit">Tu turno</h3><ol class="pasos"><li>Se reparten 3 cartas y se voltea una del mazo.</li><li>Lanza una carta que venza a la de la mesa.</li><li>¿Ninguna te sirve? Estás cerrado: roba 1 o 2, aunque ya tengas 3.</li><li>Si lo que robaste sirve, juégalo. Si no, pasa.</li><li>Si todos pasan, sale una carta nueva del mazo.</li><li>Si el mazo se acaba, se barajan las cartas de la mesa.</li></ol>' +
+    '<h3 class="tit">Tu turno</h3><ol class="pasos"><li>Se reparten 3 cartas y se voltea una del mazo.</li><li>Lanza una carta que venza a la de la mesa.</li><li>¿Ninguna te sirve? Estás cerrado: roba 1 o 2, aunque ya tengas 3.</li><li>Si lo que robaste sirve, juégalo. Si no, pasa.</li><li>Si todos pasan, sale una carta nueva del mazo.</li><li>Si el mazo se acaba, se barajan las cartas de la mesa.</li></ol><p class="nota">Fuego y Agua se vencen entre sí, y Tierra y Fuego también: manda la que llega después. El Aire es escurridizo: solo el Fuego lo alcanza.</p>' +
     '<h3 class="tit">El mazo</h3><p>25 cartas de cada elemento y 2 de Caos: 102 en total.</p>' +
     '<h3 class="tit">Puntos</h3><table class="res"><tr><th>Al terminar</th><th>Normal</th><th>Con Caos</th></tr>' +
     '<tr><td>Ganador (0 cartas)</td><td class="d mas">+2</td><td class="d mas">+5</td></tr><tr><td>1 carta</td><td class="d">0</td><td class="d menos">−1*</td></tr>' +
@@ -153,6 +157,7 @@
     '<tr><td>Tiene la otra Caos</td><td class="d">—</td><td class="d">0</td></tr></table>' +
     '<p class="nota">* O −3 a todos, según el ajuste. En −5 quedas fuera; con 10 eres rey de reyes.</p>' +
     '<h3 class="tit">Cierre por lógica</h3><p>Si da una vuelta completa sin que nadie pueda jugar ni robar, la partida se cierra sin ganador: 1 carta no pierde, 2 cartas −1, 3 cartas −2.</p>' +
+    '<h3 class="tit">Dobles</h3><p>Regla de la casa para Clásico, Sin Caos y Familiar: lanza dos cartas iguales en una sola jugada. Se enciende antes de jugar.</p>' +
     '<h3 class="tit">Sin Caos</h3><p>Las reglas del Clásico, sin las 2 cartas Caos. Nadie termina la partida de golpe.</p>' +
     '<h3 class="tit">Familiar</h3><p>Sin Caos, nadie queda fuera y el marcador no baja de 0. Solo pierde 1 quien quede con 3 cartas.</p>' +
     '<h3 class="tit">Combos</h3><p>De 2 a 6 jugadores, 6 cartas y tope de 9. Junta dos elementos en una jugada.</p>' + tablaCombos() +
@@ -173,6 +178,7 @@
     '<span class="campo">Tu nombre</span><input class="texto" data-c="minombre" value="' + esc(AJ.nombre) + '" maxlength="16" aria-label="Tu nombre" data-no-tr>' +
     '<span class="campo">Idioma</span>' + idiomasHTML() + ritmoHTML() +
     interruptor('sonido', 'Sonido', AJ.sonido) + interruptor('musica', 'Música', AJ.musica !== false) + interruptor('ambiente', 'Sonido del lugar', AJ.ambiente !== false) + interruptor('vibrar', 'Vibración', AJ.vibrar) +
+    '<span class="campo">Gráficos</span>' + [['auto', 'Automáticos'], ['altos', 'Altos'], ['medios', 'Medios'], ['ligeros', 'Ligeros']].map(([v, n]) => '<button class="chip' + ((AJ.graficos || 'auto') === v ? ' on' : '') + '" data-a="graficos" data-v="' + v + '">' + n + '</button>').join('') + '<p class="nota">Luz, sombras, reflejos y clima en vivo. Si el juego va lento o el equipo se calienta, usa los ligeros.</p>' +
     interruptor('quieto', 'Reducir animaciones', AJ.quieto) + interruptor('auto', 'Siguiente partida automática', AJ.auto) + interruptor('toqueRapido', 'Lanzar con un solo toque', AJ.toqueRapido) +
     '<h3 class="tit">Tus datos</h3><p class="nota">La partida es tuya: se guarda en este dispositivo y puedes llevártela a otro.</p>' + historialHTML() +
     '<div class="fila-btn"><button class="btn" data-a="exportar">Exportar</button><button class="btn" data-a="importar">Importar</button></div><input type="file" id="archivo" accept=".json,application/json" class="oculto">' +
@@ -192,19 +198,43 @@
   function iniciar(cfg, red, extra) {
     if (G) clearTimeout(G.timer);
     cerrarNivel(); if (VARIANTE === 'eclipse' && cfg.caosRemate == null) cfg = Object.assign({}, cfg, { caosRemate: true });
-    const J = M.crearJuego(cfg);
+    const nuevo = !AJ.tutorial, guiada = nuevo && !red && /^(clasico|sincaos|familiar)$/.test(cfg.modo) && !cfg.semilla;
+    const J = (guiada && manoFacil(cfg)) || M.crearJuego(cfg);
     const locales = []; J.jug.forEach((j, i) => { if (j.tipo === 'humano') locales.push(i); });
     G = Object.assign({ J, locales, viendo: locales.length ? locales[0] : 0, cubierto: false, ultimo: null, sel: [], timer: 0, red: red || null, contado: 0, cfg, mapaRed: {}, ritualPend: true }, extra || {});
     G.cubierto = locales.length > 1 && J.jug[J.p.turno].tipo === 'humano';
     if (G.cubierto) G.viendo = J.p.turno;
     pantalla = 'mesa';
     cerrarCapa();
-    if (!AJ.tutorial) { AJ.tutorial = true; guardaAJ(); ciclo(); tutorial(); return; }
+    if (nuevo) { AJ.tutorial = true; guardaAJ(); }
+    if (guiada) G.guia = { jugo: 0, robo: 0 };
+    else if (nuevo && !red) { G.espera = true; pintarMesaSegura(); tutorial(); return; } // nadie juega mientras se leen las reglas
     ciclo();
+  }
+  // Primera partida: empiezas tú y tienes una sola carta que sirve. Nada más está arreglado: es un reparto normal del mismo mazo.
+  function manoFacil(cfg) {
+    for (let k = 0; k < 900; k++) {
+      const J = M.crearJuego(cfg), p = J.p, j = J.jug[p.turno], ac = M.acciones(J);
+      if (j.tipo === 'humano' && !j.mano.some(c => c.e === 'caos') && ac.length === 1 && ac[0].t === 'jugar') return J;
+    }
+    return null;
+  }
+  // Lo que dice la guía en cada momento de esa primera partida
+  function guia(v, top, hayJ, robos) {
+    const g = G && G.guia; if (!g || v.np > 1) return '';
+    const t = nombreJugada(top), n = v.mano.length;
+    if (v.fase === 'robado') return hayJ ? '¡Te sirvió! Lánzala.' : 'No te sirvió. Pasa: ya vendrá otra.';
+    if (robos.length) return 'Ninguna tuya vence a ' + t + '. Toca el mazo para robar.';
+    if (!hayJ) return '';
+    if (n === 1) return '¡Es la última! Si la lanzas, ganas la partida.';
+    if (!g.jugo) return 'Gana quien se quede sin cartas. La que brilla vence a ' + t + ': arrástrala a la mesa.';
+    if (/^(fuego|agua)$/.test(top.e) && !g.doble && v.mano.some(c => c.e === (top.e === 'fuego' ? 'agua' : 'fuego'))) return 'Fuego y Agua se vencen entre sí: manda la que llega después.';
+    if (g.jugo === 1) return '¡Bien! Lanza otra de las que brillan. Con el botón ? ves quién vence a quién.';
+    return '';
   }
   const cerrarNivel = () => document.querySelectorAll('.vuelo,.flash,.impacto').forEach(n => n.remove());
   function tutorial() {
-    capa('<div class="cuerpo"><h2 class="tit">ANTES DE <span class="rojo">EMPEZAR</span></h2>' + tablaVence(vistaActual().modo) +
+    capa('<div class="cuerpo"><h2 class="tit">Antes de empezar</h2>' + tablaVence(vistaActual().modo) +
       '<p class="ital">Arrastra a la mesa una carta que brille, tírala hacia ella o tócala dos veces. Si ninguna te sirve, toca el mazo para robar. Gana quien se quede sin cartas.</p>' +
       '<button class="btn rj" data-a="cerrar">¡A jugar!</button></div>');
   }
@@ -295,8 +325,15 @@
       G.salta = null;
     } else {
       pintarMesaSegura(); ritual();
-      if (t.tipo === 'bot' || t.tipo === 'mazo') luego(() => { if (!G || G.J !== J || J.p.fase === 'fin') return; const a = IA.elegir(J, G.rngIA); if (a) hacer(a, p.turno); }, faltan() + pensar(J));
+      if (t.tipo === 'bot' || t.tipo === 'mazo') { const x = cavilar(J); luego(() => { if (!G || G.J !== J || J.p.fase === 'fin') return; const a = x && x.fin ? x.fin() : x; if (a) hacer(a, p.turno); }, faltan() + pensar(J)); }
     }
+  }
+  // El rival Difícil simula muchas partidas: lo hace en ratos de 5 ms mientras «piensa», para que la mesa no se atasque
+  function cavilar(J) {
+    const clave = J.np + ':' + J.p.n, g = G; if (G.cavila && G.cavila.clave === clave && G.cavila.J === J) return G.cavila.x;
+    const x = IA.elegir(J, G.rngIA, true); G.cavila = { clave, J, x };
+    if (x && x.paso) { const moler = () => { if (G !== g || g.cavila.x !== x) return; const h = performance.now(); let ya; do ya = x.paso(); while (!ya && performance.now() - h < 5); if (!ya) setTimeout(moler, 14); }; setTimeout(moler, 60); }
+    return x;
   }
   // El lugar es el del modo (o el del capítulo) y el elemento de la mesa manda en el clima y en la tinta
   function ambientar(v) {
@@ -357,6 +394,7 @@
     }
     G.ultimo = r.ev; G.sel = [];
     if (r.ev.t === 'jugar' && (G.red ? quien === (G.asientoLocal || 0) : G.locales.indexOf(quien) >= 0)) { G.jugados = G.jugados || {}; elemsJugada(r.ev.jugada).forEach(e => { G.jugados[e] = 1; }); }
+    if (G.guia && G.locales.indexOf(quien) >= 0) { if (r.ev.t === 'jugar') { if (/^(fuego|agua)$/.test(r.ev.jugada.e) && /^(fuego|agua)$/.test(r.ev.sobre.e)) G.guia.doble = 1; G.guia.jugo++; } }
     disparar('evento', r.ev, M.vista(G.J, -1));
     const tv = rectOrigen && rectOrigen.tv;
     tiempos(r.ev, tv);
@@ -397,7 +435,7 @@
     const d = el.getBoundingClientRect(); if (!d.width) return;
     const dx = origen.left + origen.width / 2 - (d.left + d.width / 2), dy = origen.top + origen.height / 2 - (d.top + d.height / 2);
     const s = Math.max(0.25, Math.min(1.2, origen.width / d.width));
-    el.classList.add('vuela');
+    el.classList.add('vuela'); const jv = ev.jugada && elemsJugada(ev.jugada)[0]; E.rastro(el, A.COLOR[jv] || '#e4ead9', ritmo(T_VUELO));
     el.animate([{ transform: 'translate3d(' + dx + 'px,' + dy + 'px,0) scale(' + s + ') rotate(' + (origen.giro || 0) + 'deg)' }, { transform: 'none' }],
       { duration: vuelo(origen.tv), easing: origen.tv ? 'cubic-bezier(.15,.75,.3,1)' : 'cubic-bezier(.3,.7,.2,1)' }).onfinish = () => el.classList.remove('vuela');
   }
@@ -451,7 +489,7 @@
       if (j.k === 'fusion') return n(ev.p) + ': <b>' + nombreJugada(j) + '</b> vence a ' + nombreJugada(ev.sobre) + (ev.golpes || []).filter(g => g.escudo || g.n > 0).map(g => ap(n(g.p) + (g.escudo ? ': escudo de metal' : ' +' + g.n))).join('') +
         (ev.helado != null ? ap(n(ev.helado) + ': congelado') : '') + (ev.brota ? ap('La madera recoge una carta') : '');
       const vb = ev.sobre && ev.sobre.k === 'carta' && M.VENCE[j.e] ? (M.VENCE[j.e][ev.sobre.e] || '') : ''; // verbo calculado aquí, nunca recibido
-      return n(ev.p) + ': <b>' + Nom(j.e) + '</b> ' + vb.toLowerCase() + ' ' + nombreJugada(ev.sobre);
+      return n(ev.p) + ': <b>' + (j.ids && j.ids.length > 1 ? 'Doble ' : '') + Nom(j.e) + '</b> ' + vb.toLowerCase() + ' ' + nombreJugada(ev.sobre);
     }
     if (ev.t === 'robar') return n(ev.p) + ': sin salida, roba ' + ev.n;
     if (ev.t === 'pasar') return (ev.robo ? n(ev.p) + ': cede el turno' : n(ev.p) + ': pasa') + (ev.limpia ? ap('Mesa limpia: sale ' + Nom(ev.limpia)) : '');
@@ -488,7 +526,7 @@
     ult.forEach((m, k) => {
       const es = elemsJugada(m), id0 = (m.ids && m.ids[0]) || 0, arriba = k === ult.length - 1;
       const giro = arriba ? ((id0 * 37) % 9) - 4 : ((id0 * 37) % 23) - 11, dx = ((id0 * 13) % 11) - 5, dy = ((id0 * 7) % 9) - 4;
-      pila += '<div class="pc' + (arriba ? ' arriba' : '') + '"><div class="gi" style="transform:translate(' + dx + 'px,' + dy + 'px) rotate(' + giro + 'deg)">' + A.carta(es[0], '', ocho) + (es[1] ? A.carta(es[1], 'combo2', ocho) : '') + (es[2] ? A.carta(es[2], 'combo3', ocho) : '') + '</div></div>';
+      pila += '<div class="pc' + (arriba ? ' arriba' : '') + '" data-e="' + es[0] + '"><div class="gi" style="transform:translate(' + dx + 'px,' + dy + 'px) rotate(' + giro + 'deg)">' + A.carta(es[0], '', ocho) + (es[1] ? A.carta(es[1], 'combo2', ocho) : '') + (es[2] ? A.carta(es[2], 'combo3', ocho) : '') + '</div></div>';
     });
     const mazoN = v.mazo, solo = v.modo === 'solitario';
     const mazo = (mazoN ? Array.from({ length: Math.min(4, Math.ceil(mazoN / 20)) }, () => A.reverso(rev)).join('') : '<div class="vacio"></div>') + '<span class="cnt">' + (solo ? 'Auxiliar ' : 'Mazo ') + mazoN + '</span>';
@@ -511,10 +549,13 @@
     const ORD = { fuego: 0, tierra: 1, agua: 2, aire: 3, rayo: 4, metal: 5, madera: 6, hielo: 7, caos: 8 };
     const mio = G && G.orden && G.orden.k === v.np + ':' + yo ? G.orden.ids : [], pos = c => { const k = mio.indexOf(c.id); return k < 0 ? 99 : k; }; // el orden que le dio el jugador manda
     const manoOrd = v.mano.slice().sort((a, b) => pos(a) - pos(b) || ORD[a.e] - ORD[b.e] || a.id - b.id);
+    // Con cartas ya elegidas solo brillan las que completan una mezcla que sí vence. Las que solas no alcanzan se marcan aparte.
+    const elegidas = MD.combos && G ? G.sel.map(id => (v.mano.find(c => c.id === id) || {}).e).filter(Boolean) : [];
+    const completa = e => elegidas.indexOf(e) < 0 && (v.acciones || []).some(a => { if (a.t !== 'jugar' || a.ids.length <= elegidas.length) return false; const es = a.ids.map(id => (v.mano.find(c => c.id === id) || {}).e); return es.indexOf(e) >= 0 && elegidas.every(x => es.indexOf(x) >= 0); });
     const mano = cubierta ? v.mano.map(() => ({ id: null, cls: 'c', html: A.reverso(rev) })) : manoOrd.map(c => {
-      const ok = miTurno && (jugables[c.e] || enCombo[c.e]);
       const sel = G && G.sel.indexOf(c.id) >= 0;
-      return { id: c.id, cls: 'c' + (miTurno ? (ok ? ' ok' : ' no') : '') + (sel ? ' sel' : ''), n: M.NOMBRE[c.e], html: A.carta(c.e, '', ocho) };
+      const ok = miTurno && (elegidas.length ? sel || completa(c.e) : jugables[c.e] || enCombo[c.e]);
+      return { id: c.id, cls: 'c' + (miTurno ? (ok ? jugables[c.e] || elegidas.length ? ' ok' : ' ok mez' : ' no') : '') + (sel ? ' sel' : ''), n: M.NOMBRE[c.e], html: A.carta(c.e, '', ocho) };
     });
     // acciones
     let acc = '', pista = '', puedeRobar = false;
@@ -526,9 +567,12 @@
       robos.forEach(a => { acc += '<button class="btn ms" data-a="robar" data-n="' + a.n + '">Robar ' + a.n + '</button>'; });
       const unaSel = !MD.combos && G.sel.length === 1 && v.mano.find(c => c.id === G.sel[0]);
       if (unaSel) acc += '<button class="btn rj" data-a="lanzar">Lanzar ' + Nom(unaSel.e) + '</button>';
+      const dosIguales = !MD.combos && G.sel.length === 2;
+      if (dosIguales) acc += '<button class="btn rj" data-a="lanzar">Lanzar ' + esc(seleccionValida(v)) + '</button>';
       if (MD.combos && G.sel.length) acc += '<button class="btn rj" data-a="lanzar"' + (seleccionValida(v) ? '' : ' disabled') + '>Lanzar ' + (seleccionValida(v) ? esc(seleccionValida(v)) : '') + '</button>';
       if (pasa) acc += '<button class="btn" data-a="pasar">' + (v.fase === 'robado' ? 'Pasar turno' : 'Pasar') + '</button>';
-      if (unaSel) pista = '<b>' + Nom(unaSel.e) + '</b> ' + (unaSel.e === 'caos' ? '— ¡final total! +5' : (M.VENCE[unaSel.e][top.e] || '').toLowerCase() + ' ' + nombreJugada(top)) + ap('Toca otra vez para lanzar');
+      if (unaSel) pista = '<b>' + Nom(unaSel.e) + '</b> ' + (unaSel.e === 'caos' ? '— ¡final total! +5' : (M.VENCE[unaSel.e][top.e] || '').toLowerCase() + ' ' + nombreJugada(top)) + ap(v.dobles && unaSel.e !== 'caos' && v.mano.filter(c => c.e === unaSel.e).length > 1 ? 'Toca la otra igual para lanzar las dos' : 'Toca otra vez para lanzar');
+      else if (dosIguales) pista = '<b>' + esc(seleccionValida(v)) + '</b>: dos cartas menos en tu mano' + ap('Toca otra vez para lanzar');
       else if (MD.combos && G.sel.length && seleccionValida(v)) pista = 'Lanzar <b>' + esc(seleccionValida(v)) + '</b>' + ap('Vence a ' + nombreJugada(top));
       else if (MD.combos && G.sel.length) pista = 'Esa mezcla no vence a ' + nombreJugada(top) + '.';
       else if (v.helado === yo) pista = 'Estás congelado: este turno solo puedes jugar cartas sueltas.';
@@ -537,6 +581,7 @@
       else if (hayJ) pista = (v.mano.some(c => c.e === 'caos') ? (v.caosRemate && !v.caosDespierta ? 'Tu CAOS es un remate: lánzala con 2 cartas o menos. ' : '¡Tienes CAOS! ') : '') + 'Para vencer a ' + nombreJugada(top) + ': ' + quienVence(top, v.modo).join(', ') + (MD.ataque ? '. O mezcla 2 o 3 distintas que las cubran.' : MD.combos ? '. Toca 1 o 2 cartas y lanza.' : '.');
       else if (robos.length) pista = 'Estás cerrado: roba ' + (robos.length > 1 ? '1 o 2 cartas (más cartas, más opciones… y más castigo si pierdes).' : '1 carta.');
       else pista = 'Estás cerrado' + (v.mazo ? ' con el tope de cartas' : ' y el mazo está vacío') + ': pasa.';
+      const gu = guia(v, top, hayJ, robos); if (gu) pista = '<span class="guia">' + gu + '</span>';
     } else if (nt) pista = 'Turno de ' + esc(nt.nombre) + '…';
     const yoJ = v.jug[yo] || { nombre: '', puntos: 0, ganadas: 0 };
     const info = v.modo === 'solitario' ? '<span class="casillas">' + [0, 1, 2].map(x => '<i class="casilla' + (x < v.puestasJ ? ' on' : '') + '"></i>').join('') + '</span>' : yoJ.puntos + ' pts';
@@ -566,6 +611,7 @@
     const a = v.acciones.find(x => x.t === 'jugar' && x.ids.length === cartas.length && x.ids.map(id => (v.mano.find(c => c.id === id) || {}).e).sort().join('+') === cartas.map(c => c.e).sort().join('+'));
     if (!a) return '';
     if (cartas.length === 1) return NOM(cartas[0].e);
+    if (!M.MODOS[v.modo].combos) return 'Doble ' + Nom(cartas[0].e);
     if (M.MODOS[v.modo].ataque) return M.nombreFusion(cartas.map(c => c.e));
     const k = M.COMBO_DE[cartas.map(c => c.e).sort().join('+')];
     return k ? M.COMBOS[k].n : '';
@@ -611,8 +657,8 @@
       f.fuera.forEach(i => notas.push('<b>' + esc(v.jug[i].nombre) + '</b>: descalificado (' + v.jug[i].puntos + ')'));
       if (!v.terminado) v.jug.forEach(j => {
         if (j.fuera) return;
-        if (j.puntos >= M.META - 3) notas.push('<b>' + esc(j.nombre) + '</b>: la corona, a ' + (M.META - j.puntos));
-        else if (MD.desc && j.puntos <= M.DESCALIFICA + 2) notas.push('<b>' + esc(j.nombre) + '</b>: la salida, a ' + (j.puntos - M.DESCALIFICA));
+        if (j.puntos >= M.META - 3) notas.push('<b>' + esc(j.nombre) + '</b>: le faltan ' + (M.META - j.puntos) + ' para ganar el juego');
+        else if (MD.desc && j.puntos <= M.DESCALIFICA + 2) notas.push('<b>' + esc(j.nombre) + '</b>: le faltan ' + (j.puntos - M.DESCALIFICA) + ' para quedar fuera');
       });
       if (notas.length && !suelta) h += '<div class="caja roja">' + notas.join('<br>') + '</div>';
       const rp = f.reparte >= 0 ? v.jug[f.reparte].nombre : '—', ini = v.inicia >= 0 && v.jug[v.inicia] ? v.jug[v.inicia].nombre : '—';
@@ -827,6 +873,8 @@
     });
     R.on('error', (id, t) => { aviso(t || 'Error de conexión'); SND.error(); if (R.rol !== 'anfitrion' && SALA && !(G && G.vista)) { SALA.estado = t || 'Error de conexión'; if (pantalla === 'lan') pintar(); } });
     R.on('btsala', (id, t) => { if (SALA) { SALA.btEstado = t === 'abierta' ? 'sala abierta' : 'sala cerrada'; if (pantalla === 'lan') pintar(); } });
+    R.on('inestable', id => { const k = G && G.mapaRed && Object.keys(G.mapaRed).find(q => G.mapaRed[q] === id); if (R.rol !== 'anfitrion' || k != null) aviso(k != null && G.J ? G.J.jug[k].nombre + ': señal débil, lo esperamos' : 'Señal débil: esperando que vuelva'); });
+    R.on('volvio', id => { aviso('Volvió la señal'); if (R.rol === 'anfitrion' && G && G.J && window.Red) difundirVistas(); });
     R.on('desconectado', id => {
       if (R.rol === 'anfitrion') {
         if (SALA) SALA.asientos = SALA.asientos.filter(s => s.par !== id || (G && G.J));
@@ -870,7 +918,7 @@
       LS.set('config', NP);
       const ml = NP.mesaLimpia == null ? true : NP.mesaLimpia;
       const jug = NP.modo === 'solitario' ? [{ nombre: AJ.nombre, tipo: 'humano' }] : NP.asientos.map(s => ({ nombre: s.nombre || 'Jugador', tipo: s.tipo, nivel: s.nivel }));
-      try { iniciar({ modo: NP.modo, jugadores: jug, dir: NP.dir, castigoCaos: NP.castigoCaos, mesaLimpia: ml, caos: NP.modo === 'solitario' ? NP.caos : true, caosRemate: NP.modo === 'clasico' && !!NP.remate }); } catch (e) { aviso(e.message); }
+      try { iniciar({ modo: NP.modo, jugadores: jug, dir: NP.dir, castigoCaos: NP.castigoCaos, mesaLimpia: ml, caos: NP.modo === 'solitario' ? NP.caos : true, caosRemate: NP.modo === 'clasico' && !!NP.remate, dobles: !!NP.dobles }); } catch (e) { aviso(e.message); }
     },
     carta: b => {
       if (!G || G.cubierto) return;
@@ -885,8 +933,10 @@
       }
       const ok = v.acciones.some(a => a.t === 'jugar' && a.ids.length === 1 && (v.mano.find(x => x.id === a.ids[0]) || {}).e === c.e);
       if (!ok) { const top = v.mesa[v.mesa.length - 1]; aviso(Nom(c.e) + ' no vence a ' + nombreJugada(top)); SND.error(); return; }
-      if (!AJ.toqueRapido && G.sel[0] !== id) { G.sel = [id]; SND.toque(); pintarMesaSegura(); return; } // 1.er toque: elegir y ver el efecto
-      jugadorActua({ t: 'jugar', ids: [id] }, b.getBoundingClientRect());
+      const otra = v.dobles && c.e !== 'caos' && G.sel.length === 1 && G.sel[0] !== id && (v.mano.find(x => x.id === G.sel[0]) || {}).e === c.e;
+      if (otra) { G.sel.push(id); SND.toque(); pintarMesaSegura(); return; } // Dobles: dos iguales juntas
+      if (!AJ.toqueRapido && G.sel.indexOf(id) < 0) { G.sel = [id]; SND.toque(); pintarMesaSegura(); return; } // 1.er toque: elegir y ver el efecto
+      jugadorActua({ t: 'jugar', ids: G.sel.indexOf(id) >= 0 ? G.sel.slice() : [id] }, b.getBoundingClientRect());
     },
     lanzar: () => {
       const v = vistaActual();
@@ -928,6 +978,7 @@
     },
     salir: () => { if (EXTRA.nivel && EXTRA.nivel(() => ACC.salir())) return; salir(); },
     idioma: b => { AJ.idioma = b.dataset.v; guardaAJ(); if (window.I18N) I18N.poner(AJ.idioma); pintar(); },
+    graficos: b => { AJ.graficos = b.dataset.v; guardaAJ(); E.graficos(); pintar(); },
     vel: b => { AJ.velocidad = b.dataset.v; guardaAJ(); if (pantalla === 'ajustes') pintar(); else menuMesa(); },
     autoprueba: () => autoprueba(),
     exportar: () => {
@@ -1035,13 +1086,14 @@
   document.addEventListener('change', e => {
     const t = e.target, c = t.dataset && t.dataset.c; if (!c) return;
     const i = +t.dataset.i;
-    if (c === 'nombre') { NP.asientos[i].nombre = t.value.slice(0, 16) || 'Jugador'; LS.set('config', NP); }
+    if (c === 'nombre') { NP.asientos[i].nombre = t.value = Seguro.nombre(t.value); LS.set('config', NP); }
     else if (c === 'tipo') { NP.asientos[i].tipo = t.value; LS.set('config', NP); pintar(); }
     else if (c === 'nivel') { NP.asientos[i].nivel = +t.value; LS.set('config', NP); }
     else if (c === 'mesaLimpia') { NP.mesaLimpia = t.checked; LS.set('config', NP); }
+    else if (c === 'dobles') { NP.dobles = t.checked; LS.set('config', NP); }
     else if (c === 'remate') { NP.remate = t.checked; LS.set('config', NP); }
     else if (c === 'caos') { NP.caos = t.checked; LS.set('config', NP); pintar(); }
-    else if (c === 'minombre') { AJ.nombre = t.value.slice(0, 16) || 'Tú'; if (NP.asientos[0] && NP.asientos[0].tipo === 'humano') NP.asientos[0].nombre = AJ.nombre; guardaAJ(); LS.set('config', NP); }
+    else if (c === 'minombre') { AJ.nombre = t.value = Seguro.nombre(t.value, 'Tú'); if (NP.asientos[0] && NP.asientos[0].tipo === 'humano') NP.asientos[0].nombre = AJ.nombre; guardaAJ(); LS.set('config', NP); }
     else if (c === 'sonido' || c === 'musica' || c === 'ambiente' || c === 'vibrar' || c === 'quieto' || c === 'auto' || c === 'toqueRapido') { AJ[c] = t.checked; guardaAJ(); }
   });
   // 3.2 · La carta va en el dedo: se coloca sobre la mesa, se tira hacia ella o se cambia de lugar en la mano.
@@ -1051,7 +1103,7 @@
   // Qué se lanzaría al soltar esta carta: con las que ya estaban elegidas, o ella sola
   function jugadaCon(v, id) {
     if (v.turno !== v.yo || v.fase === 'fin') return null;
-    const MD = M.MODOS[v.modo], s = G.sel, L = MD.combos && s.length ? (s.indexOf(id) >= 0 ? [s.slice()] : s.length < (MD.ataque ? 3 : 2) ? [s.concat(id), [id]] : [[id]]) : [[id]];
+    const MD = M.MODOS[v.modo], s = G.sel, L = (MD.combos || v.dobles) && s.length ? (s.indexOf(id) >= 0 ? [s.slice()] : s.length < (MD.ataque ? 3 : 2) ? [s.concat(id), [id]] : [[id]]) : [[id]];
     return L.find(ids => seleccionValida(v, ids)) || null;
   }
   function coger(e) {
@@ -1061,10 +1113,10 @@
     lleva = { ptr: e.pointerId, el: c || t.parentNode, id: c ? +c.dataset.id : null, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, h: [[e.timeStamp, e.clientX, e.clientY]], dedo: e.pointerType !== 'mouse' };
   }
   function levantar() {
-    const a = lleva, v = vistaActual(), juntas = a.id != null && G.sel.length > 1 && G.sel.indexOf(a.id) >= 0 && M.MODOS[v.modo].combos ? G.sel.slice() : [a.id];
+    const a = lleva, v = vistaActual(), juntas = a.id != null && G.sel.length > 1 && G.sel.indexOf(a.id) >= 0 ? G.sel.slice() : [a.id];
     const w = a.el.offsetWidth, h = a.el.offsetHeight, q = centroDe(a.el.getBoundingClientRect());
     a.w = w; a.h1 = h; a.dx = q.x - a.x0; a.dy = q.y - a.y0; a.cx = q.x; a.cy = q.y; a.giro = 0; a.k = 1; a.ids = juntas;
-    a.jug = a.id == null ? null : jugadaCon(v, a.id);
+    a.jug = a.id == null ? null : jugadaCon(v, a.id); a.e = a.id == null ? 'caos' : v.mano.find(c => c.id === a.id).e;
     const d = document.createElement('div'); d.className = 'lleva'; d.style.cssText = 'width:' + w + 'px;height:' + h + 'px;margin:' + -h / 2 + 'px 0 0 ' + -w / 2 + 'px';
     const ocho = { ocho: !!M.MODOS[v.modo].ataque };
     d.innerHTML = a.id == null ? A.reverso(PR.equipado('reverso')) : juntas.map((id, k) => '<span style="transform:rotate(' + (k - (juntas.length - 1) / 2) * 13 + 'deg) translateX(' + (k - (juntas.length - 1) / 2) * 34 + '%)">' + A.carta(v.mano.find(c => c.id === id).e, '', ocho) + '</span>').join('');
@@ -1083,6 +1135,7 @@
     a.giro += (Math.max(-16, Math.min(16, vx * 1.1)) - a.giro) * .18; a.k += (1.12 - a.k) * .25;
     a.clon.style.transform = 'translate3d(' + nx.toFixed(1) + 'px,' + ny.toFixed(1) + 'px,0) rotate(' + a.giro.toFixed(2) + 'deg) scale(' + a.k.toFixed(3) + ')';
     if (a.id != null) {
+      if (Math.abs(vx) > 1) E.sigue(nx, ny, A.COLOR[a.e]);
       const sobre = enMesa(a, nx, ny), t = $('.tablero');
       if (t && sobre !== a.sobre) { a.sobre = sobre; t.classList.toggle('recibe', sobre && !!a.jug); t.classList.toggle('niega', sobre && !a.jug); if (sobre && a.jug) SND.toque(); }
       if (!sobre && a.ids.length === 1 && enMano(a, ny)) acomodar(a, nx, ny);
@@ -1199,7 +1252,7 @@
     return false;
   };
   window.NexusUI = { ir, iniciar, vistaActual, get G() { return G; }, get pantalla() { return pantalla; }, ACC, autoprueba, VISTAS,
-    LS, AJ, ST, NP, VERSION, EDICION, VARIANTE, HOOKS, guardaAJ, guardaST, mio, ritmo, tablaVence, idiomasHTML, NOMBRES_BOT, NOMBRES_8, nivelTxt: NIVEL, capa, cerrarCapa, aviso, esc, pintar, franja, barra, on, disparar, pintarMesaSegura, EXTRA, SND, URL_JUEGO: 'https://juanfeliperico369-stack.github.io/unonexus/' };
+    LS, AJ, ST, NP, VERSION, EDICION, VARIANTE, HOOKS, guardaAJ, guardaST, mio, ritmo, tablaVence, idiomasHTML, doblesHTML, NOMBRES_BOT, NOMBRES_8, nivelTxt: NIVEL, capa, cerrarCapa, aviso, esc, pintar, franja, barra, on, disparar, pintarMesaSegura, EXTRA, SND, URL_JUEGO: 'https://juanfeliperico369-stack.github.io/unonexus/' };
   // Arranca cuando ya cargaron los módulos que cuelgan de este (juego.js, extras.js)
   window.NexusUI.arrancar = arrancar;
 })();

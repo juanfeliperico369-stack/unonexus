@@ -97,27 +97,31 @@
     return () => { x = (x + 0x6D2B79F5) | 0; let t = Math.imul(x ^ (x >>> 15), x | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   }
   // Números aleatorios comunes: cada iteración usa la MISMA mano simulada y la misma semilla para todas las opciones.
-  function elegirMC(J, cands, r, iter) {
+  // Devuelve una tarea que avanza de a una partida simulada: la pantalla la reparte en ratos cortos y nunca se atasca (4.0).
+  function montecarlo(J, cands, r, iter) {
     const i = J.p.turno, antes = J.jug[i].puntos, suma = cands.map(() => 0);
     // Presupuesto según la mesa: menos simulaciones con muchos jugadores o en Combos (partidas largas) → rápido en celulares modestos.
     const act = J.jug.filter(j => !j.fuera).length;
     iter = Math.max(6, Math.round(iter * Math.min(1, 4 / act) * (M.MODOS[J.modo].combos ? 0.5 : 1)));
     const tope = M.MODOS[J.modo].combos ? 90 : 160;
-    for (let it = 0; it < iter; it++) {
-      const base = simulada(J, i, r), sem = (r() * 4294967296) >>> 0;
-      for (let c = 0; c < cands.length; c++) {
-        const K = clonar(base), rr = prng(sem);
-        M.aplicar(K, cands[c]);
-        let pasos = 0;
-        while (K.p.fase !== 'fin' && pasos++ < tope) { const a = elegir(K, rr); if (!a || !M.aplicar(K, a).ok) break; }
-        suma[c] += valorFinal(K, i, antes);
-      }
-    }
-    let m = 0;
-    for (let c = 1; c < cands.length; c++) if (suma[c] > suma[m]) m = c;
-    return cands[m];
+    let it = 0, c = 0, base = null, sem = 0;
+    const paso = () => {
+      if (it >= iter) return true;
+      if (!c) { base = simulada(J, i, r); sem = (r() * 4294967296) >>> 0; }
+      const K = clonar(base), rr = prng(sem);
+      M.aplicar(K, cands[c]);
+      let pasos = 0;
+      while (K.p.fase !== 'fin' && pasos++ < tope) { const a = elegir(K, rr); if (!a || !M.aplicar(K, a).ok) break; }
+      suma[c] += valorFinal(K, i, antes);
+      if (++c >= cands.length) { c = 0; it++; }
+      return it >= iter;
+    };
+    const fin = () => { while (!paso()); let m = 0; for (let k = 1; k < cands.length; k++) if (suma[k] > suma[m]) m = k; return cands[m]; };
+    return { paso, fin };
   }
-  function elegir(J, rng) {
+  // porRatos: si hay que simular, devuelve la tarea ({paso, fin}) en vez de la acción
+  function elegir(J, rng, porRatos) {
+    const elegirMC = (...x) => { const t = montecarlo(...x); return porRatos ? t : t.fin(); };
     const r = rng || Math.random;
     const acc = M.acciones(J);
     if (acc.length <= 1) return acc[0] || null;

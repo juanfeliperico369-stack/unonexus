@@ -108,7 +108,7 @@
   const Historia = {
     PROLOGO, TIERRAS, CAPS, FINALES, CIERRE, DATOS, id,
     // nivel que abre cada capítulo: al empezar la temporada, a los 3 y a los 6 niveles
-    nivelDe: (t, c) => t * 10 + [0, 3, 6][c],
+    nivelDe: (t, c) => t * 10 + [0, 1, 3][c],
     cap(t, c) { const x = CAPS[t][c], T = TIERRAS[t]; return { t, c, id: id(t, c), titulo: x[0][0], v: x[0].slice(1, 4), op: x[0].slice(4, 6), res: x[0].slice(6, 8), p: { modo: x[1][0], n: x[1][1], dif: x[1][2], meta: x[1][3], dato: x[1][4], rivales: x[1][5] }, lugar: x[2] || T[3], quien: x[3] || T[2] }; },
     // Tao: de -1 (orden) a 1 (caos)
     tao(caps) { let o = 0, k = 0; Object.values(caps || {}).forEach(c => { if (c.o === 0) o++; else if (c.o === 1) k++; }); return o + k ? (k - o) / (o + k) : 0; },

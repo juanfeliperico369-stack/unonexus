@@ -13,7 +13,7 @@
   const elem = e => ELS.indexOf(e) >= 0 ? e : 'caos';
   const obj = x => !!x && typeof x === 'object' && !Array.isArray(x);
   // Caracteres de control e invisibles (escritos como escapes para no meter caracteres raros en el código)
-  const INVISIBLES = new RegExp('[\\u0000-\\u001f\\u007f-\\u009f\\u200b-\\u200f\\u2028-\\u202e\\u2060-\\u206f\\ufeff]', 'g');
+  const INVISIBLES = new RegExp('[\\u0000-\\u001f\\u007f-\\u009f\\u200b-\\u200f\\u2028-\\u202e\\u2060-\\u206f\\ufeff\\u3164\\u115f\\u1160\\uffa0\\u2800\\u00ad]', 'g');
   // Nombres: texto plano, sin caracteres de control ni invisibles, máximo 16
   function nombre(t, d, max) {
     const s = String(t == null ? '' : t).replace(INVISIBLES, '').trim().slice(0, max === 24 ? 24 : 16);
@@ -49,7 +49,7 @@
     if (!mesa.length) return null;
     const out = {
       modo: v.modo, np: rango(v.np, 1, 99999, 1), dir: v.dir === -1 ? -1 : 1, castigoCaos: v.castigoCaos === 'fijo' ? 'fijo' : 'cartas',
-      mesaLimpia: !!v.mesaLimpia, caosRemate: !!v.caosRemate, caosDespierta: v.caosDespierta !== false, yo: idx(v.yo, 0), jug, mesa,
+      mesaLimpia: !!v.mesaLimpia, caosRemate: !!v.caosRemate, dobles: !!v.dobles, caosDespierta: v.caosDespierta !== false, yo: idx(v.yo, 0), jug, mesa,
       mano: (Array.isArray(v.mano) ? v.mano : []).slice(0, 110).map(c => ({ id: num(c && c.id), e: elem(c && c.e) })),
       mazo: rango(v.mazo, 0, 210, 0), mesaN: rango(v.mesaN, 1, 999, mesa.length),
       racha: { j: idx(v.racha && v.racha.j, -1), n: rango(v.racha && v.racha.n, 0, 999, 0) },
@@ -100,6 +100,7 @@
     const b = {};
     ['sonido', 'musica', 'ambiente', 'vibrar', 'quieto', 'tutorial', 'auto', 'toqueRapido'].forEach(k => { if (typeof a[k] === 'boolean') b[k] = a[k]; });
     if (['lenta', 'normal', 'rapida'].indexOf(a.velocidad) >= 0) b.velocidad = a.velocidad;
+    if (['auto', 'altos', 'medios', 'ligeros'].indexOf(a.graficos) >= 0) b.graficos = a.graficos;
     if (typeof a.idioma === 'string' && /^(es|en|pt|fr|it|de|ru|ja|zh|hi)$/.test(a.idioma)) b.idioma = a.idioma;
     if (a.rivales != null) b.rivales = rango(a.rivales, 1, 11, 3);
     if (a.dif != null) b.dif = rango(a.dif, 1, 3, 2);
@@ -173,7 +174,7 @@
     if (k === 'config') {
       if (!obj(x)) return null;
       return { modo: M.MODOS[x.modo] ? x.modo : 'clasico', dir: [1, -1, 0].indexOf(x.dir) >= 0 ? x.dir : 1, castigoCaos: x.castigoCaos === 'fijo' ? 'fijo' : 'cartas',
-        mesaLimpia: x.mesaLimpia == null ? null : !!x.mesaLimpia, caos: x.caos !== false, remate: !!x.remate,
+        mesaLimpia: x.mesaLimpia == null ? null : !!x.mesaLimpia, caos: x.caos !== false, remate: !!x.remate, dobles: !!x.dobles,
         asientos: (Array.isArray(x.asientos) ? x.asientos : []).slice(0, 12).filter(obj).map(a => ({ nombre: nombre(a.nombre), tipo: a.tipo === 'humano' ? 'humano' : 'bot', nivel: rango(a.nivel, 1, 3, 2) })) };
     }
     return null;

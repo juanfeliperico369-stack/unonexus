@@ -3,7 +3,7 @@
  * Código = "NX1" + base64url(deflate-raw(JSON{sdp,…})) (o "NX0" sin compresión). iceServers vacío: solo red local. */
 (function (raiz) {
   'use strict';
-  const Red = { rol: null, pares: {}, n: 0, _h: {} };
+  const Red = { rol: null, pares: {}, n: 0, _h: {}, ESPERA: 12000 };
   Red.disponible = () => typeof raiz.RTCPeerConnection !== 'undefined';
   Red.on = (ev, fn) => { (Red._h[ev] = Red._h[ev] || []).push(fn); };
   const emitir = (ev, ...a) => (Red._h[ev] || []).forEach(f => { try { f(...a); } catch (e) { console.error(e); } });
@@ -40,12 +40,16 @@
   function vigilar(id, pc) {
     pc.addEventListener('connectionstatechange', () => {
       const P = Red.pares[id]; if (!P) return;
-      if (pc.connectionState === 'failed' || pc.connectionState === 'closed' || pc.connectionState === 'disconnected') caer(id);
+      const e = pc.connectionState;
+      if (e === 'failed' || e === 'closed') { caer(id); return; }
+      // Un bajón de la señal no expulsa a nadie: se esperan 12 segundos a que vuelva
+      if (e === 'disconnected' && !P.espera) { P.espera = setTimeout(() => { P.espera = 0; if (Red.pares[id] === P && pc.connectionState !== 'connected') caer(id); }, Red.ESPERA); emitir('inestable', id); }
+      if (e === 'connected' && P.espera) { clearTimeout(P.espera); P.espera = 0; emitir('volvio', id); }
     });
   }
   function caer(id) {
     const P = Red.pares[id]; if (!P || P.estado === 'cerrado') return;
-    const estaba = P.estado === 'conectado';
+    clearTimeout(P.espera); const estaba = P.estado === 'conectado';
     P.estado = 'cerrado';
     if (P.bt) { try { raiz.AndroidBT.cerrar(P.nid); } catch (e) {} }
     else { try { P.dc && P.dc.close(); P.pc.close(); } catch (e) {} }

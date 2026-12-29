@@ -119,6 +119,8 @@
       const c = COMBO_DE[[a, b].sort().join('+')];
       return c ? { k: 'combo', c } : null;
     }
+    // Regla de la casa «Dobles» (4.0, apagada de entrada): dos cartas iguales caen juntas y valen como una
+    if (cartas.length === 2 && J.cfg.dobles && cartas[0].e === cartas[1].e && cartas[0].e !== 'caos') return { k: 'carta', e: cartas[0].e };
     return null;
   }
   // ¿La jugada j se sobrepone a la carta/combo de la mesa?
@@ -145,7 +147,10 @@
       if (visto[c.e]) continue; visto[c.e] = 1;
       const j = formarJugada(J, [c]);
       if (j && j.k === 'caos' && !caosPermitida(J)) continue;
-      if (j && vence(j, top)) r.push({ t: 'jugar', ids: [c.id] });
+      if (!j || !vence(j, top)) continue;
+      r.push({ t: 'jugar', ids: [c.id] });
+      const par = J.cfg.dobles && c.e !== 'caos' && mano.find(x => x.e === c.e && x.id !== c.id);
+      if (par) r.push({ t: 'jugar', ids: [c.id, par.id] });
     }
     if (MODOS[J.modo].ataque) {
       const tipos = Object.keys(visto).filter(e => e !== 'caos'), uno = {}, n = tipos.length;
@@ -198,6 +203,7 @@
         // Cartas Caos: el Clásico y el Solitario permiten elegir jugar con ellas o sin ellas; Familiar y Combos no las usan.
         caos: modo === 'solitario' || modo === 'clasico' ? cfg.caos !== false : M.caos || !!(M.ataque && cfg.reto && cfg.reto.caos),
         reto: M.ataque ? sanearReto(cfg.reto) : null,
+        dobles: !!cfg.dobles && !M.combos && modo !== 'solitario',
         caosRemate: !!cfg.caosRemate,                                   // Eclipse: Caos solo con 2 cartas o menos
         topeMano: cfg.topeMano > 0 ? Math.max(3, Math.min(9, cfg.topeMano | 0)) : 0   // Eclipse: tope de cartas en mano (0 = sin tope)
       },
@@ -492,7 +498,7 @@
   function vista(J, yo) {
     const p = J.p, R = p.rival;
     return {
-      modo: J.modo, np: J.np, dir: J.cfg.dir, caosRemate: !!J.cfg.caosRemate, topeMano: J.cfg.topeMano || 0, caosDespierta: caosPermitida(J), castigoCaos: J.cfg.castigoCaos, mesaLimpia: J.cfg.mesaLimpia, yo,
+      modo: J.modo, np: J.np, dir: J.cfg.dir, caosRemate: !!J.cfg.caosRemate, dobles: !!J.cfg.dobles, topeMano: J.cfg.topeMano || 0, caosDespierta: caosPermitida(J), castigoCaos: J.cfg.castigoCaos, mesaLimpia: J.cfg.mesaLimpia, yo,
       jug: J.jug.map(j => ({ nombre: j.nombre, tipo: j.tipo, nivel: j.nivel, puntos: j.puntos, ganadas: j.ganadas, fuera: j.fuera, n: j.mano.length })),
       mano: (yo >= 0 && J.jug[yo]) ? J.jug[yo].mano.map(c => ({ id: c.id, e: c.e })) : [],
       mesa: p.mesa.slice(-8).map(m => JSON.parse(JSON.stringify(m))),
