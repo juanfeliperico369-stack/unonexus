@@ -1,6 +1,6 @@
 # NEXUS CAOS — Mercado, futuro y plan de lanzamiento
 
-> **Historia.** Desde la 3.0 mandan [`NEGOCIO.md`](NEGOCIO.md), [`LANZAMIENTO.md`](LANZAMIENTO.md) y [`COMUNIDAD.md`](COMUNIDAD.md). Aquí queda el estudio de mercado de la 2.x.
+> **Historia.** Desde la 3.0 mandan [`NEGOCIO.md`](../NEGOCIO.md), [`LANZAMIENTO.md`](../LANZAMIENTO.md) y [`COMUNIDAD.md`](../COMUNIDAD.md). Aquí queda el estudio de mercado de la 2.x.
 *Investigación de escritorio y simulación propia (diciembre de 2026). Los números de mercado son **estimaciones**
 para decidir estrategia; verifica tarifas y políticas vigentes de cada tienda antes de lanzar.*
 

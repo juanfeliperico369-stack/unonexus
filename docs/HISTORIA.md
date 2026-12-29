@@ -1,6 +1,6 @@
 # Nexus Caos · La historia
 
-> Documento generado del juego (versión 3.2.0) con `node tools/documentos.js`. Los textos viven en `src/historia.js`: se cambian allá.
+> Documento generado del juego (versión 4.0.0) con `node tools/documentos.js`. Los textos viven en `src/historia.js`: se cambian allá.
 
 ## Las tres frases del autor
 
@@ -36,7 +36,7 @@ Una figura sin rostro te mira. «Llegas tarde», dice. «O demasiado temprano. A
 
 «Soy Nadie. Aquel volcán lleva mil años discutiendo consigo mismo. Ve y gánale una mano.»
 
-- **Preguntar por las reglas** (Orden) → «El agua apaga, el aire aviva. Lo demás lo aprendes perdiendo.»
+- **Preguntar por las reglas** (Orden) → «El agua apaga el fuego y el fuego evapora el agua. Lo demás lo aprendes perdiendo.»
 - **Pedir que reparta ya** (Caos) → «Así empezó todo: sin permiso.»
 
 *Problema:* Clásico · gana una partida · contra Brasa.
@@ -67,7 +67,7 @@ La carta arde en tu mano y no te quema. Todavía.
 
 *Problema:* Clásico · gana poniendo Fuego de última · contra Ígnea, Lava.
 
-**Códice:** En el Wu Xing, el Fuego es el verano, el sur, el color rojo y el corazón. · En Roma, las vestales cuidaban un fuego que no debía apagarse nunca. · En la noche anterior al último miércoles del año persa, la gente salta hogueras para dejar atrás lo malo. · Una llama tranquila es redonda en el espacio: sin gravedad, el aire caliente no sube.
+**Códice:** En el Wu Xing, el Fuego es el verano, el sur, el color rojo y el corazón. · En Roma, las vestales cuidaban un fuego sagrado: que se apagara era mal presagio. · En la noche anterior al último miércoles del año persa, la gente salta hogueras para dejar atrás lo malo. · En órbita, la llama de una vela es casi redonda: sin gravedad, el aire caliente no sube.
 
 ## Temporada 2 · Arcilla
 
@@ -112,7 +112,7 @@ En el fondo del hoyo hay una carta blanca con la forma de tu mano.
 
 *Problema:* Sin Caos · gana 2 partidas · contra Raíz, Roca.
 
-**Códice:** En el Wu Xing, la Tierra es el centro: el punto desde donde giran las otras cuatro fases. · En los Andes, agosto es el mes de darle de comer a la Pachamama. · La palabra «humano» y la palabra «humus», el suelo fértil, comparten raíz en latín. · Una cucharada de suelo sano puede tener más microbios que personas hay en el mundo.
+**Códice:** En el Wu Xing, la Tierra es el centro. En el ciclo es una fase más, entre el Fuego y el Metal. · En buena parte de los Andes, agosto es el mes de darle de comer a la Pachamama. · «Humano» y «humus», el suelo fértil, vienen de una misma raíz muy antigua. · Una cucharada de suelo sano puede tener más microbios que personas hay en el mundo.
 
 ## Temporada 3 · Marea
 
@@ -157,7 +157,7 @@ Tiras una piedra. Las ondas tardan demasiado en llegar a la orilla.
 
 *Problema:* Clásico · gana poniendo Agua de última · contra Marea, Ola.
 
-**Códice:** En el Wu Xing, el Agua es el invierno, el norte, el color negro y el miedo que enseña cuidado. · Tales de Mileto pensó que todo venía del agua. Fue una de las primeras respuestas sin dioses. · El hielo flota porque el agua se expande al congelarse. Casi ninguna otra sustancia lo hace. · Conocemos la superficie de Marte con más detalle que el fondo de nuestros océanos.
+**Códice:** En el Wu Xing, el Agua es el invierno, el norte, el color negro y el miedo. Aquí lo leemos como cuidado. · Según Aristóteles, Tales de Mileto pensó que todo venía del agua: una respuesta sin recurrir a mitos. · El hielo flota porque el agua se expande al congelarse. Muy pocas sustancias lo hacen. · Menos de un tercio del fondo del océano está cartografiado en detalle.
 
 ## Temporada 4 · Aliento
 
@@ -202,7 +202,7 @@ Una mariposa se posa en tu carta. Si la mueves, algo cambiará muy lejos.
 
 *Problema:* Clásico · gana poniendo Aire de última · contra Céfiro, Ráfaga.
 
-**Códice:** Los griegos hablaban de cuatro elementos; India y Japón sumaron un quinto, el vacío o el éter. · En 1972, Edward Lorenz preguntó si el aleteo de una mariposa en Brasil podía causar un tornado en Texas. · La palabra «gas» la inventó Van Helmont en el siglo XVII, inspirado en la palabra griega «caos». · En el aire que respiras, casi ocho de cada diez partes son nitrógeno, no oxígeno.
+**Códice:** Empédocles habló de cuatro elementos y Aristóteles sumó un quinto, el éter. En India y Japón también cuentan cinco. · En 1972, una charla de Edward Lorenz preguntó si el aleteo de una mariposa en Brasil podía causar un tornado en Texas. · La palabra «gas» la inventó Van Helmont en el siglo XVII, inspirado en la palabra griega «caos». · En el aire que respiras, casi ocho de cada diez partes son nitrógeno, no oxígeno.
 
 ## Temporada 5 · Savia
 
@@ -247,7 +247,7 @@ Entre las raíces hay una puerta de hierro, cerrada desde este lado.
 
 *Problema:* Combos · gana una partida · contra Savia, Corteza.
 
-**Códice:** En el Wu Xing, la Madera es la primavera, el este, el color verde y el impulso de empezar. · Hay pinos en California que ya eran viejos cuando se levantaban las pirámides de Egipto. · Buda despertó, según la tradición, sentado debajo de una higuera. · Los anillos de un árbol guardan sequías, incendios y hasta tormentas solares.
+**Códice:** En el Wu Xing, la Madera es la primavera, el este y el verde azulado. Aquí la leemos como el impulso de empezar. · Hay pinos en California que ya llevaban siglos vivos cuando se levantaban las pirámides de Egipto. · Buda despertó, según la tradición, sentado debajo de una higuera. · Los anillos de un árbol guardan sequías, incendios y hasta la huella química de grandes tormentas solares.
 
 ## Temporada 6 · Filo
 
@@ -292,7 +292,7 @@ En el fondo de la taza hay un dibujo: tú, repartiendo cartas a alguien que acab
 
 *Problema:* Combos Ataque · lanza 2 fusiones · contra Filo, Yunque.
 
-**Códice:** En el Wu Xing, el Metal es el otoño, el oeste, el color blanco y el arte de soltar. · El oro de la Tierra es más viejo que la Tierra: se formó en choques y explosiones de estrellas. · Ogún, en la tradición yoruba, abrió con su machete de hierro el camino de los demás dioses. · El mercurio es líquido a temperatura ambiente. Los alquimistas lo creían el alma de los metales.
+**Códice:** En el Wu Xing, el Metal es el otoño, el oeste, el color blanco y la tristeza. Aquí lo leemos como soltar. · El oro es más viejo que la Tierra: nació en choques de estrellas de neutrones y quizá en algunas explosiones. · Según la tradición yoruba, Ogún abrió con su machete de hierro el camino de los demás dioses. · El mercurio es líquido a temperatura ambiente. Para Paracelso era el espíritu de la materia; el azufre, su alma.
 
 ## Temporada 7 · Escarcha
 
@@ -337,7 +337,7 @@ Dice: «No dejes que el Orden termine el juego».
 
 *Problema:* Clásico · gana 2 partidas seguidas · contra Escarcha, Témpano.
 
-**Códice:** El hielo no aparece en el Wu Xing: allí es el Agua en su momento más quieto. · Kepler escribió en 1611 un libro sobre los copos de nieve y lo regaló por Año Nuevo. · Los nórdicos temían el Fimbulvetr: tres inviernos seguidos sin un verano en medio. · El agua caliente a veces se congela antes que la fría. Todavía se discute por qué.
+**Códice:** El hielo no aparece en el Wu Xing. Aquí lo leemos como el Agua en su momento más quieto. · Kepler escribió en 1611 un libro sobre los copos de nieve y lo regaló por Año Nuevo. · Los relatos nórdicos hablan del Fimbulvetr: tres inviernos seguidos sin un verano en medio. · Se dice que el agua caliente puede congelarse antes que la fría. Los experimentos cuidadosos no logran confirmarlo.
 
 ## Temporada 8 · Trueno
 
@@ -382,7 +382,7 @@ La nube se abre. Detrás hay una escalera recta, blanca, demasiado limpia.
 
 *Problema:* Combos Ataque · lanza 3 fusiones · contra Centella, Trueno.
 
-**Códice:** En el I Ching, el trueno, Zhen, es lo que despierta: una línea firme debajo de dos que ceden. · Un rayo calienta el aire a unas cinco veces la temperatura de la superficie del Sol. · En los templos de Japón, Raijin toca tambores para hacer el trueno. · Cuando un rayo cae en la arena puede dejar un tubo de vidrio con su forma: una fulgurita.
+**Códice:** En el I Ching, el trueno, Zhen, es lo que despierta: una línea firme debajo de dos que ceden. · Un rayo calienta el aire a unas cinco veces la temperatura de la superficie del Sol. · Raijin, el dios japonés del trueno, lo hace sonar con tambores. Su estatua guarda la entrada de un templo de Tokio. · Cuando un rayo cae en la arena puede dejar un tubo de vidrio con su forma: una fulgurita.
 
 ## Temporada 9 · La regla
 
@@ -427,7 +427,7 @@ Te quedan dos cartas en la mano. Son las que nadie puso ahí.
 
 *Problema:* Clásico · llega a 5 puntos · contra Orden.
 
-**Códice:** En Egipto, Maat era la verdad, la justicia y el orden. Pesaba menos que una pluma. · Leibniz vio en los hexagramas del I Ching los mismos ceros y unos de su sistema binario. · Un pájaro de la bandada solo mira a unos pocos vecinos. El orden sale solo, sin nadie que mande. · La segunda ley de la termodinámica dice que el desorden total no baja solo. Por eso el tiempo tiene dirección.
+**Códice:** En Egipto, Maat era la verdad, la justicia y el orden. Contra su pluma se pesaba el corazón de los muertos. · Leibniz ya tenía su sistema binario cuando reconoció sus ceros y unos en los hexagramas del I Ching. · Un pájaro de la bandada solo mira a unos pocos vecinos. El orden sale solo, sin nadie que mande. · Según la segunda ley de la termodinámica, en un sistema aislado el desorden total no baja. Por eso el tiempo tiene dirección.
 
 ## Temporada 10 · Vórtice
 
@@ -472,7 +472,7 @@ Alguien está por despertar en el círculo. Va a necesitar tres cartas.
 
 *Problema:* Clásico · llega a 6 puntos · contra Caos, Orden, Nadie.
 
-**Códice:** Para Hesíodo, Caos fue lo primero que existió. Después llegaron la Tierra y el Amor. · El punto blanco en lo negro y el punto negro en lo blanco: en el taijitu cada fuerza lleva la semilla de la otra. · Con tres astros que se atraen basta para que el futuro se vuelva casi imposible de predecir. · Zhuangzi soñó que era una mariposa. Al despertar no supo si era un hombre que soñó o una mariposa soñando.
+**Códice:** Para Hesíodo, Caos surgió primero. Después vinieron la Tierra, el Tártaro y el Amor. · El punto blanco en lo negro y el punto negro en lo blanco: en el taijitu cada fuerza lleva la semilla de la otra. · Con tres astros que se atraen, casi siempre el futuro lejano se vuelve imposible de predecir. · Zhuangzi soñó que era una mariposa. Al despertar no supo si era un hombre que soñó o una mariposa soñando.
 
 ## Los tres finales
 

@@ -55,8 +55,7 @@ async function jugarTurnos(p, max) {
   console.log('Jugar ya (clásico vs 3 bots)');
   await p.click('[data-a="lugar"][data-v="clasico"]');
   await p.click('[data-a="rapida"]');
-  ok(await p.isVisible('#capa [data-a="cerrar"]'), 'Tutorial al primer juego');
-  await p.click('#capa [data-a="cerrar"]');
+  ok(await p.isVisible('.guia') && !(await p.$('#capa')), 'Primera partida guiada, sin hoja encima');
   ok(await p.isVisible('.mesa'), 'Mesa visible');
   await p.waitForTimeout(500);
   if (OUT) await p.screenshot({ path: path.join(OUT, 'ui-mesa.png') });

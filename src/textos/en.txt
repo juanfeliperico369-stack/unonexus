@@ -26,7 +26,7 @@ Table
 The table opens with
 Your turn
 You
-MENU
+Menu
 Direction
 Fire
 Water
@@ -115,7 +115,7 @@ Points
 At the end
 Winner (0 cards)
 4 cards or more
-LOCKED BY LOGIC
+Locked by logic
 If a full lap goes by with nobody able to play or draw, the round closes without a winner: 1 card loses nothing, 2 cards −1, 3 cards −2
 the original
 Wicked oxygen
@@ -131,7 +131,7 @@ Vibration
 Reduce animations
 Automatic next round
 Play with a single tap
-TEST BOT
+Test bot
 Run the test bot
 Your data
 History
@@ -227,7 +227,7 @@ card
 Share table
 Remove the last game
 Friends league
-BEFORE YOU
+Before you start
 Let's play
 3 cards are dealt
 Modes
@@ -657,8 +657,8 @@ Share it over Wi-Fi or Bluetooth. No internet needed
 Born at a table
 Nexus Caos was invented with real cards. The same rules work with 102 cards and people beside you
 Drag a glowing card to the table, throw it there or tap it twice. If none fits, tap the deck to draw. Whoever runs out of cards wins
-Knockout, {0} away
-The crown, {0} away
+{0} away from being out
+{0} away from winning the game
 Disqualified
 Deals
 Starts
@@ -765,3 +765,30 @@ We found no purchases on this account
 Ad privacy
 Help me test it
 Google Play, 14 days
+Graphics
+Automatic
+High
+Medium
+Light
+Live light, shadows, reflections and weather. If the game runs slow or your device gets hot, use the light setting.
+This device won't let the game save: your progress is lost when you close it. Free up some space.
+That one works! Throw it.
+That one doesn't help. Pass: another will come.
+None of yours beats {0}. Tap the deck to draw
+It's your last one! Throw it and you win the round.
+Whoever runs out of cards wins. The glowing one beats {0}: drag it to the table
+Fire and Water beat each other: the one that lands last rules.
+Nice! Throw another glowing card. The ? button shows who beats whom.
+Tap the matching one to throw both
+Two fewer cards in your hand
+Double {0}
+Doubles
+Throw two matching cards at once: more to decide
+{0}: weak signal, we're waiting
+Weak signal: waiting for it to come back
+The signal is back
+Some pairs beat each other, like Fire and Water: the one that lands last rules. Air is slippery: only Fire can catch it.
+House rule for Classic, No Caos and Family: throw two matching cards in a single play. Turn it on before you play.
+A new one every day
+{0} days in a row
+{0} day so far

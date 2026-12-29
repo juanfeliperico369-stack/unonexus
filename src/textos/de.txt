@@ -227,7 +227,7 @@ Karte
 Tabelle teilen
 Letztes Spiel entfernen
 Freundesliga
-VOR DEM
+Bevor es losgeht
 Los geht's
 Es gibt 3 Karten
 Modi
@@ -657,8 +657,8 @@ Teile es per Wi-Fi oder Bluetooth. Ganz ohne Internet
 An einem Tisch geboren
 Nexus Caos wurde mit echten Karten erfunden. Dieselben Regeln gelten mit 102 Karten und Leuten neben dir
 Zieh eine leuchtende Karte auf den Tisch, wirf sie dorthin oder tippe sie zweimal an. Passt keine, tippe auf den Stapel und zieh. Wer keine Karten mehr hat, gewinnt
-Das Aus, noch {0}
-Die Krone, noch {0}
+Noch {0} bis zum Ausscheiden
+Noch {0} bis zum Gesamtsieg
 Disqualifiziert
 Gibt
 Beginnt
@@ -765,3 +765,30 @@ Keine Käufe in diesem Konto gefunden
 Datenschutz bei Werbung
 Hilf mir beim Testen
 Google Play, 14 Tage
+Grafik
+Automatisch
+Hoch
+Mittel
+Leicht
+Licht, Schatten, Spiegelungen und Wetter in Echtzeit. Wenn das Spiel ruckelt oder das Gerät warm wird, nimm die leichte.
+Dieses Gerät lässt kein Speichern zu: Beim Schließen geht dein Fortschritt verloren. Gib Speicher frei.
+Die passt! Wirf sie.
+Die hilft nicht. Passe: Es kommt schon eine andere.
+Keine von deinen schlägt {0}. Tippe auf den Stapel, um zu ziehen
+Das ist die letzte! Wirf sie, und du gewinnst die Runde.
+Wer keine Karten mehr hat, gewinnt. Die leuchtende schlägt {0}: Zieh sie auf den Tisch
+Feuer und Wasser schlagen einander: Es zählt, wer zuletzt kommt.
+Gut! Wirf noch eine leuchtende. Der Knopf ? zeigt, wer wen schlägt.
+Tippe auf die gleiche, um beide zu werfen
+Zwei Karten weniger auf deiner Hand
+Doppelt: {0}
+Doppel
+Wirf zwei gleiche Karten zusammen: mehr zu entscheiden
+{0}: schwaches Signal, wir warten
+Schwaches Signal: Wir warten, bis es zurück ist
+Das Signal ist wieder da
+Manche Paare schlagen einander, wie Feuer und Wasser: Es zählt, wer zuletzt kommt. Die Luft ist flüchtig: Nur das Feuer erwischt sie.
+Hausregel für Klassisch, Ohne Caos und Familie: Wirf zwei gleiche Karten in einem Zug. Vor dem Spiel einschalten.
+Jeden Tag ein neues
+{0} Tage in Folge
+{0} Tag bisher

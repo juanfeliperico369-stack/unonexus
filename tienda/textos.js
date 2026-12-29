@@ -4,7 +4,7 @@
 module.exports = {
   es: { play: ['es-419', 'es-ES'], t: 'Nexus Caos: juego de cartas', c: 'Fuego, agua, tierra y aire en una mesa. Y dos cartas que nadie puso ahí.', l: 'Solo un verdadero ganador',
     v: ['Vence a la carta de arriba', 'Mezcla elementos y lanza combos', 'Seis modos en una rueda', 'Una historia que cambia contigo', 'Cien niveles, cien mezclas', 'Todo se gana jugando', 'De 2 a 12 personas, sin internet'],
-    d: `El agua apaga el fuego. El aire lo aviva. Lo demás lo aprendes en la primera partida.
+    d: `El agua apaga el fuego. El fuego evapora el agua. Manda la carta que llega después, y eso lo cambia todo.
 
 Nexus Caos es un juego de cartas rápido: vence a la carta de arriba, quédate sin mano y cuídate del Caos. El mazo tiene cien cartas en orden perfecto y dos que nadie puso ahí.
 
@@ -12,7 +12,7 @@ SEIS MODOS
 • Clásico: suerte, elementos y dos cartas Caos.
 • Sin Caos: pura mano y buena lectura.
 • Familiar: reglas suaves para jugar con niños.
-• Combos: lanza varias cartas juntas y crea vapor, lava, rayo o hielo.
+• Combos: junta dos elementos y lanza Oxígeno maligno, Lodo o Tormenta.
 • Combos Ataque: cada mezcla golpea distinto.
 • Solitario: tú contra el mazo.
 
@@ -34,7 +34,7 @@ Tu partida se queda en tu dispositivo. Verás como mucho un anuncio al subir de 
 En español y otros nueve idiomas. Un juego de OneZero por Infinite Tree.` },
   en: { play: ['en-US'], t: 'Nexus Caos: Elemental Cards', c: 'Fire, water, earth and air on one table. And two cards nobody put there.', l: 'Only one true winner',
     v: ['Beat the card on top', 'Mix elements, throw combos', 'Six modes on one wheel', 'A story that changes with you', 'A hundred levels, a hundred mixes', 'Earn everything by playing', '2 to 12 players, no internet'],
-    d: `Water puts out fire. Air feeds it. You learn the rest in your first game.
+    d: `Water puts out fire. Fire boils water away. The card that lands last rules, and that changes everything.
 
 Nexus Caos is a fast card game: beat the card on top, empty your hand and watch out for Caos. The deck holds a hundred cards in perfect order, and two that nobody put there.
 
@@ -42,7 +42,7 @@ SIX MODES
 • Classic: luck, elements and two Caos cards.
 • No Caos: just your hand and a good read of the table.
 • Family: gentle rules for playing with kids.
-• Combos: throw several cards at once and make steam, lava, lightning or ice.
+• Combos: join two elements and throw Wicked oxygen, Mud or Storm.
 • Combo Attack: every mix hits differently.
 • Solitaire: you against the deck.
 
@@ -64,7 +64,7 @@ Your game stays on your device. You see at most one ad when you level up, never 
 In English and nine other languages. A game by OneZero for Infinite Tree.` },
   pt: { play: ['pt-BR'], t: 'Nexus Caos: jogo de cartas', c: 'Fogo, água, terra e ar numa mesa. E duas cartas que ninguém pôs ali.', l: 'Só um verdadeiro vencedor',
     v: ['Vença a carta de cima', 'Misture elementos e lance combos', 'Seis modos em uma roda', 'Uma história que muda com você', 'Cem níveis, cem misturas', 'Tudo se ganha jogando', 'De 2 a 12 pessoas, sem internet'],
-    d: `A água apaga o fogo. O ar atiça. O resto você aprende na primeira partida.
+    d: `A água apaga o fogo. O fogo evapora a água. Manda a carta que chega depois, e isso muda tudo.
 
 Nexus Caos é um jogo de cartas rápido: vença a carta de cima, fique sem cartas na mão e tome cuidado com o Caos. O baralho tem cem cartas em ordem perfeita e duas que ninguém pôs ali.
 
@@ -72,7 +72,7 @@ SEIS MODOS
 • Clássico: sorte, elementos e duas cartas Caos.
 • Sem Caos: só a sua mão e uma boa leitura da mesa.
 • Família: regras leves para jogar com crianças.
-• Combos: lance várias cartas juntas e crie vapor, lava, raio ou gelo.
+• Combos: junte dois elementos e lance Oxigênio maligno, Lodo ou Tempestade.
 • Combos Ataque: cada mistura acerta de um jeito.
 • Paciência: você contra o baralho.
 
@@ -94,7 +94,7 @@ Sua partida fica no seu aparelho. Você vê no máximo um anúncio ao subir de n
 Em português e outros nove idiomas. Um jogo da OneZero para a Infinite Tree.` },
   fr: { play: ['fr-FR'], t: 'Nexus Caos : jeu de cartes', c: 'Feu, eau, terre et air sur une table. Et deux cartes que personne n’a posées.', l: 'Un seul vrai gagnant',
     v: ['Bats la carte du dessus', 'Mélange les éléments', 'Six modes sur une roue', 'Une histoire qui change avec toi', 'Cent niveaux, cent mélanges', 'Tout se gagne en jouant', 'De 2 à 12, sans internet'],
-    d: `L’eau éteint le feu. L’air l’attise. Le reste s’apprend dès la première partie.
+    d: `L’eau éteint le feu. Le feu évapore l’eau. La dernière carte posée l’emporte, et ça change tout.
 
 Nexus Caos est un jeu de cartes rapide : bats la carte du dessus, vide ta main et méfie-toi du Caos. Le paquet compte cent cartes en ordre parfait, et deux que personne n’a mises là.
 
@@ -102,7 +102,7 @@ SIX MODES
 • Classique : de la chance, des éléments et deux cartes Caos.
 • Sans Caos : rien que ta main et une bonne lecture de la table.
 • Familial : des règles douces pour jouer avec des enfants.
-• Combos : lance plusieurs cartes à la fois et crée vapeur, lave, éclair ou glace.
+• Combos : réunis deux éléments et lance Oxygène malin, Boue ou Tempête.
 • Combos Attaque : chaque mélange frappe autrement.
 • Solitaire : toi contre le paquet.
 
@@ -124,7 +124,7 @@ Ta partie reste sur ton appareil. Tu vois au plus une publicité quand tu montes
 En français et dans neuf autres langues. Un jeu de OneZero pour Infinite Tree.` },
   it: { play: ['it-IT'], t: 'Nexus Caos: gioco di carte', c: 'Fuoco, acqua, terra e aria su un tavolo. E due carte che nessuno ha messo lì.', l: 'Un solo vero vincitore',
     v: ['Batti la carta in cima', 'Mescola gli elementi', 'Sei modalità su una ruota', 'Una storia che cambia con te', 'Cento livelli, cento miscele', 'Tutto si vince giocando', 'Da 2 a 12, senza internet'],
-    d: `L’acqua spegne il fuoco. L’aria lo ravviva. Il resto lo impari alla prima partita.
+    d: `L’acqua spegne il fuoco. Il fuoco fa evaporare l’acqua. Comanda la carta che arriva dopo, e questo cambia tutto.
 
 Nexus Caos è un gioco di carte veloce: batti la carta in cima, resta senza carte in mano e guardati dal Caos. Il mazzo ha cento carte in ordine perfetto e due che nessuno ha messo lì.
 
@@ -132,7 +132,7 @@ SEI MODALITÀ
 • Classico: fortuna, elementi e due carte Caos.
 • Senza Caos: solo la tua mano e una buona lettura del tavolo.
 • Familiare: regole leggere per giocare con i bambini.
-• Combo: lancia più carte insieme e crea vapore, lava, fulmine o ghiaccio.
+• Combo: unisci due elementi e lancia Ossigeno maligno, Fango o Tempesta.
 • Combo Attacco: ogni miscela colpisce in modo diverso.
 • Solitario: tu contro il mazzo.
 
@@ -154,7 +154,7 @@ La tua partita resta sul tuo dispositivo. Vedi al massimo una pubblicità quando
 In italiano e in altre nove lingue. Un gioco di OneZero per Infinite Tree.` },
   de: { play: ['de-DE'], t: 'Nexus Caos: Kartenspiel', c: 'Feuer, Wasser, Erde und Luft an einem Tisch. Und zwei Karten von niemandem.', l: 'Nur ein wahrer Sieger',
     v: ['Schlag die oberste Karte', 'Mische Elemente zu Combos', 'Sechs Modi auf einem Rad', 'Eine Geschichte, die du änderst', 'Hundert Level, hundert Mischungen', 'Alles lässt sich erspielen', '2 bis 12 Personen, offline'],
-    d: `Wasser löscht Feuer. Luft facht es an. Den Rest lernst du in der ersten Partie.
+    d: `Wasser löscht Feuer. Feuer verdampft Wasser. Es zählt die Karte, die zuletzt kommt, und das ändert alles.
 
 Nexus Caos ist ein schnelles Kartenspiel: Schlag die oberste Karte, werde deine Hand los und nimm dich vor dem Caos in Acht. Der Stapel hat hundert Karten in perfekter Ordnung und zwei, die niemand hineingelegt hat.
 
@@ -162,7 +162,7 @@ SECHS MODI
 • Klassisch: Glück, Elemente und zwei Caos-Karten.
 • Ohne Caos: nur deine Hand und ein guter Blick für den Tisch.
 • Familie: sanfte Regeln für Runden mit Kindern.
-• Combos: Wirf mehrere Karten auf einmal und mach Dampf, Lava, Blitz oder Eis.
+• Combos: Verbinde zwei Elemente und wirf Böser Sauerstoff, Schlamm oder Sturm.
 • Combo-Angriff: Jede Mischung trifft anders.
 • Solo: du gegen den Stapel.
 
@@ -184,7 +184,7 @@ Dein Spielstand bleibt auf deinem Gerät. Du siehst höchstens eine Werbung beim
 Auf Deutsch und in neun weiteren Sprachen. Ein Spiel von OneZero für Infinite Tree.` },
   ru: { play: ['ru-RU'], t: 'Nexus Caos: карточная игра', c: 'Огонь, вода, земля и воздух за одним столом. И две карты, которых никто не клал.', l: 'Только один настоящий победитель',
     v: ['Побей верхнюю карту', 'Смешивай стихии в комбо', 'Шесть режимов на одном колесе', 'История, которую меняешь ты', 'Сто уровней, сто смесей', 'Всё можно получить в игре', 'От 2 до 12 игроков, без сети'],
-    d: `Вода гасит огонь. Воздух его раздувает. Остальное поймёшь в первой же партии.
+    d: `Вода гасит огонь. Огонь испаряет воду. Главная та карта, что легла последней, и это меняет всё.
 
 Nexus Caos — быстрая карточная игра: побей верхнюю карту, избавься от всех карт в руке и берегись Хаоса. В колоде сто карт в идеальном порядке и две, которых никто не клал.
 
@@ -192,7 +192,7 @@ Nexus Caos — быстрая карточная игра: побей верхн
 • Классика: удача, стихии и две карты Хаоса.
 • Без Хаоса: только твоя рука и умение читать стол.
 • Семья: мягкие правила для игры с детьми.
-• Комбо: бросай несколько карт сразу и создавай пар, лаву, молнию или лёд.
+• Комбо: соедини две стихии и бросай «Злой кислород», «Грязь» или «Буря».
 • Комбо-атака: каждая смесь бьёт по-своему.
 • Пасьянс: ты против колоды.
 
@@ -214,7 +214,7 @@ Nexus Caos — быстрая карточная игра: побей верхн
 На русском и ещё девяти языках. Игра OneZero для Infinite Tree.` },
   ja: { play: ['ja-JP'], t: 'Nexus Caos：属性カードゲーム', c: '火、水、土、風がひとつのテーブルに。そして、誰も入れていない2枚のカード。', l: '真の勝者はただひとり',
     v: ['いちばん上のカードに勝て', '属性を混ぜてコンボを放て', 'ひとつの輪に6つのモード', 'あなたの選択で変わる物語', '100のレベル、100の混合', 'すべて遊んで手に入る', '2〜12人、ネット不要'],
-    d: `水は火を消す。風は火をあおる。残りは最初の一戦で覚えられます。
+    d: `水は火を消す。火は水を蒸発させる。勝つのは、あとから出したカード。それがすべてを変えます。
 
 Nexus Caosは、テンポのよいカードゲームです。いちばん上のカードに勝ち、手札をなくし、カオスに気をつけましょう。山札には、完璧な順序の100枚と、誰も入れていない2枚が眠っています。
 
@@ -222,7 +222,7 @@ Nexus Caosは、テンポのよいカードゲームです。いちばん上の�
 • クラシック：運と属性、そして2枚のカオス。
 • カオスなし：手札と読みだけの勝負。
 • ファミリー：子どもと遊べるやさしいルール。
-• コンボ：複数のカードを同時に出し、蒸気、溶岩、雷、氷を生み出す。
+• コンボ：二つの元素を合わせて「悪しき酸素」「泥」「嵐」などを放つ。
 • コンボアタック：混ぜ方ごとに攻撃が変わる。
 • ソリティア：あなた対山札。
 
@@ -244,7 +244,7 @@ Nexus Caosは、テンポのよいカードゲームです。いちばん上の�
 日本語を含む10言語に対応。OneZero制作、Infinite Tree作品。` },
   zh: { play: ['zh-CN'], t: 'Nexus Caos：元素卡牌', c: '火、水、土、风同坐一桌，还有两张谁也没放进去的牌。', l: '真正的赢家只有一个',
     v: ['压过最上面的那张牌', '混合元素，打出组合', '一个转盘，六种模式', '随你改变的故事', '一百关，一百种混合', '一切都能玩出来', '2 至 12 人，无需联网'],
-    d: `水能灭火，风能助火，其余的第一局就能学会。
+    d: `水能灭火，火能蒸干水。后来的那张牌说了算，一切因此而变。
 
 Nexus Caos 是一款节奏明快的卡牌游戏：压过最上面的牌，出完手牌，小心混沌。牌堆里有一百张排列完美的牌，还有两张谁也没放进去的牌。
 
@@ -252,7 +252,7 @@ Nexus Caos 是一款节奏明快的卡牌游戏：压过最上面的牌，出完
 • 经典：运气、元素和两张混沌牌。
 • 无混沌：只靠手牌和对牌桌的判断。
 • 家庭：规则温和，适合和孩子一起玩。
-• 组合：同时打出多张牌，造出蒸汽、熔岩、闪电或寒冰。
+• 组合：把两种元素合在一起，打出恶性氧气、泥浆或风暴。
 • 组合突击：每种混合的攻击都不一样。
 • 单人：你与牌堆的较量。
 
@@ -274,7 +274,7 @@ Nexus Caos 是一款节奏明快的卡牌游戏：压过最上面的牌，出完
 支持中文等十种语言。OneZero 制作，Infinite Tree 出品。` },
   hi: { play: ['hi-IN'], t: 'Nexus Caos: तत्वों के पत्ते', c: 'आग, पानी, धरती और हवा एक मेज़ पर। और दो पत्ते जो किसी ने नहीं रखे।', l: 'सच्चा विजेता सिर्फ़ एक',
     v: ['सबसे ऊपर के पत्ते को हराओ', 'तत्व मिलाओ, कॉम्बो चलाओ', 'एक पहिये पर छह मोड', 'कहानी जो तुम्हारे साथ बदले', 'सौ स्तर, सौ मिश्रण', 'सब कुछ खेलकर मिलता है', '2 से 12 लोग, बिना इंटरनेट'],
-    d: `पानी आग बुझाता है। हवा उसे भड़काती है। बाक़ी पहली ही बाज़ी में सीख जाओगे।
+    d: `पानी आग बुझाता है। आग पानी को भाप बना देती है। जो पत्ता बाद में आए उसी की चलती है, और यही सब बदल देता है।
 
 Nexus Caos एक तेज़ कार्ड गेम है: सबसे ऊपर के पत्ते को हराओ, अपना हाथ ख़ाली करो और कैओस से बचकर रहो। गड्डी में सौ पत्ते एकदम सही क्रम में हैं, और दो ऐसे जो किसी ने नहीं रखे।
 
@@ -282,7 +282,7 @@ Nexus Caos एक तेज़ कार्ड गेम है: सबसे �
 • क्लासिक: क़िस्मत, तत्व और दो कैओस पत्ते।
 • बिना कैओस: सिर्फ़ तुम्हारा हाथ और मेज़ की समझ।
 • पारिवारिक: बच्चों के साथ खेलने के लिए आसान नियम।
-• कॉम्बो: कई पत्ते एक साथ चलाओ और भाप, लावा, बिजली या बर्फ़ बनाओ।
+• कॉम्बो: दो तत्व मिलाओ और दुष्ट ऑक्सीजन, कीचड़ या तूफ़ान चलाओ।
 • कॉम्बो हमला: हर मिश्रण का वार अलग।
 • सॉलिटेयर: तुम बनाम गड्डी।
 

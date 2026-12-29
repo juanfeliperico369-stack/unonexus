@@ -139,6 +139,7 @@
     if (!r || r.fecha !== f) r = { fecha: f, num: numero(f), hist: [], resultado: null, intentos: 0 };
     return r;
   }
+  U.EXTRA.retoHoy = () => { const r = estado(), R = window.Seguro.importar('retoRacha', LS.get('retoRacha', null)); return { hecho: !!r.resultado, dias: R && (R.ultima === ayer() || R.ultima === r.fecha) ? R.dias : 0 }; };
   function jugarReto(practica) {
     const r = estado(), s = semilla('nexus-caos-' + r.fecha);
     if (!practica && !r.resultado) { r.intentos++; r.hist = []; LS.set('reto', r); }

@@ -1,6 +1,6 @@
 # Nexus Caos · Plan para empezar la comunidad
 
-*Versión 3.2.0 · 25 de diciembre de 2026.*
+*Versión 4.0.0 · 29 de diciembre de 2026.*
 
 ## Lo esencial
 
@@ -37,7 +37,7 @@ Los números son una estimación mía, no una promesa. El intercambio llena cupo
 
 **Para grupos y redes:**
 
-> Hice solo un juego de cartas: fuego, agua, tierra, aire y dos cartas que nadie puso en el mazo. Google me pide doce personas que lo jueguen catorce días para poder publicarlo, y me faltan. Son cinco minutos al día en un celular Android. Tu nombre queda en los créditos del juego. Pruébalo aquí sin instalar nada: [enlace]. Si te gusta, escríbeme «voy».
+> Hice un juego de cartas: fuego, agua, tierra, aire y dos cartas que nadie puso en el mazo. Google me pide doce personas que lo jueguen catorce días para poder publicarlo, y me faltan. Son cinco minutos al día en un celular Android. Tu nombre queda en los créditos del juego. Pruébalo aquí sin instalar nada: [enlace]. Si te gusta, escríbeme «voy».
 
 **Cuando alguien dice «voy»:**
 

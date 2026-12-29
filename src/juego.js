@@ -29,12 +29,13 @@
     return '<svg class="aro" viewBox="0 0 200 200" aria-hidden="true">' + EL.map((e, k) => { const a = k / 8 * 6.2832 - 1.5708, w = .3927, d = 'M' + pol(52, a - w) + 'L' + pol(96 + (k % 3), a - w) + 'A97 97 0 0 1 ' + pol(97, a + w) + 'L' + pol(53, a + w) + 'A52 52 0 0 0 ' + pol(52, a - w) + 'Z'; return '<path d="' + d + '" fill="' + A.COLOR[e] + '" stroke="#1c1230" stroke-width="2.6"/><path d="' + d + '" fill="url(#nx-puntos2)" opacity=".7"/>'; }).join('') + '</svg>';
   }
   VISTAS.inicio = () => {
-    const hay = !!LS.get('partida', null), sig = H.siguiente(PR.P.caps), listo = sig && abierto(sig[0], sig[1]);
+    const hay = !!LS.get('partida', null), sig = H.siguiente(PR.P.caps), listo = sig && abierto(sig[0], sig[1]), R = AJ.tutorial && EXTRA.retoHoy ? EXTRA.retoHoy() : null;
+    const aparte = R && !R.hecho ? '<button class="btn cap" data-a="reto"><small>' + (R.dias ? 'Llevas ' + R.dias + (R.dias > 1 ? ' días seguidos' : ' día') : 'Uno nuevo cada día') + '</small> Reto del día</button>' : listo && AJ.tutorial ? '<button class="btn cap" data-a="capitulo" data-v="' + H.id(sig[0], sig[1]) + '"><small>Sigue la historia</small> ' + H.cap(sig[0], sig[1]).titulo + '</button>' : '';
     return '<div class="portada">' + cabeza() + '<h1 class="marca">' + C.rotulo() + '</h1>' +
       '<div class="rueda" id="rueda">' + aro() + RUEDA.map((m, k) => '<button class="nodo" data-a="lugar" data-v="' + m + '" data-k="' + k + '" style="--mc:' + MODO[m][3] + '"><span class="ojo">' + C.lugar(C.MODO_LUGAR[m]) + '</span><b>' + MODO[m][0] + '</b></button>').join('') +
       '<button class="nucleo" data-a="lugar" data-v="clasico"><span class="ojo">' + C.lugar('nexo') + '</span><b>Clásico</b></button></div>' +
       '<div class="bajo"><p class="lema" id="lema" aria-live="polite"></p>' +
-      (hay ? '<button class="btn ms" data-a="continuar">Continuar partida</button>' : listo ? '<button class="btn cap" data-a="capitulo" data-v="' + H.id(sig[0], sig[1]) + '"><small>Sigue la historia</small> ' + H.cap(sig[0], sig[1]).titulo + '</button>' : '') +
+      '<div class="arranque' + (aparte ? ' dos' : '') + '">' + (hay ? '<button class="btn ms" data-a="continuar">Continuar partida</button>' : '<button class="btn rj" data-a="jugarYa">Jugar</button>') + aparte + '</div>' +
       '<nav class="muelle">' + [['historia', 'Historia', '<path d="M4 5l8 3 8-3v14l-8 3-8-3zM12 8v14"/>'], ['coleccion', 'Colección', '<path d="M5 4h10v15H5zM15 6l5 1-3 14-5-1"/>'], ['tienda', 'Tienda', '<path d="M4 9l2-5h12l2 5v2H4zM6 11v9h12v-9M10 20v-5h4v5"/>'], ['mas', 'Más', '<path d="M5 6h14M5 12h14M5 18h14"/>']].map(q => '<button data-a="' + q[0] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + q[2] + '</svg>' + q[1] + (q[0] === 'historia' && listo ? '<i class="punto"></i>' : '') + '</button>').join('') + '</nav></div></div>';
   };
   function colocar() {
@@ -83,17 +84,19 @@
   }
   function abrirModo(m) { if (m !== modo) fila = []; modo = M.MODOS[m] ? m : 'clasico'; U.NP.modo = modo; LS.set('config', U.NP); SND.pagina(); U.ir('modo'); }
   EXTRA.modo = abrirModo;
+  // «Jugar» de la portada: un Clásico de una vez, sin pasar por ninguna otra pantalla
+  ACC.jugarYa = () => { modo = 'clasico'; U.NP.modo = modo; LS.set('config', U.NP); fila = []; elegirFila(); if (!AJ.tutorial) fila = fila.slice(0, 2); EXTRA.rapida(); fila = []; };
   VISTAS.modo = () => {
     const D = MODO[modo], MD = M.MODOS[modo], solo = modo === 'solitario'; if (!solo) elegirFila();
     return '<div class="sitio" style="--mc:' + D[3] + '">' + U.barra(D[1]) + '<div class="sitio-c"><div class="viso"></div><div class="panel">' + '<h2 class="tit grande">' + D[0] + '</h2><p class="narra">' + D[2] + '</p>' +
       (solo ? '<div class="datos"><span>1 jugador</span><span>3 cartas</span><span>Sin puntos</span></div>' + '<label class="tg"><span>Con las 2 cartas Caos</span><input type="checkbox" data-c="caos"' + (U.NP.caos ? ' checked' : '') + '></label>'
         : '<div class="rivs">' + fila.map((n, i) => '<button data-a="otroRival" data-i="' + i + '" aria-label="Cambiar rival">' + C.cara(n, 'calma') + '<small>' + esc(n) + '</small></button>').join('') + '</div><div class="paso-r"><button class="mini-btn" data-a="menosR" aria-label="Menos rivales"' + (fila.length <= Math.max(1, MD.min - 1) ? ' disabled' : '') + '>−</button><b>' + (fila.length + 1) + ' jugadores</b><button class="mini-btn" data-a="masR" aria-label="Más rivales"' + (fila.length >= MD.max - 1 ? ' disabled' : '') + '>+</button></div>' +
-        '<div class="chips">' + [1, 2, 3].map(n => '<button class="chip' + ((AJ.dif || 2) === n ? ' on' : '') + '" data-a="dif" data-v="' + n + '">' + U.nivelTxt[n] + '</button>').join('') + '</div>') +
+        '<div class="chips">' + [1, 2, 3].map(n => '<button class="chip' + ((AJ.dif || 2) === n ? ' on' : '') + '" data-a="dif" data-v="' + n + '">' + U.nivelTxt[n] + '</button>').join('') + '</div>' + (MD.combos ? '' : U.doblesHTML())) +
       (modo === 'ataque' && EXTRA.campana ? EXTRA.campana() : '') + '<button class="btn rj grande" data-a="rapida">Jugar</button><div class="fila-btn"><button class="btn" data-a="nueva">A tu manera</button><button class="btn" data-a="reglas">Reglas</button></div></div></div></div>';
   };
   EXTRA.rapida = () => {
     const caos = modo !== 'solitario' || U.NP.caos;
-    U.iniciar({ modo, jugadores: [{ nombre: AJ.nombre, tipo: 'humano' }].concat(modo === 'solitario' ? [] : (fila.length ? fila : (elegirFila(), fila)).map(n => ({ nombre: n, tipo: 'bot', nivel: AJ.dif || 2 }))), dir: 0, caos, caosRemate: modo === 'clasico' && !!U.NP.remate ? true : null });
+    U.iniciar({ modo, jugadores: [{ nombre: AJ.nombre, tipo: 'humano' }].concat(modo === 'solitario' ? [] : (fila.length ? fila : (elegirFila(), fila)).map(n => ({ nombre: n, tipo: 'bot', nivel: AJ.dif || 2 }))), dir: 0, caos, caosRemate: modo === 'clasico' && !!U.NP.remate ? true : null, dobles: !!U.NP.dobles });
   };
   VISTAS.mas = () => '<div class="pag">' + U.barra('Más') + '<div class="cuerpo rejilla-mas">' + [['reto', 'Reto del día', 'El mismo mazo para todos'], ['lan', 'Multijugador', 'Wi-Fi o Bluetooth, sin internet'], ['anotador', 'Anotador', 'Lleva los puntos con cartas físicas'], ['liga', 'Liga', 'La tabla de tus amigos'], ['logros', 'Logros', 'Metas para presumir'], ['reglas', 'Reglas', 'Todo en una página'], ['ajustes', 'Ajustes', 'Ritmo, sonido y tus datos'], ['compartir', 'Compartir', 'Pásalo a alguien']]
     .map((q, k) => '<button class="tarjeta" data-a="' + q[0] + '" style="--gi:' + ((k * 7 % 5 - 2) * .35) + 'deg"><b>' + q[1] + '</b><small>' + q[2] + '</small></button>').join('') + '</div><div class="cuerpo"><span class="campo">Idioma</span>' + U.idiomasHTML() + enlaces() +
@@ -179,6 +182,7 @@
       if (p.meta === 'campeon' && v.jug[d.locales[0]].puntos >= p.dato) dp.pr.logrado = true;
       if ((p.meta === 'gana' || p.meta === 'racha') && dp.pr.gan >= p.dato) dp.pr.logrado = true;
     }
+    if (dp && dp.pr.logrado) setTimeout(U.pintarMesaSegura, 0); // que la meta de arriba ya salga con su ✓
     if (dp && dp.pr.logrado && !dp.pr.dado) { dp.pr.dado = true; const nuevo = cerrarCap(dp.pr.id); nota = '<div class="caja resuelto"><b>Problema resuelto</b>' + (nuevo ? '<p><small>Códice</small> ' + H.DATOS[dp.t][dp.c] + '</p>' : '') + '</div>'; if (nuevo) pr.xp += 80 + dp.t * 12; const r = pr.xp - (nuevo ? 80 + dp.t * 12 : 0); PR.sumar(r, pr.es); }
     else PR.sumar(pr.xp, pr.es);
     ganado = { np: v.np, xp: pr.xp, nota };

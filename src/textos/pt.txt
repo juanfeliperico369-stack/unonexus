@@ -64,7 +64,7 @@ Primeira chama
 Vença sua primeira rodada
 Caos total
 Vença uma rodada com uma carta Caos
-Salvo pelo caos
+Salvo pelo Caos
 Salve-se com a segunda carta Caos
 Vença 3 rodadas seguidas
 Vença 5 rodadas seguidas
@@ -227,7 +227,7 @@ carta
 Compartilhar tabela
 Tirar o último jogo
 Liga de amigos
-ANTES DE
+Antes de começar
 Vamos jogar
 São distribuídas 3 cartas
 Modos
@@ -657,8 +657,8 @@ Passe por Wi-Fi ou Bluetooth. Não precisa de internet
 Nasceu numa mesa
 Nexus Caos foi inventado com cartas de verdade. As mesmas regras servem com 102 cartas e gente ao lado
 Arraste até a mesa uma carta que brilhe, jogue-a na direção dela ou toque duas vezes. Se nenhuma servir, toque no baralho para comprar. Vence quem ficar sem cartas
-A saída, a {0}
-A coroa, a {0}
+Faltam {0} para ficar de fora
+Faltam {0} para ganhar o jogo
 Desclassificado
 Distribui
 Começa
@@ -765,3 +765,30 @@ Não encontramos compras nesta conta
 Privacidade dos anúncios
 Me ajude a testar
 Google Play, 14 dias
+Gráficos
+Automáticos
+Altos
+Médios
+Leves
+Luz, sombras, reflexos e clima ao vivo. Se o jogo ficar lento ou o aparelho esquentar, use os leves.
+Este aparelho não deixa salvar: seu progresso se perde ao fechar. Libere espaço.
+Serviu! Lance-a.
+Não serviu. Passe: logo vem outra.
+Nenhuma sua vence {0}. Toque no baralho para comprar
+É a última! Se lançar, você ganha a partida.
+Ganha quem ficar sem cartas. A que brilha vence {0}: arraste-a até a mesa
+Fogo e Água se vencem entre si: manda a que chega depois.
+Boa! Lance outra das que brilham. No botão ? você vê quem vence quem.
+Toque na outra igual para lançar as duas
+Duas cartas a menos na sua mão
+{0} em dobro
+Dobradas
+Lance duas cartas iguais juntas: mais para decidir
+{0}: sinal fraco, vamos esperar
+Sinal fraco: esperando voltar
+O sinal voltou
+Há pares que se vencem entre si, como Fogo e Água: manda a que chega depois. O Ar é escorregadio: só o Fogo o alcança.
+Regra da casa para Clássico, Sem Caos e Família: lance duas cartas iguais numa só jogada. Ative antes de jogar.
+Um novo a cada dia
+{0} dias seguidos
+{0} dia até agora

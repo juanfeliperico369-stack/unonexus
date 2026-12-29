@@ -1,10 +1,18 @@
-# NEXUS CAOS — Informe de relevo (2026-12-25 · 3.2.0)
+# NEXUS CAOS — Informe de relevo (2026-12-29 · 4.0.0)
 > **Primero:** `docs/REGLAS-DE-TRABAJO.md` (las reglas del autor, del 20‑dic) y `docs/PLAN-FASES.md` (los estados).
 > Para quien continúe el proyecto (persona o IA). Lee esto, luego `docs/BIBLIA.md` (qué es el juego),
 > `docs/GUIA.md` (cómo está hecho) y `docs/BITACORA.md` (qué pasó y cuándo). Las IA trabajan en relevo como una
 > sola: al terminar, deja tu entrada en la bitácora, actualiza este archivo y tu buzón en `docs/coordinacion/buzon/`.
 
-## Lo último (25‑dic · 3.0.0 «El juego completo»)
+## Lo último (29‑dic · 4.0.0 «Luz propia»)
+- **Pedido del titular (26‑dic):** las técnicas de luz y render sin perder el arte, y las notas de la auditoría. Hecho; la lista, en `docs/versiones/v4.0.0.md` y F6 de `docs/PLAN-FASES.md`.
+- **La luz:** `src/luz.js` y `src/luz.glsl.js`. Sin tarjeta gráfica no se enciende. Un equipo que no puede se anota en `nexus.luz.no` y no se le vuelve a pedir en una semana. Para verla en una prueba: `?graficos=altos` y Chromium con `--use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist`.
+- **La interfaz vive en `src/ui/`** (diez archivos que el constructor pega en orden).
+- **Falta que el titular decida:** si «Dobles» queda encendida en el Clásico, después de probarla en la mesa; y si hubo coautoría (el documento original menciona a otra persona), antes de registrar en la DNDA.
+- **Negocio:** manda `docs/NEGOCIO.md`. Google Play primero; las demás tiendas, solo con 1.500 instalaciones en un mes. Lo viejo está en `docs/historia/`.
+- **Códigos de Android:** APK directa 21, Google Play 22. La siguiente es la 23.
+
+## Antes (25‑dic · 3.0.0 «El juego completo»)
 - Todo lo que pidió el titular el 24 y el 25‑dic está hecho; los estados, en `docs/PLAN-FASES.md` (F4). Notas en `docs/versiones/v3.0.0.md`.
 - **Empieza por `docs/GUIA.md` § 0**, que dice qué hace cada archivo.
 - **Decisiones de esta versión:**
@@ -19,7 +27,7 @@
 - **3.1.0 «A mano»:** todo el arte se talla como un grabado en linóleo (`Comic.cortes`, `Comic.mano`, `poli` en dos planchas), letras nuevas (`tools/fuentes.py`), la mesa habla en frases, ventana propia en el computador (`escritorio/`) y seis videos (`tools/videos.js`).
   - Los textos nuevos van en mayúscula inicial, sin mayúsculas sostenidas ni datos unidos con «·».
   - Quien ya jugaba en el computador sigue en el navegador, porque allí está su partida.
-- **3.2.0 «En la mano»:** las cartas se arrastran, se tiran y se acomodan (`src/ui.js`, desde `const arrastre`). La mesa se repinta por partes (`partesMesa`, `ponerMesa`). El fondo se mueve a mano, unas nueve veces por segundo (`src/escena.js`).
+- **3.2.0 «En la mano»:** las cartas se arrastran, se tiran y se acomodan (`src/ui/09-arrastre.js`). La mesa se repinta por partes (`partesMesa`, `ponerMesa`). El fondo se mueve a mano, unas nueve veces por segundo (`src/escena.js`).
   - **La página nunca se desliza:** solo `#app` lo hace. Para mover la vista usa `$('#app').scrollTop`, no `scrollTo`.
   - **Bordes:** `--st --sr --sb --sl`. En Android los manda `MainActivity.medirBordes` con `NexusBordes(arriba, derecha, abajo, izquierda)`.
   - `node tests/arrastre.js` prueba el arrastre y ocho pantallas. `tests/celular.js` prueba la APK en un Android de verdad (Actions → «Celular Android»).
@@ -44,16 +52,16 @@
 - **APK oficiales 2.6.0** firmadas con las llaves de la 2.2.0, las del titular (huellas en `SECURITY.md`).
   - Se actualizan encima de la 2.2.0.
   - Las de prueba (`.prueba`) ya no hacen falta.
-- **Reporte completo del estado, el valor y el lanzamiento (24‑dic): `docs/REPORTE-ESTADO.md`** (simulación: `node tools/simular-lanzamiento.js`).
+- **Reporte completo del estado, el valor y el lanzamiento (24‑dic): `docs/historia/REPORTE-ESTADO.md`** (simulación: `node tools/simular-lanzamiento.js`).
 - **El reparto (titular, 21‑dic):** esta sesión lleva Nexus Caos y la otra sesión, HILVANA (Trivia-H).
 
-## Estado actual (25‑dic‑2026 · 3.2.0)
+## Estado actual (29‑dic‑2026 · 4.0.0)
 
 | Qué | Estado |
 |---|---|
-| Código en `main` | 3.2.0 |
-| Web en línea | 3.2.0: raíz, `/eclipse/`, `/descargas/`, `/privacidad.html` y `/historias/` (de HILVANA, no se toca) |
-| Descargas (`/descargas/`) | APK 3.2.0 con la llave Original, Windows, Mac, Linux, la web en .zip y en un archivo, `SHA256SUMS.txt` y `FIRMAS.txt` |
+| Código en `main` | 4.0.0 |
+| Web en línea | 4.0.0: raíz, `/eclipse/`, `/descargas/`, `/privacidad.html` y `/historias/` (de HILVANA, no se toca) |
+| Descargas (`/descargas/`) | APK 4.0.0 con la llave Original, Windows, Mac, Linux, la web en .zip y en un archivo, `SHA256SUMS.txt` y `FIRMAS.txt` |
 | Release en GitHub | 👤 Las sesiones de IA no pueden crearla (la API responde 403 y el proxy corta las etiquetas) |
 | HILVANA | Vive en `Trivia-H` y la lleva la otra sesión (reparto del titular, 21‑dic) |
 | Skills | Propias en `.claude/skills/` y `.agents/skills/`; kit para cualquier IA en `docs/SKILLS.md`, `docs/SKILLS-IA.md` y `skills-externas.json` |
@@ -140,7 +148,7 @@ node tests/pwa.js <url>                         # verificación de la web public
 2. Probar en celulares reales: APK, Bluetooth, cámara y QR, y LAN en distintas redes. Anota el dispositivo, la
    versión, los pasos y el resultado.
 3. La prueba en mesa: 5 grupos con las cartas impresas en casa, sin explicación del creador (ver
-   `MERCADO-Y-LANZAMIENTO.md` § 7).
+   `docs/NEGOCIO.md`, el plan con fechas).
 4. Los registros de propiedad intelectual (DNDA y SIC): ver `docs/legal/`.
 5. Las tiendas, en orden: `docs/LANZAMIENTO.md`.
 6. HILVANA sigue en `Trivia-H` y la lleva otra sesión.
