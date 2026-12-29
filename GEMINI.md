@@ -5,6 +5,8 @@ Lee en este orden:
 3. `docs/PLAN-FASES.md`, qué sigue, con sus estados;
 4. `docs/BIBLIA.md`, el juego.
 
+> **Protocolo del autor (vale para toda IA y manda sobre lo viejo): `PROTOCOLO-AUTOR.md`.** Las skills del ecosistema están en `.claude/skills/` y `.agents/skills/`; cómo instalarlas en cada IA: `docs/SKILLS-ECOSISTEMA.md`.
+
 - **Comprobar rápido:** `node tools/build.js && node tests/simular.js 50 1`. Todo `npm test` solo cuando el autor lo pida.
 - **Skills:** están en `.claude/skills/` y en `.agents/skills/`; cómo instalarlas en cada IA: `docs/SKILLS.md`.
 - **El juego hermano HILVANA** (Cartas para Historias) vive en el repositorio `Trivia-H`.
