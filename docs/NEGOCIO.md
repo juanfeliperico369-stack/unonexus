@@ -62,7 +62,7 @@ Los anuncios, los objetos sueltos y las donaciones casi no cambian nada. **No pa
 | Cuándo | Qué | Costo | Señal para seguir |
 |---|---|---|---|
 | Enero de 2027 | Imprimir la baraja en casa y jugar con cinco grupos, sin explicarles nada | Papel | 4 de 5 grupos terminan y piden otra |
-| Febrero | Cambiar lo que aburra. Decidir si «Dobles» queda en el Clásico | 0 | |
+| Febrero | Cambiar lo que aburra | 0 | |
 | Marzo | Google Play: cuenta y 12 personas durante 14 días | 25 USD | **4 de 12 vuelven al día siguiente** sin que se lo pidas, y 2 siguen a la semana |
 | **31 de marzo** | **La decisión** (abajo) | | |
 | Abril a junio | Abierto en Google Play. Tres videos cortos por semana | 0 | 1.500 instalaciones el primer mes |

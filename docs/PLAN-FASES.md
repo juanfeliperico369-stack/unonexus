@@ -79,7 +79,7 @@ están en `docs/REGLAS-DE-TRABAJO.md`.
 |---|---|
 | Las técnicas de luz y render, sin perder el arte (lista en `docs/versiones/v4.0.0.md`) | ✅ · 👤 verla en celulares reales |
 | Auditoría: «Jugar» directo y primera partida guiada | ✅ |
-| Auditoría: más decisión por turno | ✅ «Dobles», opcional · 👤 decidir si entra al Clásico |
+| Auditoría: más decisión por turno | ✅ «Dobles», opcional. El titular decidió dejarla apagada (29‑dic) |
 | Auditoría: rivales sin trabar la pantalla, Wi‑Fi paciente, aviso de memoria llena, atrás de Android | ✅ |
 | Auditoría: Códice y textos corregidos en diez idiomas | ✅ · 👤 lectura de personas nativas |
 | Auditoría: ícono, videos y ficha | ✅ |

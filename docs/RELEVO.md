@@ -8,7 +8,8 @@
 - **Pedido del titular (26‑dic):** las técnicas de luz y render sin perder el arte, y las notas de la auditoría. Hecho; la lista, en `docs/versiones/v4.0.0.md` y F6 de `docs/PLAN-FASES.md`.
 - **La luz:** `src/luz.js` y `src/luz.glsl.js`. Sin tarjeta gráfica no se enciende. Un equipo que no puede se anota en `nexus.luz.no` y no se le vuelve a pedir en una semana. Para verla en una prueba: `?graficos=altos` y Chromium con `--use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist`.
 - **La interfaz vive en `src/ui/`** (diez archivos que el constructor pega en orden).
-- **Falta que el titular decida:** si «Dobles» queda encendida en el Clásico, después de probarla en la mesa; y si hubo coautoría (el documento original menciona a otra persona), antes de registrar en la DNDA.
+- **Decidido por el titular (29‑dic):** «Dobles» se queda opcional y apagada. No la enciendas por defecto.
+- **Falta que el titular aclare** si hubo coautoría (el documento original menciona a otra persona), antes de registrar en la DNDA.
 - **Negocio:** manda `docs/NEGOCIO.md`. Google Play primero; las demás tiendas, solo con 1.500 instalaciones en un mes. Lo viejo está en `docs/historia/`.
 - **Códigos de Android:** APK directa 21, Google Play 22. La siguiente es la 23.
 

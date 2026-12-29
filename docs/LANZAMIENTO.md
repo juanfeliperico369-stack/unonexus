@@ -19,7 +19,6 @@
 | Qué | Quién |
 |---|---|
 | **Imprimir la baraja y jugar con cinco grupos sin explicarles nada.** Anotar dónde se aburren | 👤 |
-| Probar la regla «Dobles» en la mesa y decidir si entra al Clásico | 👤 |
 | Leer la historia y los diseños, y decir qué cambiar | 👤 |
 | Probar en 3 o 4 celulares reales: Bluetooth, Wi‑Fi, código QR y sonido | 👤 |
 | Probar en un Windows, un Mac y un Linux de verdad | 👤 |
