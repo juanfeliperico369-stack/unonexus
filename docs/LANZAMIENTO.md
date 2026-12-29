@@ -18,7 +18,7 @@
 
 | Qué | Quién |
 |---|---|
-| **Imprimir la baraja y jugar con cinco grupos sin explicarles nada.** Anotar dónde se aburren | 👤 |
+| **Imprimir la baraja y jugar con cinco grupos sin explicarles nada.** El PDF trae las 102 cartas, las reglas, la hoja de puntos y la hoja de notas | 🤖 ✅ PDF listo, 👤 juega |
 | Leer la historia y los diseños, y decir qué cambiar | 👤 |
 | Probar en 3 o 4 celulares reales: Bluetooth, Wi‑Fi, código QR y sonido | 👤 |
 | Probar en un Windows, un Mac y un Linux de verdad | 👤 |

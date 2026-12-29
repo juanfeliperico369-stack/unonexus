@@ -28,6 +28,7 @@
 - **Un nivel de la campaña:** se calcula solo en `campana.js`. Comprueba con `node tests/campana.js 80`: juega los cien y mide las estrellas.
 - **La luz:** `?graficos=altos` (o `medios`, `bajos`, `ligeros`) y `&hora=0.5` en la dirección fijan la calidad y la hora. Un lugar nuevo se agrega en `LUGARES` de `luz.js`. Comprueba con `node tests/luz.js`.
 - **Documentos:** `node tools/documentos.js` hace la historia, los diseños y los planes en PDF y HTML (`dist/documentos/`).
+- **Baraja para imprimir:** `node tools/baraja.js` → `dist/baraja/`. Las cartas y la tabla de quién vence a quién salen del motor.
 - **Entrega completa:** `node tools/build.js`, `bash tools/apk.sh`, `bash tools/escritorio.sh`, `bash tools/paquete.sh`.
 
 ## 1. Qué es

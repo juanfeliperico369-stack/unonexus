@@ -85,6 +85,7 @@ están en `docs/REGLAS-DE-TRABAJO.md`.
 | Auditoría: ícono, videos y ficha | ✅ |
 | Auditoría: interfaz en archivos por tema, documentos al día y uno por tema | ✅ |
 | Auditoría: plan de negocios prudente, por pasos | ✅ |
+| Baraja para imprimir, con reglas, puntos y hoja de notas (`tools/baraja.js`) | ✅ |
 | Auditoría: jugar con cinco grupos y con doce personas | 👤 |
 | Aclarar si hubo coautoría antes de registrar | 👤 |
 | Mudanza al repositorio privado (`docs/MUDANZA.md`) | 👤 empieza el titular |
