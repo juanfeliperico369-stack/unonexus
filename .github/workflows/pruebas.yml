@@ -13,6 +13,10 @@ jobs:
   pruebas:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [reglas, vista, red] # las mismas pruebas de `npm test`, en tres máquinas a la vez
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -21,9 +25,10 @@ jobs:
         run: |
           npm install --no-save --no-audit --no-fund playwright@1.63.0
           npx playwright install --with-deps chromium
-      - name: Todas las pruebas
-        run: npm test
+      - name: Pruebas
+        run: npm run ci:${{ matrix.parte }}
       - name: Ediciones web (Original y Eclipse) y prototipo
+        if: matrix.parte == 'reglas'
         run: |
           node tools/build.js --web
           node tools/build.js --web --variante=eclipse

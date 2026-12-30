@@ -4,12 +4,15 @@
 > El usuario y creador firma como **OneZero** (créditos del juego: "Un juego de OneZero por Infinite Tree"). Quiere respuestas **cortas, en español**,
 > trabajo quirúrgico, pocas capturas, y que **se respeten las reglas originales del documento** `NEXUS-CAOS-1.docx`.
 
-> **Lo vigente es la § 0 (3.0).** Las secciones de abajo cuentan cómo se llegó; donde choquen, manda la § 0.
+> **Lo vigente es la § 0 (4.0).** Las secciones de abajo cuentan cómo se llegó; donde choquen, manda la § 0.
 
-## 0. Versión 3.0 en corto
+## 0. Versión 4.0 en corto
 | Archivo | Para qué |
 |---|---|
 | `src/motor.js` | Reglas puras. `POR_ELEMENTO = 25`, ocho elementos, `PARES`, `TRIOS`, `atacar()`. `cfg.reto` cambia la mesa en la campaña |
+| `src/ui/01…10-*.js` | La interfaz, un archivo por tema: base, pantallas, partida, mesa, final, robot, sala, acciones, arrastre y arranque. El constructor los pega en orden: comparten una sola función, así que un `const` de uno se ve en los demás |
+| `src/luz.js` + `src/luz.glsl.js` | El motor de luz (WebGL2): lugares, mesa, piezas, sol y noche. Tres niveles; si falla o va lento, `rendirse()` y queda el fondo dibujado |
+| `src/relieve.js` | El relieve del papel de las cartas, calculado una vez al abrir |
 | `src/ia.js`, `src/prueba.js`, `src/seguridad.js` | Rivales, bot de pruebas y validación de todo lo que entra |
 | `src/config.js` | Canal (`web`, `play`, `ios`, `pago`), precios y enlaces de tiendas y donación. Vacío = el botón no sale |
 | `src/comic.js`, `src/arte.js`, `src/escena.js` | Lugares, caras, logotipo, cartas, reversos, mesas, remates y fondo vivo |
@@ -23,7 +26,9 @@
 
 - **Un texto nuevo:** agrega la línea al final de `es.txt` y su traducción **en la misma posición** en los otros nueve. Comprueba con `node tests/idiomas.js`.
 - **Un nivel de la campaña:** se calcula solo en `campana.js`. Comprueba con `node tests/campana.js 80`: juega los cien y mide las estrellas.
+- **La luz:** `?graficos=altos` (o `medios`, `bajos`, `ligeros`) y `&hora=0.5` en la dirección fijan la calidad y la hora. Un lugar nuevo se agrega en `LUGARES` de `luz.js`. Comprueba con `node tests/luz.js`.
 - **Documentos:** `node tools/documentos.js` hace la historia, los diseños y los planes en PDF y HTML (`dist/documentos/`).
+- **Baraja para imprimir:** `node tools/baraja.js` → `dist/baraja/`. Las cartas y la tabla de quién vence a quién salen del motor.
 - **Entrega completa:** `node tools/build.js`, `bash tools/apk.sh`, `bash tools/escritorio.sh`, `bash tools/paquete.sh`.
 
 ## 1. Qué es
@@ -52,7 +57,7 @@ Estética: la de la revista "EVOLUCIÓN MUSICAL" (PDF del usuario) + diseño de 
 | `src/sonido.js` | Sonidos sintetizados con WebAudio (sin archivos). |
 | `src/red.js` | LAN: WebRTC DataChannel sin servidor + códigos comprimidos + QR. |
 | `src/qr.js` | Generador de QR propio (sin librerías). |
-| `src/ui.js` | Pantallas, mesa, controlador de turnos, guardado. |
+| `src/ui/` | Pantallas, mesa, controlador de turnos, guardado. |
 | `src/i18n.js` | Idiomas (2.6): traduce lo que se ve (es → en, pt) con un diccionario (`FRASES`) y patrones. Texto nuevo en español = fila nueva en `FRASES`; prueba: `tests/idiomas.js`. |
 | `src/estilo.css` | Estilos. `src/fuentes.css`: fuentes embebidas (base64, no abrir): Titulos y Cuerpo (del juego de referencia), **Maquina** = Courier Prime y **Revista** = Playfair Display itálica (ambas OFL-1.1, Fontsource). Embebidas para que celulares con fuente del sistema personalizada no cambien el diseño. |
 | `src/plantilla.html` | Esqueleto HTML donde `build.js` inyecta CSS y JS. |
@@ -61,7 +66,7 @@ Estética: la de la revista "EVOLUCIÓN MUSICAL" (PDF del usuario) + diseño de 
 | `tests/ui.js` | Prueba de interfaz con Playwright (Chromium preinstalado). |
 
 ## 3. Reglas implementadas (del documento) — tabla exacta
-- **Mazo**: 50 cartas = 12 Fuego, 12 Tierra, 12 Agua, 12 Aire, 2 Caos (ids 0–47 elementos, 48–49 Caos). Sin Caos: 48.
+- **Mazo** (desde la 3.0): 102 cartas = 25 Fuego, 25 Tierra, 25 Agua, 25 Aire, 2 Caos. Sin Caos: 100. Antes eran 50.
 - **Jugadores**: 2–12 (Combos 2–6). Cada uno recibe 3 cartas (Combos 6). **Sin tope en mano** (aclarado por el creador el 2026-11-10: al robar 1 o 2 se puede quedar con 4, 5…). Combos: tope 9.
 - **Inicio**: la primera carta de la mesa sale del mazo. Dirección elegible (izq→der / der→izq / azar).
 - **Quién vence a quién** (atacante → defensor, verbo):
@@ -86,13 +91,13 @@ Estética: la de la revista "EVOLUCIÓN MUSICAL" (PDF del usuario) + diseño de 
   - Vendaval (Aire+Tierra) vence: Fuego
   - Tormenta (Aire+Agua) vence: Vendaval
   - Las cartas sueltas se juegan con la lógica normal; una carta suelta no vence a un combo (el documento no lo dice).
-- **Solitario** (releído con el usuario): mitades 25/25 (o 24/24 sin Caos). Mitad 1 = tu mazo **auxiliar** (de ahí sale la carta inicial y las cartas que robas cuando estás cerrado). Mitad 2 = sacas tus 3 cartas y el resto es el **mazo rival** (22, o 21 sin Caos). El mazo rival sale primero: voltea su carta; si se sobrepone a la mesa la pone, si es repetida (o no se sobrepone) la aparta y sigues tú. Tú juegas con las reglas normales (si estás cerrado robas del auxiliar o cedes). Gana quien **gaste primero sus 3 cartas** (3 cartas puestas en la mesa). Por eso la carta ganadora siempre es la **4ª, 5ª o 6ª de la mesa contando la inicial**, como dice el documento (el bot de pruebas lo verifica en cada solitario). Si sale una Caos, gana quien la tenga. Si el mazo rival se agotara sin ganador, gana quien gastó más (empate si igual).
+- **Solitario** (releído con el usuario): mitades 51/51 (o 50/50 sin Caos). Mitad 1 = tu mazo **auxiliar** (de ahí sale la carta inicial y las cartas que robas cuando estás cerrado). Mitad 2 = sacas tus 3 cartas y el resto es el **mazo rival** (48, o 47 sin Caos). El mazo rival sale primero: voltea su carta; si se sobrepone a la mesa la pone, si es repetida (o no se sobrepone) la aparta y sigues tú. Tú juegas con las reglas normales (si estás cerrado robas del auxiliar o cedes). Gana quien **gaste primero sus 3 cartas** (3 cartas puestas en la mesa). Por eso la carta ganadora siempre es la **4ª, 5ª o 6ª de la mesa contando la inicial**, como dice el documento (el bot de pruebas lo verifica en cada solitario). Si sale una Caos, gana quien la tenga. Si el mazo rival se agotara sin ganador, gana quien gastó más (empate si igual).
 
 ## 4. Decisiones donde el documento no es explícito (registradas)
 1. Caos no puede ser la carta inicial: vuelve al mazo (posición al azar) y se saca otra.
 2. Con jugada disponible no se puede pasar ni robar.
 3. Cuando el turno vuelve a quien puso la carta de la mesa: sale carta nueva (mesa limpia, decisión del creador).
-4. No se rebaraja el descarte: si el mazo se agota, nadie roba y llega el cierre por lógica.
+4. Si el mazo se agota, se barajan las cartas de la mesa menos la de arriba (decisión del creador, 2.0). El cierre por lógica queda como respaldo.
 5. Tras un cierre, inicia el siguiente de quien inició la partida anterior.
 6. **`mesaLimpia`**: si el turno vuelve a quien puso la carta de la mesa sin que nadie jugara, se saca una carta nueva del mazo y esa persona debe sobreponerse a ella. **Activa por defecto en TODOS los modos desde v1.4.0 (el creador eligió "sale carta nueva")**; antes solo en Combos (lo juega así en la vida real y se puede ganar). Sin ella, en simulación nadie gana en Combos. Con ella: partidas con ganador 99 % (2 jug), 88 % (3), 65 % (4), 44 % (5), 15 % (6 jugadores: el mazo de 11 se agota y llega el cierre). Se puede apagar en la configuración.
 8. **Castigo Caos por defecto = `cartas`** (−1/−2/−3, sección PERDER) — CONFIRMADO por el usuario ("todo tal cual el documento"). `fijo` (−3, sinopsis) queda como opción.
@@ -109,7 +114,7 @@ Dentro del juego: Ajustes → **Bot de pruebas** (corre lo mismo en el dispositi
 ## 6. Datos personales
 El documento incluye cédulas, teléfonos y fotos de documentos de identidad: **no se incluyen en el juego**. Créditos: **OneZero por Infinite Tree** (pedido del usuario).
 
-## 7. Arquitectura de la interfaz (`src/ui.js`)
+## 7. Arquitectura de la interfaz (`src/ui/`)
 - `G` = sesión: `{ J (estado del motor; null en invitado LAN), vista (solo invitado), locales (asientos humanos de este dispositivo), viendo, cubierto (pasa-el-celular), ultimo (último evento), sel (selección en Combos), red, mapaRed {asiento: idPar} }`.
 - `ciclo()` tras cada cambio: guarda, difunde vistas (anfitrión), pinta la mesa y programa al bot (`IA.elegir`) con demora según velocidad.
 - `hacer(accion, asiento)` = única puerta para cambiar el estado (valida con `Motor.aplicar`). Los invitados mandan `{t:'accion'}` y el anfitrión llama `hacer`.
@@ -166,7 +171,7 @@ El documento incluye cédulas, teléfonos y fotos de documentos de identidad: **
 - Historial de juegos terminados en `localStorage` (`nexus.historial`, 100 máx.), se ve en Ajustes y se exporta con los datos.
 
 ## 14. Sugerencias
-Ver `docs/SUGERENCIAS.md` (juego, reglas del libro físico, lanzamiento, anuncios, legal, técnico).
+Las de la 2.x están en `docs/historia/SUGERENCIAS.md`. Las de hoy, en `docs/PLAN-FASES.md`.
 
 ## 15. v1.3.0 — Extras (`src/extras.js`)
 - Se engancha a `ui.js` por `window.NexusUI`: `on('evento'|'finPartida'|'finJuego'|'continuar')`, `VISTAS`, `ACC`, `EXTRA.inicio1/inicio2/frase/campeon`. El motor expone `puntuarPartida()` (puntaje puro, lo usan `finPartida` y el Anotador).
@@ -203,5 +208,5 @@ Ver `docs/SUGERENCIAS.md` (juego, reglas del libro físico, lanzamiento, anuncio
   Paquete, nombre, llave, web (`/eclipse/`) y caché propios.
 - **Repositorio**: `LICENSE` (todos los derechos reservados), `SECURITY.md`, `docs/LICENCIAS-TERCEROS.md` (fuentes:
   Piedra = Titulos, Macondo y Underdog = Voz, Alegreya Sans = Cuerpo; se arman con `python3 tools/fuentes.py CARPETA`).
-- **Documentos**: `docs/BIBLIA.md`, `docs/legal/*`, `docs/MERCADO-Y-LANZAMIENTO.md` (+ `tools/simular-lanzamiento.js`), `docs/RELEVO.md`.
+- **Documentos**: `docs/BIBLIA.md`, `docs/legal/*`, `docs/historia/MERCADO-Y-LANZAMIENTO.md` (+ `tools/simular-lanzamiento.js`), `docs/RELEVO.md`.
 - **Nueva idea**: `ideas/cartas-para-historias/` (diseño, 50 cartas, 100 propósitos y prototipo).

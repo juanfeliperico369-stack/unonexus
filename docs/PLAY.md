@@ -1,6 +1,6 @@
 # Nexus Caos en Google Play · Paso a paso
 
-*25 de diciembre de 2026. 👤 = tú · 🤖 = la IA. El archivo que se sube es el `.aab` de `dist/play/`.*
+*29 de diciembre de 2026. 👤 = tú · 🤖 = la IA. El archivo que se sube es el `.aab` de `dist/play/`.*
 
 ## Lo que ya está hecho
 - La app de Play es el mismo juego, con las compras de Google y un anuncio al subir de nivel.
@@ -107,5 +107,5 @@ ANDROID_HOME=… NEXUS_KS=…/nexus-caos-original.p12 NEXUS_KS_PASS=… bash too
 node tests/play.js     # la tienda y los anuncios, simulados
 ```
 - `ANDROID_HOME` necesita `platforms/android-36` y `build-tools/36.0.0`, de dl.google.com.
-- **Cada envío a Play lleva un `NEXUS_CODE` más alto** (`tools/aab.sh`). La APK directa va en el 19 y Play en el 20: la siguiente, sea cual sea, es la 21. La de Amazon es otro paquete (`….completo`) y usa el número de la directa.
+- **Cada envío a Play lleva un `NEXUS_CODE` más alto** (`tools/aab.sh`). La APK directa 4.0.0 va en el 21 y Play en el 22: la siguiente, sea cual sea, es la 23. La de Amazon es otro paquete (`….completo`) y usa el número de la directa.
 - El código está en `android/play/`: `Tienda.java` (compras), `Anuncios.java` (permiso y anuncio) y `PuentePlay.java` (lo que el juego puede pedir). La APK directa no lleva nada de esto.

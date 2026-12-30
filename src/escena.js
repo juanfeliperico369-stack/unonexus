@@ -2,23 +2,33 @@
  * y 40 partículas como mucho), los tapetes de la mesa y los remates de la Caos. Se apaga con «Reducir animaciones». */
 (function (raiz) {
   'use strict';
-  const C = raiz.Comic, T = C.T, P = C.P;
+  const Z = raiz.Luz, C = raiz.Comic, T = C.T, P = C.P;
   let fondo = null, lienzo = null, cx = null, lugar = '', clima = '', part = [], activo = false, reloj = 0, antes = 0, paso = 0, vivas = [], calmo = 0, lento = 0, liviano = false;
   const quieto = () => document.body.classList.contains('quieto');
   function montar() {
     if (fondo) return;
     fondo = document.createElement('div'); fondo.id = 'fondo'; fondo.setAttribute('aria-hidden', 'true');
-    lienzo = document.createElement('canvas'); fondo.appendChild(lienzo); document.body.prepend(fondo); cx = lienzo.getContext('2d');
+    lienzo = document.createElement('canvas'); fondo.appendChild(lienzo); document.body.prepend(fondo); cx = lienzo.getContext('2d'); encender();
     const medir = () => { lienzo.width = Math.min(960, innerWidth); lienzo.height = Math.round(lienzo.width * innerHeight / Math.max(1, innerWidth)); };
     addEventListener('resize', medir); medir();
     document.addEventListener('visibilitychange', animar);
   }
+  // 4.0 · La luz: con WebGL el lugar lo dibuja luz.js; sin él, o si el equipo no alcanza, queda la lámina de siempre.
+  // Se puede pedir en la dirección con ?graficos=altos (o medios, bajos, ligeros), que es lo que usan las capturas.
+  function encender() {
+    if (!Z) return; let g = (/[?&]graficos=(\w+)/.exec(location.search) || [])[1]; Z.fijo = !!g;
+    if (!g) try { g = JSON.parse(localStorage.getItem('nexus.ajustes') || '{}').graficos; } catch (e) { }
+    if (g === 'ligeros') return; const h = /[?&]hora=([\d.]+)/.exec(location.search); if (h) raiz.NEXUS_HORA_FIJA = +h[1];
+    Z.alRendirse = () => { if (lugar) plano(lugar); if (cx) animar(); };
+    Z.iniciar(fondo, { altos: 3, medios: 2, bajos: 1 }[g]);
+  }
+  function plano(id) { const d = document.createElement('div'); d.className = 'plano'; d.innerHTML = id ? C.lugar(id) : ''; fondo.insertBefore(d, lienzo); tomar(); return d; }
   // Cambia de lugar con un fundido; el mismo lugar no se repinta
   function poner(id, cl) {
     montar(); if (cl !== undefined) tiempo(cl);
     if (id === lugar) return; lugar = id;
-    const viejo = fondo.querySelector('.plano:not(.sale)');
-    const d = document.createElement('div'); d.className = 'plano'; d.innerHTML = id ? C.lugar(id) : ''; fondo.insertBefore(d, lienzo); tomar();
+    const viejo = fondo.querySelector('.plano:not(.sale)'), gl = Z && Z.activa;
+    if (gl) Z.poner(id); if (!gl || !document.body.classList.contains('gl')) plano(id);
     if (viejo) { viejo.classList.add('sale'); setTimeout(() => { viejo.remove(); tomar(); }, quieto() ? 0 : 900); }
     if (raiz.Sonido && raiz.Sonido.ambiente) raiz.Sonido.ambiente(AMB[id] || '');
   }
@@ -36,19 +46,20 @@
     const K = CL[clima], W = lienzo.width, H = lienzo.height;
     return { x: Math.random() * W, y: dentro ? Math.random() * H : K.vy[0] < 0 ? H + 8 : -10, vx: al(K.vx), vy: al(K.vy), z: al(K.z), c: una(K.c), a: Math.random() * 6.28, r: 60 + Math.random() * Math.max(W, H) * .6 };
   }
-  function tiempo(e) { montar(); e = CL[e] ? e : 'calma'; if (e === clima) return; clima = e; part = Array.from({ length: CL[e].n }, (_, k) => nace(k, true)); animar(); }
+  function tiempo(e) { montar(); e = CL[e] ? e : 'calma'; if (e === clima) return; clima = e; part = Array.from({ length: CL[e].n }, (_, k) => nace(k, true)); if (Z && Z.activa) Z.clima(Object.assign({ vivo: e === 'fuego' || e === 'caos' }, CL[e])); animar(); }
   // Las piezas del dibujo (humo, astros, llamas…) se mueven a mano, nueve veces por segundo, como un grabado que respira. Así el
   // celular no repinta la pantalla entera en cada cuadro: es lo que más batería gastaba.
   const oculto = () => document.hidden || (fondo && getComputedStyle(fondo).visibility === 'hidden');
   function tomar() { vivas = fondo.getAnimations ? fondo.getAnimations({ subtree: true }).filter(a => a.effect && a.effect.target && (a.effect.target.ownerSVGElement || a.animationName === 'pasea')) : []; vivas.forEach(a => a.pause()); }
   function mover(ms) { for (const a of vivas) a.currentTime = (a.currentTime || 0) + ms; }
   function animar() {
-    const debe = !document.hidden && !quieto() && !!clima;
+    const debe = !document.hidden && !quieto() && !!clima && !(Z && Z.activa); if (Z && Z.activa) Z.pedir();
     if (debe && !activo) { activo = true; antes = 0; reloj = setTimeout(turno, 30); }
     if (!debe) { activo = false; clearTimeout(reloj); if (cx) cx.clearRect(0, 0, lienzo.width, lienzo.height); }
   }
   // Mientras una carta vuela o va en el dedo, todo el procesador es para ella
   function calma(ms) { calmo = Math.max(calmo, performance.now() + ms); }
+  function graficos() { if (Z.activa) Z.apagar(); encender(); if (Z.activa) { Z.clima(CL[clima]); Z.poner(lugar); } animar(); }
   const turno = () => { if (activo) requestAnimationFrame(cuadro); };
   function cuadro(t) {
     if (!activo) return;
@@ -91,7 +102,7 @@
     compas: () => ovalo('#d9cfae', T) + '<g fill="none" stroke="' + T + '" stroke-width="2.6"><ellipse cx="204" cy="116" rx="110" ry="62"/><path d="M204 30V202M40 116H368M94 116L204 54 314 116 204 178Z"/></g>',
     nexo: () => ovalo('#1c1230', '#c42222') + eq(8, (k, a) => '<path d="M' + (204 + 132 * Math.cos(a)).toFixed(0) + ' ' + (116 + 70 * Math.sin(a)).toFixed(0) + 'l14-9 10 11-12 12z" fill="' + ['#C42222', '#F0C419', '#308936', '#5FD0D8', '#257CA2', '#8D7BC4', '#B8793A', '#A7B7BB'][k] + '" stroke="' + P + '" stroke-width="2"/>')
   };
-  const tapete = (id, cls) => '<svg class="tapete ' + (cls || '') + '" viewBox="0 0 408 232" preserveAspectRatio="none" aria-hidden="true">' + (TAPETE[id] || TAPETE.piedra)() + '</svg>';
+  const tapete = (id, cls) => '<svg class="tapete ' + (cls || '') + '" data-t="' + (TAPETE[id] ? id : 'piedra') + '" viewBox="0 0 408 232" preserveAspectRatio="none" aria-hidden="true">' + (TAPETE[id] || TAPETE.piedra)() + '</svg>';
 
   // ====================================================================== REMATES: la entrada de la Caos en la mesa
   const COLS = ['#C42222', '#257CA2', '#308936', '#A7B7BB', '#F0C419', '#8D7BC4', '#B8793A', '#5FD0D8'];
@@ -107,13 +118,18 @@
     const f = document.createElement('div'); id = REMATE[id] ? id : 'vortice';
     f.className = 'flash caos r-' + id; f.setAttribute('aria-hidden', 'true'); f.style.setProperty('--dur', dur + 'ms');
     f.innerHTML = '<div class="vortice">' + REMATE[id]() + '</div><div class="grande">' + C.golpe('¡CAOS!', '#c42222', 'grieta', 5) + '</div>';
-    document.body.appendChild(f); setTimeout(() => f.remove(), dur);
+    document.body.appendChild(f); setTimeout(() => f.remove(), dur); if (Z) { Z.golpe(innerWidth / 2, innerHeight * .4, '#e4ead9', 1.6); Z.caos(dur * .8); }
   }
   // Golpe con onomatopeya sobre la mesa
   function impacto(texto, color, forma, dur) {
-    const m = document.querySelector('.pila'); if (!m) return; const r = m.getBoundingClientRect(), d = document.createElement('div');
+    const m = document.querySelector('.pila'); if (!m) return; const r = m.getBoundingClientRect(), d = document.createElement('div'); if (Z) Z.golpe(r.left + r.width / 2, r.top + r.height / 2, color, 1);
     d.className = 'impacto'; d.style.cssText = 'left:' + (r.left + r.width / 2) + 'px;top:' + (r.top + r.height * .3) + 'px;--dur:' + dur + 'ms;--g:' + Math.round(Math.random() * 16 - 8) + 'deg';
     d.innerHTML = C.golpe(texto, color, forma, 1 + Math.floor(Math.random() * 30)); document.body.appendChild(d); setTimeout(() => d.remove(), dur);
   }
-  raiz.Escena = { poner, tiempo, animar, calma, tapete, TAPETE, REMATE, remate, impacto, get lugar() { return lugar; } };
+  // Desenfoque de movimiento de la carta que vuela: su recorrido queda pintado en el fondo mientras se desvanece
+  function rastro(el, color, dur) {
+    if (!Z || !Z.activa || quieto()) return; const fin = performance.now() + dur;
+    const f = () => { if (!el.isConnected || performance.now() > fin) return; const r = el.getBoundingClientRect(); if (r.width) Z.estela(r.left + r.width / 2, r.top + r.height / 2, color); requestAnimationFrame(f); }; f();
+  }
+  raiz.Escena = { rastro, sigue: (x, y, c) => { if (Z && Z.activa) Z.estela(x, y, c); }, graficos, poner, tiempo, animar, calma, tapete, TAPETE, REMATE, remate, impacto, get lugar() { return lugar; } };
 })(window);

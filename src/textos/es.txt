@@ -227,7 +227,7 @@ carta
 Compartir tabla
 Quitar el último juego
 Liga de amigos
-ANTES DE
+Antes de empezar
 A jugar
 Se reparten 3 cartas
 Modos
@@ -657,8 +657,8 @@ Pásalo por Wi-Fi o Bluetooth. No hace falta internet
 Nació en una mesa
 Nexus Caos se inventó con cartas de verdad. Las mismas reglas sirven con 102 cartas y gente al lado
 Arrastra a la mesa una carta que brille, tírala hacia ella o tócala dos veces. Si ninguna te sirve, toca el mazo para robar. Gana quien se quede sin cartas
-La salida, a {0}
-La corona, a {0}
+Le faltan {0} para quedar fuera
+Le faltan {0} para ganar el juego
 Descalificado
 Reparte
 Inicia
@@ -765,3 +765,30 @@ No encontramos compras en esta cuenta
 Privacidad de los anuncios
 Ayúdame a probarlo
 Google Play, 14 días
+Gráficos
+Automáticos
+Altos
+Medios
+Ligeros
+Luz, sombras, reflejos y clima en vivo. Si el juego va lento o el equipo se calienta, usa los ligeros.
+Este aparato no deja guardar: tu avance se pierde al cerrar. Libera espacio.
+¡Te sirvió! Lánzala.
+No te sirvió. Pasa: ya vendrá otra.
+Ninguna tuya vence a {0}. Toca el mazo para robar
+¡Es la última! Si la lanzas, ganas la partida.
+Gana quien se quede sin cartas. La que brilla vence a {0}: arrástrala a la mesa
+Fuego y Agua se vencen entre sí: manda la que llega después.
+¡Bien! Lanza otra de las que brillan. Con el botón ? ves quién vence a quién.
+Toca la otra igual para lanzar las dos
+Dos cartas menos en tu mano
+Doble {0}
+Dobles
+Lanza dos cartas iguales juntas: más para decidir
+{0}: señal débil, lo esperamos
+Señal débil: esperando que vuelva
+Volvió la señal
+Hay parejas que se vencen entre sí, como Fuego y Agua: manda la que llega después. El Aire es escurridizo: solo el Fuego lo alcanza.
+Regla de la casa para Clásico, Sin Caos y Familiar: lanza dos cartas iguales en una sola jugada. Se enciende antes de jugar.
+Uno nuevo cada día
+Llevas {0} días seguidos
+Llevas {0} día

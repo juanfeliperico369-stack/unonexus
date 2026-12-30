@@ -6,7 +6,7 @@ const w = { NexusConfig: null }; new Function('window', fs.readFileSync(path.joi
 const peso = f => (fs.statSync(path.join(D, f)).size / 1048576).toFixed(1).replace('.', ',') + ' MB';
 const boton = (fin, t, s) => { const f = F.find(x => x === 'NexusCaos-' + V + fin); return f ? '<a class="b" href="' + f + '" download><b>' + t + '</b><small>' + s + ' · ' + peso(f) + '</small></a>' : ''; };
 const T = [['play', 'Google Play'], ['ios', 'App Store'], ['steam', 'Steam'], ['epic', 'Epic Games'], ['microsoft', 'Microsoft Store'], ['amazon', 'Amazon']];
-const tiendas = T.map(([k, n]) => C.tiendas[k] ? '<a class="b t" href="' + C.tiendas[k] + '"><b>' + n + '</b></a>' : '<span class="b t no"><b>' + n + '</b><small>pronto</small></span>').join('');
+const tiendas = T.map(([k, n]) => C.tiendas[k] ? '<a class="b t" href="' + C.tiendas[k] + '"><b>' + n + '</b></a>' : k === 'play' ? '<span class="b t no"><b>' + n + '</b><small>pronto</small></span>' : '') /* las demás tiendas salen cuando exista su ficha */.join('');
 // Las mismas letras del juego (solo las latinas: títulos y lectura)
 const LETRA = fs.readFileSync(path.join(__dirname, '..', 'src', 'fuentes.css'), 'utf8').split('\n').filter(l => /"(Titulos|Cuerpo)"/.test(l) && !/U\+4[0-9A-F]{2}/.test(l)).join('\n');
 fs.writeFileSync(path.join(D, 'index.html'), `<!DOCTYPE html>

@@ -1,5 +1,5 @@
 # NEXUS CAOS — Biblia del proyecto
-**"Solo un verdadero ganador"** · Un juego de **OneZero** por **Infinite Tree** · Versión del documento: 3.0 (2026-12-25)
+**"Solo un verdadero ganador"** · Un juego de **OneZero** por **Infinite Tree** · Versión del documento: 4.0 (2026-12-29)
 
 > Fuente única de verdad del juego (físico y videojuego). Si algo aquí contradice al código, manda este documento
 > y el código se corrige. Las decisiones del creador están marcadas con ✔.
@@ -15,13 +15,13 @@
 | Duración | Partidas de 1 a 3 minutos; un juego completo (hasta 10 puntos) de 10 a 25 minutos |
 | Formatos | Cartas físicas (gamas baja, media y alta) · Web/PWA · Android (APK) · Windows, Mac y Linux |
 | Creación | 20 al 23 de agosto de 2025 (juego físico) · noviembre–diciembre de 2026 (videojuego) |
-| Versión del videojuego | 3.2.0 «En la mano» (25‑dic‑2026) · notas en `docs/versiones/` |
+| Versión del videojuego | 4.0.0 «Luz propia» (29‑dic‑2026) · notas en `docs/versiones/` |
 | Créditos | Un juego de OneZero por Infinite Tree |
 | Referencias | Piedra, papel o tijera; UNO; los 4 elementos clásicos; el Tao |
 
 ## 2. Visión y pilares
 1. **La suerte es el enganche** ✔: partida tras partida hasta que alguien llega a 10 o solo queda uno.
-2. **Rápido y adictivo**: se entiende en 10 segundos ("el agua apaga el fuego").
+2. **Rápido y fácil**: se entiende en 10 segundos ("el agua apaga el fuego"). La primera partida se aprende jugándola, con una mano que guía.
 3. **Elemental y cósmico**: 4 elementos y el Caos (agujero negro y agujero blanco, el Tao).
 4. **Social primero**: se disfruta en grupo; el videojuego acompaña (anotador, LAN, Bluetooth, pasar el celular).
 5. **Cada jugador es dueño de su partida y sus datos** ✔: sin cuentas ni servidores; exportar e importar.
@@ -83,11 +83,16 @@ descalificado**; con **10 puntos eres el campeón, el rey de reyes**; si queda u
 **Extras**: el ganador tira primero la siguiente partida (mantiene su racha); el que más perdió reparte; se cuentan
 las partidas ganadas para presumir. El Clásico se puede jugar **con o sin las 2 cartas Caos** ✔.
 
+**Dobles** (opcional y apagada: así lo decidió el creador ✔, 29‑dic‑2026): si tienes dos cartas iguales que sirven, puedes tirarlas juntas.
+Vale en Clásico, Sin Caos y Familiar. Da más que pensar: en el Clásico de cuatro, los turnos en que hay que escoger carta
+pasan del 28 % al 45 %, y jugar bien gana más seguido (de 36 % a 51 % contra tres que juegan al azar). La duración no cambia.
+
 ### 4.4 Otros modos
 - **Sin Caos** ✔ (desde la 3.0): las reglas del Clásico sin las dos cartas Caos.
 - **Combos Ataque** (la expansión, desde la 3.0): 2 a 6 jugadores, 8 cartas, tope 12, sin Caos y ocho elementos (200 cartas).
-  - Se juegan una, dos o tres cartas distintas. Una fusión vence si cada elemento de la mesa queda vencido por alguno tuyo.
+  - Se juegan una, dos o tres cartas distintas. Una fusión vence si cada elemento de la mesa queda vencido por alguno tuyo **y pones al menos tantas cartas como ella** (a una de tres solo la vence otra de tres).
   - Cada fusión golpea: hace robar a los rivales. Metal en la mano protege; Hielo congela al siguiente; Madera devuelve una carta tuya al mazo.
+  - Ganar la partida cerrando con una fusión de tres (súper combo) da **+3** en vez de +2.
   - Hay 28 pares y 56 tríos, todos con nombre (`PARES` y `TRIOS` en `src/motor.js`).
 - **Familiar y niños**: sin Caos; nadie queda fuera; el marcador no baja de 0; solo pierde 1 quien quede con 3 o más cartas; el ganador suma 2.
 - **Combos** (2–6 jugadores, 6 cartas, tope 9, sin Caos): dos cartas de elementos distintos forman un combo.
@@ -111,7 +116,8 @@ Desde la 3.0 es una regla opcional del Clásico, **Caos como remate** (la Caos s
 tinta del juego. `/eclipse/` sigue en línea con esa regla puesta. No sale APK nueva de Eclipse.
 
 ## 6. Videojuego
-- **Inicio:** una rueda de modos que gira con el dedo, con el Clásico grande en el centro.
+- **Inicio:** un botón rojo «Jugar» que empieza de una, y una rueda de modos que gira con el dedo, con el Clásico grande en el centro.
+- **Primera partida guiada:** sin leer reglas antes. La mano dice qué carta sirve y por qué, y se aparta sola.
 - **Cada modo es un lugar:** el Nexo (Clásico), el jardín (Sin Caos), la fogata (Familiar), el faro (Solitario), el taller (Combos) y la tormenta (Combos Ataque). Cada uno con su color, su clima y su música.
 - **Ritmo real** ✔: el juego debe sentirse como en la mesa, no en cámara rápida. Los rivales piensan de 1,2 a 3,4 segundos. Ajuste: Tranquilo, Real o Ágil.
 - **Historia:** 10 temporadas, 30 capítulos con una decisión (Orden o Caos) y un problema de cartas, 3 finales y 40 datos de códice. Texto completo en `docs/HISTORIA.md`.
@@ -127,11 +133,12 @@ tinta del juego. `/eclipse/` sigue en línea con esa regla puesta. No sale APK n
 - **En grupo sin internet:** pasar el celular, Wi‑Fi local con código o QR, y Bluetooth en la APK.
 - **Rivales:** Fácil, Normal y Difícil. Cada uno con su cara, su elemento y sus frases.
 - **Estética** ✔: novela gráfica ruda y cambiante, tallada como un grabado en linóleo: tinta morada `#1c1230`, papel verdoso `#e4ead9`, marcas de gubia en vez de tramas y el color un poco corrido, como impreso a mano. Cada elemento talla distinto y ese gesto se repite en su carta y en sus personajes. Letras: Piedra (títulos), Macondo (historia) y Alegreya Sans (lectura). Todo es vector dibujado con código.
+- **Luz propia (4.0):** los lugares y la mesa se dibujan con un motor de luz hecho para el juego: relieve, sol que camina y noche, niebla, nubes, reflejos y cáusticas, sin perder el grabado en linóleo. Si el equipo no alcanza, queda el fondo dibujado de siempre.
 - **Música y sonido:** los crea el propio juego, sin archivos.
 - **Idiomas:** diez (es, en, pt, fr, it, de, ru, ja, zh, hi).
 
 ## 7. Técnica
-Ver `docs/GUIA.md` (mapa de archivos, construcción y pruebas) y `SECURITY.md`. Un solo HTML (menos de 1 MB), sin
+Ver `docs/GUIA.md` (mapa de archivos, construcción y pruebas) y `SECURITY.md`. Un solo HTML (cerca de 1 MB), sin
 dependencias. Android sin Gradle (aapt2 + d8 + apksigner). PWA en GitHub Pages con service worker por versión.
 Desde la 2.2.0: pruebas automáticas en GitHub (`.github/workflows/pruebas.yml`) y publicación firmada con secretos
 (`publicar-apk.yml`); las ventanas de fin de partida y de campeón son fijas (Escape y atrás no las cierran).

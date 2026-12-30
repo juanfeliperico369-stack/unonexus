@@ -22,7 +22,7 @@
         android:fullBackupContent="false"
         android:usesCleartextTraffic="false"
         android:hardwareAccelerated="true"
-        android:enableOnBackInvokedCallback="false"
+        android:enableOnBackInvokedCallback="true"
         tools:targetApi="36"
         android:theme="@style/Tema">
         <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="${admobApp}" />

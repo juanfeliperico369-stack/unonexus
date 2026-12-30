@@ -3,8 +3,8 @@
 ## Versiones con soporte
 | Versión | Soporte |
 |---|---|
-| 2.2.x (Original y Eclipse) | ✅ |
-| < 2.2 | ❌ (actualiza a la última) |
+| 4.0.x | ✅ |
+| Anteriores | ❌ (actualiza a la última) |
 
 ## Cómo reportar una vulnerabilidad
 No abras una issue pública con detalles explotables. Usa **GitHub → Security → Report a vulnerability**

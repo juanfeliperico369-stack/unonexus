@@ -1,0 +1,5 @@
+fracaso      prob 0.6 | jugadores 921/1993/2994 | ingresos 55/113/171 | costos 843 | neto -788/-730/-672 | USD por hora (mediana) -4.17
+modesto      prob 0.3 | jugadores 4974/11440/17975 | ingresos 376/634/936 | costos 1083 | neto -707/-449/-147 | USD por hora (mediana) -1.20
+bueno        prob 0.09 | jugadores 62122/109702/158442 | ingresos 5449/8103/11118 | costos 2763 | neto 2686/5340/8355 | USD por hora (mediana) 5.09
+excepcional  prob 0.01 | jugadores 695253/1217853/1736900 | ingresos 85864/130294/185314 | costos 8043 | neto 77821/122251/177271 | USD por hora (mediana) 40.75
+TODOS (ponderado) neto P10/P50/P90/P99 -780 / -697 / 145 / 10913 | probabilidad de perder plata 0.89
